@@ -1,0 +1,162 @@
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing esp32s3_n16r8 (platform: espressif32@8.0.0; board: esp32-s3-devkitc-1; framework: arduino)
+--------------------------------------------------------------------------------
+Platform Manager: Installing espressif32 @ 8.0.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Platform Manager: espressif32@8.0.0 has been installed!
+Tool Manager: Installing platformio/toolchain-riscv32-esp @ 14.2.0+20260121
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: toolchain-riscv32-esp@14.2.0+20260121 has been installed!
+Tool Manager: Installing platformio/toolchain-xtensa-esp-elf @ 14.2.0+20260121
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: toolchain-xtensa-esp-elf@14.2.0+20260121 has been installed!
+Tool Manager: Installing espressif/tool-xtensa-esp-elf-gdb @ ~11.2.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-xtensa-esp-elf-gdb@11.2.0+20230208 has been installed!
+Tool Manager: Installing espressif/tool-riscv32-esp-elf-gdb @ ~11.2.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-riscv32-esp-elf-gdb@11.2.0+20220823 has been installed!
+Tool Manager: Installing platformio/framework-arduinoespressif32 @ ~4.30312.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: framework-arduinoespressif32@4.30312.261116 has been installed!
+Tool Manager: Installing platformio/framework-arduinoespressif32-esp32s3-libs @ ~3.3.12
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: framework-arduinoespressif32-esp32s3-libs@3.3.12 has been installed!
+Tool Manager: Installing platformio/tool-esptool @ ~2.50400.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70%
+Tool Manager: tool-esptool@2.50400.0 has been installed!
+Tool Manager: Installing platformio/tool-scons @ ~4.41101.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-scons@4.41101.0 has been installed!
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (8.0.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 4.30312.261116 (3.3.12) 
+ - framework-arduinoespressif32-esp32s3-libs @ 3.3.12 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-riscv32-esp-elf-gdb @ 11.2.0+20220823 
+ - tool-xtensa-esp-elf-gdb @ 11.2.0+20230208 
+ - toolchain-riscv32-esp @ 14.2.0+20260121 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20260121
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 44 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Wire @ 3.3.12
+|-- SPI @ 3.3.12
+|-- HTTPClient @ 3.3.12
+|-- WiFi @ 3.3.12
+Building in release mode
+Compiling .pio\build\esp32s3_n16r8\src\display_mqtt_hal.cpp.o
+Compiling .pio\build\esp32s3_n16r8\src\main_firmware.cpp.o
+Compiling .pio\build\esp32s3_n16r8\src\power_scheduler.cpp.o
+Compiling .pio\build\esp32s3_n16r8\src\sensor_drivers.cpp.o
+Compiling .pio\build\esp32s3_n16r8\src\st7789_lcd_driver.cpp.o
+Compiling .pio\build\esp32s3_n16r8\src\telemetry_transport.cpp.o
+Compiling .pio\build\esp32s3_n16r8\src\tinyml_edge_engine.cpp.o
+Building .pio\build\esp32s3_n16r8\bootloader.bin
+esptool v5.4.0
+Creating ESP32-S3 image...
+Merged 2 ELF sections.
+Successfully created ESP32-S3 image.
+Generating partitions .pio\build\esp32s3_n16r8\partitions.bin
+Compiling .pio\build\esp32s3_n16r8\libefb\Wire\Wire.cpp.o
+Compiling .pio\build\esp32s3_n16r8\lib422\SPI\SPI.cpp.o
+Archiving .pio\build\esp32s3_n16r8\libefb\libWire.a
+Indexing .pio\build\esp32s3_n16r8\libefb\libWire.a
+Compiling .pio\build\esp32s3_n16r8\liba6a\Network\NetworkClient.cpp.o
+Archiving .pio\build\esp32s3_n16r8\lib422\libSPI.a
+Indexing .pio\build\esp32s3_n16r8\lib422\libSPI.a
+Compiling .pio\build\esp32s3_n16r8\liba6a\Network\NetworkEvents.cpp.o
+Compiling .pio\build\esp32s3_n16r8\liba6a\Network\NetworkInterface.cpp.o
+Compiling .pio\build\esp32s3_n16r8\liba6a\Network\NetworkManager.cpp.o
+Compiling .pio\build\esp32s3_n16r8\liba6a\Network\NetworkServer.cpp.o
+Compiling .pio\build\esp32s3_n16r8\liba6a\Network\NetworkUdp.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libe82\NetworkClientSecure\NetworkClientSecure.cpp.o
+Archiving .pio\build\esp32s3_n16r8\liba6a\libNetwork.a
+Indexing .pio\build\esp32s3_n16r8\liba6a\libNetwork.a
+Compiling .pio\build\esp32s3_n16r8\libe82\NetworkClientSecure\ssl_client.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libe10\HTTPClient\HTTPClient.cpp.o
+Archiving .pio\build\esp32s3_n16r8\libe82\libNetworkClientSecure.a
+Indexing .pio\build\esp32s3_n16r8\libe82\libNetworkClientSecure.a
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\AP.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\STA.cpp.o
+Archiving .pio\build\esp32s3_n16r8\libe10\libHTTPClient.a
+Indexing .pio\build\esp32s3_n16r8\libe10\libHTTPClient.a
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\WiFi.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\WiFiAP.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\WiFiGeneric.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\WiFiMulti.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\WiFiSTA.cpp.o
+Compiling .pio\build\esp32s3_n16r8\libf03\WiFi\WiFiScan.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\ColorFormat.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\Esp.cpp.o
+Archiving .pio\build\esp32s3_n16r8\libf03\libWiFi.a
+Indexing .pio\build\esp32s3_n16r8\libf03\libWiFi.a
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\FirmwareMSC.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\FunctionalInterrupt.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\HEXBuilder.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\HWCDC.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\HardwareSerial.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\HashBuilder.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\IPAddress.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\MD5Builder.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\MacAddress.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\Print.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\Stream.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\StreamString.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\StringUtils.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\Tone.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\USB.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\USBCDC.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\USBHost.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\USBMSC.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\WString.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\base64.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\cbuf.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\chip-debug-report.cpp.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-adc.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-bt.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-cpu.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-dac.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-gpio.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-hosted.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-i2c-ng.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-i2c-slave.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-i2c.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-ldo.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-ledc.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-log-wrapper.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-matrix.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-misc.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-periman.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-psram.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-rgb-led.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-rmt.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-sigmadelta.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-spi.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-time.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-timer.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-tinyusb.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-touch-ng.c.o
+Compiling .pio\build\esp32s3_n16r8\FrameworkArduino\esp32-hal-touch.c.o

@@ -1,0 +1,715 @@
+[
+  {
+    "tag": "test_adversarial_firmware-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_adversarial_firmware.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_adversarial_firmware-build.log"
+  },
+  {
+    "tag": "test_challenger_m1_2_firmware-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_challenger_m1_2_firmware.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_2_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_challenger_m1_2_firmware-build.log"
+  },
+  {
+    "tag": "test_adversarial_firmware-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 1,
+    "log": "test_adversarial_firmware-run.log"
+  },
+  {
+    "tag": "test_challenger_m1_2_firmware-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_2_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_challenger_m1_2_firmware-run.log"
+  },
+  {
+    "tag": "test_challenger_m1_firmware-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_challenger_m1_firmware.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_challenger_m1_firmware-build.log"
+  },
+  {
+    "tag": "test_challenger_m1_firmware-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 1,
+    "log": "test_challenger_m1_firmware-run.log"
+  },
+  {
+    "tag": "test_adversarial_physical_bounds_m4_2-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_adversarial_physical_bounds_m4_2.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_physical_bounds_m4_2.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_adversarial_physical_bounds_m4_2-build.log"
+  },
+  {
+    "tag": "test_adversarial_physical_bounds_m4_2-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_physical_bounds_m4_2.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 1,
+    "log": "test_adversarial_physical_bounds_m4_2-run.log"
+  },
+  {
+    "tag": "test_main-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_main.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_main.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_main-build.log"
+  },
+  {
+    "tag": "test_main-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_main.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_main-run.log"
+  },
+  {
+    "tag": "test_firmware_15min_cycle-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_firmware_15min_cycle.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_firmware_15min_cycle.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_firmware_15min_cycle-build.log"
+  },
+  {
+    "tag": "test_firmware_15min_cycle-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_firmware_15min_cycle.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_firmware_15min_cycle-run.log"
+  },
+  {
+    "tag": "test_challenger_m1_r2_firmware-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_challenger_m1_r2_firmware.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_r2_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_challenger_m1_r2_firmware-build.log"
+  },
+  {
+    "tag": "test_challenger_m1_r2_firmware-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_r2_firmware.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_challenger_m1_r2_firmware-run.log"
+  },
+  {
+    "tag": "test_stack_depth_empirical-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "esp/tests/test_stack_depth_empirical.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_stack_depth_empirical.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_stack_depth_empirical-build.log"
+  },
+  {
+    "tag": "test_stack_depth_empirical-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_stack_depth_empirical.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "test_stack_depth_empirical-run.log"
+  },
+  {
+    "tag": "contracts-configured-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "-Iesp/tests/support",
+      "-DARDUINO",
+      "-DARDUINO_ARCH_ESP32",
+      "-DESP_PLATFORM",
+      "-DAQ_STATION_ID=\"STATION_01\"",
+      "-DAQ_WIFI_SSID=\"test-network\"",
+      "-DAQ_GATEWAY_URL=\"http://127.0.0.1/api/telemetry\"",
+      "esp/tests/test_firmware_audit_contracts.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-build.log"
+  },
+  {
+    "tag": "contracts-configured-null_sender",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "null_sender"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-null_sender.log"
+  },
+  {
+    "tag": "contracts-configured-empty_burst",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "empty_burst"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-empty_burst.log"
+  },
+  {
+    "tag": "contracts-configured-fifo",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "fifo"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-fifo.log"
+  },
+  {
+    "tag": "contracts-configured-nonfinite",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "nonfinite"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-nonfinite.log"
+  },
+  {
+    "tag": "contracts-configured-short_burst",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "short_burst"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-short_burst.log"
+  },
+  {
+    "tag": "contracts-configured-missing_gas",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "missing_gas"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-missing_gas.log"
+  },
+  {
+    "tag": "contracts-configured-fresh_frames",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "fresh_frames"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-fresh_frames.log"
+  },
+  {
+    "tag": "contracts-configured-sleep_owner",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sleep_owner"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sleep_owner.log"
+  },
+  {
+    "tag": "contracts-configured-warmup_boundary",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "warmup_boundary"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-warmup_boundary.log"
+  },
+  {
+    "tag": "contracts-configured-burst_parity",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "burst_parity"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-burst_parity.log"
+  },
+  {
+    "tag": "contracts-configured-burst_invalid_channel",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "burst_invalid_channel"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-burst_invalid_channel.log"
+  },
+  {
+    "tag": "contracts-configured-ack_parser",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "ack_parser"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-ack_parser.log"
+  },
+  {
+    "tag": "contracts-configured-http_no_authorization",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "http_no_authorization"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-http_no_authorization.log"
+  },
+  {
+    "tag": "contracts-configured-http_errors",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "http_errors"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-http_errors.log"
+  },
+  {
+    "tag": "contracts-configured-http_retry",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "http_retry"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-http_retry.log"
+  },
+  {
+    "tag": "contracts-configured-clock_recovery",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "clock_recovery"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-clock_recovery.log"
+  },
+  {
+    "tag": "contracts-configured-sleep_bounds",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sleep_bounds"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sleep_bounds.log"
+  },
+  {
+    "tag": "contracts-configured-burst_bounds",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "burst_bounds"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-burst_bounds.log"
+  },
+  {
+    "tag": "contracts-configured-scalar_burst_parity",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "scalar_burst_parity"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-scalar_burst_parity.log"
+  },
+  {
+    "tag": "contracts-configured-sensor_pms2",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sensor_pms2"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sensor_pms2.log"
+  },
+  {
+    "tag": "contracts-configured-sensor_sht40",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sensor_sht40"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sensor_sht40.log"
+  },
+  {
+    "tag": "contracts-configured-sensor_both_pm",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sensor_both_pm"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sensor_both_pm.log"
+  },
+  {
+    "tag": "contracts-configured-wifi_failure",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "wifi_failure"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-wifi_failure.log"
+  },
+  {
+    "tag": "contracts-configured-sleep_overrun",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sleep_overrun"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sleep_overrun.log"
+  },
+  {
+    "tag": "contracts-configured-transport_ack",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "transport_ack"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-transport_ack.log"
+  },
+  {
+    "tag": "contracts-configured-transport_reject",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "transport_reject"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-transport_reject.log"
+  },
+  {
+    "tag": "contracts-configured-clock_unsynced",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "clock_unsynced"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-clock_unsynced.log"
+  },
+  {
+    "tag": "contracts-configured-hardware_fault",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "hardware_fault"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-hardware_fault.log"
+  },
+  {
+    "tag": "contracts-configured-elapsed_network",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "elapsed_network"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-elapsed_network.log"
+  },
+  {
+    "tag": "contracts-configured-sgp41_driver_protocol",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sgp41_driver_protocol"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sgp41_driver_protocol.log"
+  },
+  {
+    "tag": "contracts-configured-gas_sensors_present",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "gas_sensors_present"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-gas_sensors_present.log"
+  },
+  {
+    "tag": "contracts-configured-s8_only_fallback",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "s8_only_fallback"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-s8_only_fallback.log"
+  },
+  {
+    "tag": "contracts-configured-sgp41_crc_fault",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured.exe",
+      "sgp41_crc_fault"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-configured-sgp41_crc_fault.log"
+  },
+  {
+    "tag": "contracts-unset-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "-Iesp/tests/support",
+      "-DARDUINO",
+      "-DARDUINO_ARCH_ESP32",
+      "-DESP_PLATFORM",
+      "esp/tests/test_firmware_audit_contracts.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-unset.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-unset-build.log"
+  },
+  {
+    "tag": "contracts-unset-config_unset",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-unset.exe",
+      "config_unset"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-unset-config_unset.log"
+  },
+  {
+    "tag": "contracts-auth-build",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Iesp/include",
+      "-Iesp/tests/support",
+      "-DARDUINO",
+      "-DARDUINO_ARCH_ESP32",
+      "-DESP_PLATFORM",
+      "-DAQ_STATION_ID=\"STATION_01\"",
+      "-DAQ_WIFI_SSID=\"test-network\"",
+      "-DAQ_GATEWAY_URL=\"http://127.0.0.1/api/telemetry\"",
+      "-DAQ_API_KEY=\"firmware-contract-key\"",
+      "esp/tests/test_firmware_audit_contracts.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "esp/src/st7789_lcd_driver.cpp",
+      "esp/src/telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-auth.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-auth-build.log"
+  },
+  {
+    "tag": "contracts-auth-http_authorization",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-auth.exe",
+      "http_authorization"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 0,
+    "log": "contracts-auth-http_authorization.log"
+  },
+  {
+    "tag": "README-cycle-command",
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "-O3",
+      "-Wall",
+      "-Iesp/include",
+      "esp/tests/test_firmware_15min_cycle.cpp",
+      "esp/src/sensor_drivers.cpp",
+      "esp/src/display_mqtt_hal.cpp",
+      "esp/src/power_scheduler.cpp",
+      "esp/src/tinyml_edge_engine.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\readme-cycle.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot",
+    "returncode": 1,
+    "log": "README-cycle-command.log"
+  }
+]

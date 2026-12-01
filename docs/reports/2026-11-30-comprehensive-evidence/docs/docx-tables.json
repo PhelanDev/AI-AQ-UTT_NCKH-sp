@@ -1,0 +1,651 @@
+[
+  {
+    "path": "docs/reports/Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx",
+    "tables": [
+      {
+        "table": 1,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "Hạng mục so sánh",
+              "Cấu hình cũ (Đơn điểm 4G LTE)",
+              "Cấu hình mới cải tiến (Phân tầng Wi-Fi + Pi 5)"
+            ]
+          },
+          {
+            "row": 2,
+            "cells": [
+              "Truyền thông dữ liệu",
+              "Dùng module 4G LTE Cat-1 (SIMCOM A7677S) + SIM Data trả phí hàng tháng/năm.",
+              "Dùng Wi-Fi băng tần kép tốc độ cao, không tốn phí duy trì SIM data, dễ dàng kết nối mạng nội bộ hoặc cloud."
+            ]
+          },
+          {
+            "row": 3,
+            "cells": [
+              "Năng lực xử lý & AI",
+              "Chỉ xử lý số liệu thô và lọc ngưỡng cơ bản trên vi điều khiển ESP32-S3.",
+              "Raspberry Pi 5 (Quad-Core 2.4GHz) chạy các mô hình Trí tuệ nhân tạo (Edge AI): lọc nhiễu chéo Dual PM, bù ẩm vi khí hậu, dự báo xu hướng AQI."
+            ]
+          },
+          {
+            "row": 4,
+            "cells": [
+              "Lưu trữ & Web Server",
+              "Phụ thuộc 100% vào máy chủ Cloud bên ngoài để xem biểu đồ.",
+              "Tích hợp sẵn CSDL chuỗi thời gian (InfluxDB) và Web Server / Dashboard (Grafana) ngay trên Pi 5, truy cập offline/online mượt mà."
+            ]
+          },
+          {
+            "row": 5,
+            "cells": [
+              "Hiển thị tại trạm",
+              "Đã có màn hình 2.8 inch nhưng xử lý gánh cùng 4G.",
+              "ESP32-S3 tập trung tối đa tài nguyên xuất màn hình 2.8\" SPI cực mượt (độ trễ <0.5s), độc lập hoàn toàn với máy chủ Pi 5."
+            ]
+          },
+          {
+            "row": 6,
+            "cells": [
+              "Cấu trúc nguồn điện",
+              "Chung 1 mạch Buck 12V->5V cho cả vi điều khiển và cảm biến.",
+              "Phân tách 3 đường BEC độc lập: BEC Cảm biến (12V->5V 3A), BEC ESP32/LCD (12V->5V 2A), BEC Pi 5 (12V->5V 5A)."
+            ]
+          }
+        ]
+      },
+      {
+        "table": 2,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "Khối chức năng",
+              "Module / Linh kiện",
+              "Chân trên Module",
+              "Chân GPIO ESP32-S3",
+              "Chuẩn giao tiếp",
+              "Ghi chú nguồn & Phần cứng"
+            ]
+          },
+          {
+            "row": 2,
+            "cells": [
+              "Bụi Laser chính",
+              "Plantower PMS7003 #1",
+              "Pin 9 (TXD)Pin 7 (RXD)Pin 3 (SET)",
+              "GPIO 40GPIO 39GPIO 1",
+              "Hardware UART2_RXHardware UART2_TXGPIO Output",
+              "Nguồn 5V từ BEC 1Logic UART 3.3VKéo LOW để đưa vào chế độ ngủ"
+            ]
+          },
+          {
+            "row": 3,
+            "cells": [
+              "Bụi Laser phụ",
+              "Plantower PMS7003 #2",
+              "Pin 9 (TXD)Pin 7 (RXD)Pin 3 (SET)",
+              "GPIO 43GPIO 44GPIO 2",
+              "Hardware UART0_RXHardware UART0_TXGPIO Output",
+              "Nguồn 5V từ BEC 1Đối chiếu chéo sai sốBật/tắt cảm biến phụ độc lập"
+            ]
+          },
+          {
+            "row": 4,
+            "cells": [
+              "Khí CO2 NDIR",
+              "SenseAir S8 (LP/0053)",
+              "Pin 6 (UART_TX)Pin 5 (UART_RX)",
+              "GPIO 42GPIO 41",
+              "SoftwareSerial RXSoftwareSerial TX",
+              "Nguồn 5V từ BEC 1Khung lệnh Modbus RTU 9600 baudLogic UART 3.3V"
+            ]
+          },
+          {
+            "row": 5,
+            "cells": [
+              "Khí độc & Ẩm",
+              "Sensirion SGP41 &Sensirion SHT40",
+              "SDA (Data)SCL (Clock)",
+              "GPIO 8GPIO 9",
+              "I2C Data BusI2C Clock Bus",
+              "Nguồn 3.3V từ LDO/BECChung 2 điện trở kéo lên 4.7kΩĐịa chỉ SGP41: 0x59, SHT40: 0x44"
+            ]
+          },
+          {
+            "row": 6,
+            "cells": [
+              "Màn hình màu",
+              "LCD TFT 2.8 inch SPI",
+              "SCK / SCLMOSI / SDIMISO / SDOCSDC / RSRSTBL / LED",
+              "GPIO 12GPIO 11GPIO 13GPIO 10GPIO 14GPIO 21GPIO 47",
+              "Hardware SPI_CLKHardware SPI_MOSIHardware SPI_MISOSPI Chip SelectData / CommandHardware ResetPWM Backlight",
+              "Nguồn nuôi từ BEC 2Hiển thị trực tiếp tức thờiĐộ phân giải 240x320PWM điều khiển độ sáng tự động"
+            ]
+          },
+          {
+            "row": 7,
+            "cells": [
+              "Kênh Pi 5 dự phòng(Thay thế SIM 4G)",
+              "Kết nối chân GPIOcủa Raspberry Pi 5",
+              "Pi_RX (Pin 10)Pi_TX (Pin 8)",
+              "GPIO 18GPIO 17",
+              "Hardware UART1_TXHardware UART1_RX",
+              "Kênh truyền thông có dây cứngtốc độ cao 115200 bps dự phòngphòng khi mất kết nối Wi-Fi"
+            ]
+          },
+          {
+            "row": 8,
+            "cells": [
+              "Tản nhiệt vỏ hộp",
+              "Quạt hút 5V đáy hộp",
+              "Gate MOSFET",
+              "GPIO 5",
+              "PWM Fan Control",
+              "Kích mở MOSFET AO3400/2N7002Trở xả 10kΩ xuống GNDNguồn quạt từ BEC 1"
+            ]
+          },
+          {
+            "row": 9,
+            "cells": [
+              "Đo áp Khối Pin",
+              "Cầu phân áp LiFePO4",
+              "V_SENSE",
+              "GPIO 4",
+              "Analog ADC1_CH3",
+              "Cầu trở 100kΩ / 20kΩ kèm tụ 100nFĐiện áp vào chân max ~2.43VNằm trong dải tuyến tính ADC"
+            ]
+          },
+          {
+            "row": 10,
+            "cells": [
+              "Nạp code & Debug",
+              "Cổng Type-C trên bo",
+              "USB D-USB D+",
+              "GPIO 19GPIO 20",
+              "Native USB-Serial/JTAG",
+              "Nạp firmware và xem log Serial Monitorkhông cần chip CH340 rời"
+            ]
+          },
+          {
+            "row": 11,
+            "cells": [
+              "VÙNG CẤM",
+              "Octal PSRAM 8MB",
+              "CHÂN NỘI BỘ",
+              "GPIO 26 -> 37",
+              "Octal SPI (OPI)",
+              "TUYỆT ĐỐI KHÔNG DÙNGDành riêng cho bộ nhớ RAM N16R8"
+            ]
+          }
+        ]
+      },
+      {
+        "table": 3,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "STT",
+              "Mã hiệu / Model",
+              "Tên thiết bị / Module",
+              "Số lượng",
+              "Đơn giá (VNĐ)",
+              "Thành tiền (VNĐ)"
+            ]
+          },
+          {
+            "row": 2,
+            "cells": [
+              "1",
+              "ESP32-S3 DevKit N16R8",
+              "Module Vi điều khiển trung tâm trạm đo",
+              "1",
+              "180,000",
+              "180,000"
+            ]
+          },
+          {
+            "row": 3,
+            "cells": [
+              "2",
+              "SenseAir S8 (LP/0053)",
+              "Cảm biến khí Carbon Dioxide (CO₂)",
+              "1",
+              "1,000,000",
+              "1,000,000"
+            ]
+          },
+          {
+            "row": 4,
+            "cells": [
+              "3",
+              "Sensirion SGP41",
+              "Module Cảm biến khí TVOC & NOx",
+              "1",
+              "350,000",
+              "350,000"
+            ]
+          },
+          {
+            "row": 5,
+            "cells": [
+              "4",
+              "Plantower PMS7003 (PM1)",
+              "Cảm biến Bụi mịn Laser chính",
+              "1",
+              "500,000",
+              "500,000"
+            ]
+          },
+          {
+            "row": 6,
+            "cells": [
+              "5",
+              "Plantower PMS7003 (PM2)",
+              "Cảm biến Bụi mịn Laser phụ (Dual PM)",
+              "1",
+              "500,000",
+              "500,000"
+            ]
+          },
+          {
+            "row": 7,
+            "cells": [
+              "6",
+              "Sensirion SHT40",
+              "Cảm biến Nhiệt độ & Độ ẩm phụ trợ",
+              "1",
+              "150,000",
+              "150,000"
+            ]
+          },
+          {
+            "row": 8,
+            "cells": [
+              "7",
+              "Mạch kết nối (Main Board Baseboard)",
+              "Bo mạch mẹ cắm DevKit N16R8 (Tự thiết kế)",
+              "1",
+              "500,000",
+              "500,000"
+            ]
+          },
+          {
+            "row": 9,
+            "cells": [
+              "8",
+              "OpenAir ASA Enclosure",
+              "Vỏ hộp ngoài trời in 3D chống thời tiết",
+              "1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "row": 10,
+            "cells": [
+              "9",
+              "Bộ ốc vít inox SUS304 & Phụ kiện",
+              "Bộ ốc vít inox & Gioăng chống nước",
+              "1",
+              "200,000",
+              "200,000"
+            ]
+          },
+          {
+            "row": 11,
+            "cells": [
+              "10",
+              "Raspberry Pi 5 (4GB RAM)",
+              "Máy chủ trung tâm Edge AI & Web Server",
+              "1",
+              "0 (Đã có sẵn)",
+              "0"
+            ]
+          },
+          {
+            "row": 12,
+            "cells": [
+              "11",
+              "Thẻ nhớ MicroSD 64GB High Endurance",
+              "Thẻ nhớ chuyên dụng lưu CSDL & Hệ điều hành",
+              "1",
+              "0 (Đã có sẵn)",
+              "0"
+            ]
+          },
+          {
+            "row": 13,
+            "cells": [
+              "12",
+              "Solar Panel Mono 40W - 50W (18V)",
+              "Tấm pin Năng lượng mặt trời công suất lớn",
+              "1",
+              "250,000",
+              "250,000"
+            ]
+          },
+          {
+            "row": 14,
+            "cells": [
+              "13",
+              "Khung giá đỡ tấm pin kim loại",
+              "Khung thép giá đỡ tấm pin mặt trời",
+              "1",
+              "30,000",
+              "30,000"
+            ]
+          },
+          {
+            "row": 15,
+            "cells": [
+              "14",
+              "Mạch sạc MPPT Solar (12V)",
+              "Module sạc Năng lượng mặt trời MPPT",
+              "1",
+              "100,000",
+              "100,000"
+            ]
+          },
+          {
+            "row": 16,
+            "cells": [
+              "15",
+              "Pack Pin LiFePO4 12.8V 10Ah - 15Ah",
+              "Khối pin lưu trữ LiFePO4 chịu nhiệt",
+              "1",
+              "800,000",
+              "800,000"
+            ]
+          },
+          {
+            "row": 17,
+            "cells": [
+              "16",
+              "Mạch hạ áp BEC 12V -> 5V 5A (Cho Pi 5)",
+              "Module hạ áp nguồn DC-DC công suất lớn",
+              "1",
+              "250,000",
+              "250,000"
+            ]
+          },
+          {
+            "row": 18,
+            "cells": [
+              "17",
+              "Mạch hạ áp BEC 12V -> 5V 3A (Cho Cảm biến)",
+              "Module hạ áp nguồn DC-DC độc lập cho Sensor",
+              "1",
+              "150,000",
+              "150,000"
+            ]
+          },
+          {
+            "row": 19,
+            "cells": [
+              "18",
+              "Tủ điện kỹ thuật ngoài trời IP66",
+              "Tủ kỹ thuật chống nước bảo vệ nguồn & Pi 5",
+              "1",
+              "100,000",
+              "100,000"
+            ]
+          },
+          {
+            "row": 20,
+            "cells": [
+              "19",
+              "Ốc xiết cáp PG7/PG9 & Cáp điện DC",
+              "Bộ vật tư đầu nối & Dây cáp chịu nắng mưa",
+              "1",
+              "130,000",
+              "130,000"
+            ]
+          },
+          {
+            "row": 21,
+            "cells": [
+              "20",
+              "Màn hình LCD 2.8 inch SPI",
+              "Màn hình hiển thị thông số trạm đo trực tiếp",
+              "1",
+              "160,000",
+              "160,000"
+            ]
+          },
+          {
+            "row": 22,
+            "cells": [
+              "21",
+              "Vật tư phụ thi công & Lưới côn trùng",
+              "Keo Apollo A500 + Đai thít UV + Lưới Inox 304",
+              "1",
+              "295,000",
+              "295,000"
+            ]
+          },
+          {
+            "row": 23,
+            "cells": [
+              "22",
+              "Vật tư linh kiện phát sinh hoàn thiện",
+              "Dây câu, giắc cắm JST, cọc đồng, tụ trở dự phòng",
+              "1",
+              "300,000",
+              "300,000"
+            ]
+          },
+          {
+            "row": 24,
+            "cells": [
+              "1. TỔNG CỘNG GIÁ GỐC THIẾT BỊ PHÁT SINH MUA MỚI (CHƯA VAT):",
+              "5,945,000 VNĐ"
+            ]
+          },
+          {
+            "row": 25,
+            "cells": [
+              "2. THUẾ GIÁ TRỊ GIA TĂNG (VAT 10% TRÊN PHẦN MUA MỚI):",
+              "594,500 VNĐ"
+            ]
+          },
+          {
+            "row": 26,
+            "cells": [
+              "3. TỔNG CỘNG THANH TOÁN QUYẾT TOÁN THỰC TẾ (FULL VAT 10%):",
+              "6,539,500 VNĐ"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx",
+    "tables": [
+      {
+        "table": 1,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "Hướng tiếp cận",
+              "Nguyên lý kỹ thuật",
+              "Đánh giá thực tế"
+            ]
+          },
+          {
+            "row": 2,
+            "cells": [
+              "Sấy nhiệt phần cứng (Heated Inlet)",
+              "Dùng điện trở nhiệt đun nóng dòng khí nạp lên 40-50°C để sấy khô sương trước khi vào buồng đo.",
+              "Làm bay hơi sương rất tốt nhưng tiêu thụ công suất rất lớn (5W - 15W), không thể chạy bằng pin mặt trời; làm thiết bị cồng kềnh, dễ cháy hỏng ngoài trời."
+            ]
+          },
+          {
+            "row": 3,
+            "cells": [
+              "Công thức kinh nghiệm hồi quy tuyến tính",
+              "Sử dụng công thức toán tuyến tính đơn giản kết hợp độ ẩm để trừ bớt giá trị đo.",
+              "Tính toán nhẹ nhưng độ chính xác rất kém vì hiện tượng ngậm nước của bụi là phi tuyến tính mạnh; khi độ ẩm trên 80% công thức tuyến tính bị sai lệch hoàn toàn."
+            ]
+          },
+          {
+            "row": 4,
+            "cells": [
+              "Xử lý AI trên máy chủ đám mây (Cloud AI)",
+              "Hộp đo gửi dữ liệu thô qua 4G về server để chạy các mô hình học máy phức tạp sửa sai số.",
+              "Xử lý được thuật toán phức tạp nhưng phụ thuộc 100% vào đường truyền mạng; nếu mất sóng hoặc nghẽn mạng thì mất dữ liệu; tốn chi phí duy trì máy chủ hàng tháng."
+            ]
+          },
+          {
+            "row": 5,
+            "cells": [
+              "Trí tuệ nhân tạo tại biên (TinyML trên ESP32-S3) — Hướng đi của đề tài",
+              "Nén mô hình mạng nơ-ron sâu học từ trạm chuẩn thành mã nhúng C++ chạy trực tiếp trên vi điều khiển.",
+              "Khắc phục triệt để sai số phi tuyến; chạy độc lập tại chỗ không cần mạng; tiêu thụ điện cực thấp (< 0.5W); dữ liệu xuất ra tức thì đạt chuẩn ngay tại chân cảm biến."
+            ]
+          }
+        ]
+      },
+      {
+        "table": 2,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "ĐIỂM THEN CHỐT: TẠI SAO PHẢI DÙNG TINYML TRỰC TIẾP TRÊN ESP32-S3?Xử lý tại biên (Edge AI) giải quyết tận gốc tính toàn vẹn của dữ liệu. Thiết bị quan trắc có thể lắp đặt ở bất kỳ đâu — từ cột đèn, trang trại đến vùng xa xôi không có sóng di động — nhưng số liệu đo xuất ra màn hình tại chỗ hay lưu vào thẻ nhớ vẫn luôn là số liệu đã được hiệu chuẩn chính xác, không còn nguy cơ bị 'ảo' do thời tiết nồm ẩm."
+            ]
+          }
+        ]
+      },
+      {
+        "table": 3,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "// Tich hop dong co suy luan TinyML vao vong lap firmware ESP32-S3#include \"tinyml_edge_engine.h\"void setup() {    Serial.begin(115200);}void loop() {    // 1. Doc gia tri tho tu cac cam bien    float pm1_raw  = read_pms_sensor_1(); // So do bui tu PMS7003 so 1    float pm2_raw  = read_pms_sensor_2(); // So do bui tu PMS7003 so 2    float temp_c   = read_sht40_temp();   // Nhiet do tu SHT40 (degC)    float rh_pct   = read_sht40_hum();    // Do am tu SHT40 (%)    bool is_anomaly = false;    // 2. Chay TinyML bu sai so nom am va loc cam bien kep (~0.2 ms)    float pm25_calib = tinyml_19k_predict_pm25(pm1_raw, pm2_raw,                                                temp_c, rh_pct,                                                &is_anomaly);    // 3. Xuat ket qua da duoc lam sach    if (is_anomaly) {        Serial.println(\"CANH BAO: Phat hien bat thuong buong do cam bien!\");    }    Serial.printf(\"Bui tho: %.1f -> Bui sau AI: %.1f ug/m3\\n\",                   (pm1_raw + pm2_raw) * 0.5f, pm25_calib);    delay(1000); // Chu ky do tiep theo}"
+            ]
+          }
+        ]
+      },
+      {
+        "table": 4,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "Chỉ tiêu kỹ thuật",
+              "Ý nghĩa đo lường",
+              "Chỉ số cam kết nghiệm thu"
+            ]
+          },
+          {
+            "row": 2,
+            "cells": [
+              "Hệ số tương quan (R²)",
+              "Đo lường mức độ bám sát của số đo sau AI so với trạm đo chuẩn quốc tế.",
+              "R² >= 0.90 (tăng mạnh so với cảm biến thô chỉ đạt R² ~ 0.55 - 0.65)."
+            ]
+          },
+          {
+            "row": 3,
+            "cells": [
+              "Sai số tuyệt đối trung bình (MAE)",
+              "Đo độ lệch nồng độ trung bình giữa cảm biến và máy đo chuẩn.",
+              "MAE <= 3.5 µg/m³ (trong dải nồng độ bụi thông thường)."
+            ]
+          },
+          {
+            "row": 4,
+            "cells": [
+              "Tỷ lệ triệt tiêu sai số nồm ẩm",
+              "Mức độ kéo giảm sai số đo ảo trong điều kiện độ ẩm cao (RH > 80%).",
+              "Giảm thiểu ít nhất 65% hiện tượng tăng ảo nồng độ do sương ẩm."
+            ]
+          },
+          {
+            "row": 5,
+            "cells": [
+              "Dung lượng bộ nhớ Flash ESP32-S3",
+              "Không gian lưu trữ mô hình và bảng trọng số nhúng trong chip.",
+              "Dưới 25 KB Flash (mô hình INT8 thực tế chỉ chiếm 18.84 KB)."
+            ]
+          },
+          {
+            "row": 6,
+            "cells": [
+              "Bộ nhớ động Heap runtime",
+              "Lượng RAM động tiêu tốn trong suốt quá trình chạy mô hình AI.",
+              "0 Byte Heap (cấm tuyệt đối cấp phát động, chống phân mảnh RAM)."
+            ]
+          },
+          {
+            "row": 7,
+            "cells": [
+              "Thời gian thực thi một phép tính",
+              "Thời gian chip xử lý xong một chu kỳ đọc và hiệu chuẩn nồng độ bụi.",
+              "Dưới 0.5 mili-giây (thực tế chạy trên ESP32-S3 240MHz chỉ mất ~0.2 ms)."
+            ]
+          }
+        ]
+      },
+      {
+        "table": 5,
+        "rows": [
+          {
+            "row": 1,
+            "cells": [
+              "Giai đoạn thực hiện",
+              "Nội dung công việc nghiên cứu",
+              "Sản phẩm bàn giao dự kiến"
+            ]
+          },
+          {
+            "row": 2,
+            "cells": [
+              "Giai đoạn 1: Chuẩn bị dữ liệu & Kỹ nghệ đặc trưng",
+              "Làm sạch 112.000 mẫu đo đối chứng chuẩn EPA, trích xuất điểm sương và chuẩn hóa vector đầu vào.",
+              "Bộ dữ liệu sạch và pipeline trích xuất đặc trưng tự động."
+            ]
+          },
+          {
+            "row": 3,
+            "cells": [
+              "Giai đoạn 2: Thiết kế mạng & Huấn luyện mô hình",
+              "Xây dựng kiến trúc RobustResMLP 19k tham số, tích hợp hàm kích hoạt chặn vật lý và cổng hòa trộn độ ẩm thích ứng.",
+              "Mô hình học sâu hoàn chỉnh trên PyTorch và tệp trọng số đã huấn luyện."
+            ]
+          },
+          {
+            "row": 4,
+            "cells": [
+              "Giai đoạn 3: Lượng tử hóa & Đóng gói động cơ C++",
+              "Thực hiện lượng tử hóa INT8 PTQ, sinh tệp hằng số model_data.h và viết động cơ suy luận nhúng Zero-Heap.",
+              "Thư viện C++ nhúng hoàn chỉnh sẵn sàng nạp lên vi điều khiển ESP32-S3."
+            ]
+          },
+          {
+            "row": 5,
+            "cells": [
+              "Giai đoạn 4: Thử nghiệm thực địa & Tinh chỉnh",
+              "Triển khai hộp quan trắc chạy dã ngoại 30 ngày đối chứng cạnh trạm quan trắc chuẩn, ghi nhận số liệu đánh giá sai số.",
+              "Bộ dữ liệu đối chứng thực tế và báo cáo phân tích độ chính xác."
+            ]
+          },
+          {
+            "row": 6,
+            "cells": [
+              "Giai đoạn 5: Nghiệm thu & Bàn giao sản phẩm",
+              "Tổng hợp kết quả nghiên cứu, hoàn thiện báo cáo tổng kết đề tài và đóng gói tài liệu kỹ thuật bàn giao.",
+              "Báo cáo tổng kết đề tài NCKH và gói mã nguồn phần mềm nhúng hoàn chỉnh."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

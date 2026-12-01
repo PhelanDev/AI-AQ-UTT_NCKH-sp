@@ -1,0 +1,14 @@
+[
+  {
+    "path": "mlops/data/epa_national_50pairs.zip",
+    "invalid_member": null,
+    "members": [
+      "Data_DevelopmentUSPAcorrection_210408/datadictionary_UScorrection_210408_rev3.docx",
+      "Data_DevelopmentUSPAcorrection_210408/Fig1.csv",
+      "Data_DevelopmentUSPAcorrection_210408/Fig4.csv",
+      "Data_DevelopmentUSPAcorrection_210408/FigS1_IA.csv",
+      "Data_DevelopmentUSPAcorrection_210408/Full24hrdataset.csv",
+      "Data_DevelopmentUSPAcorrection_210408/withheldfinaldataset_Fig7.csv"
+    ]
+  }
+]

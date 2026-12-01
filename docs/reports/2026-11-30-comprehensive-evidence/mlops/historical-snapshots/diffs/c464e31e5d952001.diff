@@ -1,0 +1,220 @@
+--- mlops/scripts/retrain_verified_models.py
+
++++ mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py
+
+@@ -44,26 +44,26 @@
+
+     random.seed(seed)
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+     torch.set_num_threads(2)
+ 
+ 
+ def source_provenance(names):
+     return [artifact(ROOT / "mlops/data" / name) for name in names]
+ 
+ 
+ def freeze_run_sources(name, destination):
+     files = {
+-        "m1": ["mlops/scripts/train_and_quantize_standard_mlp_lite.py", "mlops/scripts/collocation_lineage.py", "esp/src/tinyml_edge_engine.cpp", "esp/include/tinyml_edge_engine.h"],
+-        "m3": ["mlops/scripts/train_central_autoencoder.py", "mlops/scripts/station_sources.py", "pi/anomaly_engine.py"],
++        "m1": ["mlops/scripts/train_and_quantize_standard_mlp_lite.py", "esp/src/tinyml_edge_engine.cpp", "esp/include/tinyml_edge_engine.h"],
++        "m3": ["mlops/scripts/train_central_autoencoder.py", "pi/anomaly_engine.py"],
+         "m2": ["mlops/scripts/train_central_forecaster.py", "pi/forecasting_engine.py", "mlops/scripts/calibrate_prediction_intervals.py"],
+         "v5": ["mlops/scripts/train_unified_central_ai.py", "pi/unified_model.py", "mlops/scripts/calibrate_prediction_intervals.py"],
+     }[name] + ["mlops/scripts/retrain_verified_models.py", "mlops/scripts/artifact_release.py"]
+     records = []
+     for relative in files:
+         target = destination / "source-snapshot" / relative
+         target.parent.mkdir(parents=True, exist_ok=True)
+         shutil.copyfile(ROOT / relative, target)
+         records.append({"original_path": relative, **artifact(target)})
+     return records
+ 
+ 
+@@ -79,42 +79,38 @@
+
+         path = path if path.is_absolute() else ROOT / path
+         if artifact(path)["sha256"] != entry["sha256"]:
+             raise ValueError("Cannot attest changed published artifacts")
+     receipt = {"schema_version": 1, "model_id": stem, "evaluation_report": artifact(evaluation_path),
+                "published_artifacts": entries, "test_independence": SPLIT_LIMITATION}
+     write_report(ROOT / "mlops/models" / f"{stem}_retraining_receipt.json", receipt)
+     return receipt
+ 
+ 
+ def run_m1(destination, epochs=60):
+     """Preserve even a rejected candidate so failures are inspectable."""
+     for relative in (Path("mlops/scripts/train_and_quantize_standard_mlp_lite.py"),
+-                     Path("mlops/scripts/collocation_lineage.py"),
+-                     Path("mlops/data/real_collocation_hourly.csv"),
+                      Path("mlops/data/multisensor_training_set.csv"), TEST_DATA):
+         target = destination / relative
+         target.parent.mkdir(parents=True, exist_ok=True)
+         shutil.copyfile(ROOT / relative, target)
+     for relative in RELEASE_FILES:
+         (destination / relative).parent.mkdir(parents=True, exist_ok=True)
+     command = [sys.executable, "-u", "-c",
+                "import torch,runpy;torch.set_num_threads(2);"
+                "m=runpy.run_path('mlops/scripts/train_and_quantize_standard_mlp_lite.py');"
+                f"m['main'](correction_version=2,max_epochs={int(epochs)})"]
+     subprocess.run(command, cwd=destination, check=True, stdout=sys.stdout, stderr=sys.stderr)
+     report = verify_lite_release(destination, source_root=ROOT)
+     report["test_independence"] = SPLIT_LIMITATION
+-    report["training_sources"] = source_provenance(["multisensor_training_set.csv", "real_collocation_hourly.csv"])
+-    report["data_provenance"] = json.loads((destination / RELEASE_FILES[1]).read_text(encoding="utf-8"))["data_provenance"]
+-    report["lineage_artifact"] = artifact(destination / "mlops/models/epa_training_lineage.json")
++    report["training_sources"] = source_provenance(["multisensor_training_set.csv"])
+     report["candidate_artifacts"] = [artifact(destination / p) for p in RELEASE_FILES]
+     try:
+         require_quality(report)
+     except ValueError as error:
+         report.update(published=False, release_decision="rejected", reason=str(error))
+     else:
+         publish_lite_release(destination, ROOT)
+         report.update(published=True, release_decision="published")
+     return report
+ 
+ 
+ def prediction_batches(model, inputs, batch_size=256):
+@@ -198,49 +194,43 @@
+
+                 raise ValueError(f"Published artifact read-back mismatch: {name}")
+     except BaseException:
+         for name in reversed(replaced):
+             target = ROOT / "mlops/models" / name
+             if previous[name] is None:
+                 target.unlink(missing_ok=True)
+             else:
+                 target.write_bytes(previous[name])
+         raise
+     return [artifact(ROOT / "mlops/models" / name) for name in paths]
+ 
+ 
+-def run_m3(destination, epochs=60, *, csv_path=None):
++def run_m3(destination, epochs=60):
+     from mlops.scripts.train_central_autoencoder import (
+         prepare_48d_multistation_dataset, train_autoencoder, require_multistation_quality,
+         multistation_data_quality,
+     )
+     from pi.anomaly_engine import MultiStationDeepAutoencoder
+ 
+-    source = Path(csv_path) if csv_path is not None else ROOT / "mlops/data/hanoi_thanhxuan_multistation_real.csv"
+-    kwargs = {"csv_path": str(source)} if csv_path is not None else {}
+-    data = prepare_48d_multistation_dataset(**kwargs, return_metadata=True, holdout_fraction=.1)
+-    source_files = [artifact(source)]
+-    manifest_path = source.with_suffix('.manifest.json')
+-    if manifest_path.exists():
+-        source_files.append(artifact(manifest_path))
++    data = prepare_48d_multistation_dataset(return_metadata=True, holdout_fraction=.1)
+     train, selection, lo, hi, provenance, test = data
+     quality = multistation_data_quality(train * np.maximum(hi - lo, 1e-6) + lo)
+     provenance = {**provenance, "dataset_quality": quality}
+     try:
+         require_multistation_quality(quality)
+     except ValueError as error:
+         return {"published": False, "release_decision": "rejected", "reason": str(error),
+                 "data_provenance": provenance, "checks": {"distinct_station_data": False},
+                 "fold_counts": {"train": len(train), "selection": len(selection), "test": len(test)},
+                 "test_independence": SPLIT_LIMITATION,
+-                "sources": source_files,
++                "sources": source_provenance(["hanoi_thanhxuan_multistation_real.csv"]),
+                 "optimizer_started": False}
+     stem = "central_autoencoder"
+     model, meta = train_autoencoder(
+         epochs=epochs, batch_size=64, prepared_data=data[:5],
+         save_pt=str(destination / f"{stem}.pt"), save_onnx=str(destination / f"{stem}.onnx"),
+         save_params=str(destination / f"{stem}_params.json"),
+     )
+     scale = np.maximum(hi - lo, 1e-6)
+     raw_test = test * scale + lo
+     # Fault injection is a robustness probe, not labeled real-world anomalies.
+     faulty_raw = raw_test.copy()
+     station = np.arange(len(test)) % 8
+@@ -267,25 +257,25 @@
+
+         return result
+ 
+     baseline_meta = json.loads((ROOT / "mlops/models" / f"{stem}_params.json").read_text(encoding="utf-8"))
+     baseline = MultiStationDeepAutoencoder()
+     baseline.load_state_dict(torch.load(ROOT / "mlops/models" / f"{stem}.pt", map_location="cpu", weights_only=True))
+     baseline.eval()
+     baseline_metrics, candidate_metrics = measure(baseline, baseline_meta), measure(model, meta)
+     parity = check_onnx(model, destination / f"{stem}.onnx", np.clip(test, -10, 10))
+     checks = {"checkpoint_onnx_parity": parity["passed"],
+               "clean_test_mse_not_worse": candidate_metrics["clean"]["normalized_mse"] <= baseline_metrics["clean"]["normalized_mse"],
+               "synthetic_fault_auroc_not_worse": candidate_metrics["synthetic_fault_auroc"] >= baseline_metrics["synthetic_fault_auroc"]}
+     report = {"test_independence": SPLIT_LIMITATION, "data_provenance": provenance,
+-              "sources": source_files,
++              "sources": source_provenance(["hanoi_thanhxuan_multistation_real.csv"]),
+               "fold_counts": {"train": len(train), "selection": len(selection), "test": len(test)},
+               "baseline_test": baseline_metrics, "candidate_test": candidate_metrics,
+               "anomaly_evaluation_scope": "synthetic +100 ug/m3 PM2.5 faults only; no labeled field-anomaly acceptance",
+               "onnx_parity": parity, "checks": {k: bool(v) for k, v in checks.items()},
+               "candidate_artifacts": [artifact(destination / f"{stem}{suffix}") for suffix in (".pt", ".onnx", "_params.json")]}
+     # Record the frozen-run evaluation in the metadata being released.
+     meta["retraining_evaluation"] = {key: value for key, value in report.items() if key != "candidate_artifacts"}
+     write_report(destination / f"{stem}_params.json", meta)
+     report["candidate_artifacts"] = [artifact(destination / f"{stem}{suffix}") for suffix in (".pt", ".onnx", "_params.json")]
+     report["published"] = all(checks.values())
+     report["release_decision"] = "published" if report["published"] else "rejected"
+     if report["published"]:
+@@ -389,55 +379,52 @@
+
+     if (destination / f"{stem}_metrics.json").exists():
+         paths.append(f"{stem}_metrics.json")
+     report["candidate_artifacts"] = [artifact(destination / path) for path in paths]
+     report["published"] = all(checks.values())
+     report["release_decision"] = "published" if report["published"] else "rejected"
+     if report["published"]:
+         report["published_artifacts"] = publish_group(destination, paths, destination / "previous-deployment", checks=report["checks"])
+     return report
+ 
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--models", nargs="+", choices=["m1", "m3", "m2", "v5"], default=["m1", "m2", "v5"],
+-                        help='Eight-station m3 research is disabled by default; select m3 explicitly to evaluate it')
++    parser.add_argument("--models", nargs="+", choices=["m1", "m3", "m2", "v5"], default=["m1", "m3", "m2", "v5"])
+     parser.add_argument("--output", type=Path, default=ROOT / "mlops/runs" /
+                         (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-verified-retraining"))
+     parser.add_argument("--m1-epochs", type=int, default=60)
+     parser.add_argument("--m3-epochs", type=int, default=60)
+-    parser.add_argument("--m3-data", type=Path, help="Accepted measured-station CSV (hash-bound manifest is read if present)")
+     parser.add_argument("--m2-epochs", type=int, default=25)
+     parser.add_argument("--v5-epochs", type=int, default=25)
+     args = parser.parse_args()
+     os.chdir(ROOT)
+     if any(value < 1 for value in (args.m1_epochs, args.m3_epochs, args.m2_epochs, args.v5_epochs)):
+         parser.error("Epoch budgets must be positive")
+     destination = args.output.resolve()
+     destination.mkdir(parents=True, exist_ok=True)
+     results = {}
+     for name in args.models:
+         target = destination / name
+         target.mkdir(parents=True, exist_ok=False)
+         sources = freeze_run_sources(name, target)
+         started = time.perf_counter()
+         print(f"Training {name}; log: {target / 'training.log'}", flush=True)
+         seed_everything()
+         with (target / "training.log").open("w", encoding="utf-8", buffering=1) as log:
+             try:
+                 with redirect_stdout(log), redirect_stderr(log):
+                     if name == "m1":
+                         result = run_m1(target, args.m1_epochs)
+                     elif name == "m3":
+-                        result = (run_m3(target, args.m3_epochs, csv_path=args.m3_data)
+-                                  if args.m3_data is not None else run_m3(target, args.m3_epochs))
++                        result = run_m3(target, args.m3_epochs)
+                     else:
+                         result = run_forecast(name, target, getattr(args, name + "_epochs"))
+             except Exception as error:
+                 import traceback
+                 traceback.print_exc(file=log)
+                 result = {"published": False, "release_decision": "error", "error": str(error)}
+         result.update(model=name, elapsed_seconds=round(time.perf_counter() - started, 3),
+                       completed_at_utc=datetime.now(timezone.utc).isoformat(), seed=42,
+                       python=sys.version, torch=torch.__version__, threads=torch.get_num_threads(),
+                       frozen_training_sources=sources)
+         write_report(target / "evaluation.json", result)
+         if result.get("published") and name != "m1":

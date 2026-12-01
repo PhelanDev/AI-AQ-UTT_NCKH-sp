@@ -164,6 +164,9 @@ class TestAdversarialMultiStationFireSignatureM3_2:
         curr_fire[1, 1] = 230.0
         curr_fire[3, 0] = 160.0  # Station 4
         curr_fire[3, 1] = 200.0
+        # A combustion signature requires measured gas elevation, not PM alone.
+        curr_fire[[0, 1, 3], 4] = 1200.0
+        curr_fire[[0, 1, 3], 5] = 400.0
 
         engine_fire = CentralAIEngine()
         res_fire = engine_fire.process_telemetry_frame(hist_clean, curr_fire.ravel())

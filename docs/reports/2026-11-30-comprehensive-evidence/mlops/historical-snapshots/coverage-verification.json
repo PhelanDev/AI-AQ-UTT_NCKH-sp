@@ -1,0 +1,239 @@
+{
+  "checked_at": "2026-11-30T16:45:37.709960+00:00",
+  "root": "D:\\AQ",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "historical_files": 48,
+  "historical_lines": 17925,
+  "distinct_byte_contents": 28,
+  "byte_identical_to_current_files": 13,
+  "distinct_changed_contents": 21,
+  "representative_coverage_modes": {
+    "exact_byte_equivalence_to_fully_read_current": 7,
+    "complete_changed_diff_plus_exact_equal_lines": 18,
+    "direct_full_read": 3
+  },
+  "file_coverage_modes": {
+    "exact_byte_equivalence_to_fully_read_current": 13,
+    "complete_changed_diff_plus_exact_equal_lines": 32,
+    "direct_full_read": 3
+  },
+  "supporting_current_sources": [
+    {
+      "path": "esp/src/tinyml_edge_engine.cpp",
+      "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+      "lines": 206,
+      "fully_read_by_this_lane": true,
+      "read_log": "explicit-reads.jsonl"
+    },
+    {
+      "path": "mlops/scripts/artifact_release.py",
+      "sha256": "1101786ebfe8cbbc1b88f5d7f1cc885ee0cd60dd5536272116f8a6f03654553f",
+      "lines": 602,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    },
+    {
+      "path": "mlops/scripts/retrain_verified_models.py",
+      "sha256": "383300c8445f7cf9b255c58f26cf841595ff5cd65b90d38d761fa354766fa329",
+      "lines": 453,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    },
+    {
+      "path": "mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "sha256": "67fb02c4f20268a0ad72662efaca4026c6df443bdbfcb74cf315973481e455a8",
+      "lines": 618,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    },
+    {
+      "path": "mlops/scripts/train_central_autoencoder.py",
+      "sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+      "lines": 468,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    },
+    {
+      "path": "tests/test_challenger_m3_phase4_adversarial.py",
+      "sha256": "30ae1d78ab61a52f05f292aed3d548d8f56a2bb233ad12098356f8dd14283f26",
+      "lines": 222,
+      "fully_read_by_this_lane": true,
+      "read_log": "explicit-reads.jsonl"
+    },
+    {
+      "path": "tests/test_deep_learning_upgrade_4phases.py",
+      "sha256": "0886a2f44b3bd9fb8bdb5cb2b57189195e79cca4f9cf972648cbbef174ff8744",
+      "lines": 151,
+      "fully_read_by_this_lane": true,
+      "read_log": "explicit-reads.jsonl"
+    },
+    {
+      "path": "pi/anomaly_engine.py",
+      "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+      "lines": 226,
+      "fully_read_by_this_lane": true,
+      "read_log": "explicit-reads.jsonl"
+    },
+    {
+      "path": "esp/include/model_data.h",
+      "sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+      "lines": 100,
+      "fully_read_by_this_lane": true,
+      "read_log": "explicit-reads.jsonl"
+    },
+    {
+      "path": "esp/include/tinyml_edge_engine.h",
+      "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+      "lines": 68,
+      "fully_read_by_this_lane": true,
+      "read_log": "explicit-reads.jsonl"
+    },
+    {
+      "path": "mlops/scripts/calibrate_prediction_intervals.py",
+      "sha256": "3bd215f9438ad6202a0bdd913028c3dc38dd44db009251dbe3ba0395daacc016",
+      "lines": 210,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    },
+    {
+      "path": "mlops/scripts/train_unified_central_ai.py",
+      "sha256": "d7e894ed444ba1f40206f64164f64484401477a83cb261e73dbc0b7b37b000d7",
+      "lines": 666,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    },
+    {
+      "path": "pi/unified_model.py",
+      "sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+      "lines": 84,
+      "fully_read_by_this_lane": true,
+      "read_log": "explicit-reads.jsonl"
+    },
+    {
+      "path": "mlops/scripts/station_sources.py",
+      "sha256": "0e50fd1bc57ebe0128e41b6e5f72fb52b61e185cb35a27cf9d6e294384f98615",
+      "lines": 212,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    },
+    {
+      "path": "mlops/scripts/collocation_lineage.py",
+      "sha256": "335dfbe5e649ea7e168acc26954aea731832f76c108e1784f714e8d8308c5390",
+      "lines": 118,
+      "fully_read_by_this_lane": true,
+      "read_log": "../read-coverage.jsonl"
+    }
+  ],
+  "all_paths_accounted_for": true,
+  "all_lines_accounted_for": true,
+  "all_historical_hashes_unchanged": true,
+  "all_current_counterpart_hashes_unchanged": true,
+  "exact_source_copies_verified": true,
+  "python_syntax_parse_count": 40,
+  "parsed_python_files": [
+    "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+    "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/pi/anomaly_engine.py",
+    "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/calibrate_prediction_intervals.py",
+    "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py",
+    "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/pi/unified_model.py",
+    "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/collocation_lineage.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/pi/anomaly_engine.py"
+  ],
+  "git_porcelain_unchanged": true,
+  "excluded_other_run_sources": [
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/boosted_diagnostic.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/source_diagnostic.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint_study.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/local_study.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/residual_study.py",
+      "owner": "tests agent: other run/experiment sources"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+      "owner": "tests agent: other run/experiment sources"
+    }
+  ],
+  "method": "Literal full reads are claimed only for direct_full_read. Changed versions use every changed line in fully read complete unified diffs plus block-verified equality to the named fully read current source. Duplicate historical copies inherit coverage only through exact byte SHA256 identity."
+}

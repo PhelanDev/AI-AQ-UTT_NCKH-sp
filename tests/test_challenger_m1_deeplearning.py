@@ -1,6 +1,6 @@
 """
 tests/test_challenger_m1_deeplearning.py
-Adversarial Stress Test Suite for Model 1 (Task 1: Deep Learning Upgrade)
+Full research physics checks; deployed Lite checkpoint/header parity below.
 
 Verifies:
 1. Fine sweep of RH around 60% (55.0% to 65.0% step 0.05%, and 50.0% to 75.0% step 0.1%)
@@ -29,6 +29,8 @@ import json
 import pytest
 import numpy as np
 import torch
+from test_artifact_release_contracts import native_lite_release, representative_lite_samples
+from mlops.scripts.artifact_release import firmware_features, header_coefficients, gated_predictions
 from mlops.scripts.train_multisensor_resmlp import (
     MultiSensorResMLP,
     compute_dew_point,
@@ -233,96 +235,26 @@ class TestExtremeEnvironmentalValues:
 
 
 class TestPythonCppParity:
-    """Empirical verification of numerical parity between Python (PyTorch) and C++ (INT8 Quantized)."""
+    """Lite float32 checkpoint -> matching Lite INT8 header quantization loss.
 
-    @pytest.fixture(scope="class")
-    def cpp_lib(self):
-        import ctypes
-        dll_path = os.path.abspath("esp/tests/tinyml_edge.dll")
-        if not os.path.exists(dll_path):
-            pytest.skip("tinyml_edge.dll not found")
-        lib = ctypes.CDLL(dll_path)
+    Tight same-constants C++ arithmetic parity is tested separately in
+    test_artifact_release_contracts.py. Full research physics above is not a
+    deployment quality gate.
+    """
 
-        # float tinyml_infer_c_factor_multisensor(float, float, float, float, float, float, float, float)
-        lib.tinyml_infer_c_factor_multisensor.argtypes = [
-            ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float,
-            ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float
-        ]
-        lib.tinyml_infer_c_factor_multisensor.restype = ctypes.c_float
-
-        # float tinyml_predict_pm25_multisensor(float, float, float, float, float, float, float, bool*)
-        lib.tinyml_predict_pm25_multisensor.argtypes = [
-            ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float,
-            ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.POINTER(ctypes.c_bool)
-        ]
-        lib.tinyml_predict_pm25_multisensor.restype = ctypes.c_float
-
-        return lib
-
-    def test_grid_parity_python_vs_cpp(self, loaded_model, cpp_lib):
-        """
-        Compare Python PyTorch float32 inference vs C++ INT8 inference across 500 representative test points.
-        Assert that INT8 quantization error in c_factor is <= 0.05 and max PM delta <= 5.0 ug/m3.
-        """
-        import ctypes
-        rng = np.random.default_rng(2026)
-        n_points = 500
-
-        pms = rng.uniform(10.0, 350.0, size=n_points).astype(np.float32)
-        diffs = rng.uniform(0.0, 6.0, size=n_points).astype(np.float32)
-        r_pms = rng.uniform(0.50, 0.85, size=n_points).astype(np.float32)
-        temps = rng.uniform(10.0, 38.0, size=n_points).astype(np.float32)
-        rhs = rng.uniform(25.0, 95.0, size=n_points).astype(np.float32)
-        co2s = rng.uniform(400.0, 2000.0, size=n_points).astype(np.float32)
-        gases = rng.uniform(30.0, 500.0, size=n_points).astype(np.float32)
-
-        c_deltas = []
-        pm_deltas = []
-
-        is_anom = ctypes.c_bool(False)
-
-        for i in range(n_points):
-            pm = float(pms[i])
-            diff = float(diffs[i])
-            r_pm = float(r_pms[i])
-            t = float(temps[i])
-            rh = float(rhs[i])
-            co2 = float(co2s[i])
-            g = float(gases[i])
-            dp = float(compute_dew_point(t, rh))
-
-            # Python inference
-            c_py, pm_py = predict_calibrated_pm25(
-                loaded_model, pm, diff, r_pm, t, rh, dp, co2, g
-            )
-
-            # C++ INT8 inference
-            c_cpp = float(cpp_lib.tinyml_infer_c_factor_multisensor(
-                pm, diff, r_pm, t, rh, dp, co2, g
-            ))
-            pm1 = pm + diff * 0.5
-            pm2 = pm - diff * 0.5
-            pm10 = pm / r_pm
-            pm_cpp = float(cpp_lib.tinyml_predict_pm25_multisensor(
-                pm1, pm2, pm10, t, rh, co2, g, ctypes.byref(is_anom)
-            ))
-
-            c_deltas.append(abs(c_py - c_cpp))
-            pm_deltas.append(abs(pm_py - pm_cpp))
-
-        max_c_delta = max(c_deltas)
+    def test_grid_parity_python_vs_cpp(self, native_lite_release):
+        bundle, native = native_lite_release
+        samples = representative_lite_samples()
+        features = firmware_features(samples)
+        c_python = header_coefficients(bundle, features, quantized=False)
+        pm_python = gated_predictions(c_python, features)
+        c_deltas = np.abs(c_python - native.coefficients(features))
+        pm_deltas = np.abs(pm_python - native.predict(samples))
         mean_c_delta = float(np.mean(c_deltas))
         p95_c_delta = float(np.percentile(c_deltas, 95))
-        max_pm_delta = max(pm_deltas)
         mean_pm_delta = float(np.mean(pm_deltas))
-        p95_pm_delta = float(np.percentile(pm_deltas, 95))
-
-        print(f"\n[Python vs C++ INT8 Parity (500 points)]:")
-        print(f" -> C-factor delta: Mean = {mean_c_delta:.4f}, P95 = {p95_c_delta:.4f}, Max = {max_c_delta:.4f}")
-        print(f" -> PM delta:       Mean = {mean_pm_delta:.2f} ug/m3, P95 = {p95_pm_delta:.2f} ug/m3, Max = {max_pm_delta:.2f} ug/m3")
-
-        # Tolerances for INT8 matrix quantization on microcontrollers
+        print(f"Lite float32 -> INT8: mean C={mean_c_delta:.6f}, "
+              f"p95 C={p95_c_delta:.6f}, mean PM={mean_pm_delta:.6f}")
         assert mean_c_delta <= 0.05, f"Mean C-factor error too high: {mean_c_delta:.4f} > 0.05"
         assert p95_c_delta <= 0.15, f"95th percentile C-factor error too high: {p95_c_delta:.4f} > 0.15"
         assert mean_pm_delta <= 5.0, f"Mean PM delta too high: {mean_pm_delta:.2f} > 5.0 ug/m3"
-

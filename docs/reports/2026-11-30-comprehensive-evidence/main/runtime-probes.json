@@ -1,0 +1,32 @@
+{
+  "constant_metrics": {
+    "r2": 1.0,
+    "mae": 100.0,
+    "rmse": 100.0
+  },
+  "one_station_simulator": {
+    "type": "IndexError",
+    "error": "list index out of range"
+  },
+  "demo_database_reused_as_production": {
+    "rows": 96,
+    "status": "LIVE",
+    "demo_mode": false,
+    "forecast_status": "COMPLETED"
+  },
+  "custom_checkpoint_binding": {
+    "requested_checkpoint": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-probe-checkpoint-sdghvbv_\\custom.pt",
+    "loaded_torch_output_first": [
+      1.25,
+      1.25
+    ],
+    "actual_onnx_model_path": "mlops/models/central_forecaster.onnx",
+    "onnx_output_first": [
+      0.48865747451782227,
+      0.49995341897010803
+    ],
+    "max_abs_diff": 0.7670556306838989,
+    "custom_normalizer_min": -123.0,
+    "runtime_normalizer_min": 1.0
+  }
+}

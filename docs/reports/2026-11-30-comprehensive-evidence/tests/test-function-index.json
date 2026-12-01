@@ -1,0 +1,2990 @@
+[
+  {
+    "path": "tests/adversarial_epa_m1_test.py",
+    "lines": 238,
+    "sha256": "30e3f9dc101586863178b1fe0da0a5f723f34235784b68c01fdca2d4f380c8b8",
+    "test_functions": [
+      {
+        "name": "test_epa_current_test_set_bins",
+        "line": 43,
+        "assertions": 0
+      },
+      {
+        "name": "test_chronological_data_leakage",
+        "line": 88,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/adversarial_m4_stress_harness.py",
+    "lines": 364,
+    "sha256": "53377559cffcf0146cc161fdbae6e5f173bcea8e33e9d978506c3e743c0ff788",
+    "test_functions": []
+  },
+  {
+    "path": "tests/dashboard_browser_smoke.py",
+    "lines": 82,
+    "sha256": "deb879c125acaac4cee1c8251b68e9997dd4e7dfef9b0aad2c8f75e927dacf05",
+    "test_functions": []
+  },
+  {
+    "path": "tests/e2e/__init__.py",
+    "lines": 241,
+    "sha256": "fcc2a089a7dc684b1c8359533bd50afb3f6c5e65a45943d78ff93952bf2a20bd",
+    "test_functions": []
+  },
+  {
+    "path": "tests/e2e/test_runner.py",
+    "lines": 238,
+    "sha256": "24c9097d496ae90bbb0edaf66412b04e84bcb50357c1d9f9bddc68536c4d9751",
+    "test_functions": []
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "lines": 915,
+    "sha256": "e2866acb2a9a4fe6b8c11e3ad4e513d942429df50d4a20f09b900b097de4e19a",
+    "test_functions": [
+      {
+        "name": "test_f1_01_station_count_and_keys",
+        "line": 50,
+        "assertions": 0
+      },
+      {
+        "name": "test_f1_02_distance_matrix_symmetry_and_zeros",
+        "line": 76,
+        "assertions": 0
+      },
+      {
+        "name": "test_f1_03_adjacency_matrix_gaussian_decay",
+        "line": 93,
+        "assertions": 0
+      },
+      {
+        "name": "test_f1_04_triangle_inequality",
+        "line": 108,
+        "assertions": 0
+      },
+      {
+        "name": "test_f1_05_coordinate_bounds",
+        "line": 120,
+        "assertions": 0
+      },
+      {
+        "name": "test_f2_01_gaussian_puff_peak_at_origin",
+        "line": 141,
+        "assertions": 0
+      },
+      {
+        "name": "test_f2_02_gaussian_puff_mass_conservation_scaling",
+        "line": 148,
+        "assertions": 0
+      },
+      {
+        "name": "test_f2_03_atmospheric_decay_loss",
+        "line": 154,
+        "assertions": 0
+      },
+      {
+        "name": "test_f2_04_ornstein_uhlenbeck_velocity_reversion",
+        "line": 164,
+        "assertions": 0
+      },
+      {
+        "name": "test_f2_05_dispersion_width_expansion",
+        "line": 175,
+        "assertions": 0
+      },
+      {
+        "name": "test_f3_01_nocturnal_inversion_pblh",
+        "line": 188,
+        "assertions": 0
+      },
+      {
+        "name": "test_f3_02_daytime_convective_pblh_expansion",
+        "line": 195,
+        "assertions": 0
+      },
+      {
+        "name": "test_f3_03_morning_traffic_rush_hour_peak",
+        "line": 201,
+        "assertions": 0
+      },
+      {
+        "name": "test_f3_04_evening_traffic_rush_hour_peak",
+        "line": 207,
+        "assertions": 0
+      },
+      {
+        "name": "test_f3_05_weekend_traffic_reduction",
+        "line": 213,
+        "assertions": 0
+      },
+      {
+        "name": "test_f4_01_magnus_tetens_oracle",
+        "line": 222,
+        "assertions": 0
+      },
+      {
+        "name": "test_f4_02_haenel_swelling_under_60_rh",
+        "line": 228,
+        "assertions": 0
+      },
+      {
+        "name": "test_f4_03_haenel_swelling_extreme_rh",
+        "line": 235,
+        "assertions": 0
+      },
+      {
+        "name": "test_f4_04_sigmoid_humidity_gate_center",
+        "line": 242,
+        "assertions": 0
+      },
+      {
+        "name": "test_f4_05_resmlp_bounded_physics_factor",
+        "line": 251,
+        "assertions": 0
+      },
+      {
+        "name": "test_f5_01_fire_concurrent_spike",
+        "line": 262,
+        "assertions": 0
+      },
+      {
+        "name": "test_f5_02_sensor_drift_isolation",
+        "line": 272,
+        "assertions": 0
+      },
+      {
+        "name": "test_f5_03_hyper_local_spike_decay",
+        "line": 280,
+        "assertions": 0
+      },
+      {
+        "name": "test_f5_04_anomaly_classification_labels",
+        "line": 285,
+        "assertions": 0
+      },
+      {
+        "name": "test_f5_05_fire_temporal_envelope",
+        "line": 290,
+        "assertions": 0
+      },
+      {
+        "name": "test_f6_01_strict_temporal_ordering",
+        "line": 304,
+        "assertions": 0
+      },
+      {
+        "name": "test_f6_02_split_proportions",
+        "line": 315,
+        "assertions": 0
+      },
+      {
+        "name": "test_f6_03_zero_temporal_leakage",
+        "line": 325,
+        "assertions": 0
+      },
+      {
+        "name": "test_f6_04_sliding_window_tensor_shapes",
+        "line": 334,
+        "assertions": 0
+      },
+      {
+        "name": "test_f6_05_dataloader_reproducibility",
+        "line": 340,
+        "assertions": 0
+      },
+      {
+        "name": "test_f7_01_self_correlation_is_identity",
+        "line": 351,
+        "assertions": 0
+      },
+      {
+        "name": "test_f7_02_correlation_bounded",
+        "line": 358,
+        "assertions": 0
+      },
+      {
+        "name": "test_f7_03_optimal_lag_anti_symmetry",
+        "line": 366,
+        "assertions": 0
+      },
+      {
+        "name": "test_f7_04_synthetic_plume_delay_recovery",
+        "line": 372,
+        "assertions": 0
+      },
+      {
+        "name": "test_f7_05_correlation_threshold_filtering",
+        "line": 383,
+        "assertions": 0
+      },
+      {
+        "name": "test_f8_01_slowness_reversibility",
+        "line": 392,
+        "assertions": 0
+      },
+      {
+        "name": "test_f8_02_oracle_wls_recovery",
+        "line": 403,
+        "assertions": 0
+      },
+      {
+        "name": "test_f8_03_wind_bearing_range",
+        "line": 420,
+        "assertions": 0
+      },
+      {
+        "name": "test_f8_04_wls_weighted_matrix",
+        "line": 426,
+        "assertions": 0
+      },
+      {
+        "name": "test_f8_05_calm_condition_regularization",
+        "line": 434,
+        "assertions": 0
+      },
+      {
+        "name": "test_f9_01_plume_crosswind_falloff",
+        "line": 444,
+        "assertions": 0
+      },
+      {
+        "name": "test_f9_02_source_upwind_projection",
+        "line": 453,
+        "assertions": 0
+      },
+      {
+        "name": "test_f9_03_grid_search_localization",
+        "line": 459,
+        "assertions": 0
+      },
+      {
+        "name": "test_f9_04_non_negative_emission_rate",
+        "line": 474,
+        "assertions": 0
+      },
+      {
+        "name": "test_f9_05_multi_station_triangulation_consistency",
+        "line": 479,
+        "assertions": 0
+      },
+      {
+        "name": "test_f10_01_output_tensor_shape",
+        "line": 488,
+        "assertions": 0
+      },
+      {
+        "name": "test_f10_02_gradient_flow",
+        "line": 494,
+        "assertions": 0
+      },
+      {
+        "name": "test_f10_03_dilated_receptive_field",
+        "line": 503,
+        "assertions": 0
+      },
+      {
+        "name": "test_f10_04_bigru_hidden_doubling",
+        "line": 509,
+        "assertions": 0
+      },
+      {
+        "name": "test_f10_05_horizon_monotonic_uncertainty",
+        "line": 517,
+        "assertions": 0
+      },
+      {
+        "name": "test_f11_01_huber_quadratic_for_small_errors",
+        "line": 525,
+        "assertions": 0
+      },
+      {
+        "name": "test_f11_02_huber_linear_for_large_errors",
+        "line": 530,
+        "assertions": 0
+      },
+      {
+        "name": "test_f11_03_asymmetric_peak_penalty",
+        "line": 538,
+        "assertions": 0
+      },
+      {
+        "name": "test_f11_04_r2_score_calculation",
+        "line": 544,
+        "assertions": 0
+      },
+      {
+        "name": "test_f11_05_trend_penalty_cosine_loss",
+        "line": 553,
+        "assertions": 0
+      },
+      {
+        "name": "test_f12_01_bottleneck_dimension",
+        "line": 563,
+        "assertions": 0
+      },
+      {
+        "name": "test_f12_02_symmetric_reconstruction_shape",
+        "line": 568,
+        "assertions": 0
+      },
+      {
+        "name": "test_f12_03_parameter_budget",
+        "line": 575,
+        "assertions": 0
+      },
+      {
+        "name": "test_f12_04_latent_space_boundedness",
+        "line": 581,
+        "assertions": 0
+      },
+      {
+        "name": "test_f12_05_zero_input_reconstruction",
+        "line": 587,
+        "assertions": 0
+      },
+      {
+        "name": "test_f13_01_mahalanobis_identity_reduces_to_euclidean",
+        "line": 596,
+        "assertions": 0
+      },
+      {
+        "name": "test_f13_02_covariance_regularization",
+        "line": 603,
+        "assertions": 0
+      },
+      {
+        "name": "test_f13_03_ema_baseline_adaptation",
+        "line": 610,
+        "assertions": 0
+      },
+      {
+        "name": "test_f13_04_three_sigma_threshold_multiplier",
+        "line": 618,
+        "assertions": 0
+      },
+      {
+        "name": "test_f13_05_clean_baseline_trigger_rate",
+        "line": 625,
+        "assertions": 0
+      },
+      {
+        "name": "test_f14_01_classify_fire",
+        "line": 635,
+        "assertions": 0
+      },
+      {
+        "name": "test_f14_02_classify_sensor_drift",
+        "line": 642,
+        "assertions": 0
+      },
+      {
+        "name": "test_f14_03_classify_local_spike",
+        "line": 650,
+        "assertions": 0
+      },
+      {
+        "name": "test_f14_04_classify_clean_normal",
+        "line": 657,
+        "assertions": 0
+      },
+      {
+        "name": "test_f14_05_confidence_probability_sum",
+        "line": 662,
+        "assertions": 0
+      },
+      {
+        "name": "test_f15_01_export_flag_dynamo_false",
+        "line": 670,
+        "assertions": 0
+      },
+      {
+        "name": "test_f15_02_onnx_numerical_parity_tolerance",
+        "line": 676,
+        "assertions": 0
+      },
+      {
+        "name": "test_f15_03_dummy_input_shape_contract",
+        "line": 683,
+        "assertions": 0
+      },
+      {
+        "name": "test_f15_04_autoencoder_dummy_input_shape_contract",
+        "line": 688,
+        "assertions": 0
+      },
+      {
+        "name": "test_f15_05_opset_version_17_compliance",
+        "line": 693,
+        "assertions": 0
+      },
+      {
+        "name": "test_f16_01_intra_op_threads_4",
+        "line": 701,
+        "assertions": 0
+      },
+      {
+        "name": "test_f16_02_sequential_execution_mode",
+        "line": 706,
+        "assertions": 0
+      },
+      {
+        "name": "test_f16_03_enable_all_optimizations",
+        "line": 711,
+        "assertions": 0
+      },
+      {
+        "name": "test_f16_04_neon_simd_vector_alignment",
+        "line": 716,
+        "assertions": 0
+      },
+      {
+        "name": "test_f16_05_batch_inference_continuity",
+        "line": 722,
+        "assertions": 0
+      },
+      {
+        "name": "test_f17_01_latency_threshold_50ms",
+        "line": 732,
+        "assertions": 0
+      },
+      {
+        "name": "test_f17_02_memory_threshold_100mb",
+        "line": 738,
+        "assertions": 0
+      },
+      {
+        "name": "test_f17_03_warmup_iteration_discard",
+        "line": 744,
+        "assertions": 0
+      },
+      {
+        "name": "test_f17_04_p95_latency_stability",
+        "line": 750,
+        "assertions": 0
+      },
+      {
+        "name": "test_f17_05_benchmark_results_dict_keys",
+        "line": 757,
+        "assertions": 0
+      },
+      {
+        "name": "test_f18_01_file_exists",
+        "line": 780,
+        "assertions": 0
+      },
+      {
+        "name": "test_f18_02_model_parameter_count",
+        "line": 785,
+        "assertions": 0
+      },
+      {
+        "name": "test_f18_03_isolated_psram_pins",
+        "line": 792,
+        "assertions": 0
+      },
+      {
+        "name": "test_f18_04_dual_pms7003_diff_threshold",
+        "line": 799,
+        "assertions": 0
+      },
+      {
+        "name": "test_f18_05_psram_circular_buffer_capacity",
+        "line": 806,
+        "assertions": 0
+      },
+      {
+        "name": "test_f19_01_file_exists",
+        "line": 830,
+        "assertions": 0
+      },
+      {
+        "name": "test_f19_02_r1_slowness_vector_math",
+        "line": 835,
+        "assertions": 0
+      },
+      {
+        "name": "test_f19_03_r2_forecasting_metrics",
+        "line": 845,
+        "assertions": 0
+      },
+      {
+        "name": "test_f19_04_r3_autoencoder_architecture",
+        "line": 855,
+        "assertions": 0
+      },
+      {
+        "name": "test_f19_05_r4_temporal_split_anti_leakage",
+        "line": 865,
+        "assertions": 0
+      },
+      {
+        "name": "test_f20_01_report_file_presence",
+        "line": 875,
+        "assertions": 0
+      },
+      {
+        "name": "test_f20_02_report_academic_structure",
+        "line": 893,
+        "assertions": 0
+      },
+      {
+        "name": "test_f20_03_scientific_metrics_table",
+        "line": 898,
+        "assertions": 0
+      },
+      {
+        "name": "test_f20_04_pi5_hardware_benchmark_table",
+        "line": 903,
+        "assertions": 0
+      },
+      {
+        "name": "test_f20_05_anti_slop_language_discipline",
+        "line": 908,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/e2e/test_tier2_boundaries.py",
+    "lines": 258,
+    "sha256": "25696140e756bcf8cb2ef8e7f04d1acab7f9f120e53cd7acda9e5e97230f6425",
+    "test_functions": [
+      {
+        "name": "test_b1_01_zero_humidity_haenel_swelling",
+        "line": 32,
+        "assertions": 0
+      },
+      {
+        "name": "test_b1_02_saturation_humidity_dew_point",
+        "line": 37,
+        "assertions": 0
+      },
+      {
+        "name": "test_b1_03_supersaturation_clipping",
+        "line": 43,
+        "assertions": 0
+      },
+      {
+        "name": "test_b1_04_extreme_freezing_temperature",
+        "line": 49,
+        "assertions": 0
+      },
+      {
+        "name": "test_b1_05_extreme_tropical_heat",
+        "line": 55,
+        "assertions": 0
+      },
+      {
+        "name": "test_b2_01_calm_wind_zero_velocity",
+        "line": 64,
+        "assertions": 0
+      },
+      {
+        "name": "test_b2_02_gale_wind_speed",
+        "line": 73,
+        "assertions": 0
+      },
+      {
+        "name": "test_b2_03_cardinal_bearing_boundaries",
+        "line": 83,
+        "assertions": 0
+      },
+      {
+        "name": "test_b2_04_gaussian_puff_near_infinite_distance",
+        "line": 95,
+        "assertions": 0
+      },
+      {
+        "name": "test_b2_05_reversing_wind_vector",
+        "line": 100,
+        "assertions": 0
+      },
+      {
+        "name": "test_b3_01_single_station_dropout",
+        "line": 112,
+        "assertions": 0
+      },
+      {
+        "name": "test_b3_02_half_station_dropout",
+        "line": 120,
+        "assertions": 0
+      },
+      {
+        "name": "test_b3_03_minimum_two_station_boundary",
+        "line": 127,
+        "assertions": 0
+      },
+      {
+        "name": "test_b3_04_co_located_station_pair",
+        "line": 133,
+        "assertions": 0
+      },
+      {
+        "name": "test_b3_05_collinear_stations_regularization",
+        "line": 140,
+        "assertions": 0
+      },
+      {
+        "name": "test_b4_01_catastrophic_fire_spike_magnitude",
+        "line": 150,
+        "assertions": 0
+      },
+      {
+        "name": "test_b4_02_zero_pm_baseline",
+        "line": 157,
+        "assertions": 0
+      },
+      {
+        "name": "test_b4_03_negative_raw_sensor_clipping",
+        "line": 163,
+        "assertions": 0
+      },
+      {
+        "name": "test_b4_04_severe_sensor_drift_boundary",
+        "line": 169,
+        "assertions": 0
+      },
+      {
+        "name": "test_b4_05_constant_flatlined_sensor",
+        "line": 176,
+        "assertions": 0
+      },
+      {
+        "name": "test_b5_01_minimal_batch_size_one",
+        "line": 185,
+        "assertions": 0
+      },
+      {
+        "name": "test_b5_02_large_batch_size_sixty_four",
+        "line": 192,
+        "assertions": 0
+      },
+      {
+        "name": "test_b5_03_singular_covariance_matrix_mahalanobis",
+        "line": 199,
+        "assertions": 0
+      },
+      {
+        "name": "test_b5_04_loss_with_identical_predictions",
+        "line": 207,
+        "assertions": 0
+      },
+      {
+        "name": "test_b5_05_loss_with_massive_under_prediction",
+        "line": 213,
+        "assertions": 0
+      },
+      {
+        "name": "test_b6_01_float32_dynamic_range",
+        "line": 224,
+        "assertions": 0
+      },
+      {
+        "name": "test_b6_02_memory_budget_sliding_windows",
+        "line": 231,
+        "assertions": 0
+      },
+      {
+        "name": "test_b6_03_gradient_norm_clipping",
+        "line": 238,
+        "assertions": 0
+      },
+      {
+        "name": "test_b6_04_single_step_horizon_boundary",
+        "line": 246,
+        "assertions": 0
+      },
+      {
+        "name": "test_b6_05_long_lookback_window",
+        "line": 252,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/e2e/test_tier3_combinations.py",
+    "lines": 248,
+    "sha256": "f374442a2837f9bfe98173beae936697c0022e6a9c91a08da681177d64a35ad3",
+    "test_functions": [
+      {
+        "name": "test_p1_end_to_end_swelling_and_calibration",
+        "line": 37,
+        "assertions": 0
+      },
+      {
+        "name": "test_p2_cross_correlation_to_slowness_wls",
+        "line": 81,
+        "assertions": 0
+      },
+      {
+        "name": "test_p3_wind_guided_source_localization",
+        "line": 127,
+        "assertions": 0
+      },
+      {
+        "name": "test_p4_sliding_window_to_forecasting_loss",
+        "line": 151,
+        "assertions": 0
+      },
+      {
+        "name": "test_p5_baseline_autoencoder_reconstruction_and_threshold",
+        "line": 175,
+        "assertions": 0
+      },
+      {
+        "name": "test_p6_fire_anomaly_detection_and_classification",
+        "line": 203,
+        "assertions": 0
+      },
+      {
+        "name": "test_p7_numerical_parity_check",
+        "line": 230,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/e2e/test_tier4_scenarios.py",
+    "lines": 200,
+    "sha256": "7a8d1d32ab0204a0fe51db18bb489e860cf3a20b83944cc97add5cf377498bc9",
+    "test_functions": [
+      {
+        "name": "test_s1_01_nocturnal_inversion_compression",
+        "line": 34,
+        "assertions": 0
+      },
+      {
+        "name": "test_s1_02_morning_rush_hour_trapped_emissions",
+        "line": 41,
+        "assertions": 0
+      },
+      {
+        "name": "test_s1_03_high_humidity_edge_calibration_fidelity",
+        "line": 49,
+        "assertions": 0
+      },
+      {
+        "name": "test_s1_04_aqi_progression_and_ventilation",
+        "line": 58,
+        "assertions": 0
+      },
+      {
+        "name": "test_s2_01_synchronous_spatial_elevation",
+        "line": 74,
+        "assertions": 0
+      },
+      {
+        "name": "test_s2_02_near_zero_cross_correlation_lags",
+        "line": 85,
+        "assertions": 0
+      },
+      {
+        "name": "test_s2_03_calm_wind_slowness_resolution",
+        "line": 94,
+        "assertions": 0
+      },
+      {
+        "name": "test_s2_04_autoencoder_ema_threshold_adaptation",
+        "line": 101,
+        "assertions": 0
+      },
+      {
+        "name": "test_s3_01_downwind_arrival_delay",
+        "line": 116,
+        "assertions": 0
+      },
+      {
+        "name": "test_s3_02_combustion_gas_signature",
+        "line": 123,
+        "assertions": 0
+      },
+      {
+        "name": "test_s3_03_autoencoder_anomaly_breach",
+        "line": 136,
+        "assertions": 0
+      },
+      {
+        "name": "test_s3_04_source_triangulation_accuracy",
+        "line": 143,
+        "assertions": 0
+      },
+      {
+        "name": "test_s3_05_fire_classification_confidence",
+        "line": 150,
+        "assertions": 0
+      },
+      {
+        "name": "test_s4_01_monotonic_sensor_drift_accumulation",
+        "line": 159,
+        "assertions": 0
+      },
+      {
+        "name": "test_s4_02_drift_isolated_channel_and_station",
+        "line": 166,
+        "assertions": 0
+      },
+      {
+        "name": "test_s4_03_classifier_discriminates_drift_from_fire",
+        "line": 174,
+        "assertions": 0
+      },
+      {
+        "name": "test_s4_04_regional_smoke_classified_as_combustion",
+        "line": 186,
+        "assertions": 0
+      },
+      {
+        "name": "test_s4_05_drifted_station_isolated_from_forecasting",
+        "line": 193,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/measure_m3_2_metrics.py",
+    "lines": 102,
+    "sha256": "aa312d1375428a40ee7bc66cbf1294fe581d065cd2f35da2eb6b9c63f4375579",
+    "test_functions": []
+  },
+  {
+    "path": "tests/run_m2_10k_monotonicity_stress.py",
+    "lines": 205,
+    "sha256": "cc1aaad934059d90539be390321a6b06fb845c35f2def07af2035e4a1f0b1c1e",
+    "test_functions": []
+  },
+  {
+    "path": "tests/test_15min_duty_cycle_sync.py",
+    "lines": 226,
+    "sha256": "17d835fed93e727628dfd6e94d7b33d8eb0341295e83bdfef12a95bf696ac2b6",
+    "test_functions": [
+      {
+        "name": "test_duty_cycle_constants_values",
+        "line": 37,
+        "assertions": 7
+      },
+      {
+        "name": "test_cycle_time_conservation_and_duty_ratio",
+        "line": 47,
+        "assertions": 2
+      },
+      {
+        "name": "test_heatmap_output_shape_and_keys",
+        "line": 67,
+        "assertions": 6
+      },
+      {
+        "name": "test_heatmap_physical_positivity_and_variance",
+        "line": 97,
+        "assertions": 3
+      },
+      {
+        "name": "test_kriging_constant_field_preservation",
+        "line": 106,
+        "assertions": 0
+      },
+      {
+        "name": "test_kriging_execution_speed_benchmark",
+        "line": 116,
+        "assertions": 3
+      },
+      {
+        "name": "test_heatmap_input_polymorphism",
+        "line": 137,
+        "assertions": 3
+      },
+      {
+        "name": "test_process_telemetry_frame_default_15m_duty_cycle",
+        "line": 161,
+        "assertions": 8
+      },
+      {
+        "name": "test_run_periodic_15m_cycle_method",
+        "line": 195,
+        "assertions": 4
+      },
+      {
+        "name": "test_backward_compatibility_with_30s_cycle",
+        "line": 215,
+        "assertions": 4
+      }
+    ]
+  },
+  {
+    "path": "tests/test_adversarial_m3_2_sensitivity.py",
+    "lines": 205,
+    "sha256": "7861b69dceb772ba5e7deb94f510fc1cc1f209253da26084f8d6719f73fc1281",
+    "test_functions": [
+      {
+        "name": "test_all_8_stations_pm25_jump_detected",
+        "line": 46,
+        "assertions": 3
+      },
+      {
+        "name": "test_pure_pm25_single_sensor_defect_without_pm10_change",
+        "line": 79,
+        "assertions": 2
+      },
+      {
+        "name": "test_cold_start_history_window_lengths_no_crash_and_functional",
+        "line": 109,
+        "assertions": 3
+      },
+      {
+        "name": "test_multi_station_fire_combustion_detected_and_classified",
+        "line": 141,
+        "assertions": 7
+      },
+      {
+        "name": "test_single_station_defect_not_misclassified_as_fire",
+        "line": 184,
+        "assertions": 3
+      }
+    ]
+  },
+  {
+    "path": "tests/test_artifact_release_contracts.py",
+    "lines": 419,
+    "sha256": "955500812a6ec30266a1c0b5c94960b609ada0adcd509a866dc9ba1d255cd2c3",
+    "test_functions": [
+      {
+        "name": "test_legacy_export_defaults_to_separate_full_header",
+        "line": 54,
+        "assertions": 1
+      },
+      {
+        "name": "test_legacy_export_rejects_lite_destination_before_loading",
+        "line": 62,
+        "assertions": 0
+      },
+      {
+        "name": "test_legacy_training_entrypoint_delegates_to_lite",
+        "line": 73,
+        "assertions": 1
+      },
+      {
+        "name": "test_checkpoint_header_binding_rejects_full_checkpoint",
+        "line": 85,
+        "assertions": 0
+      },
+      {
+        "name": "test_checkpoint_header_binding_rejects_changed_weight",
+        "line": 92,
+        "assertions": 1
+      },
+      {
+        "name": "test_invalid_scaler_fails_before_native_build",
+        "line": 103,
+        "assertions": 0
+      },
+      {
+        "name": "test_unsupported_header_dimensions_are_rejected",
+        "line": 112,
+        "assertions": 0
+      },
+      {
+        "name": "test_native_scalar_batch_and_header_reference_parity",
+        "line": 123,
+        "assertions": 2
+      },
+      {
+        "name": "test_native_rejects_invalid_feature_vectors",
+        "line": 137,
+        "assertions": 0
+      },
+      {
+        "name": "test_dual_sensor_threshold_float32_round_trip",
+        "line": 142,
+        "assertions": 0
+      },
+      {
+        "name": "test_release_report_is_measured_and_hash_bound",
+        "line": 156,
+        "assertions": 10
+      },
+      {
+        "name": "test_quality_gate_rejects_failed_requirements",
+        "line": 176,
+        "assertions": 0
+      },
+      {
+        "name": "test_report_separates_optimistic_gate_capacity_from_model_metrics",
+        "line": 184,
+        "assertions": 5
+      },
+      {
+        "name": "test_failed_staged_verification_preserves_deployment",
+        "line": 194,
+        "assertions": 1
+      },
+      {
+        "name": "test_staged_quality_failure_preserves_deployment",
+        "line": 227,
+        "assertions": 1
+      },
+      {
+        "name": "test_publication_rolls_back_partial_replace",
+        "line": 240,
+        "assertions": 1
+      },
+      {
+        "name": "test_verified_publication_writes_manifest_last",
+        "line": 264,
+        "assertions": 3
+      },
+      {
+        "name": "test_training_runs_only_in_scratch_before_publication",
+        "line": 294,
+        "assertions": 9
+      },
+      {
+        "name": "test_compiler_failure_is_not_ignored",
+        "line": 319,
+        "assertions": 1
+      },
+      {
+        "name": "test_report_detects_forged_metadata_metrics",
+        "line": 332,
+        "assertions": 1
+      },
+      {
+        "name": "test_master_pipeline_gates_m1_before_central_training",
+        "line": 343,
+        "assertions": 0
+      },
+      {
+        "name": "test_central_report_distinguishes_sample_parity_from_quality",
+        "line": 357,
+        "assertions": 6
+      },
+      {
+        "name": "test_report_cli_works_from_outside_repo",
+        "line": 371,
+        "assertions": 2
+      },
+      {
+        "name": "test_master_pipeline_requires_opt_in_for_eight_station_training",
+        "line": 386,
+        "assertions": 4
+      }
+    ]
+  },
+  {
+    "path": "tests/test_audit_fixes.py",
+    "lines": 132,
+    "sha256": "05614c5863968e238f0f1a9bf37a2df085efcd4a2d1e7d0de755a7a9ed139cfa",
+    "test_functions": [
+      {
+        "name": "test_central_engine_cwd_independent",
+        "line": 10,
+        "assertions": 4
+      },
+      {
+        "name": "test_real_pm10_propagation",
+        "line": 26,
+        "assertions": 2
+      },
+      {
+        "name": "test_station_forecasts_marker_consistency",
+        "line": 43,
+        "assertions": 1
+      },
+      {
+        "name": "test_gas_signature_classification_with_real_co2",
+        "line": 69,
+        "assertions": 2
+      },
+      {
+        "name": "test_post_telemetry_endpoint_updates_state",
+        "line": 87,
+        "assertions": 7
+      }
+    ]
+  },
+  {
+    "path": "tests/test_benchmark_memory_contracts.py",
+    "lines": 232,
+    "sha256": "f3a0367189ee8cbc675c5df52a38fc248bdd81e7b2bfbaf66e30d85885fd163d",
+    "test_functions": [
+      {
+        "name": "test_rss_255_delta_1_23_rejects_100_mib_contract",
+        "line": 48,
+        "assertions": 4
+      },
+      {
+        "name": "test_low_or_legacy_peak_cannot_override_absolute_rss",
+        "line": 58,
+        "assertions": 2
+      },
+      {
+        "name": "test_enclosing_sampler_peak_also_counts",
+        "line": 66,
+        "assertions": 2
+      },
+      {
+        "name": "test_strict_rss_limit_uses_unrounded_values",
+        "line": 80,
+        "assertions": 2
+      },
+      {
+        "name": "test_any_phase_peak_counts_even_when_final_rss_is_low",
+        "line": 88,
+        "assertions": 2
+      },
+      {
+        "name": "test_invalid_rss_cannot_produce_an_acceptance_report",
+        "line": 96,
+        "assertions": 1
+      },
+      {
+        "name": "test_report_round_trip_records_real_host_and_preserves_legacy_default",
+        "line": 104,
+        "assertions": 10
+      },
+      {
+        "name": "test_periodic_sampler_observes_transient_peak_and_retains_separate_delta",
+        "line": 125,
+        "assertions": 6
+      },
+      {
+        "name": "test_unavailable_psutil_fails_instead_of_reporting_zero",
+        "line": 147,
+        "assertions": 0
+      },
+      {
+        "name": "test_sampling_failure_is_propagated_and_thread_stops",
+        "line": 154,
+        "assertions": 2
+      },
+      {
+        "name": "test_sampler_stops_when_workload_raises",
+        "line": 172,
+        "assertions": 1
+      },
+      {
+        "name": "test_model_load_peak_and_custom_batch_are_measured",
+        "line": 181,
+        "assertions": 5
+      },
+      {
+        "name": "test_invalid_counts_fail_before_session_creation",
+        "line": 215,
+        "assertions": 0
+      },
+      {
+        "name": "test_missing_model_does_not_trigger_artifact_export",
+        "line": 227,
+        "assertions": 1
+      }
+    ]
+  },
+  {
+    "path": "tests/test_causal_calibration.py",
+    "lines": 202,
+    "sha256": "579da47f64236a86ccb3884051881a061acdf0cbf5e021f44e499283a5ee20bd",
+    "test_functions": [
+      {
+        "name": "test_first_reading_and_single_row_batch_are_identical_float32",
+        "line": 13,
+        "assertions": 2
+      },
+      {
+        "name": "test_stream_batch_and_online_state_round_trip",
+        "line": 25,
+        "assertions": 1
+      },
+      {
+        "name": "test_future_inputs_do_not_change_past_features",
+        "line": 35,
+        "assertions": 0
+      },
+      {
+        "name": "test_exact_gap_keeps_history_nextafter_resets",
+        "line": 42,
+        "assertions": 3
+      },
+      {
+        "name": "test_duplicate_timestamp_does_not_apply_ewma_twice",
+        "line": 54,
+        "assertions": 0
+      },
+      {
+        "name": "test_explicit_temperature_precision_tolerance_never_updates_history_twice",
+        "line": 65,
+        "assertions": 2
+      },
+      {
+        "name": "test_source_duplicate_temperature_tolerance_is_explicit",
+        "line": 77,
+        "assertions": 3
+      },
+      {
+        "name": "test_invalid_duplicate_temperature_tolerance_is_rejected",
+        "line": 91,
+        "assertions": 0
+      },
+      {
+        "name": "test_non_default_window_count_controls_output_shape",
+        "line": 97,
+        "assertions": 1
+      },
+      {
+        "name": "test_invalid_physical_inputs_fail_without_poisoning_state",
+        "line": 107,
+        "assertions": 0
+      },
+      {
+        "name": "test_invalid_or_reversed_time_is_rejected",
+        "line": 116,
+        "assertions": 0
+      },
+      {
+        "name": "test_invalid_windows_are_rejected",
+        "line": 124,
+        "assertions": 0
+      },
+      {
+        "name": "test_batch_shape_contract",
+        "line": 132,
+        "assertions": 0
+      },
+      {
+        "name": "test_residual_feature_shapes_and_values",
+        "line": 137,
+        "assertions": 2
+      },
+      {
+        "name": "test_residual_arithmetic_matches_float32_training_arrays",
+        "line": 145,
+        "assertions": 0
+      },
+      {
+        "name": "test_quality_thresholds_use_unrounded_metrics_and_all_domains",
+        "line": 153,
+        "assertions": 2
+      },
+      {
+        "name": "test_malformed_quality_metrics_are_not_accepted",
+        "line": 167,
+        "assertions": 0
+      },
+      {
+        "name": "test_source_replay_never_reads_target_or_mixes_station_state",
+        "line": 184,
+        "assertions": 3
+      },
+      {
+        "name": "test_malformed_source_and_missing_stream_identity_fail",
+        "line": 198,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/test_causal_calibrator_evaluation.py",
+    "lines": 121,
+    "sha256": "92d87c2ec634682f1f918efe619394d374b0cb1ea767754849a1adc5bc8b91ec",
+    "test_functions": [
+      {
+        "name": "test_evaluation_cannot_write_active_paths",
+        "line": 17,
+        "assertions": 0
+      },
+      {
+        "name": "test_invalid_historical_tail_is_rejected_before_opening_data",
+        "line": 23,
+        "assertions": 0
+      },
+      {
+        "name": "test_exact_source_join_preserves_sampling_order_and_rejects_drift",
+        "line": 28,
+        "assertions": 1
+      },
+      {
+        "name": "test_freeze_hashes_verified_before_loading_models",
+        "line": 70,
+        "assertions": 1
+      },
+      {
+        "name": "test_invalid_or_nonconvex_ensemble_is_rejected",
+        "line": 82,
+        "assertions": 0
+      },
+      {
+        "name": "test_window_metadata_cannot_reinterpret_trained_features",
+        "line": 90,
+        "assertions": 0
+      },
+      {
+        "name": "test_predict_preserves_affine_baseline_and_ensemble_contract",
+        "line": 98,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/test_central_engine_init.py",
+    "lines": 13,
+    "sha256": "7b7c779c2525c3cec53c152a12c190a6bed04c618538d3a073556c75eb624115",
+    "test_functions": [
+      {
+        "name": "test_central_engine_init_and_ring_buffer",
+        "line": 5,
+        "assertions": 4
+      }
+    ]
+  },
+  {
+    "path": "tests/test_central_runtime_contracts.py",
+    "lines": 167,
+    "sha256": "eb78393b044e6db218480ed12dbe8bb24a6f8499ca00dac2af8c57fd6950646a",
+    "test_functions": [
+      {
+        "name": "test_missing_default_weights_fail_closed",
+        "line": 10,
+        "assertions": 0
+      },
+      {
+        "name": "test_pm_alone_cannot_create_combustion_signature",
+        "line": 22,
+        "assertions": 2
+      },
+      {
+        "name": "test_hourly_feature_phases_follow_measurement_times",
+        "line": 31,
+        "assertions": 1
+      },
+      {
+        "name": "test_residual_rmse_is_not_arbitrarily_shrunk",
+        "line": 47,
+        "assertions": 1
+      },
+      {
+        "name": "test_bad_timestamp_cadence_rejected",
+        "line": 54,
+        "assertions": 0
+      },
+      {
+        "name": "test_runtime_intervals_match_signed_calibration_at_zero_boundary",
+        "line": 62,
+        "assertions": 2
+      },
+      {
+        "name": "test_stale_or_invalid_calibration_is_rejected",
+        "line": 83,
+        "assertions": 3
+      },
+      {
+        "name": "test_unified_cannot_borrow_forecaster_calibration",
+        "line": 101,
+        "assertions": 2
+      },
+      {
+        "name": "test_single_station_four_channel_1d_and_2d_parity_preserves_channels",
+        "line": 110,
+        "assertions": 6
+      },
+      {
+        "name": "test_four_channel_high_pm_never_triggers_fake_co2_combustion_signature",
+        "line": 150,
+        "assertions": 2
+      },
+      {
+        "name": "test_mismatched_or_nonfinite_four_channel_input_rejected",
+        "line": 164,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/test_challenger_adversarial.py",
+    "lines": 287,
+    "sha256": "907a83ec6a128ab951f94385d722d560c5afaf8662ab1a665fe39200d3436814",
+    "test_functions": [
+      {
+        "name": "test_extreme_humidity_swelling_sweep",
+        "line": 35,
+        "assertions": 4
+      },
+      {
+        "name": "test_condensation_events_and_thermal_drift",
+        "line": 101,
+        "assertions": 2
+      },
+      {
+        "name": "test_raw_baseline_metrics_on_test_set",
+        "line": 124,
+        "assertions": 4
+      },
+      {
+        "name": "test_high_humidity_fog_suppression",
+        "line": 166,
+        "assertions": 2
+      },
+      {
+        "name": "test_smoke_fire_discrimination",
+        "line": 201,
+        "assertions": 2
+      },
+      {
+        "name": "test_test_set_performance_gains",
+        "line": 237,
+        "assertions": 2
+      }
+    ]
+  },
+  {
+    "path": "tests/test_challenger_m1_deeplearning.py",
+    "lines": 260,
+    "sha256": "19ebcf53773113d320f4226a0290f9bb794aebcbbe0d93687f3d4b7a79d9d3fc",
+    "test_functions": [
+      {
+        "name": "test_fine_rh_sweep_around_60_step_005",
+        "line": 62,
+        "assertions": 4
+      },
+      {
+        "name": "test_extended_rh_sweep_50_to_75_step_01",
+        "line": 97,
+        "assertions": 1
+      },
+      {
+        "name": "test_gate_opens_fully_when_co2_ge_800",
+        "line": 123,
+        "assertions": 1
+      },
+      {
+        "name": "test_smoke_vs_fog_discrimination",
+        "line": 132,
+        "assertions": 3
+      },
+      {
+        "name": "test_co2_boundary_transition_jump",
+        "line": 156,
+        "assertions": 0
+      },
+      {
+        "name": "test_extreme_temperatures",
+        "line": 185,
+        "assertions": 5
+      },
+      {
+        "name": "test_extreme_gas_proxy",
+        "line": 201,
+        "assertions": 2
+      },
+      {
+        "name": "test_extreme_pm_range",
+        "line": 212,
+        "assertions": 3
+      },
+      {
+        "name": "test_extreme_humidity_saturation_and_dry",
+        "line": 224,
+        "assertions": 3
+      },
+      {
+        "name": "test_grid_parity_python_vs_cpp",
+        "line": 245,
+        "assertions": 3
+      }
+    ]
+  },
+  {
+    "path": "tests/test_challenger_m1_r2_adversarial.py",
+    "lines": 330,
+    "sha256": "e7459ffd6778b5c1d81299718f8b0285b7e42faff0f8c211f0ff9c233f064784",
+    "test_functions": [
+      {
+        "name": "test_rh_boundary_599_to_601_across_co2_levels",
+        "line": 72,
+        "assertions": 1
+      },
+      {
+        "name": "test_rh_boundary_scaling_limit_analysis",
+        "line": 93,
+        "assertions": 2
+      },
+      {
+        "name": "test_co2_boundary_795_to_805_across_rh_levels",
+        "line": 122,
+        "assertions": 1
+      },
+      {
+        "name": "test_dense_rh_sweep_continuous_smoothness",
+        "line": 143,
+        "assertions": 1
+      },
+      {
+        "name": "test_dense_co2_sweep_continuous_smoothness",
+        "line": 163,
+        "assertions": 1
+      },
+      {
+        "name": "test_extreme_dry_dust_storm",
+        "line": 187,
+        "assertions": 3
+      },
+      {
+        "name": "test_extreme_dense_fog_suppression",
+        "line": 218,
+        "assertions": 2
+      },
+      {
+        "name": "test_extreme_high_co2_smoke_preservation",
+        "line": 245,
+        "assertions": 2
+      },
+      {
+        "name": "test_closed_dry_ac_room_preserves_pm",
+        "line": 276,
+        "assertions": 1
+      },
+      {
+        "name": "test_out_of_time_epa_test_metrics",
+        "line": 304,
+        "assertions": 3
+      },
+      {
+        "name": "test_cpp_firmware_parity_and_bounds",
+        "line": 316,
+        "assertions": 4
+      }
+    ]
+  },
+  {
+    "path": "tests/test_challenger_m2_adversarial.py",
+    "lines": 301,
+    "sha256": "9b7aa3d5a7f303fbf441e3dbec372dbecf4e4a79e446b3c9f6abfcc72e85cbe2",
+    "test_functions": [
+      {
+        "name": "test_m2_surge_gradual_20_to_180_24h",
+        "line": 31,
+        "assertions": 2
+      },
+      {
+        "name": "test_m2_surge_spike_10_to_300_last_6h",
+        "line": 42,
+        "assertions": 2
+      },
+      {
+        "name": "test_m2_surge_step_jump_50_to_250_last_1h",
+        "line": 54,
+        "assertions": 2
+      },
+      {
+        "name": "test_m2_surge_step_jumps_varying_horizons",
+        "line": 67,
+        "assertions": 2
+      },
+      {
+        "name": "test_m2_surge_step_jumps_20_to_180_varying_horizons",
+        "line": 80,
+        "assertions": 1
+      },
+      {
+        "name": "test_m2_surge_wildfire_extreme_smoke_plume",
+        "line": 90,
+        "assertions": 1
+      },
+      {
+        "name": "test_m2_monotonicity_and_bounds_sampled_adversarial",
+        "line": 108,
+        "assertions": 5
+      },
+      {
+        "name": "test_m2_monotonicity_10000_adversarial_frames_batched",
+        "line": 147,
+        "assertions": 4
+      },
+      {
+        "name": "test_m2_onnx_pytorch_numerical_parity_1000_batches",
+        "line": 223,
+        "assertions": 1
+      },
+      {
+        "name": "test_m2_nan_inf_robustness",
+        "line": 262,
+        "assertions": 3
+      },
+      {
+        "name": "test_m2_history_t_less_than_8_vulnerability_discovery",
+        "line": 278,
+        "assertions": 8
+      }
+    ]
+  },
+  {
+    "path": "tests/test_challenger_m3_phase4_adversarial.py",
+    "lines": 222,
+    "sha256": "30ae1d78ab61a52f05f292aed3d548d8f56a2bb233ad12098356f8dd14283f26",
+    "test_functions": [
+      {
+        "name": "test_research_rejects_copied_stations_and_preserves_seed_invariant_clean_frames",
+        "line": 25,
+        "assertions": 1
+      },
+      {
+        "name": "test_natural_wind_oscillations_false_alarm_rate_1000_independent_frames",
+        "line": 49,
+        "assertions": 1
+      },
+      {
+        "name": "test_natural_wind_oscillations_streaming_600_sequential_frames",
+        "line": 123,
+        "assertions": 1
+      },
+      {
+        "name": "test_positive_control_anomaly_detection_power",
+        "line": 179,
+        "assertions": 5
+      }
+    ]
+  },
+  {
+    "path": "tests/test_challenger_m4_r2_multiseed_stress.py",
+    "lines": 280,
+    "sha256": "0a17e18facdd3b7a5b8409bfdd2075d6da23ad12209c784bde78c3bef283e522",
+    "test_functions": [
+      {
+        "name": "test_spatial_matrix_contracts_multi_seed",
+        "line": 34,
+        "assertions": 0
+      },
+      {
+        "name": "test_spatial_matrix_constant_and_zero_variance",
+        "line": 69,
+        "assertions": 0
+      },
+      {
+        "name": "test_forecaster_quantiles_and_bounds_multi_seed",
+        "line": 92,
+        "assertions": 0
+      },
+      {
+        "name": "test_forecaster_surge_collapse_multi_seed",
+        "line": 142,
+        "assertions": 0
+      },
+      {
+        "name": "test_autoencoder_clean_background_stability",
+        "line": 166,
+        "assertions": 0
+      },
+      {
+        "name": "test_autoencoder_sensor_spike_detection",
+        "line": 191,
+        "assertions": 0
+      },
+      {
+        "name": "test_nan_inf_injection_graceful_handling",
+        "line": 225,
+        "assertions": 0
+      },
+      {
+        "name": "test_edge_ai_deliquescence_boundary_multi_seed",
+        "line": 247,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/test_deep_learning_upgrade_4phases.py",
+    "lines": 151,
+    "sha256": "0886a2f44b3bd9fb8bdb5cb2b57189195e79cca4f9cf972648cbbef174ff8744",
+    "test_functions": [
+      {
+        "name": "test_phase1_edge_no_boundary_cliff_at_rh60",
+        "line": 22,
+        "assertions": 3
+      },
+      {
+        "name": "test_phase2_edge_real_epa_collocation_r2_above_080",
+        "line": 41,
+        "assertions": 1
+      },
+      {
+        "name": "test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+        "line": 47,
+        "assertions": 1
+      },
+      {
+        "name": "test_phase3_forecaster_revin_dlinear_r2_and_no_surge_collapse",
+        "line": 60,
+        "assertions": 5
+      },
+      {
+        "name": "test_phase3_multichannel_history_and_empirical_residual_intervals",
+        "line": 89,
+        "assertions": 4
+      },
+      {
+        "name": "test_phase4_single_station_temporal_anomaly_detection",
+        "line": 132,
+        "assertions": 6
+      }
+    ]
+  },
+  {
+    "path": "tests/test_docx_report_verification.py",
+    "lines": 291,
+    "sha256": "17bfc04d639947449d7e9ee316cf75fb7ac333851af9b8bce502ee17249c3afd",
+    "test_functions": [
+      {
+        "name": "test_file_validity",
+        "line": 46,
+        "assertions": 6
+      },
+      {
+        "name": "test_structure",
+        "line": 73,
+        "assertions": 8
+      },
+      {
+        "name": "test_image_insertion",
+        "line": 132,
+        "assertions": 4
+      },
+      {
+        "name": "test_forbidden_strings",
+        "line": 194,
+        "assertions": 1
+      },
+      {
+        "name": "test_content_check",
+        "line": 243,
+        "assertions": 1
+      }
+    ]
+  },
+  {
+    "path": "tests/test_firmware_audit_contracts.py",
+    "lines": 236,
+    "sha256": "dfc85beb4b5761406cffa2e729074f0ac5995349b47c46692ab172e70cbc01fa",
+    "test_functions": [
+      {
+        "name": "test_firmware_audit_contract",
+        "line": 125,
+        "assertions": 1
+      },
+      {
+        "name": "test_unconfigured_firmware_fails_closed",
+        "line": 134,
+        "assertions": 1
+      },
+      {
+        "name": "test_configured_firmware_without_api_key_omits_authorization",
+        "line": 142,
+        "assertions": 1
+      },
+      {
+        "name": "test_real_firmware_serializer_http_sqlite_round_trip",
+        "line": 152,
+        "assertions": 8
+      },
+      {
+        "name": "test_real_firmware_gas_present_http_sqlite_round_trip",
+        "line": 203,
+        "assertions": 8
+      }
+    ]
+  },
+  {
+    "path": "tests/test_gateway_event_contracts.py",
+    "lines": 333,
+    "sha256": "6abac863ebeae829cc618e9045407af4d504a0dbcd4ea0a9f1c68267a32536ea",
+    "test_functions": [
+      {
+        "name": "test_real_startup_has_no_fabricated_reading_or_forecast",
+        "line": 33,
+        "assertions": 5
+      },
+      {
+        "name": "test_invalid_input_does_not_mutate_state",
+        "line": 48,
+        "assertions": 2
+      },
+      {
+        "name": "test_empty_packet_rejected",
+        "line": 57,
+        "assertions": 0
+      },
+      {
+        "name": "test_backfill_is_ordered_and_duplicate_is_idempotent",
+        "line": 62,
+        "assertions": 3
+      },
+      {
+        "name": "test_conflicting_duplicate_is_rejected",
+        "line": 75,
+        "assertions": 1
+      },
+      {
+        "name": "test_history_survives_restart",
+        "line": 84,
+        "assertions": 2
+      },
+      {
+        "name": "test_quarter_hour_samples_are_resampled_not_relabelled",
+        "line": 93,
+        "assertions": 4
+      },
+      {
+        "name": "test_gap_disables_forecast_instead_of_padding_fake_history",
+        "line": 110,
+        "assertions": 2
+      },
+      {
+        "name": "test_unknown_gases_are_null_and_disable_multisensor_model",
+        "line": 120,
+        "assertions": 3
+      },
+      {
+        "name": "test_manual_recompute_does_not_refresh_measurement_time",
+        "line": 128,
+        "assertions": 1
+      },
+      {
+        "name": "test_stale_uses_measurement_time_not_receipt_time",
+        "line": 136,
+        "assertions": 1
+      },
+      {
+        "name": "test_fault_packet_cannot_advertise_clean_air",
+        "line": 142,
+        "assertions": 4
+      },
+      {
+        "name": "test_http_invalid_json_and_schema_are_atomic",
+        "line": 161,
+        "assertions": 3
+      },
+      {
+        "name": "test_http_delivery_ack_and_strict_json",
+        "line": 174,
+        "assertions": 4
+      },
+      {
+        "name": "test_http_cross_origin_write_rejected",
+        "line": 193,
+        "assertions": 1
+      },
+      {
+        "name": "test_network_binding_requires_private_token",
+        "line": 204,
+        "assertions": 0
+      },
+      {
+        "name": "test_private_token_is_required_and_compared_before_ingestion",
+        "line": 211,
+        "assertions": 3
+      },
+      {
+        "name": "test_http_ack_is_delivery_success_even_when_inference_fails",
+        "line": 232,
+        "assertions": 7
+      },
+      {
+        "name": "test_ack_lost_retry_with_backfill_flags_is_idempotent_after_restart",
+        "line": 264,
+        "assertions": 2
+      },
+      {
+        "name": "test_partial_sht_fault_keeps_real_pm_and_disables_forecast",
+        "line": 277,
+        "assertions": 5
+      },
+      {
+        "name": "test_invalid_quality_claims_are_atomic",
+        "line": 295,
+        "assertions": 1
+      },
+      {
+        "name": "test_inference_failure_keeps_durable_delivery_and_clears_derived_outputs",
+        "line": 303,
+        "assertions": 9
+      }
+    ]
+  },
+  {
+    "path": "tests/test_idw_unified.py",
+    "lines": 15,
+    "sha256": "d6671f18b378ea303ebc3800a7ed1922fe77394c9b1c711414610e159e4ff4bb",
+    "test_functions": [
+      {
+        "name": "test_idw_unified_heatmap_generation",
+        "line": 5,
+        "assertions": 6
+      }
+    ]
+  },
+  {
+    "path": "tests/test_m1_adversarial.py",
+    "lines": 318,
+    "sha256": "57a72d855e5ba81a2f3ae8535950402e8c44239df1b26e003c86da431e2caf10",
+    "test_functions": [
+      {
+        "name": "test_zero_wind_speed_stability",
+        "line": 63,
+        "assertions": 6
+      },
+      {
+        "name": "test_gale_storm_wind_stability",
+        "line": 81,
+        "assertions": 4
+      },
+      {
+        "name": "test_saturated_fog_100_percent_rh",
+        "line": 98,
+        "assertions": 7
+      },
+      {
+        "name": "test_negative_temperatures",
+        "line": 118,
+        "assertions": 4
+      },
+      {
+        "name": "test_hyper_pm_spikes",
+        "line": 133,
+        "assertions": 7
+      },
+      {
+        "name": "test_10_day_continuous_simulation",
+        "line": 155,
+        "assertions": 9
+      },
+      {
+        "name": "test_pipeline_dataset_finite_real_and_c_bounded",
+        "line": 177,
+        "assertions": 7
+      },
+      {
+        "name": "test_temporal_splits_strictly_monotonic_and_disjoint",
+        "line": 201,
+        "assertions": 5
+      },
+      {
+        "name": "test_sliding_window_dataloader_batch_temporal_isolation",
+        "line": 221,
+        "assertions": 2
+      },
+      {
+        "name": "test_scaler_fitted_on_train_only",
+        "line": 242,
+        "assertions": 2
+      },
+      {
+        "name": "test_defect_aqi_breakpoint_gap",
+        "line": 262,
+        "assertions": 3
+      },
+      {
+        "name": "test_defect_fire_emission_scale_cliff",
+        "line": 277,
+        "assertions": 1
+      },
+      {
+        "name": "test_defect_calibrator_fails_to_broadcast_scalar_temp_rh",
+        "line": 305,
+        "assertions": 6
+      }
+    ]
+  },
+  {
+    "path": "tests/test_m1_simulation.py",
+    "lines": 466,
+    "sha256": "96e262c14b467395696f44f464838c8c5da6eecb3f8c72407bf5375c2d3cc056",
+    "test_functions": [
+      {
+        "name": "test_stations_count_and_attributes",
+        "line": 62,
+        "assertions": 10
+      },
+      {
+        "name": "test_wgs84_to_utm48n",
+        "line": 82,
+        "assertions": 2
+      },
+      {
+        "name": "test_distance_matrix_properties",
+        "line": 89,
+        "assertions": 5
+      },
+      {
+        "name": "test_adjacency_matrix_properties",
+        "line": 101,
+        "assertions": 6
+      },
+      {
+        "name": "test_atmospheric_constants",
+        "line": 116,
+        "assertions": 11
+      },
+      {
+        "name": "test_wind_field_ou_process",
+        "line": 131,
+        "assertions": 3
+      },
+      {
+        "name": "test_diurnal_pblh_and_meteorology",
+        "line": 145,
+        "assertions": 5
+      },
+      {
+        "name": "test_traffic_emission_bimodal_profile",
+        "line": 158,
+        "assertions": 5
+      },
+      {
+        "name": "test_hygroscopic_swelling_model",
+        "line": 176,
+        "assertions": 6
+      },
+      {
+        "name": "test_gaussian_puff_advection_decay",
+        "line": 192,
+        "assertions": 4
+      },
+      {
+        "name": "test_type_a_fire_downwind_propagation",
+        "line": 211,
+        "assertions": 4
+      },
+      {
+        "name": "test_type_b_sensor_drift",
+        "line": 252,
+        "assertions": 4
+      },
+      {
+        "name": "test_type_c_hyper_local_micro_burst",
+        "line": 276,
+        "assertions": 6
+      },
+      {
+        "name": "test_magnus_tetens_dew_point",
+        "line": 303,
+        "assertions": 4
+      },
+      {
+        "name": "test_filter_dual_pm_sensor",
+        "line": 316,
+        "assertions": 4
+      },
+      {
+        "name": "test_resmlp_calibration_bound_and_humidity_gate",
+        "line": 327,
+        "assertions": 5
+      },
+      {
+        "name": "test_swelling_correction_under_high_rh",
+        "line": 344,
+        "assertions": 3
+      },
+      {
+        "name": "test_vn_aqi_calculation",
+        "line": 356,
+        "assertions": 8
+      },
+      {
+        "name": "test_edge_calibration_broadcasting",
+        "line": 369,
+        "assertions": 6
+      },
+      {
+        "name": "test_pipeline_generate_dataset",
+        "line": 382,
+        "assertions": 7
+      },
+      {
+        "name": "test_chronological_split_anti_leakage",
+        "line": 396,
+        "assertions": 6
+      },
+      {
+        "name": "test_standardization_fitted_on_train_only",
+        "line": 418,
+        "assertions": 2
+      },
+      {
+        "name": "test_sliding_window_dataset_and_loader",
+        "line": 433,
+        "assertions": 8
+      },
+      {
+        "name": "test_simulation_reproducibility",
+        "line": 456,
+        "assertions": 3
+      }
+    ]
+  },
+  {
+    "path": "tests/test_m3_adversarial.py",
+    "lines": 257,
+    "sha256": "e3f83f53bf4c491a29d94d922d0101c680603f0c3258e53271e236bd4452ec76",
+    "test_functions": [
+      {
+        "name": "test_m3_01_training_log_divergence_spike_under_2pct",
+        "line": 68,
+        "assertions": 2
+      },
+      {
+        "name": "test_m3_02_forecast_horizons_positive_r2_across_all_epochs",
+        "line": 91,
+        "assertions": 4
+      },
+      {
+        "name": "test_m3_03_onnx_pytorch_numerical_parity_1000_batches",
+        "line": 127,
+        "assertions": 2
+      },
+      {
+        "name": "test_m3_04_inference_latency_cpu_under_50ms",
+        "line": 198,
+        "assertions": 1
+      },
+      {
+        "name": "test_m3_05_boundary_missing_sensor_dropout_imputation",
+        "line": 219,
+        "assertions": 4
+      }
+    ]
+  },
+  {
+    "path": "tests/test_model_improvement_contracts.py",
+    "lines": 200,
+    "sha256": "75545d253db125c56835ac7c12eb7095cbcd4ffaf445dec9698f92fa0150d584",
+    "test_functions": [
+      {
+        "name": "test_domain_loss_gives_equal_relative_error_equal_influence",
+        "line": 12,
+        "assertions": 1
+      },
+      {
+        "name": "test_domain_weights_column_and_flat_targets_agree",
+        "line": 24,
+        "assertions": 0
+      },
+      {
+        "name": "test_domain_weights_reject_invalid_targets_or_domains",
+        "line": 40,
+        "assertions": 0
+      },
+      {
+        "name": "test_constant_targets_have_finite_nonzero_loss_weights",
+        "line": 45,
+        "assertions": 1
+      },
+      {
+        "name": "test_checkpoint_score_protects_the_worst_domain_and_wet_subset",
+        "line": 51,
+        "assertions": 2
+      },
+      {
+        "name": "test_selected_checkpoint_is_restored_before_test_without_a_second_fit",
+        "line": 58,
+        "assertions": 3
+      },
+      {
+        "name": "test_station_diagnostics_find_copied_groups_and_keep_svd_diagnostic_only",
+        "line": 77,
+        "assertions": 4
+      },
+      {
+        "name": "test_station_diagnostics_detect_affine_copies_even_without_exact_duplicates",
+        "line": 89,
+        "assertions": 3
+      },
+      {
+        "name": "test_one_float32_ulp_cannot_disguise_a_copied_station_as_independent",
+        "line": 98,
+        "assertions": 2
+      },
+      {
+        "name": "test_independent_station_count_is_an_exact_contract",
+        "line": 109,
+        "assertions": 0
+      },
+      {
+        "name": "test_shared_weather_does_not_make_distinct_pm_stations_into_copies",
+        "line": 115,
+        "assertions": 2
+      },
+      {
+        "name": "test_station_flattened_and_grouped_contract_matches_and_does_not_mutate",
+        "line": 124,
+        "assertions": 1
+      },
+      {
+        "name": "test_station_quality_rejects_invalid_shapes_or_nonfinite_data",
+        "line": 134,
+        "assertions": 0
+      },
+      {
+        "name": "test_station_quality_is_invariant_to_row_order_and_seed",
+        "line": 139,
+        "assertions": 1
+      },
+      {
+        "name": "test_retraining_rejects_duplicate_sources_before_optimizer_or_writes",
+        "line": 148,
+        "assertions": 3
+      },
+      {
+        "name": "test_m3_recomputes_quality_instead_of_trusting_forged_metadata",
+        "line": 166,
+        "assertions": 1
+      },
+      {
+        "name": "test_legacy_autoencoder_trainer_cannot_overwrite_models_from_duplicate_sources",
+        "line": 180,
+        "assertions": 1
+      },
+      {
+        "name": "test_inventory_discloses_current_m3_data_readiness_without_changing_receipt",
+        "line": 193,
+        "assertions": 3
+      }
+    ]
+  },
+  {
+    "path": "tests/test_multisensor_training.py",
+    "lines": 123,
+    "sha256": "46dd71c68e09864521745d5493980beb135bb206942cbadae815fefdf3dad4ae",
+    "test_functions": [
+      {
+        "name": "test_data_fusion_schema",
+        "line": 13,
+        "assertions": 6
+      },
+      {
+        "name": "test_multisensor_resmlp_smoke_discrimination",
+        "line": 38,
+        "assertions": 5
+      },
+      {
+        "name": "test_forecaster_convergence",
+        "line": 69,
+        "assertions": 3
+      },
+      {
+        "name": "test_autoencoder_reconstruction",
+        "line": 97,
+        "assertions": 3
+      }
+    ]
+  },
+  {
+    "path": "tests/test_physical_calibrator_experiments.py",
+    "lines": 75,
+    "sha256": "819b978e14aa19abb4798934091d8a3a1150ab7794e4e553f518d4392504a12b",
+    "test_functions": [
+      {
+        "name": "test_physical_features_scalar_batch_dtype_and_proxy_independence",
+        "line": 21,
+        "assertions": 1
+      },
+      {
+        "name": "test_invalid_physical_features_fail_explicitly",
+        "line": 33,
+        "assertions": 0
+      },
+      {
+        "name": "test_humidity_at_and_above_upper_bound",
+        "line": 38,
+        "assertions": 1
+      },
+      {
+        "name": "test_source_time_gap_and_future_labels_cannot_change_fit",
+        "line": 46,
+        "assertions": 3
+      },
+      {
+        "name": "test_unsafe_elapsed_gap_is_rejected",
+        "line": 60,
+        "assertions": 0
+      },
+      {
+        "name": "test_malformed_source_does_not_get_silently_dropped",
+        "line": 65,
+        "assertions": 0
+      },
+      {
+        "name": "test_research_algorithms_cannot_write_active_deployment",
+        "line": 73,
+        "assertions": 0
+      }
+    ]
+  },
+  {
+    "path": "tests/test_regression_locks.py",
+    "lines": 81,
+    "sha256": "2965c9e0df57fdd9a9e5be5b0ea23819b317903fd2272179da59529c00e89b4f",
+    "test_functions": [
+      {
+        "name": "test_unified_central_ai_quality_lock",
+        "line": 15,
+        "assertions": 8
+      },
+      {
+        "name": "test_unified_central_ai_onnx_parity_lock",
+        "line": 48,
+        "assertions": 4
+      }
+    ]
+  },
+  {
+    "path": "tests/test_retraining_contracts.py",
+    "lines": 253,
+    "sha256": "5bc8912687fbbc676eab22de30954f4ef7c7142a70ea993438be31ab25e40e3e",
+    "test_functions": [
+      {
+        "name": "test_direct_correction_has_no_second_humidity_gate",
+        "line": 17,
+        "assertions": 3
+      },
+      {
+        "name": "test_unknown_correction_versions_fail_closed",
+        "line": 28,
+        "assertions": 0
+      },
+      {
+        "name": "test_invalid_correction_coefficients_are_rejected",
+        "line": 34,
+        "assertions": 0
+      },
+      {
+        "name": "test_direct_correction_training_and_int8_reference_agree",
+        "line": 39,
+        "assertions": 1
+      },
+      {
+        "name": "test_forecaster_holdout_is_after_selection_and_calibration",
+        "line": 60,
+        "assertions": 5
+      },
+      {
+        "name": "test_unified_holdout_does_not_affect_normalizer_and_no_gap_windows",
+        "line": 73,
+        "assertions": 3
+      },
+      {
+        "name": "test_unified_windows_reject_subhour_irregularity_and_start_with_zero_delta",
+        "line": 93,
+        "assertions": 1
+      },
+      {
+        "name": "test_invalid_holdout_fraction_is_rejected",
+        "line": 106,
+        "assertions": 0
+      },
+      {
+        "name": "test_header_and_metadata_correction_versions_must_match",
+        "line": 111,
+        "assertions": 0
+      },
+      {
+        "name": "test_v2_header_native_producer_consumer_round_trip",
+        "line": 120,
+        "assertions": 1
+      },
+      {
+        "name": "test_publication_rejects_failed_or_missing_checks_before_writes",
+        "line": 143,
+        "assertions": 1
+      },
+      {
+        "name": "test_group_publication_round_trip_and_rollback",
+        "line": 152,
+        "assertions": 3
+      },
+      {
+        "name": "test_new_unified_run_initializes_every_horizon_with_live_gradient",
+        "line": 179,
+        "assertions": 3
+      },
+      {
+        "name": "test_forecast_initialization_rejects_invalid_targets",
+        "line": 197,
+        "assertions": 0
+      },
+      {
+        "name": "test_rejected_cli_run_returns_failure_for_automation",
+        "line": 203,
+        "assertions": 1
+      },
+      {
+        "name": "test_retraining_receipt_is_bound_to_current_artifacts_and_evaluation",
+        "line": 210,
+        "assertions": 1
+      },
+      {
+        "name": "test_multistation_test_cannot_change_fit_or_selection",
+        "line": 230,
+        "assertions": 2
+      }
+    ]
+  },
+  {
+    "path": "tests/test_shallow_autoencoder.py",
+    "lines": 33,
+    "sha256": "b8b0e205ceb0d56654c9259a64834b7205b17d72553ebcb3ab413dc24ccc6724",
+    "test_functions": [
+      {
+        "name": "test_shallow_autoencoder_architecture",
+        "line": 6,
+        "assertions": 3
+      },
+      {
+        "name": "test_adaptive_anomaly_detector_mse",
+        "line": 17,
+        "assertions": 3
+      }
+    ]
+  },
+  {
+    "path": "tests/test_single_station_exhibition.py",
+    "lines": 166,
+    "sha256": "7814c6752ff00823d3c6c49c7726c192d9fcf0910b17a8f09d27befec11711ee",
+    "test_functions": [
+      {
+        "name": "test_exhibition_does_not_construct_eight_station_models",
+        "line": 20,
+        "assertions": 3
+      },
+      {
+        "name": "test_active_station_configuration_contains_only_installed_node",
+        "line": 29,
+        "assertions": 2
+      },
+      {
+        "name": "test_single_station_round_trip_works_without_inventing_gases",
+        "line": 35,
+        "assertions": 10
+      },
+      {
+        "name": "test_temporal_detector_normal_variation_then_step_change",
+        "line": 58,
+        "assertions": 5
+      },
+      {
+        "name": "test_same_clean_frame_has_no_random_or_spatial_seed_effect",
+        "line": 71,
+        "assertions": 2
+      },
+      {
+        "name": "test_scalar_and_one_station_matrix_agree",
+        "line": 79,
+        "assertions": 2
+      },
+      {
+        "name": "test_invalid_or_multistation_current_rejected",
+        "line": 90,
+        "assertions": 0
+      },
+      {
+        "name": "test_missing_hour_and_wrong_station_shape_rejected",
+        "line": 95,
+        "assertions": 0
+      },
+      {
+        "name": "test_detector_exact_threshold_float32_nextafter",
+        "line": 106,
+        "assertions": 2
+      },
+      {
+        "name": "test_gas_values_cannot_change_four_channel_algorithm",
+        "line": 116,
+        "assertions": 2
+      },
+      {
+        "name": "test_dashboard_discloses_single_station_and_neural_forecast",
+        "line": 126,
+        "assertions": 6
+      },
+      {
+        "name": "test_single_station_neural_missing_weights_fail_closed",
+        "line": 136,
+        "assertions": 0
+      },
+      {
+        "name": "test_single_station_neural_onnx_parity_and_no_surge_collapse",
+        "line": 142,
+        "assertions": 1
+      },
+      {
+        "name": "test_single_station_stale_calibration_disables_intervals",
+        "line": 159,
+        "assertions": 2
+      }
+    ]
+  },
+  {
+    "path": "tests/test_single_station_neural_forecaster.py",
+    "lines": 133,
+    "sha256": "c87d1e2e047ec45aacbbae992ee8bdab6e3fbaee4367a8658d05b6a57d8c5a8a",
+    "test_functions": [
+      {
+        "name": "test_feature_builder_uses_exact_four_channels_and_hanoi_clock",
+        "line": 22,
+        "assertions": 6
+      },
+      {
+        "name": "test_model_nondefault_hidden_and_batch_parity",
+        "line": 48,
+        "assertions": 2
+      },
+      {
+        "name": "test_trainer_deduplicates_exact_series_and_enforces_48h_chronological_gaps",
+        "line": 62,
+        "assertions": 3
+      },
+      {
+        "name": "test_trained_single_station_artifacts_parity_and_holdout_beats_baselines",
+        "line": 97,
+        "assertions": 11
+      }
+    ]
+  },
+  {
+    "path": "tests/test_source_remediation_contracts.py",
+    "lines": 273,
+    "sha256": "7abfa354b5d4cfec06bd0d36530bfb27882610fe8f150e2354dcbc1d9978a4f4",
+    "test_functions": [
+      {
+        "name": "test_real_epa_lineage_is_exact_and_chronological_without_loading_test",
+        "line": 18,
+        "assertions": 7
+      },
+      {
+        "name": "test_epa_recovery_rejects_drift_instead_of_attaching_false_lineage",
+        "line": 35,
+        "assertions": 0
+      },
+      {
+        "name": "test_chronological_selection_rejects_invalid_controls",
+        "line": 50,
+        "assertions": 0
+      },
+      {
+        "name": "test_chronological_selection_is_row_order_invariant_and_purges_exact_boundary",
+        "line": 57,
+        "assertions": 4
+      },
+      {
+        "name": "test_grid_join_uses_timestamps_and_never_makes_up_missing_channels",
+        "line": 78,
+        "assertions": 2
+      },
+      {
+        "name": "test_grid_join_rejects_bad_responses",
+        "line": 92,
+        "assertions": 0
+      },
+      {
+        "name": "test_measurement_import_preserves_values_and_requires_physical_device_identity",
+        "line": 109,
+        "assertions": 6
+      },
+      {
+        "name": "test_grid_export_cannot_replace_measured_training_data",
+        "line": 149,
+        "assertions": 1
+      },
+      {
+        "name": "test_context_manifest_is_rejected_by_training_loader",
+        "line": 158,
+        "assertions": 0
+      },
+      {
+        "name": "test_hash_bound_station_manifest_rejects_changed_csv",
+        "line": 169,
+        "assertions": 0
+      },
+      {
+        "name": "test_partial_grid_collection_does_not_overwrite_previous_context",
+        "line": 180,
+        "assertions": 2
+      },
+      {
+        "name": "test_context_pair_rolls_back_on_manifest_replacement_failure",
+        "line": 192,
+        "assertions": 3
+      },
+      {
+        "name": "test_actual_fetchers_use_timestamp_join_without_fabricating_missing_values",
+        "line": 216,
+        "assertions": 2
+      },
+      {
+        "name": "test_bad_hourly_response_is_an_explicit_validation_error",
+        "line": 242,
+        "assertions": 0
+      },
+      {
+        "name": "test_master_staging_copies_lineage_dependencies_and_imports_in_isolation",
+        "line": 248,
+        "assertions": 5
+      }
+    ]
+  },
+  {
+    "path": "tests/test_standard_mlp_lite_training_contract.py",
+    "lines": 29,
+    "sha256": "81f9fc6c8de743f8582f29d55a994a6c8fd194d8c1f9b3ea49555ec6396525ec",
+    "test_functions": [
+      {
+        "name": "test_lite_checkpoint_score_uses_balanced_domain_r2",
+        "line": 4,
+        "assertions": 1
+      },
+      {
+        "name": "test_lite_checkpoint_score_can_prefer_epa_gain_over_small_simulation_loss",
+        "line": 17,
+        "assertions": 1
+      }
+    ]
+  },
+  {
+    "path": "tests/test_store_and_forward_sync.py",
+    "lines": 79,
+    "sha256": "0aeca20d9c76e1b947b4658ea297fafbb2ebe45131c224fdfc70e512a11a726e",
+    "test_functions": [
+      {
+        "name": "test_backfill_telemetry_packet_parsing",
+        "line": 23,
+        "assertions": 4
+      },
+      {
+        "name": "test_server_cycle_with_backfilled_telemetry",
+        "line": 62,
+        "assertions": 6
+      }
+    ]
+  },
+  {
+    "path": "tests/test_tinyml_mlp_verification.py",
+    "lines": 37,
+    "sha256": "827bbaaacb4bc51250819ce5ed6154cac7393c20292ea24b1cc643d471bc5f24",
+    "test_functions": [
+      {
+        "name": "test_mlp_model_data_parameters_and_int8_weights",
+        "line": 5,
+        "assertions": 10
+      },
+      {
+        "name": "test_mlp_inference_bounds_and_physics_multiplier",
+        "line": 30,
+        "assertions": 1
+      }
+    ]
+  },
+  {
+    "path": "tests/test_training_data_contracts.py",
+    "lines": 303,
+    "sha256": "ed704ff7f2cfeeea3e23e55bb034f94ad37bfd6d26f3a33ce470d6287a2b684a",
+    "test_functions": [
+      {
+        "name": "test_station_perturbation_changes_only_its_six_channel_group",
+        "line": 45,
+        "assertions": 0
+      },
+      {
+        "name": "test_measured_channels_and_timestamp_station_order_are_preserved",
+        "line": 61,
+        "assertions": 1
+      },
+      {
+        "name": "test_multistation_input_rejects_incomplete_or_invalid_measurements",
+        "line": 72,
+        "assertions": 0
+      },
+      {
+        "name": "test_gas_proxies_are_explicit_and_can_be_disabled",
+        "line": 84,
+        "assertions": 2
+      },
+      {
+        "name": "test_checkpoint_selection_does_not_read_test_labels",
+        "line": 98,
+        "assertions": 2
+      },
+      {
+        "name": "test_selection_holdout_is_disjoint_and_does_not_mutate_labels",
+        "line": 111,
+        "assertions": 3
+      },
+      {
+        "name": "test_signed_horizon_quantiles_round_trip_and_empirical_coverage",
+        "line": 122,
+        "assertions": 2
+      },
+      {
+        "name": "test_calibration_rejects_nonfinite_values",
+        "line": 137,
+        "assertions": 0
+      },
+      {
+        "name": "test_unified_postprocessing_matches_runtime_scalar_and_batch",
+        "line": 146,
+        "assertions": 0
+      },
+      {
+        "name": "test_both_trainers_export_calibration_from_restored_model",
+        "line": 168,
+        "assertions": 4
+      },
+      {
+        "name": "test_actual_checkpoint_branch_is_independent_of_test_labels",
+        "line": 179,
+        "assertions": 3
+      },
+      {
+        "name": "test_forecaster_calibration_uses_runtime_feature_clipping",
+        "line": 215,
+        "assertions": 1
+      },
+      {
+        "name": "test_new_unified_calibration_is_temporally_disjoint_from_selection",
+        "line": 244,
+        "assertions": 3
+      },
+      {
+        "name": "test_normalizer_binding_is_stable_but_changes_with_scaler",
+        "line": 256,
+        "assertions": 2
+      },
+      {
+        "name": "test_forecaster_calibration_windows_are_disjoint_and_scaler_is_train_only",
+        "line": 269,
+        "assertions": 4
+      },
+      {
+        "name": "test_deployment_sidecar_binds_exact_checkpoint_and_normalizer",
+        "line": 289,
+        "assertions": 9
+      }
+    ]
+  },
+  {
+    "path": "tests/test_unified_central_ai.py",
+    "lines": 47,
+    "sha256": "74b2dedbd0a53694714a177a4039ba57d526e5fa9868708ce8f685e69672924c",
+    "test_functions": [
+      {
+        "name": "test_unified_model_architecture_and_export",
+        "line": 11,
+        "assertions": 6
+      }
+    ]
+  },
+  {
+    "path": "tests/test_v5_multitier_dynamic_stations.py",
+    "lines": 302,
+    "sha256": "3917465d379cd12d44580f5f075a51d0ade69d3231c8779c923606df8aa60017",
+    "test_functions": [
+      {
+        "name": "test_n1_single_station_analyze",
+        "line": 31,
+        "assertions": 14
+      },
+      {
+        "name": "test_n1_single_station_heatmap_properties",
+        "line": 61,
+        "assertions": 8
+      },
+      {
+        "name": "test_n2_dual_station_idw",
+        "line": 94,
+        "assertions": 10
+      },
+      {
+        "name": "test_n_kriging_n8_and_n12_performance_and_validity",
+        "line": 126,
+        "assertions": 13
+      },
+      {
+        "name": "test_multitimestep_input_support",
+        "line": 160,
+        "assertions": 10
+      },
+      {
+        "name": "test_backward_compatibility_generate_web_heatmap",
+        "line": 190,
+        "assertions": 5
+      },
+      {
+        "name": "test_central_engine_single_prototype_station",
+        "line": 204,
+        "assertions": 20
+      },
+      {
+        "name": "test_central_engine_dual_station_scale",
+        "line": 252,
+        "assertions": 5
+      },
+      {
+        "name": "test_central_engine_full_network_backward_compatibility",
+        "line": 274,
+        "assertions": 8
+      }
+    ]
+  },
+  {
+    "path": "tests/test_v5_prototype_and_heatmap.py",
+    "lines": 209,
+    "sha256": "7ea0270950df9d8895c905cb70fc6d1887856c6bb0c0c457da9fc50143cc7924",
+    "test_functions": [
+      {
+        "name": "test_v5_01_single_station_heatmap_and_opacity_decay",
+        "line": 25,
+        "assertions": 11
+      },
+      {
+        "name": "test_v5_02_wind_plume_anisotropy_and_multistation_scaling",
+        "line": 63,
+        "assertions": 5
+      },
+      {
+        "name": "test_v5_03_spatial_engine_single_station_safe",
+        "line": 115,
+        "assertions": 5
+      },
+      {
+        "name": "test_v5_04_central_engine_single_station_prototype_mode",
+        "line": 128,
+        "assertions": 14
+      },
+      {
+        "name": "test_v5_05_central_engine_dynamic_scaling_3_and_8_stations",
+        "line": 164,
+        "assertions": 9
+      },
+      {
+        "name": "test_forecast_values_denormalized_physical_scale",
+        "line": 199,
+        "assertions": 3
+      }
+    ]
+  },
+  {
+    "path": "tests/test_vn_aqi_consistency.py",
+    "lines": 134,
+    "sha256": "e3f1f2f1c445aeead6589875c324119db63a84f5a0b560717700a7666eda6d5c",
+    "test_functions": [
+      {
+        "name": "test_vectorized_and_pipeline_vn_aqi_match_decision_1459",
+        "line": 45,
+        "assertions": 2
+      },
+      {
+        "name": "test_scalar_batch_and_boundary_nextafter_parity",
+        "line": 52,
+        "assertions": 2
+      },
+      {
+        "name": "test_gateway_current_and_history_vn_aqi_are_identical",
+        "line": 71,
+        "assertions": 2
+      },
+      {
+        "name": "test_telemetry_store_uses_vn_aqi_not_epa",
+        "line": 84,
+        "assertions": 1
+      },
+      {
+        "name": "test_epa_standard_remains_available_explicitly_and_by_legacy_default",
+        "line": 98,
+        "assertions": 2
+      },
+      {
+        "name": "test_training_helpers_match_decision_1459_high_range",
+        "line": 103,
+        "assertions": 2
+      },
+      {
+        "name": "test_native_firmware_vn_aqi_matches_python_across_all_tiers",
+        "line": 111,
+        "assertions": 2
+      }
+    ]
+  },
+  {
+    "path": "tests/test_web_server.py",
+    "lines": 237,
+    "sha256": "0c9ed470498b65f0de26a19f65c646f327efc137331eec36078ccb5e3082b37a",
+    "test_functions": [
+      {
+        "name": "test_server",
+        "line": 15,
+        "assertions": 0
+      },
+      {
+        "name": "test_get_root_dashboard_html",
+        "line": 38,
+        "assertions": 7
+      },
+      {
+        "name": "test_theme_system_tokens_present",
+        "line": 53,
+        "assertions": 3
+      },
+      {
+        "name": "test_theme_switcher_mechanisms",
+        "line": 63,
+        "assertions": 5
+      },
+      {
+        "name": "test_mobile_map_optimization_features",
+        "line": 75,
+        "assertions": 3
+      },
+      {
+        "name": "test_mobile_responsive_hallmark_standards",
+        "line": 85,
+        "assertions": 5
+      },
+      {
+        "name": "test_mobile_chart_scrubber_and_layout_optimization",
+        "line": 97,
+        "assertions": 7
+      },
+      {
+        "name": "test_api_status",
+        "line": 111,
+        "assertions": 7
+      },
+      {
+        "name": "test_api_telemetry",
+        "line": 125,
+        "assertions": 9
+      },
+      {
+        "name": "test_api_map_v5",
+        "line": 141,
+        "assertions": 17
+      },
+      {
+        "name": "test_api_forecast",
+        "line": 177,
+        "assertions": 9
+      },
+      {
+        "name": "test_api_forecast_physical_continuity_and_fan",
+        "line": 193,
+        "assertions": 10
+      },
+      {
+        "name": "test_api_trigger_cycle_post",
+        "line": 217,
+        "assertions": 4
+      },
+      {
+        "name": "test_web_interface_guidelines_compliance",
+        "line": 229,
+        "assertions": 2
+      }
+    ]
+  }
+]

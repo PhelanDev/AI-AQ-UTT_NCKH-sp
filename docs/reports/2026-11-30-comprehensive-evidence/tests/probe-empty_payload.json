@@ -1,0 +1,16 @@
+{
+  "probe": "empty_payload",
+  "status": "completed",
+  "result": {
+    "cases": [
+      "s8_only_fallback",
+      "sgp41_crc_fault"
+    ],
+    "native_result_injection": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "both_original_tests_returned_successfully": true
+  }
+}

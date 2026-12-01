@@ -1,0 +1,17 @@
+================================================================================
+TEST 1: EPA Test Set (3,000 samples) Performance across Humidity Bins
+================================================================================
+OVERALL EPA Test Set (3000 samples): R2 = -2.6303, MAE = 10.03, RMSE = 11.78
+
+--- Humidity Bins Breakdown ---
+RH [ 0%, 35%): n =  435 | R2 = -2.5573 | MAE = 11.07 | RMSE = 13.06 | mean_C = 0.000
+RH [35%, 50%): n =  754 | R2 = -2.4831 | MAE = 10.16 | RMSE = 12.04 | mean_C = 0.000
+RH [50%, 65%): n =  879 | R2 = -2.5201 | MAE = 10.44 | RMSE = 12.34 | mean_C = 0.000
+RH [65%, 80%): n =  757 | R2 = -3.5409 | MAE =  9.19 | RMSE = 10.41 | mean_C = 0.000
+RH [80%, 100%): n =  170 | R2 = -2.5797 | MAE =  8.46 | RMSE =  9.96 | mean_C = 0.000
+
+--- PM Concentration Bins Breakdown ---
+Ref PM [  0,  10): n = 1816 | R2 = -11.5389 | MAE =  6.63 | RMSE =  6.91
+Ref PM [ 10,  25): n = 1118 | R2 = -17.8637 | MAE = 14.00 | RMSE = 14.39
+Ref PM [ 25,  50): n =   55 | R2 = -33.4888 | MAE = 30.78 | RMSE = 31.24
+Ref PM [ 50, 500): n =   11 | R2 = -87.9719 | MAE = 63.20 | RMSE = 63.56

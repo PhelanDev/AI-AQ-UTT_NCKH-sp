@@ -1,0 +1,50 @@
+esp/tests/test_firmware_15min_cycle.cpp: In function 'void test_mqtt_json_formatter()':
+esp/tests/test_firmware_15min_cycle.cpp:322:11: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  322 |     memset(&pkt, 0, sizeof(pkt));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from esp/tests/test_firmware_15min_cycle.cpp:10:
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp: In function 'void test_offline_ringbuf()':
+esp/tests/test_firmware_15min_cycle.cpp:374:11: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  374 |     memset(&out_pkt, 0, sizeof(out_pkt));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:380:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  380 |         memset(&pkt, 0, sizeof(pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:406:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  406 |         memset(&pkt, 0, sizeof(pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:414:11: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  414 |     memset(&extra_pkt, 0, sizeof(extra_pkt));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp: In function 'void test_store_and_forward_advanced_outage_resilience()':
+esp/tests/test_firmware_15min_cycle.cpp:930:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  930 |         memset(&pkt, 0, sizeof(pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:945:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  945 |         memset(&extra_pkt, 0, sizeof(extra_pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/src/st7789_lcd_driver.cpp: In function 'void st7789_draw_char(uint16_t, uint16_t, char, uint16_t, uint16_t, uint8_t)':
+esp/src/st7789_lcd_driver.cpp:257:80: warning: unused parameter 'bg' [-Wunused-parameter]
+  257 | void st7789_draw_char(uint16_t x, uint16_t y, char c, uint16_t color, uint16_t bg, uint8_t size) {
+      |                                                                       ~~~~~~~~~^~

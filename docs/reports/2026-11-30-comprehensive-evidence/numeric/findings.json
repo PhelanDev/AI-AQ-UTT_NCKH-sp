@@ -1,0 +1,51 @@
+{
+  "scope": "85 original historical numeric JSON records under docs/reports and mlops/runs from supplied initial coverage",
+  "new_defects": [],
+  "numeric_status_consistency": "No additional contradiction established by this delegated audit",
+  "quality_approval": false,
+  "confirmed_historical_limitations": [
+    {
+      "id": "active-m1-release-gates",
+      "classification": "known quality block; not a newly introduced record defect",
+      "anchor": "mlops/runs/2026-11-30-threshold-push/active-native-verification.json:145",
+      "meaning": "Active correction-v1 M1 fails all four quality gates despite passing parity and metadata agreement; correction-v2 verification records refer to staged rejected candidates"
+    },
+    {
+      "id": "threshold-candidates-not-releases",
+      "classification": "known quality block; consistent unpublished status",
+      "anchor": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/evaluation.json:37",
+      "related_anchor": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/evaluation.json:30",
+      "meaning": "EPA-only gains do not overcome failed overall/wet gates; both Python/Pi causal candidates remain unpublished and do not establish independent field acceptance"
+    },
+    {
+      "id": "published-m3-source-independence",
+      "classification": "known retained historical quality limitation",
+      "anchor": "mlops/runs/2026-11-30-retraining/m3/evaluation.json:108",
+      "related_anchor": "mlops/runs/2026-11-30-m1-m3-improvement/complete-source-station-audit.json:14",
+      "meaning": "Earlier M3 publication satisfies recorded reconstruction/synthetic-fault gates; exhaustive current-source comparison confirms only four distinct station series; later guards reject before optimizer and do not replace the historical model"
+    },
+    {
+      "id": "forecast-candidates-regress-baseline",
+      "classification": "consistent rejection and explicitly limited calibration evidence",
+      "anchor": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/evaluation.json:173",
+      "related_anchor": "mlops/runs/2026-11-30-retraining/m2/evaluation.json:160",
+      "meaning": "M2 and corrected V5 releases are rejected for baseline regression; validation/training metadata and calibration-fold coverage must remain separate from heldout metrics"
+    }
+  ],
+  "counts": {
+    "files": 85,
+    "full_parses": 85,
+    "initial_hash_matches": 85,
+    "structural_and_semantic_assertions": 6266,
+    "failed_assertions": 0,
+    "validated_exact_subtree_references": 153,
+    "lineage_rows_machine_inspected": 15000,
+    "lineage_identity_or_numeric_errors": 0,
+    "lineage_fit_selection_purged": [13442, 1501, 57],
+    "source_station_csv_rows": 18240,
+    "source_distinct_station_series": 4
+  },
+  "project_writes": false,
+  "retraining_or_deserialization": false,
+  "pytest_rerun": false
+}

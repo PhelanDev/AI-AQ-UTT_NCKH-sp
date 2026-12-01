@@ -1,0 +1,798 @@
+[
+  {
+    "path": "tests/__pycache__/adversarial_epa_m1_test.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 16538,
+    "sha256": "1cca5b359c8a1ac41d30a2d7ca4f7ee7b110535c77e46c16c60cd039ef1440ea",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\adversarial_epa_m1_test.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_15min_duty_cycle_sync.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 32963,
+    "sha256": "bd266328c3e4d32d49b58d61eadb78c6055ff4dc75935c16cbe4a6892cca08c0",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_15min_duty_cycle_sync.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_adversarial_m3_2_sensitivity.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 19353,
+    "sha256": "5968364eaa9dc85c3bf8c17ea7f78bfb6337eeb9a82d91c8bdd9a2aabac6aa2a",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_adversarial_m3_2_sensitivity.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_artifact_release_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 64354,
+    "sha256": "8ea05e09536e7d5e5407498369340b1390c1e1c9d923fbd4cf5407dde6c67581",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_artifact_release_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_audit_fixes.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 15594,
+    "sha256": "e0b6d572aeb7cb53d3af345ae73a97b4cc341c0029ca699e1b385177af027b43",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_audit_fixes.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_benchmark_memory_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 37474,
+    "sha256": "1c9824d59ad4afbb27d938e1e9ca389d594422ff895986ca4b5d6d953f063f28",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_benchmark_memory_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_causal_calibration.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 31582,
+    "sha256": "02540b5c69144b4b702595c966dca40848c9aa768f2b6483eb1cd0d0876c7279",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_causal_calibration.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_causal_calibrator_evaluation.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 14349,
+    "sha256": "ee1be0c45652af0f3cf7eafc6241031fe70407653e74b08baaf4ca3975ce854b",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_causal_calibrator_evaluation.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_central_engine_init.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 3938,
+    "sha256": "fe662d10e812c5a65eae8e2919d1d8b894f02decac811925d1f773977cd2dd17",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_central_engine_init.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_central_runtime_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 24441,
+    "sha256": "9fe23da83f37f0ffc884a94f56afbb1e9f67da5ca07bad4097e3ec5085da5677",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_central_runtime_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 27057,
+    "sha256": "81dfadf9e8d21fa47a8de351241815cb90eaf1f0aa6c46634e98241fbf5d773c",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_challenger_adversarial.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m1_deeplearning.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 35005,
+    "sha256": "adb4abfa770a6cae6275c71e7407fddee9562794a49718be73542817a2aa087b",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_challenger_m1_deeplearning.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m1_r2_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 34778,
+    "sha256": "4e6ee8bd5b041206d96ae972eaccc4a65452e92206e7b0adaa436d1df7737e38",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_challenger_m1_r2_adversarial.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m2_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 47634,
+    "sha256": "1895c81db079cb25aa56fa96aa8bde642833bbc8cb7f081aca15ef6bff0286b1",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_challenger_m2_adversarial.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m3_phase4_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 17300,
+    "sha256": "0dbbbde454062b169c365adde5732e75681807a4cdd55613f1612e579a637dfb",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_challenger_m3_phase4_adversarial.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m4_r2_multiseed_stress.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 21306,
+    "sha256": "36fc6475bf395a90a805c23dae848143a523e5d065ba026b3158d878f4990e7e",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_challenger_m4_r2_multiseed_stress.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_deep_learning_upgrade_4phases.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 22609,
+    "sha256": "447c1559c60efba9ca26ca6c60de42c06a368458561f2a2c98705d0d9b146b41",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_deep_learning_upgrade_4phases.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_docx_report_verification.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 34037,
+    "sha256": "03bc83f09d38ba430f3f6f9e62a0afc2088226f06091c49392ec9feef2eb93f4",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_docx_report_verification.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_firmware_audit_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 41801,
+    "sha256": "471620e4b99d961bec647995d1f550d48d31d346af11cc04e16368fc9be2a06b",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_firmware_audit_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_gateway_event_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 55638,
+    "sha256": "1fa53924dd0292acd6420c034b4c3aea88c61ce69758f194da99d4ab1874bc4e",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_gateway_event_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_idw_unified.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 4735,
+    "sha256": "f680d894429e59ba4ff832226a1cc64dd9319fd07c31fc2fa9df2ed1ecfbcffd",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_idw_unified.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_m1_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 66421,
+    "sha256": "dc6f996b342ec0a920a80ba1265c29ffaaf7d07c704193b547531b83faa79bd8",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_m1_adversarial.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_m1_simulation.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 109159,
+    "sha256": "cbfaf0d9fae33e7cc43e8592aca2bb18db903422f9ad5b676d60c2811d81f700",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_m1_simulation.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_m3_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 31459,
+    "sha256": "3d732a705eb09d3c7be81465dde9766f948e59fdff22c156d4aba8d0cb2726d3",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_m3_adversarial.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_model_improvement_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 38560,
+    "sha256": "da78a683a391d2e0b1499b769d2512d9ade644b6b40b8091ed667ff9bccd6b8e",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_model_improvement_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_multisensor_training.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 20359,
+    "sha256": "290816766e0d8370dc9856961e3530c29e6583b8067fd13f61dcfdb10fab2951",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_multisensor_training.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_physical_calibrator_experiments.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 11502,
+    "sha256": "b03303dff6e67fdeeb5cb3733cfb4bfa8a6279e3e4ab7b66c89934d03ab8e601",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_physical_calibrator_experiments.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_regression_locks.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 14124,
+    "sha256": "a46c63d2596941e722adc621530a1b70b1f69d808bd43517cc34cfd7be43f92d",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_regression_locks.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_retraining_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 47861,
+    "sha256": "da8ed3b016e30b9dc9db2005c3f81b52cfe5c659ea5f3982c713c0c35843e6c0",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_retraining_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_shallow_autoencoder.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 5240,
+    "sha256": "b1221ea26b6186f9e8979d0e05503560551b7097a32dd15a2c185d9364499775",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_shallow_autoencoder.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_single_station_exhibition.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 29808,
+    "sha256": "b7c46afeb2e51157fc95cb417f8916d5739375f8e0cfc33590e7557a2858eb7f",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_single_station_exhibition.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_single_station_neural_forecaster.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 22853,
+    "sha256": "e5702a31a087f2115615eb5bfaccd915a01c1fc9f7c324c605f635d0998339f1",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_single_station_neural_forecaster.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_source_remediation_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 44315,
+    "sha256": "5b5736e6f018e892fa5158e304096de7736bc870967637c3a03ced74307ddae5",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_source_remediation_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_standard_mlp_lite_training_contract.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 3976,
+    "sha256": "cfc43a749a32aaa62bdaf8505c25bc6a0b732437ce64a9b61175770cbabbd3c8",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_standard_mlp_lite_training_contract.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_store_and_forward_sync.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 8862,
+    "sha256": "b3fdfc9c95dcc990ae51a08cf1480709d725ea2644fc852dd5f8e8703166185e",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_store_and_forward_sync.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_tinyml_mlp_verification.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 6946,
+    "sha256": "b0052c429fdebeae9885a3ec6f6c833a706f56b2775217fd9191fcfc116a73f0",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_tinyml_mlp_verification.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_training_data_contracts.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 57211,
+    "sha256": "aea8da113bfd563318f61c72dbcd67580dec088828c4ccaceee37b98028dcea5",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_training_data_contracts.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_unified_central_ai.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 7259,
+    "sha256": "e24465710adada55310bfcaefd68c320e0ec4999ff43ec8686e624e25f05c3cb",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_unified_central_ai.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_v5_multitier_dynamic_stations.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 59530,
+    "sha256": "830208822fa3b43fb5e76bbe851516abd2c7a3b5d6e524f6472261854562139f",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_v5_multitier_dynamic_stations.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_v5_prototype_and_heatmap.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 41798,
+    "sha256": "f46e9bacd6d0904d833033cb53c7598bfa53c3c565df69f6d6662256dcd6f2a2",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\test_v5_prototype_and_heatmap.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_vn_aqi_consistency.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 21258,
+    "sha256": "5cd054894781ca706b7d3cf7c4a3db286e5768e45f54b0d8479505d740d0ed30",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_vn_aqi_consistency.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/__pycache__/test_web_server.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 64545,
+    "sha256": "a0443c9a83d3a9d58bd1c4c2a58c4053eb8d736270a4f444b946e13dfeb43ee0",
+    "kind": "compiled-python",
+    "source": "D:\\AQ\\tests\\test_web_server.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/adversarial_epa_m1_test.py",
+    "bytes": 10206,
+    "sha256": "30e3f9dc101586863178b1fe0da0a5f723f34235784b68c01fdca2d4f380c8b8",
+    "kind": "text",
+    "lines": 238
+  },
+  {
+    "path": "tests/adversarial_m4_stress_harness.py",
+    "bytes": 16846,
+    "sha256": "53377559cffcf0146cc161fdbae6e5f173bcea8e33e9d978506c3e743c0ff788",
+    "kind": "text",
+    "lines": 364
+  },
+  {
+    "path": "tests/dashboard_browser_smoke.py",
+    "bytes": 4622,
+    "sha256": "deb879c125acaac4cee1c8251b68e9997dd4e7dfef9b0aad2c8f75e927dacf05",
+    "kind": "text",
+    "lines": 82
+  },
+  {
+    "path": "tests/e2e/__init__.py",
+    "bytes": 7772,
+    "sha256": "fcc2a089a7dc684b1c8359533bd50afb3f6c5e65a45943d78ff93952bf2a20bd",
+    "kind": "text",
+    "lines": 241
+  },
+  {
+    "path": "tests/e2e/__pycache__/__init__.cpython-312.pyc",
+    "bytes": 11964,
+    "sha256": "9ca77d37ba3ec62da2552c92bce65073ecf6e9480133d8eb7d0a6a510c5a0a7a",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\e2e\\__init__.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_runner.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 12753,
+    "sha256": "f4587a10375a5bff7d14da8a453435e427a174291330372ff0ddf7034193258e",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\e2e\\test_runner.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier1_features.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 69060,
+    "sha256": "43165522eb42b31df8400bc0ff4ce095401b115ee3d8d9654353486e4160b8b1",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\e2e\\test_tier1_features.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier2_boundaries.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 19782,
+    "sha256": "fa9f142d83665f46be937cd105695816988f587c40853da42a691133f29ba6ec",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\e2e\\test_tier2_boundaries.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier3_combinations.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 14956,
+    "sha256": "0970a4d0ea744b880e44afe02cfce45beaa4c6e65ee5f999c21f9cbf84722fa9",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\e2e\\test_tier3_combinations.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier4_scenarios.cpython-312-pytest-9.2.0.pyc",
+    "bytes": 13913,
+    "sha256": "3be70ba192110457cfd3d9e22698e72087628d3c44c8fddcc1d6f9a553eb2e2a",
+    "kind": "compiled-python",
+    "source": "E:\\AQ\\tests\\e2e\\test_tier4_scenarios.py",
+    "lines": null,
+    "full_bytes_read": true
+  },
+  {
+    "path": "tests/e2e/test_runner.py",
+    "bytes": 8408,
+    "sha256": "24c9097d496ae90bbb0edaf66412b04e84bcb50357c1d9f9bddc68536c4d9751",
+    "kind": "text",
+    "lines": 238
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "bytes": 39063,
+    "sha256": "e2866acb2a9a4fe6b8c11e3ad4e513d942429df50d4a20f09b900b097de4e19a",
+    "kind": "text",
+    "lines": 915
+  },
+  {
+    "path": "tests/e2e/test_tier2_boundaries.py",
+    "bytes": 10985,
+    "sha256": "25696140e756bcf8cb2ef8e7f04d1acab7f9f120e53cd7acda9e5e97230f6425",
+    "kind": "text",
+    "lines": 258
+  },
+  {
+    "path": "tests/e2e/test_tier3_combinations.py",
+    "bytes": 8893,
+    "sha256": "f374442a2837f9bfe98173beae936697c0022e6a9c91a08da681177d64a35ad3",
+    "kind": "text",
+    "lines": 248
+  },
+  {
+    "path": "tests/e2e/test_tier4_scenarios.py",
+    "bytes": 8447,
+    "sha256": "7a8d1d32ab0204a0fe51db18bb489e860cf3a20b83944cc97add5cf377498bc9",
+    "kind": "text",
+    "lines": 200
+  },
+  {
+    "path": "tests/measure_m3_2_metrics.py",
+    "bytes": 4238,
+    "sha256": "aa312d1375428a40ee7bc66cbf1294fe581d065cd2f35da2eb6b9c63f4375579",
+    "kind": "text",
+    "lines": 102
+  },
+  {
+    "path": "tests/run_m2_10k_monotonicity_stress.py",
+    "bytes": 8503,
+    "sha256": "cc1aaad934059d90539be390321a6b06fb845c35f2def07af2035e4a1f0b1c1e",
+    "kind": "text",
+    "lines": 205
+  },
+  {
+    "path": "tests/test_15min_duty_cycle_sync.py",
+    "bytes": 10880,
+    "sha256": "17d835fed93e727628dfd6e94d7b33d8eb0341295e83bdfef12a95bf696ac2b6",
+    "kind": "text",
+    "lines": 226
+  },
+  {
+    "path": "tests/test_adversarial_m3_2_sensitivity.py",
+    "bytes": 8995,
+    "sha256": "7861b69dceb772ba5e7deb94f510fc1cc1f209253da26084f8d6719f73fc1281",
+    "kind": "text",
+    "lines": 205
+  },
+  {
+    "path": "tests/test_artifact_release_contracts.py",
+    "bytes": 18183,
+    "sha256": "955500812a6ec30266a1c0b5c94960b609ada0adcd509a866dc9ba1d255cd2c3",
+    "kind": "text",
+    "lines": 419
+  },
+  {
+    "path": "tests/test_audit_fixes.py",
+    "bytes": 5566,
+    "sha256": "05614c5863968e238f0f1a9bf37a2df085efcd4a2d1e7d0de755a7a9ed139cfa",
+    "kind": "text",
+    "lines": 132
+  },
+  {
+    "path": "tests/test_benchmark_memory_contracts.py",
+    "bytes": 9344,
+    "sha256": "f3a0367189ee8cbc675c5df52a38fc248bdd81e7b2bfbaf66e30d85885fd163d",
+    "kind": "text",
+    "lines": 232
+  },
+  {
+    "path": "tests/test_causal_calibration.py",
+    "bytes": 8685,
+    "sha256": "579da47f64236a86ccb3884051881a061acdf0cbf5e021f44e499283a5ee20bd",
+    "kind": "text",
+    "lines": 202
+  },
+  {
+    "path": "tests/test_causal_calibrator_evaluation.py",
+    "bytes": 5579,
+    "sha256": "92d87c2ec634682f1f918efe619394d374b0cb1ea767754849a1adc5bc8b91ec",
+    "kind": "text",
+    "lines": 121
+  },
+  {
+    "path": "tests/test_central_engine_init.py",
+    "bytes": 627,
+    "sha256": "7b7c779c2525c3cec53c152a12c190a6bed04c618538d3a073556c75eb624115",
+    "kind": "text",
+    "lines": 13
+  },
+  {
+    "path": "tests/test_central_runtime_contracts.py",
+    "bytes": 7866,
+    "sha256": "eb78393b044e6db218480ed12dbe8bb24a6f8499ca00dac2af8c57fd6950646a",
+    "kind": "text",
+    "lines": 167
+  },
+  {
+    "path": "tests/test_challenger_adversarial.py",
+    "bytes": 12529,
+    "sha256": "907a83ec6a128ab951f94385d722d560c5afaf8662ab1a665fe39200d3436814",
+    "kind": "text",
+    "lines": 287
+  },
+  {
+    "path": "tests/test_challenger_m1_deeplearning.py",
+    "bytes": 11825,
+    "sha256": "19ebcf53773113d320f4226a0290f9bb794aebcbbe0d93687f3d4b7a79d9d3fc",
+    "kind": "text",
+    "lines": 260
+  },
+  {
+    "path": "tests/test_challenger_m1_r2_adversarial.py",
+    "bytes": 15289,
+    "sha256": "e7459ffd6778b5c1d81299718f8b0285b7e42faff0f8c211f0ff9c233f064784",
+    "kind": "text",
+    "lines": 330
+  },
+  {
+    "path": "tests/test_challenger_m2_adversarial.py",
+    "bytes": 15044,
+    "sha256": "9b7aa3d5a7f303fbf441e3dbec372dbecf4e4a79e446b3c9f6abfcc72e85cbe2",
+    "kind": "text",
+    "lines": 301
+  },
+  {
+    "path": "tests/test_challenger_m3_phase4_adversarial.py",
+    "bytes": 10245,
+    "sha256": "30ae1d78ab61a52f05f292aed3d548d8f56a2bb233ad12098356f8dd14283f26",
+    "kind": "text",
+    "lines": 222
+  },
+  {
+    "path": "tests/test_challenger_m4_r2_multiseed_stress.py",
+    "bytes": 13379,
+    "sha256": "0a17e18facdd3b7a5b8409bfdd2075d6da23ad12209c784bde78c3bef283e522",
+    "kind": "text",
+    "lines": 280
+  },
+  {
+    "path": "tests/test_deep_learning_upgrade_4phases.py",
+    "bytes": 7551,
+    "sha256": "0886a2f44b3bd9fb8bdb5cb2b57189195e79cca4f9cf972648cbbef174ff8744",
+    "kind": "text",
+    "lines": 151
+  },
+  {
+    "path": "tests/test_docx_report_verification.py",
+    "bytes": 12874,
+    "sha256": "17bfc04d639947449d7e9ee316cf75fb7ac333851af9b8bce502ee17249c3afd",
+    "kind": "text",
+    "lines": 291
+  },
+  {
+    "path": "tests/test_firmware_audit_contracts.py",
+    "bytes": 11317,
+    "sha256": "dfc85beb4b5761406cffa2e729074f0ac5995349b47c46692ab172e70cbc01fa",
+    "kind": "text",
+    "lines": 236
+  },
+  {
+    "path": "tests/test_gateway_event_contracts.py",
+    "bytes": 13260,
+    "sha256": "6abac863ebeae829cc618e9045407af4d504a0dbcd4ea0a9f1c68267a32536ea",
+    "kind": "text",
+    "lines": 333
+  },
+  {
+    "path": "tests/test_idw_unified.py",
+    "bytes": 626,
+    "sha256": "d6671f18b378ea303ebc3800a7ed1922fe77394c9b1c711414610e159e4ff4bb",
+    "kind": "text",
+    "lines": 15
+  },
+  {
+    "path": "tests/test_m1_adversarial.py",
+    "bytes": 12751,
+    "sha256": "57a72d855e5ba81a2f3ae8535950402e8c44239df1b26e003c86da431e2caf10",
+    "kind": "text",
+    "lines": 318
+  },
+  {
+    "path": "tests/test_m1_simulation.py",
+    "bytes": 18362,
+    "sha256": "96e262c14b467395696f44f464838c8c5da6eecb3f8c72407bf5375c2d3cc056",
+    "kind": "text",
+    "lines": 466
+  },
+  {
+    "path": "tests/test_m3_adversarial.py",
+    "bytes": 12480,
+    "sha256": "e3f83f53bf4c491a29d94d922d0101c680603f0c3258e53271e236bd4452ec76",
+    "kind": "text",
+    "lines": 257
+  },
+  {
+    "path": "tests/test_model_improvement_contracts.py",
+    "bytes": 9967,
+    "sha256": "75545d253db125c56835ac7c12eb7095cbcd4ffaf445dec9698f92fa0150d584",
+    "kind": "text",
+    "lines": 200
+  },
+  {
+    "path": "tests/test_multisensor_training.py",
+    "bytes": 5564,
+    "sha256": "46dd71c68e09864521745d5493980beb135bb206942cbadae815fefdf3dad4ae",
+    "kind": "text",
+    "lines": 123
+  },
+  {
+    "path": "tests/test_physical_calibrator_experiments.py",
+    "bytes": 3171,
+    "sha256": "819b978e14aa19abb4798934091d8a3a1150ab7794e4e553f518d4392504a12b",
+    "kind": "text",
+    "lines": 75
+  },
+  {
+    "path": "tests/test_regression_locks.py",
+    "bytes": 3587,
+    "sha256": "2965c9e0df57fdd9a9e5be5b0ea23819b317903fd2272179da59529c00e89b4f",
+    "kind": "text",
+    "lines": 81
+  },
+  {
+    "path": "tests/test_retraining_contracts.py",
+    "bytes": 12821,
+    "sha256": "5bc8912687fbbc676eab22de30954f4ef7c7142a70ea993438be31ab25e40e3e",
+    "kind": "text",
+    "lines": 253
+  },
+  {
+    "path": "tests/test_shallow_autoencoder.py",
+    "bytes": 1296,
+    "sha256": "b8b0e205ceb0d56654c9259a64834b7205b17d72553ebcb3ab413dc24ccc6724",
+    "kind": "text",
+    "lines": 33
+  },
+  {
+    "path": "tests/test_single_station_exhibition.py",
+    "bytes": 7484,
+    "sha256": "7814c6752ff00823d3c6c49c7726c192d9fcf0910b17a8f09d27befec11711ee",
+    "kind": "text",
+    "lines": 166
+  },
+  {
+    "path": "tests/test_single_station_neural_forecaster.py",
+    "bytes": 5387,
+    "sha256": "c87d1e2e047ec45aacbbae992ee8bdab6e3fbaee4367a8658d05b6a57d8c5a8a",
+    "kind": "text",
+    "lines": 133
+  },
+  {
+    "path": "tests/test_source_remediation_contracts.py",
+    "bytes": 13703,
+    "sha256": "7abfa354b5d4cfec06bd0d36530bfb27882610fe8f150e2354dcbc1d9978a4f4",
+    "kind": "text",
+    "lines": 273
+  },
+  {
+    "path": "tests/test_standard_mlp_lite_training_contract.py",
+    "bytes": 821,
+    "sha256": "81f9fc6c8de743f8582f29d55a994a6c8fd194d8c1f9b3ea49555ec6396525ec",
+    "kind": "text",
+    "lines": 29
+  },
+  {
+    "path": "tests/test_store_and_forward_sync.py",
+    "bytes": 3129,
+    "sha256": "0aeca20d9c76e1b947b4658ea297fafbb2ebe45131c224fdfc70e512a11a726e",
+    "kind": "text",
+    "lines": 79
+  },
+  {
+    "path": "tests/test_tinyml_mlp_verification.py",
+    "bytes": 1467,
+    "sha256": "827bbaaacb4bc51250819ce5ed6154cac7393c20292ea24b1cc643d471bc5f24",
+    "kind": "text",
+    "lines": 37
+  },
+  {
+    "path": "tests/test_training_data_contracts.py",
+    "bytes": 15057,
+    "sha256": "ed704ff7f2cfeeea3e23e55bb034f94ad37bfd6d26f3a33ce470d6287a2b684a",
+    "kind": "text",
+    "lines": 303
+  },
+  {
+    "path": "tests/test_unified_central_ai.py",
+    "bytes": 2039,
+    "sha256": "74b2dedbd0a53694714a177a4039ba57d526e5fa9868708ce8f685e69672924c",
+    "kind": "text",
+    "lines": 47
+  },
+  {
+    "path": "tests/test_v5_multitier_dynamic_stations.py",
+    "bytes": 12983,
+    "sha256": "3917465d379cd12d44580f5f075a51d0ade69d3231c8779c923606df8aa60017",
+    "kind": "text",
+    "lines": 302
+  },
+  {
+    "path": "tests/test_v5_prototype_and_heatmap.py",
+    "bytes": 9016,
+    "sha256": "7ea0270950df9d8895c905cb70fc6d1887856c6bb0c0c457da9fc50143cc7924",
+    "kind": "text",
+    "lines": 209
+  },
+  {
+    "path": "tests/test_vn_aqi_consistency.py",
+    "bytes": 5049,
+    "sha256": "e3f1f2f1c445aeead6589875c324119db63a84f5a0b560717700a7666eda6d5c",
+    "kind": "text",
+    "lines": 134
+  },
+  {
+    "path": "tests/test_web_server.py",
+    "bytes": 11197,
+    "sha256": "0c9ed470498b65f0de26a19f65c646f327efc137331eec36078ccb5e3082b37a",
+    "kind": "text",
+    "lines": 237
+  }
+]

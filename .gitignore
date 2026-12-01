@@ -18,6 +18,7 @@ coverage.xml
 plans/
 
 # C / C++ build outputs
+.pio/
 *.exe
 *.o
 *.obj
@@ -55,4 +56,20 @@ docs/figures/test_*.png
 external_refs/
 
 .superpowers/
+
+# Runtime telemetry is local operational data, never a model/training fixture.
+pi/data/*.sqlite3
+pi/data/*.sqlite3-wal
+pi/data/*.sqlite3-shm
+
+# Pytest temp scratch folders if ever created inside checkout
+pytest-of-*/
+
+# Experimental MLOps training runs (large .joblib/.npz blobs); keep receipt-bound evaluation JSON
+mlops/runs/*
+!mlops/runs/2026-11-30-retraining/
+mlops/runs/2026-11-30-retraining/*
+!mlops/runs/2026-11-30-retraining/m3/
+mlops/runs/2026-11-30-retraining/m3/*
+!mlops/runs/2026-11-30-retraining/m3/evaluation.json
 

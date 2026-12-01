@@ -1,4 +1,5 @@
 #include "sensor_drivers.h"
+#include <math.h>
 
 // ============================================================================
 // Plantower PMS7003 Laser Dust Sensor Driver
@@ -212,5 +213,64 @@ bool sht40_parse_response(const uint8_t *buf, size_t len, float *out_temp_c, flo
         *out_rh_percent = rh;
     }
 
+    return true;
+}
+
+// ============================================================================
+// Sensirion SGP41 VOC / NOx MOx Gas Sensor Driver (I2C)
+// ============================================================================
+
+static size_t sgp41_build_compensated_cmd(uint8_t cmd_msb, uint8_t cmd_lsb,
+                                          uint8_t *out_cmd, size_t max_len,
+                                          float temp_c, float rh_percent) {
+    if (!out_cmd || max_len < SGP41_CMD_SIZE) {
+        return 0;
+    }
+    uint16_t rh_ticks = 0x8000; // Sensirion default: 50% RH
+    uint16_t t_ticks = 0x6666;  // Sensirion default: 25 C
+    if (isfinite(rh_percent) && rh_percent >= 0.0f && rh_percent <= 100.0f) {
+        long r = lroundf((rh_percent * 65535.0f) / 100.0f);
+        rh_ticks = (uint16_t)(r < 0 ? 0 : (r > 65535 ? 65535 : r));
+    }
+    if (isfinite(temp_c) && temp_c >= -45.0f && temp_c <= 130.0f) {
+        long t = lroundf(((temp_c + 45.0f) * 65535.0f) / 175.0f);
+        t_ticks = (uint16_t)(t < 0 ? 0 : (t > 65535 ? 65535 : t));
+    }
+    out_cmd[0] = cmd_msb;
+    out_cmd[1] = cmd_lsb;
+    out_cmd[2] = (uint8_t)(rh_ticks >> 8);
+    out_cmd[3] = (uint8_t)(rh_ticks & 0xFF);
+    out_cmd[4] = sht40_compute_crc8(&out_cmd[2], 2);
+    out_cmd[5] = (uint8_t)(t_ticks >> 8);
+    out_cmd[6] = (uint8_t)(t_ticks & 0xFF);
+    out_cmd[7] = sht40_compute_crc8(&out_cmd[5], 2);
+    return SGP41_CMD_SIZE;
+}
+
+size_t sgp41_build_conditioning_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent) {
+    return sgp41_build_compensated_cmd(0x26, 0x12, out_cmd, max_len, temp_c, rh_percent);
+}
+
+size_t sgp41_build_measure_raw_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent) {
+    return sgp41_build_compensated_cmd(0x26, 0x19, out_cmd, max_len, temp_c, rh_percent);
+}
+
+bool sgp41_parse_raw_response(const uint8_t *buf, size_t len,
+                              uint16_t *out_sraw_voc, uint16_t *out_sraw_nox) {
+    if (!buf || len < SGP41_RESPONSE_SIZE) {
+        return false;
+    }
+    if (sht40_compute_crc8(&buf[0], 2) != buf[2]) {
+        return false;
+    }
+    if (sht40_compute_crc8(&buf[3], 2) != buf[5]) {
+        return false;
+    }
+    if (out_sraw_voc) {
+        *out_sraw_voc = ((uint16_t)buf[0] << 8) | buf[1];
+    }
+    if (out_sraw_nox) {
+        *out_sraw_nox = ((uint16_t)buf[3] << 8) | buf[4];
+    }
     return true;
 }

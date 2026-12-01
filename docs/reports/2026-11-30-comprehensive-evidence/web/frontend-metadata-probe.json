@@ -1,0 +1,7 @@
+{
+  "demo_true": "Trạm đo ESP32-S3: Đã nhận phép đo · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô (DEMO)",
+  "holt_method": "Holt giảm dần · 1 trạm · dự báo thống kê, chưa kiểm định độc lập 24 giờ",
+  "demo_false": "Trạm đo ESP32-S3: Đã nhận phép đo · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô",
+  "unknown_method": "Một trạm: chờ đủ dữ liệu đo để dự báo",
+  "demo_flag_rendered": true
+}

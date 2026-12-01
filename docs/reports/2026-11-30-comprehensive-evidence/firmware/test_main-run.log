@@ -1,0 +1,25 @@
+================================================================================
+KIEM THU XAC THUC STANDARD TINYML MLP LITE (833 THAM SO) & VONG DOI THUC DIA
+================================================================================
+
+[TEST 1: Chu ky lam am cam bien PMS7003]
+ -> Tai t = 10s (Chua du 30s warm-up): PM = 117.50 ug/m3 | AnomalyCode = 1 (WARMUP_INCOMPLETE -> CHAN KHONG CHO TINYML SUY LUAN)
+ -> Tai t = 35s (Warm-up hoan tat)   : PM = 47.41 ug/m3 | AnomalyCode = 0 (SAN SANG -> TINYML DA HIEU CHUAN CHINH XAC)
+
+[TEST 2: Phat hien lao hoa / bam bui thau kinh dai han (Chamber Drift)]
+ -> Sau 250 chu ky lech lien tuc mot chieu (|PM1 - PM2| = 20 ug/m3):
+ -> Trang thai AnomalyCode = 3 (CHAMBER_DRIFT -> KICH HOAT CANH BAO BAO DUONG VE SINH THAU KINH)
+
+[TEST 3: Hieu chuan nom am thuc dia (RH=94.0%, T=21.0C)]
+ -> PMS7003 thô đo được     : 140.00 ug/m3 (Phồng ẩm nghiêm trọng)
+ -> Standard MLP Lite bù ẩm  : 54.96 ug/m3 (Bù nồm ẩm hiệu quả)
+ -> Trang thai canh bao      : BINH THUONG
+
+================================================================================
+BENCHMARK TOC DO SUY LUAN MANG STANDARD MLP LITE 833 THAM SO (10.000 LAN LAP)
+================================================================================
+ -> Tong thoi gian chay 10.000 lan: 0.0090 giay
+ -> Do tre trung binh moi lan suy luan: 0.90 micro-giay (us) (~0.001 ms)
+ -> Toc do xu ly: 1111111 lan suy luan / giay (Inferences/sec)
+ -> Du tinh tren ESP32-S3 (240MHz): ~0.15 - 0.35 ms / lan (Chi ton <0.004% CPU)
+================================================================================

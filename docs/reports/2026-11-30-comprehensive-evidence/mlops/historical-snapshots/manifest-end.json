@@ -1,0 +1,290 @@
+[
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/esp/src/tinyml_edge_engine.cpp",
+    "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "lines": 206,
+    "bytes": 7091
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581,
+    "bytes": 30472
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426,
+    "bytes": 23626
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540,
+    "bytes": 23393
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "sha256": "1e3cd92c7a4c2c319f06e79bb213c1482f80850a3c3962187fa3ec64bd6910e9",
+    "lines": 355,
+    "bytes": 15188
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "sha256": "23426148bde6676b3a338d11586222e93123d1f0089fd357b44abdad3f8aa335",
+    "lines": 250,
+    "bytes": 11279
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+    "sha256": "07d727b3c27d60d3888fd6c20c5dbfe6bfba7296d0ee40fd75a7bb0e86a5c90b",
+    "lines": 174,
+    "bytes": 8742
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "lines": 600,
+    "bytes": 31683
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "sha256": "c464e31e5d952001fa3e9d55362f37901140dbf0db38b28a6882a273e88291a0",
+    "lines": 440,
+    "bytes": 24406
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "sha256": "5a0b06ba13fbcf43e3c4c5e21f9c9e6be91778a2f1c6778ace6aaa49be2d290f",
+    "lines": 456,
+    "bytes": 20624
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "lines": 226,
+    "bytes": 9129
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/esp/include/model_data.h",
+    "sha256": "bac500c3c5c4a014c898c6da22d524cedfac8a8a3750e0c490322b58530b86a5",
+    "lines": 102,
+    "bytes": 7331
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587,
+    "bytes": 26500
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h",
+    "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+    "lines": 68,
+    "bytes": 2488
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/src/tinyml_edge_engine.cpp",
+    "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "lines": 206,
+    "bytes": 7091
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581,
+    "bytes": 30472
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426,
+    "bytes": 23626
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587,
+    "bytes": 26500
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "lines": 600,
+    "bytes": 31683
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "sha256": "c464e31e5d952001fa3e9d55362f37901140dbf0db38b28a6882a273e88291a0",
+    "lines": 440,
+    "bytes": 24406
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "sha256": "98b8fa05bc69e2b41f0cc725a944f61440b652b9734fca7aaf00239e5101bea7",
+    "lines": 459,
+    "bytes": 20784
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/pi/anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "lines": 226,
+    "bytes": 9129
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/esp/include/model_data.h",
+    "sha256": "2f32a789ef02061a77c29b4c5f8b01527238ad92579078b4e9e951e3637bc7fc",
+    "lines": 102,
+    "bytes": 7330
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540,
+    "bytes": 23393
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/artifact_release.py",
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581,
+    "bytes": 30472
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/calibrate_prediction_intervals.py",
+    "sha256": "3bd215f9438ad6202a0bdd913028c3dc38dd44db009251dbe3ba0395daacc016",
+    "lines": 210,
+    "bytes": 11238
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426,
+    "bytes": 23626
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py",
+    "sha256": "6ad3250f8f3d8f8f189f7ad17a41d9f637c58c5ef518043bf36ee32c8f0ff391",
+    "lines": 668,
+    "bytes": 33139
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/pi/unified_model.py",
+    "sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+    "lines": 84,
+    "bytes": 3045
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "lines": 600,
+    "bytes": 31683
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "sha256": "ba8a7db3742dad9da428c04f870f0a47d7e8320ae805d1cf2175a2ae45fbfcc0",
+    "lines": 452,
+    "bytes": 25418
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "sha256": "0e50fd1bc57ebe0128e41b6e5f72fb52b61e185cb35a27cf9d6e294384f98615",
+    "lines": 212,
+    "bytes": 11400
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "lines": 468,
+    "bytes": 21450
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "lines": 226,
+    "bytes": 9129
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/esp/include/model_data.h",
+    "sha256": "906db1ac72df6d617f47d49fab4e2b74b9912b2c625eccd4787cda7b91195a97",
+    "lines": 102,
+    "bytes": 7327
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py",
+    "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+    "lines": 115,
+    "bytes": 6296
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616,
+    "bytes": 28178
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h",
+    "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+    "lines": 68,
+    "bytes": 2488
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/esp/src/tinyml_edge_engine.cpp",
+    "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "lines": 206,
+    "bytes": 7091
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "lines": 600,
+    "bytes": 31683
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/collocation_lineage.py",
+    "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+    "lines": 115,
+    "bytes": 6296
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "sha256": "518011d7d20460d6de406015673d792116174374d59064c56507ea5a8c34a6db",
+    "lines": 451,
+    "bytes": 25320
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616,
+    "bytes": 28178
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "lines": 600,
+    "bytes": 31683
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "sha256": "518011d7d20460d6de406015673d792116174374d59064c56507ea5a8c34a6db",
+    "lines": 451,
+    "bytes": 25320
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "sha256": "2bd2ef42be8732280ca3f80f1e7c1a6a39321156f16ea863005ee12c52690674",
+    "lines": 190,
+    "bytes": 10267
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "sha256": "d7303ca59ce1d30052e664c503b96fcbb137e150d2823f6d7a7b66ba3f4ee7b4",
+    "lines": 464,
+    "bytes": 21108
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/pi/anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "lines": 226,
+    "bytes": 9129
+  }
+]

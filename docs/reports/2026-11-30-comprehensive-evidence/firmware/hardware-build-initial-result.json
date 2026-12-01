@@ -1,0 +1,8 @@
+{
+  "command_file": "hardware-build-command.json",
+  "log": "hardware-build.log",
+  "status": "timeout",
+  "timeout_seconds": 600,
+  "returncode": null,
+  "note": "All seven project source files compiled; framework compilation unfinished at original timeout."
+}

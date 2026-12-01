@@ -1,0 +1,20 @@
+{
+  "probe": "backfill_fixture",
+  "status": "completed",
+  "result": {
+    "original_test_returned_successfully": true,
+    "gateway_accesses": 0,
+    "payload_results": [
+      {
+        "fixture": "realtime_payload",
+        "rejected_by_gateway": "Unknown station_id; this gateway serves STATION_01",
+        "after_station_id_fix": "Missing required channel: pm10"
+      },
+      {
+        "fixture": "backfill_payload",
+        "rejected_by_gateway": "Unknown station_id; this gateway serves STATION_01",
+        "after_station_id_fix": "Missing required channel: pm10"
+      }
+    ]
+  }
+}

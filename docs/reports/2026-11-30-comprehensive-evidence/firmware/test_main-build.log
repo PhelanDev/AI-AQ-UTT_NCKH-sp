@@ -1,0 +1,4 @@
+esp/src/st7789_lcd_driver.cpp: In function 'void st7789_draw_char(uint16_t, uint16_t, char, uint16_t, uint16_t, uint8_t)':
+esp/src/st7789_lcd_driver.cpp:257:80: warning: unused parameter 'bg' [-Wunused-parameter]
+  257 | void st7789_draw_char(uint16_t x, uint16_t y, char c, uint16_t color, uint16_t bg, uint8_t size) {
+      |                                                                       ~~~~~~~~~^~

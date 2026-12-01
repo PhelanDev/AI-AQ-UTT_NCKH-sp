@@ -1,0 +1,607 @@
+[
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/best-identity.pt",
+    "tensors": {
+      "fc1.weight": {
+        "shape": [
+          32,
+          8
+        ],
+        "finite": true
+      },
+      "fc1.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "fc2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "fc2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.weight": {
+        "shape": [
+          1,
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.bias": {
+        "shape": [
+          1
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/best-log.pt",
+    "tensors": {
+      "fc1.weight": {
+        "shape": [
+          32,
+          8
+        ],
+        "finite": true
+      },
+      "fc1.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "fc2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "fc2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.weight": {
+        "shape": [
+          1,
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.bias": {
+        "shape": [
+          1
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/models/standard_mlp_lite.pt",
+    "tensors": {
+      "fc1.weight": {
+        "shape": [
+          32,
+          8
+        ],
+        "finite": true
+      },
+      "fc1.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "fc2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "fc2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.weight": {
+        "shape": [
+          1,
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.bias": {
+        "shape": [
+          1
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/mlops/models/standard_mlp_lite.pt",
+    "tensors": {
+      "fc1.weight": {
+        "shape": [
+          32,
+          8
+        ],
+        "finite": true
+      },
+      "fc1.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "fc2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "fc2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.weight": {
+        "shape": [
+          1,
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.bias": {
+        "shape": [
+          1
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster.pt",
+    "tensors": {
+      "gru.weight_ih_l0": {
+        "shape": [
+          96,
+          14
+        ],
+        "finite": true
+      },
+      "gru.weight_hh_l0": {
+        "shape": [
+          96,
+          32
+        ],
+        "finite": true
+      },
+      "gru.bias_ih_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "gru.bias_hh_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "fc.weight": {
+        "shape": [
+          48,
+          32
+        ],
+        "finite": true
+      },
+      "fc.bias": {
+        "shape": [
+          48
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/central_autoencoder.pt",
+    "tensors": {
+      "encoder.0.weight": {
+        "shape": [
+          32,
+          48
+        ],
+        "finite": true
+      },
+      "encoder.0.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "encoder.2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "encoder.2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "decoder.0.weight": {
+        "shape": [
+          32,
+          16
+        ],
+        "finite": true
+      },
+      "decoder.0.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "decoder.2.weight": {
+        "shape": [
+          48,
+          32
+        ],
+        "finite": true
+      },
+      "decoder.2.bias": {
+        "shape": [
+          48
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/previous-deployment/central_autoencoder.pt",
+    "tensors": {
+      "encoder.0.weight": {
+        "shape": [
+          32,
+          48
+        ],
+        "finite": true
+      },
+      "encoder.0.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "encoder.2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "encoder.2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "decoder.0.weight": {
+        "shape": [
+          32,
+          16
+        ],
+        "finite": true
+      },
+      "decoder.0.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "decoder.2.weight": {
+        "shape": [
+          48,
+          32
+        ],
+        "finite": true
+      },
+      "decoder.2.bias": {
+        "shape": [
+          48
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/v5/central_unified_ai.pt",
+    "tensors": {
+      "gru.weight_ih_l0": {
+        "shape": [
+          96,
+          16
+        ],
+        "finite": true
+      },
+      "gru.weight_hh_l0": {
+        "shape": [
+          96,
+          32
+        ],
+        "finite": true
+      },
+      "gru.bias_ih_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "gru.bias_hh_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "recon_head.0.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "recon_head.0.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "forecast_head.0.weight": {
+        "shape": [
+          48,
+          32
+        ],
+        "finite": true
+      },
+      "forecast_head.0.bias": {
+        "shape": [
+          48
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai.pt",
+    "tensors": {
+      "gru.weight_ih_l0": {
+        "shape": [
+          96,
+          16
+        ],
+        "finite": true
+      },
+      "gru.weight_hh_l0": {
+        "shape": [
+          96,
+          32
+        ],
+        "finite": true
+      },
+      "gru.bias_ih_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "gru.bias_hh_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "recon_head.0.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "recon_head.0.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "forecast_head.0.weight": {
+        "shape": [
+          48,
+          32
+        ],
+        "finite": true
+      },
+      "forecast_head.0.bias": {
+        "shape": [
+          48
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai.pt",
+    "tensors": {
+      "gru.weight_ih_l0": {
+        "shape": [
+          96,
+          16
+        ],
+        "finite": true
+      },
+      "gru.weight_hh_l0": {
+        "shape": [
+          96,
+          32
+        ],
+        "finite": true
+      },
+      "gru.bias_ih_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "gru.bias_hh_l0": {
+        "shape": [
+          96
+        ],
+        "finite": true
+      },
+      "recon_head.0.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "recon_head.0.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "forecast_head.0.weight": {
+        "shape": [
+          48,
+          32
+        ],
+        "finite": true
+      },
+      "forecast_head.0.bias": {
+        "shape": [
+          48
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic.pt",
+    "tensors": {
+      "fc1.weight": {
+        "shape": [
+          32,
+          8
+        ],
+        "finite": true
+      },
+      "fc1.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "fc2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "fc2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.weight": {
+        "shape": [
+          1,
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.bias": {
+        "shape": [
+          1
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/models/standard_mlp_lite.pt",
+    "tensors": {
+      "fc1.weight": {
+        "shape": [
+          32,
+          8
+        ],
+        "finite": true
+      },
+      "fc1.bias": {
+        "shape": [
+          32
+        ],
+        "finite": true
+      },
+      "fc2.weight": {
+        "shape": [
+          16,
+          32
+        ],
+        "finite": true
+      },
+      "fc2.bias": {
+        "shape": [
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.weight": {
+        "shape": [
+          1,
+          16
+        ],
+        "finite": true
+      },
+      "fc_out.bias": {
+        "shape": [
+          1
+        ],
+        "finite": true
+      }
+    },
+    "status": "loaded_weights_only"
+  }
+]

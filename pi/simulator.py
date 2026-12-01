@@ -351,7 +351,8 @@ class AtmosphericSimulator:
             )
         )
 
-        p2_x, p2_y = self.stations[1].utm_x + self.rng.uniform(-200, 200), self.stations[1].utm_y + self.rng.uniform(-200, 200)
+        second_station = self.stations[min(1, self.num_stations - 1)]
+        p2_x, p2_y = second_station.utm_x + self.rng.uniform(-200, 200), second_station.utm_y + self.rng.uniform(-200, 200)
         puff_pm25_2 = q_traffic * traffic_scale * self.dt_s * 0.45
         self.active_puffs.append(
             GaussianPuff(

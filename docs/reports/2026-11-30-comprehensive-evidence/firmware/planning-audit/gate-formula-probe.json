@@ -1,0 +1,69 @@
+{
+  "status": "PASS: both written formulas evaluate successfully and disagree",
+  "scope": "Planning formula arithmetic only; no project model, firmware, tests or training executed",
+  "samples": [
+    {
+      "rh_percent": 40.0,
+      "co2_ppm": 720.0,
+      "line44_gate_760_25": 0.17003888279190352,
+      "line80_gate_720_15": 0.5012363115783174,
+      "absolute_gate_difference": 0.3311974287864139
+    },
+    {
+      "rh_percent": 40.0,
+      "co2_ppm": 740.0,
+      "line44_gate_760_25": 0.31173156575191074,
+      "line80_gate_720_15": 0.7919072829492929,
+      "absolute_gate_difference": 0.48017571719738217
+    },
+    {
+      "rh_percent": 40.0,
+      "co2_ppm": 760.0,
+      "line44_gate_760_25": 0.5012363115783174,
+      "line80_gate_720_15": 0.9351914751433908,
+      "absolute_gate_difference": 0.43395516356507347
+    },
+    {
+      "rh_percent": 58.0,
+      "co2_ppm": 720.0,
+      "line44_gate_760_25": 0.5839908074330378,
+      "line80_gate_720_15": 0.75,
+      "absolute_gate_difference": 0.16600919256696223
+    },
+    {
+      "rh_percent": 58.0,
+      "co2_ppm": 740.0,
+      "line44_gate_760_25": 0.6550127594361937,
+      "line80_gate_720_15": 0.8956957363369775,
+      "absolute_gate_difference": 0.24068297690078377
+    },
+    {
+      "rh_percent": 58.0,
+      "co2_ppm": 760.0,
+      "line44_gate_760_25": 0.75,
+      "line80_gate_720_15": 0.967515415435668,
+      "absolute_gate_difference": 0.217515415435668
+    },
+    {
+      "rh_percent": 80.0,
+      "co2_ppm": 720.0,
+      "line44_gate_760_25": 0.9994567208343009,
+      "line80_gate_720_15": 0.9996735173312237,
+      "absolute_gate_difference": 0.00021679649692274428
+    },
+    {
+      "rh_percent": 80.0,
+      "co2_ppm": 740.0,
+      "line44_gate_760_25": 0.9995494705800277,
+      "line80_gate_720_15": 0.9998637858625382,
+      "absolute_gate_difference": 0.0003143152825104689
+    },
+    {
+      "rh_percent": 80.0,
+      "co2_ppm": 760.0,
+      "line44_gate_760_25": 0.9996735173312237,
+      "line80_gate_720_15": 0.9999575773845494,
+      "absolute_gate_difference": 0.0002840600533257076
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "elf": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\.pio\\build\\esp32s3_n16r8\\firmware.elf",
+  "sha256": "52655f8f756d9eb749255ae66a75e832ae67643551c4c12b11a710b746fe95b7",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-core\\packages\\toolchain-xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-objdump.exe",
+        "-dC",
+        "--disassemble=_GLOBAL__sub_I_tinyml_compute_vn_aqi",
+        "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\.pio\\build\\esp32s3_n16r8\\firmware.elf"
+      ],
+      "returncode": 0,
+      "log": "target-linked-rtc-constructor.txt"
+    },
+    {
+      "command": [
+        "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-core\\packages\\toolchain-xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-nm.exe",
+        "-nC",
+        "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\.pio\\build\\esp32s3_n16r8\\firmware.elf"
+      ],
+      "returncode": 0,
+      "log": "target-linked-symbols.txt"
+    },
+    {
+      "command": [
+        "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-core\\packages\\toolchain-xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-objdump.exe",
+        "-s",
+        "--start-address=0x3c053750",
+        "--stop-address=0x3c053784",
+        "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\.pio\\build\\esp32s3_n16r8\\firmware.elf"
+      ],
+      "returncode": 0,
+      "log": "target-linked-init-array.txt"
+    }
+  ]
+}

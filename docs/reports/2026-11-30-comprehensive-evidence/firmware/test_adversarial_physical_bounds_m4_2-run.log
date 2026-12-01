@@ -1,0 +1,45 @@
+================================================================================
+CHALLENGER M4-2: PHYSICAL BOUNDARIES & HARDWARE BUDGET STRESS HARNESS
+================================================================================
+
+[CHALLENGE 1: Dynamic Stack Usage Verification]
+ -> Stack watermark for tinyml_infer_c_factor_multisensor: 0 bytes
+ -> Stack watermark for tinyml_predict_pm25_multisensor:   0 bytes
+ -> PASS: Dynamic stack usage (0 bytes) is strictly < 1024 bytes (1 KB)
+
+[CHALLENGE 2: 100,000 Cycles Zero-Heap Allocation & Latency]
+ -> Cycles completed:          100000
+ -> Total duration:            0.1640 seconds
+ -> Mean latency:              1.64 us
+ -> Throughput:                609596 calls/sec
+ -> NaN count:                 0
+ -> Inf count:                 0
+ -> Intercepted allocations:   0
+ -> Intercepted heap bytes:    0 bytes
+ -> Checksum accumulator:      55858630.21
+ -> PASS: Strictly 0B heap memory allocated across 100,000 cycles
+ -> PASS: 0 NaNs and 0 Infs produced across 100,000 cycles
+ -> PASS: Mean latency 1.64 us is well below 50 us budget
+
+[CHALLENGE 3: Ultra-Dense Deliquescence Boundary Sweep]
+ -> Sweeping RH in [58.0%, 62.0%] with step 0.05% (80 steps)
+ -> Requirement: Max consecutive step delta < 0.20 ug/m3 (far below 2.0 ug/m3)
+ -> PM =  35.0 ug/m3: 81 steps, Max consecutive delta = 0.0203 ug/m3 (at RH = 62.00%)
+    PASS: Max step delta 0.0203 < 0.20 ug/m3 threshold (smooth transition confirmed)
+ -> PM =  75.0 ug/m3: 81 steps, Max consecutive delta = 0.0585 ug/m3 (at RH = 62.00%)
+    PASS: Max step delta 0.0585 < 0.20 ug/m3 threshold (smooth transition confirmed)
+ -> PM = 150.0 ug/m3: 81 steps, Max consecutive delta = 0.1170 ug/m3 (at RH = 62.00%)
+    PASS: Max step delta 0.1170 < 0.20 ug/m3 threshold (smooth transition confirmed)
+ -> PM = 300.0 ug/m3: 81 steps, Max consecutive delta = 0.2340 ug/m3 (at RH = 62.00%)
+    FAIL: Max step delta 0.2340 >= 0.20 ug/m3!
+ -> Reference delta PM(60.1%) - PM(59.9%) @ PM=150: 0.4108 ug/m3 (Limit < 2.0 ug/m3)
+
+================================================================================
+CHALLENGER M4-2 FIRMWARE TEST SUMMARY:
+ -> Dynamic stack usage:        0 bytes (< 1024 bytes limit)
+ -> Heap allocations:           0 bytes (0B required)
+ -> 100,000 Cycles Mean Latency: 1.64 us (< 50 us limit)
+ -> Max Step Delta (RH sweep):  0.2340 ug/m3 (< 0.20 ug/m3 limit)
+ -> Total Failures:             1
+================================================================================
+RESULT: CHECKS FAILED!

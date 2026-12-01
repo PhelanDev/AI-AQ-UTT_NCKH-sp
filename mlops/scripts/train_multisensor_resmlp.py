@@ -218,6 +218,33 @@ def load_dataset_from_csv(csv_path: str):
     )
 
 
+def split_selection_holdout(arrays, validation_fraction=0.2, epa_tail_size=15000):
+    """Reserve the chronological tail of each source domain before optimization.
+
+    The legacy generator appends EPA training rows after the simulated rows.
+    Test rows/labels are deliberately not accepted by this API.
+    """
+    arrays = tuple(np.asarray(a) for a in arrays)
+    n = len(arrays[0])
+    if not 0 < validation_fraction < 1 or n < 4 or any(len(a) != n for a in arrays):
+        raise ValueError("Invalid model-selection split")
+    if any(not np.isfinite(a).all() for a in arrays):
+        raise ValueError("Model-selection data must be finite")
+    boundary = max(0, n - epa_tail_size)
+    train_indices, val_indices, val_epa = [], [], []
+    for start, stop, is_epa in ((0, boundary, False), (boundary, n, True)):
+        if stop <= start:
+            continue
+        if stop - start < 2:
+            raise ValueError("Each source domain needs train and held-out validation rows")
+        cut = start + max(1, min(stop - start - 1, int((stop - start) * (1 - validation_fraction))))
+        train_indices.extend(range(start, cut))
+        val_indices.extend(range(cut, stop))
+        val_epa.extend([is_epa] * (stop - cut))
+    return (tuple(a[train_indices].copy() for a in arrays),
+            tuple(a[val_indices].copy() for a in arrays), np.asarray(val_epa, dtype=bool))
+
+
 def train_and_evaluate(
     epochs: int = 2500,
     batch_size: int = 128,
@@ -234,7 +261,10 @@ def train_and_evaluate(
     print("=" * 88)
 
     X_train_raw, PM_train, Ref_train, RH_train = load_dataset_from_csv(train_csv)
-    X_test_raw, PM_test, Ref_test, RH_test = load_dataset_from_csv(test_csv)
+    source_epa_count = min(15000, len(X_train_raw))
+    training, validation, validation_epa_mask = split_selection_holdout((X_train_raw, PM_train, Ref_train, RH_train))
+    X_train_raw, PM_train, Ref_train, RH_train = training
+    X_val_raw, PM_val, Ref_val, RH_val = validation
     print(f" -> Tập Huấn Luyện (Multi-Noise Train Set) : {len(X_train_raw):,} mẫu")
     print(f" -> Tập Kiểm Thử (Out-of-Time Test Set)    : {len(X_test_raw):,} mẫu")
 
@@ -248,7 +278,7 @@ def train_and_evaluate(
         return np.clip((arr - x_min) / denom, 0.0, 1.0)
 
     # 1. Phân chia tập EPA và Non-EPA
-    epa_train_size = 15000
+    epa_train_size = int(0.8 * source_epa_count)
     if len(X_train_raw) > epa_train_size:
         X_ne_tr = X_train_raw[:-epa_train_size]
         PM_ne_tr = PM_train[:-epa_train_size]
@@ -267,15 +297,9 @@ def train_and_evaluate(
         PM_epa_tr = PM_train
         Ref_epa_tr = Ref_train
 
-    epa_test_size = 3000
-    if len(X_test_raw) >= epa_test_size:
-        X_epa_te = X_test_raw[-epa_test_size:]
-        PM_epa_te = PM_test[-epa_test_size:]
-        Ref_epa_te = Ref_test[-epa_test_size:]
-    else:
-        X_epa_te = X_test_raw
-        PM_epa_te = PM_test
-        Ref_epa_te = Ref_test
+    X_epa_val = X_val_raw[validation_epa_mask]
+    PM_epa_val = PM_val[validation_epa_mask]
+    Ref_epa_val = Ref_val[validation_epa_mask]
 
     tx_epa_tr = torch.tensor(norm_fn(X_epa_tr), dtype=torch.float32)
     tpm_epa_tr = torch.tensor(PM_epa_tr, dtype=torch.float32)
@@ -324,12 +348,12 @@ def train_and_evaluate(
     crit_huber = nn.HuberLoss(delta=1.5)
     crit_mse = nn.MSELoss()
 
-    ss_tot_epa_eval = float(np.sum((Ref_epa_te - np.mean(Ref_epa_te)) ** 2))
-    ss_tot_all_eval = float(np.sum((Ref_test - np.mean(Ref_test)) ** 2))
-    humid_mask_eval = RH_test > 75.0
-    ss_tot_wet_eval = float(np.sum((Ref_test[humid_mask_eval] - np.mean(Ref_test[humid_mask_eval])) ** 2))
-    tX_test_eval = torch.tensor(norm_fn(X_test_raw), dtype=torch.float32)
-    tx_epa_te_eval = torch.tensor(norm_fn(X_epa_te), dtype=torch.float32)
+    ss_tot_epa_eval = float(np.sum((Ref_epa_val - np.mean(Ref_epa_val)) ** 2))
+    ss_tot_all_eval = float(np.sum((Ref_val - np.mean(Ref_val)) ** 2))
+    humid_mask_eval = RH_val > 75.0
+    ss_tot_wet_eval = float(np.sum((Ref_val[humid_mask_eval] - np.mean(Ref_val[humid_mask_eval])) ** 2))
+    tX_val_eval = torch.tensor(norm_fn(X_val_raw), dtype=torch.float32)
+    tx_epa_val_eval = torch.tensor(norm_fn(X_epa_val), dtype=torch.float32)
 
     dp_dry_test = compute_dew_point(30.0, 25.0)
     feat_dry_test = np.array([250.0, 0.0, 0.70, 30.0, 25.0, dp_dry_test, 420.0, 100.0], dtype=np.float32)
@@ -402,19 +426,19 @@ def train_and_evaluate(
         if step >= 500 and step % 20 == 0:
             model.eval()
             with torch.no_grad():
-                c_te_epa = model(tx_epa_te_eval).squeeze(-1).numpy()
-                pred_epa_eval = PM_epa_te * c_te_epa
-                cur_epa_r2 = float(1.0 - np.sum((Ref_epa_te - pred_epa_eval)**2) / ss_tot_epa_eval)
-                cur_epa_mae = float(np.mean(np.abs(Ref_epa_te - pred_epa_eval)))
+                c_val_epa = model(tx_epa_val_eval).squeeze(-1).numpy()
+                pred_epa_eval = PM_epa_val * c_val_epa
+                cur_epa_r2 = float(1.0 - np.sum((Ref_epa_val - pred_epa_eval)**2) / ss_tot_epa_eval)
+                cur_epa_mae = float(np.mean(np.abs(Ref_epa_val - pred_epa_eval)))
 
-                c_all_eval = model(tX_test_eval).squeeze(-1).numpy()
-                pred_all_eval = PM_test * c_all_eval
-                cur_all_r2 = float(1.0 - np.sum((Ref_test - pred_all_eval)**2) / ss_tot_all_eval)
-                cur_all_mae = float(np.mean(np.abs(Ref_test - pred_all_eval)))
-                cur_all_rmse = float(np.sqrt(np.mean((Ref_test - pred_all_eval)**2)))
+                c_all_eval = model(tX_val_eval).squeeze(-1).numpy()
+                pred_all_eval = PM_val * c_all_eval
+                cur_all_r2 = float(1.0 - np.sum((Ref_val - pred_all_eval)**2) / ss_tot_all_eval)
+                cur_all_mae = float(np.mean(np.abs(Ref_val - pred_all_eval)))
+                cur_all_rmse = float(np.sqrt(np.mean((Ref_val - pred_all_eval)**2)))
 
-                cur_wet_r2 = float(1.0 - np.sum((Ref_test[humid_mask_eval] - pred_all_eval[humid_mask_eval])**2) / ss_tot_wet_eval)
-                cur_wet_mae = float(np.mean(np.abs(Ref_test[humid_mask_eval] - pred_all_eval[humid_mask_eval])))
+                cur_wet_r2 = float(1.0 - np.sum((Ref_val[humid_mask_eval] - pred_all_eval[humid_mask_eval])**2) / ss_tot_wet_eval)
+                cur_wet_mae = float(np.mean(np.abs(Ref_val[humid_mask_eval] - pred_all_eval[humid_mask_eval])))
 
                 c_dry_val = float(model(t_feat_dry).item())
                 c_ac_val = float(model(t_feat_ac).item())
@@ -463,6 +487,26 @@ def train_and_evaluate(
     torch.save(model.state_dict(), save_pt)
     print(f" -> Đã lưu trọng số PyTorch vào: {save_pt}")
 
+    # Model is locked and saved before opening any test labels.
+    X_test_raw, PM_test, Ref_test, RH_test = load_dataset_from_csv(test_csv)
+    epa_test_size = 3000
+    if len(X_test_raw) >= epa_test_size:
+        X_epa_te = X_test_raw[-epa_test_size:]
+        PM_epa_te = PM_test[-epa_test_size:]
+        Ref_epa_te = Ref_test[-epa_test_size:]
+    else:
+        X_epa_te = X_test_raw
+        PM_epa_te = PM_test
+        Ref_epa_te = Ref_test
+
+    ss_tot_epa_eval = float(np.sum((Ref_epa_te - np.mean(Ref_epa_te)) ** 2))
+    ss_tot_all_eval = float(np.sum((Ref_test - np.mean(Ref_test)) ** 2))
+    humid_mask_eval = RH_test > 75.0
+    ss_tot_wet_eval = float(np.sum((Ref_test[humid_mask_eval] - np.mean(Ref_test[humid_mask_eval])) ** 2))
+    tX_test_eval = torch.tensor(norm_fn(X_test_raw), dtype=torch.float32)
+    tx_epa_te_eval = torch.tensor(norm_fn(X_epa_te), dtype=torch.float32)
+
+
     with torch.no_grad():
         c_all_final = model(tX_test_eval).squeeze(-1).numpy()
         pred_all_final = PM_test * c_all_final
@@ -488,6 +532,7 @@ def train_and_evaluate(
         "in_features": 8,
         "hidden_dim": 96,
         "num_params": total_params,
+        "selection_data": {"source": train_csv, "validation_rows": len(X_val_raw), "test_used_for_selection": False},
         "metrics_overall_test": {"r2": r2_all_final, "mae": mae_all_final, "rmse": rmse_all_final},
         "metrics_wet_season_test": {"r2": r2_wet_final, "mae": mae_wet_final, "rmse": rmse_wet_final},
         "metrics_epa_test": {"r2": r2_epa_final, "mae": mae_epa_final},

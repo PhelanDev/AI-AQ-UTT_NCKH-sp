@@ -1,0 +1,890 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 875,
+    "sha256": "da3d952debf891671a96d0ae617464369ecd2ff0167cb55ed66c9636bf9d806b",
+    "lines": 64,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 3329,
+    "sha256": "b56f755694446cffe285a95885f3c205030311577fcb1c91a4fabfc498e988cf",
+    "lines": 28,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "README.md",
+    "bytes": 19257,
+    "sha256": "b660936da2f0247f8afe864be2499136d9ef3ab1fb72b73b51aa504b54cdc490",
+    "lines": 219,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pytest.ini",
+    "bytes": 85,
+    "sha256": "e8783c96efc0bbb813ff561b618e69287bb0cfe542394b9e8916e3c6fdd3f626",
+    "lines": 3,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 224,
+    "sha256": "7c35bc52441cd4c681dec17be12bf227814e9d41c5bc8b63ff714aa89d23c3c9",
+    "lines": 11,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/README.md",
+    "bytes": 10440,
+    "sha256": "58aa380190a6ead3fd9e59e2c682767bd4e49e1ec021d2dfdbc15c5fa0366b4f",
+    "lines": 141,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/__init__.py",
+    "bytes": 3347,
+    "sha256": "0cf664672c3149c218c99e92a3e179ccb73e6c1e6a9dba89dd9b90b710f6a9a2",
+    "lines": 136,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/anomaly_engine.py",
+    "bytes": 9129,
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "lines": 226,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/benchmark_pi5.py",
+    "bytes": 14723,
+    "sha256": "37b3da6ff1a971c045068a787176c3c72658cebe73f5aa7c7a96280a124089c3",
+    "lines": 360,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/benchmarks/README.md",
+    "bytes": 2745,
+    "sha256": "e8fa99a78824eb9f1500bd5c6c3240c41424213b57f5f85fddc8026c389c6b66",
+    "lines": 46,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/central_engine.py",
+    "bytes": 67516,
+    "sha256": "d432d6cf9ba6bfc79d8970c71b56e67a1bb4686ab66aea08d19f8bc806e21b53",
+    "lines": 1377,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/config.py",
+    "bytes": 9944,
+    "sha256": "ad936d1f0e1923c6cd12b5e627e867697e29db8b727d43d6112061a2ade69f95",
+    "lines": 317,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/data_pipeline.py",
+    "bytes": 20136,
+    "sha256": "af8c81c929186b671cf0762d02bc0864d871868df128308343abd0ba16a2bad8",
+    "lines": 573,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/forecasting_engine.py",
+    "bytes": 7791,
+    "sha256": "105b21dacebfea82651771c90d92cc78c308e6face65dbf3d98b00f2cf3fb492",
+    "lines": 208,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/profile_frame.py",
+    "bytes": 2988,
+    "sha256": "7d536e0e3eee849c0a3917000e5e608d377c127f445c760ec7ad96dae351ac5b",
+    "lines": 66,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/simulator.py",
+    "bytes": 22824,
+    "sha256": "b2e3085400c2a9e0ff3950a8dd886005be45568d970b269ea3b3eb375377d0e1",
+    "lines": 591,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/single_station_engine.py",
+    "bytes": 12109,
+    "sha256": "c80a329f67166c2b546cbd37a7150af3237548c585461dea469be9664e27dc45",
+    "lines": 229,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/single_station_model.py",
+    "bytes": 2854,
+    "sha256": "76630e9a0af644598ec613a1970e2543398b5afe266346c870b0e49a8f88e7a4",
+    "lines": 75,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/spatial_temporal_engine.py",
+    "bytes": 29519,
+    "sha256": "0e81ff8ab4e59169235b25a8aefd7743138e7c2dc51e575c20017058c8f3eacd",
+    "lines": 768,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/telemetry_store.py",
+    "bytes": 8518,
+    "sha256": "8369b105e36ae06f26c5d37299c7e541ef80b430d6d404e909f07d999da87e88",
+    "lines": 176,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/unified_model.py",
+    "bytes": 3045,
+    "sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+    "lines": 84,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "pi/web_server.py",
+    "bytes": 21998,
+    "sha256": "b2d48681f5a395cbeef0b33281e6a137907c0ca646cc968a6117315a414b998b",
+    "lines": 456,
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Entire source/configuration/prose read in main audit before checkpoint; source-backed probes are separate evidence."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/git-status.txt",
+    "bytes": 2375,
+    "sha256": "b99a07c3f600b5d57ddf67f28744fa2e9729eda12ef9ee8f026efb49d6d18cf1",
+    "lines": 63,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/training.log",
+    "bytes": 413,
+    "sha256": "07beea61846f24a85056f19f3d6f23d1674ebf283d6e6405c4ce61dbfc30c828",
+    "lines": 3,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/full-pytest.log",
+    "bytes": 12886,
+    "sha256": "22192e6d772a1f0c307cc349a62e4c9001e8eba038f310e5829cfc974fa163c7",
+    "lines": 68,
+    "encoding": "utf-16",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/git-diff-check.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lines": 0,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/pytest-before-direct-source-gates.log",
+    "bytes": 11664,
+    "sha256": "1c90c47c9bc086c927d23099607e35117424839767a1180dc33a3c82ec20bf41",
+    "lines": 66,
+    "encoding": "utf-16",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/pytest-collection-attempt.log",
+    "bytes": 3548,
+    "sha256": "7f9c5f66f2037e843bc7667055973da6e35ff95cb0f3181f7f9080b7ee3085f8",
+    "lines": 24,
+    "encoding": "utf-16",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/training.log",
+    "bytes": 5600,
+    "sha256": "3b11d2cc4cfb670e88065e09d71d5a1af216369e7d577daadbe7a35ad5d30b0e",
+    "lines": 51,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/training.log",
+    "bytes": 398,
+    "sha256": "a27a35e9a073fc3dc7ffcdfa8a8690d34dce0ad7e23757cb142cabb654c001ed",
+    "lines": 3,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/full-pytest.log",
+    "bytes": 9858,
+    "sha256": "b286ad69261fc5ce55144c8084802e8e774e85fd7907f5659529c952d82aedfb",
+    "lines": 147,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/training.log",
+    "bytes": 4092,
+    "sha256": "0f584b1eb7ec3f4f5734fcc3ec9c80ff415adafba8949b643abb8f2a2bc33093",
+    "lines": 43,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/training.log",
+    "bytes": 2103,
+    "sha256": "deacc30c367f44fe74dfdccbc8c697bbc9dfbee5b6cdd8e7131b4b52d629f995",
+    "lines": 23,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/training.log",
+    "bytes": 1550,
+    "sha256": "91d0b42b23cc1ae56156a7bc1600a8af6fc45e4343290e349df792587d09eb73",
+    "lines": 23,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/v5/training.log",
+    "bytes": 6344,
+    "sha256": "4c337da91737e61dc14af00fc7d38d48a4b16705c8d44a1408833365c28047db",
+    "lines": 62,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/training.log",
+    "bytes": 6654,
+    "sha256": "da831df86f0d49e7f48e960214e0c04d72c441cb54ca1000a3ef2a8c1c9cd00f",
+    "lines": 61,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/training.log",
+    "bytes": 6694,
+    "sha256": "448d11828d5c652d49b0885e6662e710a6ae20e0dacb821eaa3b0d8c94ec3018",
+    "lines": 61,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/full-pytest.log",
+    "bytes": 11418,
+    "sha256": "3fb1a8baea33fe4d3781941b40e502e8ab76f69b3053cb81b530f3a505466374",
+    "lines": 75,
+    "encoding": "utf-16",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/training.log",
+    "bytes": 423,
+    "sha256": "e43bbfa3c6ca59a1df9225ecfd18aecf0bc323d3786bb5fa07e479ab39ebd489",
+    "lines": 3,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/full-pytest-final.log",
+    "bytes": 6523,
+    "sha256": "9141f985ae5c3e748f723e6bea79c1564f2f8d2a167ec8544a6292341259dee4",
+    "lines": 69,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/full-pytest.log",
+    "bytes": 6523,
+    "sha256": "1b6279a577dd91ebcb2f3c5e9a82a8aa82c06b6ed3f692d963aeaf1d274c0bfe",
+    "lines": 69,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/git-diff-check.log",
+    "bytes": 2270,
+    "sha256": "49bcdbbfb835db9d9ab044641d20540793c2107f1d0f236963ac00d26f76493a",
+    "lines": 18,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/training.log",
+    "bytes": 5340,
+    "sha256": "51172361b2441be2605708675adcf888d5f57185ba5c78424304f824b7954930",
+    "lines": 49,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/training.log",
+    "bytes": 423,
+    "sha256": "334dec94d6cee4c5f66f0721c81ad7610d9c5fd44c1fbbea7324b10d85851b1d",
+    "lines": 3,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/full-pytest.log",
+    "bytes": 5789,
+    "sha256": "b3c563c1415c05b04f04fe5bfeca590ad1ee139d7de21a234e3c7ee9c26f03dc",
+    "lines": 76,
+    "encoding": "utf-8",
+    "method": "full_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "log-review-00.txt",
+      "log-review-01.txt",
+      "log-review-02.txt",
+      "log-review-03.txt",
+      "log-review-04.txt"
+    ],
+    "note": "All five untruncated log-review views fully read; an empty diff log has zero content. Historical failures/rejections are not fresh current failures."
+  },
+  {
+    "path": "pi/benchmarks/challenger_m4_2_stress_results.json",
+    "bytes": 489,
+    "sha256": "e764829285e8ead6be2f72cb8c08eb033407f356d3d39ead95fadc7ba59add74",
+    "lines": 17,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "note": "All fields read; historical acceptance flags interpreted against actual process RSS and stated invalidation."
+  },
+  {
+    "path": "pi/benchmarks/pi5_benchmark_results.json",
+    "bytes": 1891,
+    "sha256": "60511d1e97e401d6711a8efccaec26a5ab39b544d0b26fa7dd72d94989cc244d",
+    "lines": 61,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "note": "All fields read; historical acceptance flags interpreted against actual process RSS and stated invalidation."
+  },
+  {
+    "path": "mlops/models/central_autoencoder_params.json",
+    "bytes": 8609,
+    "sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7",
+    "lines": 344,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/central_autoencoder_retraining_receipt.json",
+    "bytes": 996,
+    "sha256": "b5575e13bb5d0ad5cbd7305521bde517f20319027a82cbc13207283fe4993b2f",
+    "lines": 23,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/central_forecaster_interval_calibration.json",
+    "bytes": 4346,
+    "sha256": "f8b1383af73c73e1231658510f92a7a83494f09f6f7501cf1a7b17c26f929ac4",
+    "lines": 160,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/central_forecaster_params.json",
+    "bytes": 1444,
+    "sha256": "0a8b6f4d3b64cb1053310ebf8a936442d63cd19df7d592320f6afee738c485e4",
+    "lines": 71,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/central_unified_ai_interval_calibration.json",
+    "bytes": 4732,
+    "sha256": "9c1cd37ace83837b2ee9135ec6cfcaa793d285f948fd700f84db9173a03989b7",
+    "lines": 168,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/central_unified_ai_metrics.json",
+    "bytes": 540,
+    "sha256": "7db412a3e8dbe2b660c47f5175e004bf6b191c9b2317d0b21c8f1788b5822d71",
+    "lines": 21,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/central_unified_ai_params.json",
+    "bytes": 1471,
+    "sha256": "95b429f1d79b299a34270244c24ed58eefd1167b39f1e7b959d1c18fbc943acc",
+    "lines": 69,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/multisensor_resmlp_params.json",
+    "bytes": 930,
+    "sha256": "f27e8100f0eed8950d68d5c5002aedaaecceaf7fd71e24f06deba543baea64f9",
+    "lines": 45,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/multisensor_scaler.json",
+    "bytes": 443,
+    "sha256": "0675d7d205b9f4718aa239861674ec1290d30baad742d569ec6a5534513ddb76",
+    "lines": 34,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/robust_resmlp_19k_params.json",
+    "bytes": 840,
+    "sha256": "3c54310f57fde30e005372fc651e35700774e1be21be26b6c075506fa2cca8d6",
+    "lines": 36,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/single_station_forecaster_interval_calibration.json",
+    "bytes": 4059,
+    "sha256": "5ddb3ce83bd7b3aa4fe0323140c274fcdcd58ee5abad74b20da884c293677fb1",
+    "lines": 158,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/single_station_forecaster_params.json",
+    "bytes": 7159,
+    "sha256": "d3967ad9b67c8bec2508c42d0c9cadf3cacad5a38dd8a0307f4fc178cb6429ec",
+    "lines": 280,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/standard_mlp_lite_params.json",
+    "bytes": 1667,
+    "sha256": "7cb2a88d789e31c0dcb6eb87fa1a9da5ed5579e791aca23a5a1d2e186474abbb",
+    "lines": 69,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": "mlops/models/training_summary_report.json",
+    "bytes": 13827,
+    "sha256": "7537acc49230478674f5dc267686362dc2a5c0467c60f8ac3c4e3c2400d82b91",
+    "lines": 377,
+    "method": "full_structured_semantic_review",
+    "reader": "main",
+    "complete": true,
+    "evidence_views": [
+      "active-model-json-review-00.txt",
+      "active-model-json-review-01.txt",
+      "active-model-json-review-02.txt",
+      "active-model-json-review-03.txt"
+    ],
+    "note": "All fields, normalization vectors, quality values, artifact bindings, calibration scope and provenance read. Historical quality is not treated as newly reproduced."
+  },
+  {
+    "path": ".vscode/settings.json",
+    "bytes": 171,
+    "sha256": "3af8c76845e83b888eeda3ed7922aba9752e6278ba3ebf6e39a14edd27c79110",
+    "lines": 4,
+    "method": "full_configuration_semantic_read",
+    "reader": "main",
+    "complete": true,
+    "note": "Contains historical E:/AQ external_refs CMake source directory; editor-specific setting, not active production build path."
+  }
+]

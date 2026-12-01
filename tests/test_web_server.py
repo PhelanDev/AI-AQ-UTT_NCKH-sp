@@ -5,6 +5,7 @@ import threading
 import time
 import urllib.request
 import urllib.error
+from pathlib import Path
 import pytest
 import numpy as np
 
@@ -17,6 +18,13 @@ def test_server(request):
     from pi.web_server import run_server_in_thread, stop_server
 
     server, port = run_server_in_thread(port=0)  # Port 0: OS tự cấp port rảnh
+    # Forecast endpoints require actual hourly coverage, never startup placeholders.
+    end = int(time.time()) // 900 * 900
+    for n in range(96):
+        server.app_state.ingest_telemetry({
+            "station_id": "STATION_01", "timestamp": end - (95 - n) * 900,
+            "pm25": 38.5, "pm10": 52., "temp_c": 26.5, "rh_percent": 70.,
+            "co2_ppm": 420., "gas_proxy": 115.})
     base_url = f"http://127.0.0.1:{port}"
     time.sleep(0.1)  # Chờ server sẵn sàng
 
@@ -178,8 +186,9 @@ class TestWebServerEndpoints:
             assert len(data["pm25_pred"]) == 24
             assert "pm25_p10" in data
             assert "pm25_p90" in data
-            assert len(data["pm25_p10"]) == 24
-            assert len(data["pm25_p90"]) == 24
+            assert data['method'] == 'single_station_gru_4ch'
+            assert data['interval_status'] == 'EMPIRICAL_RESIDUAL_CALIBRATION'
+            assert len(data['pm25_p10']) == len(data['pm25_p90']) == 24
             assert "aqi_pred" in data
 
     def test_api_forecast_physical_continuity_and_fan(self, test_server):
@@ -201,7 +210,10 @@ class TestWebServerEndpoints:
         assert max_step <= 8.0
         assert min(preds) >= 20.0
         assert max(preds) <= 55.0
+        assert len(p10) == len(p90) == 24
+        assert all(0.0 <= lo <= hi for lo, hi in zip(p10, p90))
         assert (p90[-1] - p10[-1]) > (p90[0] - p10[0])
+        assert data['interval_status'] == 'EMPIRICAL_RESIDUAL_CALIBRATION'
 
     def test_api_trigger_cycle_post(self, test_server):
         """Kiểm tra API kích hoạt tính toán chu kỳ mới: POST /api/trigger_cycle."""
@@ -223,4 +235,38 @@ class TestWebServerEndpoints:
             html = resp.read().decode("utf-8")
             assert "touch-action: manipulation" in html
             assert "tabular-nums" in html
+
+    def test_single_station_dashboard_failure_and_ordering_contracts(self):
+        html = (Path(__file__).resolve().parents[1] / "pi/web/index.html").read_text(encoding="utf-8")
+        assert 'rel="preload" as="style"' in html
+        assert 'script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"' in html
+        assert 'script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"' in html
+        assert "window.aqLeafletLoaded=true" in html
+        assert "window.aqChartLoaded=true" in html
+        for sequence in ("telemetryReqSeq", "mapReqSeq", "forecastReqSeq"):
+            assert html.count(sequence) >= 3
+        assert "setAqiUnavailableState('Mất kết nối'" in html
+        assert "STALE: 'D\\u1eef li\\u1ec7u c\\u0169'" in html
+        assert "setAqiUnavailableState(label" in html
+        assert "if (!response.ok) throw new Error" in html
+        assert "getPm25Classification(val).label" in html
+        assert "horizonLabel(item.dataIndex - 1)" in html
+        assert "horizonLabel(index - 1)" in html
+        assert "forecastTextSummary" in html
+        card_unit = html.split(".card-unit {", 1)[1].split("}", 1)[0]
+        assert "color: var(--text-muted);" in card_unit
+        center_map = html.split("function centerMapOnStation() {", 1)[1].split("function getAqiColor", 1)[0]
+        assert "userHasPanned = false;" in center_map
+        assert "dashboardDomReady = true;" in html
+        resize = html.split("window.addEventListener('resize'", 1)[1].split("});", 1)[0]
+        assert "panTo(" not in resize
+        manual_cycle = html.split("async function triggerManualCycle() {", 1)[1].split("function updateLiveClock", 1)[0]
+        assert "catch (error)" in manual_cycle
+        assert "stationDataStatus').textContent = telemetryStatusLabels.NETWORK_ERROR" in manual_cycle
+        forecast_renderer = html.split("function renderForecastData(data) {", 1)[1].split("async function fetchTelemetry", 1)[0]
+        assert "updateForecastHud(1, predictions[0]" in forecast_renderer
+        assert "forecastTextSummary" in forecast_renderer
+        assert "if (!userHasPanned) leafletMap.panTo([uttLat, uttLon], { animate: false });" in html
+        render_map = html.split("function renderMapData(data) {", 1)[1].split("function formatHorizonClock", 1)[0]
+        assert "panTo(" not in render_map
 

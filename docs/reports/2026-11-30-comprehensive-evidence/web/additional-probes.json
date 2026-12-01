@@ -1,0 +1,159 @@
+[
+  {
+    "name": "real_warmup_map",
+    "observed": {
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": []
+    }
+  },
+  {
+    "name": "real_pm151_aqi",
+    "observed": {
+      "pm25": 151.0,
+      "aqi": 201,
+      "quality": "DEGRADED"
+    }
+  },
+  {
+    "name": "real_contract_render",
+    "observed": {
+      "pm": "80.0",
+      "aqi": "150",
+      "clock": "23:06:46 30/11/2026",
+      "points": 25,
+      "intervals": 24,
+      "hud": "+1h Tới\nPM2.5: 84.0 µg/m³ [80.4 - 90.0]\nXấu",
+      "map": true
+    }
+  },
+  {
+    "name": "actual_horizon_timestamps_ignored",
+    "observed": {
+      "api_measured_at": "2026-11-30T16:06:46Z",
+      "api_reference": "2026-11-30T16:00:00Z",
+      "api_first": "2026-11-30T17:00:00Z",
+      "ui": "+1h Tới",
+      "labels": [
+        "Hiện tại",
+        "+1h",
+        "+2h"
+      ]
+    }
+  },
+  {
+    "name": "real_last_horizon_interval",
+    "observed": "+24h Tới\nPM2.5: 63.3 µg/m³ [47.8 - 86.8]\nKém"
+  },
+  {
+    "name": "real_pm151_classification_disagreement",
+    "observed": {
+      "card": "Rất Xấu",
+      "hud": "Nguy Hại"
+    }
+  },
+  {
+    "name": "recenter_on_map_poll",
+    "observed": {
+      "before": {
+        "lat": 21.01,
+        "lng": 105.82
+      },
+      "after": {
+        "lat": 20.983688,
+        "lng": 105.797477
+      }
+    }
+  },
+  {
+    "name": "real_warmup_missing_horizon",
+    "observed": {
+      "available": [],
+      "selected": "+24h",
+      "overlayVisible": false
+    }
+  },
+  {
+    "name": "light_units_after_transition",
+    "observed": {
+      "theme": "light",
+      "color": "rgba(255, 255, 255, 0.5)",
+      "background": "rgb(255, 255, 255)"
+    }
+  },
+  {
+    "name": "system_theme_change",
+    "observed": "light",
+    "expected": "light",
+    "pass_": true
+  },
+  {
+    "name": "system_theme_change_back",
+    "observed": "dark",
+    "expected": "dark",
+    "pass_": true
+  },
+  {
+    "name": "fresh_response_race",
+    "observed": {
+      "newest": "90.0",
+      "afterOld": "20.0",
+      "status": "LIVE",
+      "oldAgeSeconds": 15
+    }
+  },
+  {
+    "name": "center_button",
+    "observed": {
+      "center": {
+        "lat": 20.983679732860864,
+        "lng": 105.79747080802919
+      },
+      "popup": true
+    }
+  },
+  {
+    "name": "forecast_hover_index12",
+    "observed": "+12h Tới\nPM2.5: 62.4 µg/m³ [49.7 - 86.4]\nKém"
+  },
+  {
+    "name": "forecast_touch_index12",
+    "observed": {
+      "hour": "+12h Tới",
+      "pm": "62.4",
+      "range": "[49.7 - 86.4]"
+    }
+  },
+  {
+    "name": "heatmap_color_alpha_tolerance",
+    "observed": {
+      "rgba": [
+        128,
+        29,
+        29,
+        178
+      ],
+      "alphaCorrect": true,
+      "colorWithinOne": true
+    }
+  },
+  {
+    "name": "denied_storage_fallback",
+    "observed": {
+      "mode": "system",
+      "resolved": "dark",
+      "pm": "80.0"
+    }
+  },
+  {
+    "name": "real_empty_contract_render",
+    "observed": {
+      "pm": "--",
+      "aqi": "--",
+      "clock": "Chưa có phép đo",
+      "status": "Trạm đo ESP32-S3: Chưa có dữ liệu",
+      "hud": "Chưa có dữ liệu",
+      "points": 0,
+      "map": false
+    }
+  }
+]

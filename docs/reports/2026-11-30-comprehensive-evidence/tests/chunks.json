@@ -1,0 +1,482 @@
+[
+  {
+    "path": "tests/adversarial_epa_m1_test.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/adversarial_epa_m1_test.py",
+    "start": 161,
+    "end": 238
+  },
+  {
+    "path": "tests/adversarial_m4_stress_harness.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/adversarial_m4_stress_harness.py",
+    "start": 161,
+    "end": 320
+  },
+  {
+    "path": "tests/adversarial_m4_stress_harness.py",
+    "start": 321,
+    "end": 364
+  },
+  {
+    "path": "tests/dashboard_browser_smoke.py",
+    "start": 1,
+    "end": 82
+  },
+  {
+    "path": "tests/e2e/__init__.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/e2e/__init__.py",
+    "start": 161,
+    "end": 241
+  },
+  {
+    "path": "tests/e2e/test_runner.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/e2e/test_runner.py",
+    "start": 161,
+    "end": 238
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "start": 161,
+    "end": 320
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "start": 321,
+    "end": 480
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "start": 481,
+    "end": 640
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "start": 641,
+    "end": 800
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "start": 801,
+    "end": 915
+  },
+  {
+    "path": "tests/e2e/test_tier2_boundaries.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/e2e/test_tier2_boundaries.py",
+    "start": 161,
+    "end": 258
+  },
+  {
+    "path": "tests/e2e/test_tier3_combinations.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/e2e/test_tier3_combinations.py",
+    "start": 161,
+    "end": 248
+  },
+  {
+    "path": "tests/e2e/test_tier4_scenarios.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/e2e/test_tier4_scenarios.py",
+    "start": 161,
+    "end": 200
+  },
+  {
+    "path": "tests/measure_m3_2_metrics.py",
+    "start": 1,
+    "end": 102
+  },
+  {
+    "path": "tests/run_m2_10k_monotonicity_stress.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/run_m2_10k_monotonicity_stress.py",
+    "start": 161,
+    "end": 205
+  },
+  {
+    "path": "tests/test_15min_duty_cycle_sync.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_15min_duty_cycle_sync.py",
+    "start": 161,
+    "end": 226
+  },
+  {
+    "path": "tests/test_adversarial_m3_2_sensitivity.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_adversarial_m3_2_sensitivity.py",
+    "start": 161,
+    "end": 205
+  },
+  {
+    "path": "tests/test_artifact_release_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_artifact_release_contracts.py",
+    "start": 161,
+    "end": 320
+  },
+  {
+    "path": "tests/test_artifact_release_contracts.py",
+    "start": 321,
+    "end": 419
+  },
+  {
+    "path": "tests/test_audit_fixes.py",
+    "start": 1,
+    "end": 132
+  },
+  {
+    "path": "tests/test_benchmark_memory_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_benchmark_memory_contracts.py",
+    "start": 161,
+    "end": 232
+  },
+  {
+    "path": "tests/test_causal_calibration.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_causal_calibration.py",
+    "start": 161,
+    "end": 202
+  },
+  {
+    "path": "tests/test_causal_calibrator_evaluation.py",
+    "start": 1,
+    "end": 121
+  },
+  {
+    "path": "tests/test_central_engine_init.py",
+    "start": 1,
+    "end": 13
+  },
+  {
+    "path": "tests/test_central_runtime_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_central_runtime_contracts.py",
+    "start": 161,
+    "end": 167
+  },
+  {
+    "path": "tests/test_challenger_adversarial.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_challenger_adversarial.py",
+    "start": 161,
+    "end": 287
+  },
+  {
+    "path": "tests/test_challenger_m1_deeplearning.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_challenger_m1_deeplearning.py",
+    "start": 161,
+    "end": 260
+  },
+  {
+    "path": "tests/test_challenger_m1_r2_adversarial.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_challenger_m1_r2_adversarial.py",
+    "start": 161,
+    "end": 320
+  },
+  {
+    "path": "tests/test_challenger_m1_r2_adversarial.py",
+    "start": 321,
+    "end": 330
+  },
+  {
+    "path": "tests/test_challenger_m2_adversarial.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_challenger_m2_adversarial.py",
+    "start": 161,
+    "end": 301
+  },
+  {
+    "path": "tests/test_challenger_m3_phase4_adversarial.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_challenger_m3_phase4_adversarial.py",
+    "start": 161,
+    "end": 222
+  },
+  {
+    "path": "tests/test_challenger_m4_r2_multiseed_stress.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_challenger_m4_r2_multiseed_stress.py",
+    "start": 161,
+    "end": 280
+  },
+  {
+    "path": "tests/test_deep_learning_upgrade_4phases.py",
+    "start": 1,
+    "end": 151
+  },
+  {
+    "path": "tests/test_docx_report_verification.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_docx_report_verification.py",
+    "start": 161,
+    "end": 291
+  },
+  {
+    "path": "tests/test_firmware_audit_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_firmware_audit_contracts.py",
+    "start": 161,
+    "end": 236
+  },
+  {
+    "path": "tests/test_gateway_event_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_gateway_event_contracts.py",
+    "start": 161,
+    "end": 320
+  },
+  {
+    "path": "tests/test_gateway_event_contracts.py",
+    "start": 321,
+    "end": 333
+  },
+  {
+    "path": "tests/test_idw_unified.py",
+    "start": 1,
+    "end": 15
+  },
+  {
+    "path": "tests/test_m1_adversarial.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_m1_adversarial.py",
+    "start": 161,
+    "end": 318
+  },
+  {
+    "path": "tests/test_m1_simulation.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_m1_simulation.py",
+    "start": 161,
+    "end": 320
+  },
+  {
+    "path": "tests/test_m1_simulation.py",
+    "start": 321,
+    "end": 466
+  },
+  {
+    "path": "tests/test_m3_adversarial.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_m3_adversarial.py",
+    "start": 161,
+    "end": 257
+  },
+  {
+    "path": "tests/test_model_improvement_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_model_improvement_contracts.py",
+    "start": 161,
+    "end": 200
+  },
+  {
+    "path": "tests/test_multisensor_training.py",
+    "start": 1,
+    "end": 123
+  },
+  {
+    "path": "tests/test_physical_calibrator_experiments.py",
+    "start": 1,
+    "end": 75
+  },
+  {
+    "path": "tests/test_regression_locks.py",
+    "start": 1,
+    "end": 81
+  },
+  {
+    "path": "tests/test_retraining_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_retraining_contracts.py",
+    "start": 161,
+    "end": 253
+  },
+  {
+    "path": "tests/test_shallow_autoencoder.py",
+    "start": 1,
+    "end": 33
+  },
+  {
+    "path": "tests/test_single_station_exhibition.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_single_station_exhibition.py",
+    "start": 161,
+    "end": 166
+  },
+  {
+    "path": "tests/test_single_station_neural_forecaster.py",
+    "start": 1,
+    "end": 133
+  },
+  {
+    "path": "tests/test_source_remediation_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_source_remediation_contracts.py",
+    "start": 161,
+    "end": 273
+  },
+  {
+    "path": "tests/test_standard_mlp_lite_training_contract.py",
+    "start": 1,
+    "end": 29
+  },
+  {
+    "path": "tests/test_store_and_forward_sync.py",
+    "start": 1,
+    "end": 79
+  },
+  {
+    "path": "tests/test_tinyml_mlp_verification.py",
+    "start": 1,
+    "end": 37
+  },
+  {
+    "path": "tests/test_training_data_contracts.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_training_data_contracts.py",
+    "start": 161,
+    "end": 303
+  },
+  {
+    "path": "tests/test_unified_central_ai.py",
+    "start": 1,
+    "end": 47
+  },
+  {
+    "path": "tests/test_v5_multitier_dynamic_stations.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_v5_multitier_dynamic_stations.py",
+    "start": 161,
+    "end": 302
+  },
+  {
+    "path": "tests/test_v5_prototype_and_heatmap.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_v5_prototype_and_heatmap.py",
+    "start": 161,
+    "end": 209
+  },
+  {
+    "path": "tests/test_vn_aqi_consistency.py",
+    "start": 1,
+    "end": 134
+  },
+  {
+    "path": "tests/test_web_server.py",
+    "start": 1,
+    "end": 160
+  },
+  {
+    "path": "tests/test_web_server.py",
+    "start": 161,
+    "end": 237
+  }
+]

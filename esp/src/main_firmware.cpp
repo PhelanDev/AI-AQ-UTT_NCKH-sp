@@ -1,6 +1,11 @@
+#if defined(ESP_PLATFORM) && !defined(ARDUINO)
+#error "Standalone ESP-IDF builds are unsupported: this firmware requires the Arduino ESP32 sensor HAL."
+#else
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include <math.h>
+#include <time.h>
 
 #include "board_pins.h"
 #include "sensor_drivers.h"
@@ -8,6 +13,7 @@
 #include "tinyml_edge_engine.h"
 #include "power_scheduler.h"
 #include "st7789_lcd_driver.h"
+#include "telemetry_transport.h"
 
 // ============================================================================
 // Hardware Platform Specific Inclusions & Emulation Layers
@@ -75,9 +81,9 @@ static void init_hardware_gpio_safely(void) {
     gpio_config(&io_conf);
 
     // Turn ON PMS7003 fan & laser immediately upon wakeup
-    gpio_set_level((gpio_num_t)PIN_PMS_SET, 1);
-    // Unhold PMS_SET if it was previously held during deep sleep
     gpio_hold_dis((gpio_num_t)PIN_PMS_SET);
+    gpio_hold_dis((gpio_num_t)PIN_LCD_BL);
+    gpio_set_level((gpio_num_t)PIN_PMS_SET, 1);
 #endif
 }
 
@@ -87,16 +93,23 @@ static void init_hardware_gpio_safely(void) {
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
 #if defined(ARDUINO)
 
+static HardwareSerial SerialS8(0);
 static HardwareSerial SerialPMS1(1);
 static HardwareSerial SerialPMS2(2);
+static bool s_s8_available = true;
+static bool s_sgp41_available = true;
 
 static void init_sensors_hardware_bus(void) {
-    // 1. I2C0 Bus on GPIO4 (SDA) / GPIO5 (SCL) at Fast Mode 400 kHz
+    s_s8_available = true;
+    s_sgp41_available = true;
+
+    // 1. I2C0 Bus on GPIO4 (SDA) / GPIO5 (SCL) at Fast Mode 400 kHz (SHT40 + SGP41)
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, 400000);
 
-    // 2. Dual PMS7003 Hardware UARTs
+    // 2. Dual PMS7003 + SenseAir S8 Hardware UARTs
     SerialPMS1.begin(9600, SERIAL_8N1, PIN_PMS1_RX, PIN_PMS1_TX);
     SerialPMS2.begin(9600, SERIAL_8N1, PIN_PMS2_RX, PIN_PMS2_TX);
+    SerialS8.begin(9600, SERIAL_8N1, PIN_S8_RX, PIN_S8_TX);
 }
 
 static bool hardware_read_sht40(float *out_temp, float *out_rh) {
@@ -122,59 +135,132 @@ static bool hardware_read_sht40(float *out_temp, float *out_rh) {
     return sht40_parse_response(buf, SHT40_RESPONSE_SIZE, out_temp, out_rh);
 }
 
-static bool hardware_read_pms7003(HardwareSerial &serial, float *out_pm1, float *out_pm2_5, float *out_pm10) {
-    uint32_t start_ms = millis();
-    while (serial.available() < PMS7003_FRAME_SIZE && (millis() - start_ms < 500)) {
-        delay(5);
-    }
-    if (serial.available() < PMS7003_FRAME_SIZE) {
-        return false;
-    }
+static void hardware_drain_pms(void) {
+    while (SerialPMS1.available() > 0) SerialPMS1.read();
+    while (SerialPMS2.available() > 0) SerialPMS2.read();
+}
 
-    while (serial.available() >= PMS7003_FRAME_SIZE) {
-        if (serial.peek() == PMS7003_FRAME_HEADER_1) {
-            uint8_t buf[PMS7003_FRAME_SIZE];
-            serial.readBytes(buf, PMS7003_FRAME_SIZE);
-            if (pms7003_parse_frame(buf, sizeof(buf), out_pm1, out_pm2_5, out_pm10)) {
-                return true;
-            }
-        } else {
-            serial.read();
+static bool hardware_read_pms7003(HardwareSerial &serial, float *out_pm1, float *out_pm2_5, float *out_pm10) {
+    const uint32_t started = millis();
+    do {
+        bool valid = false;
+        while (serial.available() >= PMS7003_FRAME_SIZE) {
+            if (serial.peek() == PMS7003_FRAME_HEADER_1) {
+                uint8_t frame[PMS7003_FRAME_SIZE];
+                serial.readBytes(frame, sizeof(frame));
+                float pm1, pm25, pm10;
+                if (pms7003_parse_frame(frame, sizeof(frame), &pm1, &pm25, &pm10)) {
+                    *out_pm1 = pm1; *out_pm2_5 = pm25; *out_pm10 = pm10;
+                    valid = true; // Keep the newest complete valid frame in the UART FIFO.
+                }
+            } else serial.read();
         }
-    }
+        if (valid) return true;
+        delay(5);
+    } while ((uint32_t)(millis() - started) < 1200U);
     return false;
 }
 
-static bool hardware_read_sensor_sample(int sample_idx, RawSensorSample *out_sample) {
-    if (!out_sample) return false;
-    out_sample->timestamp = (uint32_t)time(NULL);
+static bool hardware_read_s8(float *out_co2_ppm) {
+    if (!s_s8_available || !out_co2_ppm) return false;
+    while (SerialS8.available() > 0) SerialS8.read();
+    uint8_t cmd[8];
+    const size_t cmd_len = senseair_s8_build_read_co2_cmd(cmd, sizeof(cmd));
+    if (cmd_len != sizeof(cmd)) return false;
+    SerialS8.write(cmd, cmd_len);
 
-    float pm1_1 = 0, pm2_5_1 = 0, pm10_1 = 0;
-    bool pms1_ok = hardware_read_pms7003(SerialPMS1, &pm1_1, &pm2_5_1, &pm10_1);
-    if (!pms1_ok) {
-        // Cảm biến PMS1 lỗi: Báo lỗi ngay lập tức, không được tự ý điền số giả
-        out_sample->pm1_raw = -1.0f;
-        out_sample->pm10_raw = -1.0f;
-        out_sample->pm2_raw = -1.0f;
-        out_sample->temp_c = -999.0f;
-        out_sample->rh_percent = -1.0f;
+    const uint32_t started = millis();
+    uint8_t resp[16];
+    size_t got = 0;
+    while ((uint32_t)(millis() - started) < 120U) {
+        while (SerialS8.available() > 0 && got < sizeof(resp)) {
+            int b = SerialS8.read();
+            if (b >= 0) resp[got++] = (uint8_t)b;
+        }
+        if (got >= 7) {
+            float co2 = NAN;
+            if (senseair_s8_parse_response(resp, got, &co2) && isfinite(co2) && co2 >= 1.0f && co2 <= 65535.0f) {
+                *out_co2_ppm = co2;
+                return true;
+            }
+            return false;
+        }
+        delay(5);
+    }
+    if (got == 0) s_s8_available = false; // No S8 attached on this board; skip repeated timeouts.
+    return false;
+}
+
+static bool hardware_condition_sgp41(float temp_c, float rh_percent) {
+    if (!s_sgp41_available) return false;
+    uint8_t cmd[SGP41_CMD_SIZE];
+    if (sgp41_build_conditioning_cmd(cmd, sizeof(cmd), temp_c, rh_percent) != sizeof(cmd)) return false;
+    Wire.beginTransmission(SGP41_I2C_ADDR);
+    Wire.write(cmd, sizeof(cmd));
+    if (Wire.endTransmission() != 0) {
+        s_sgp41_available = false;
         return false;
     }
-    out_sample->pm1_raw = pm2_5_1;
-    out_sample->pm10_raw = pm10_1;
+    delay(50);
+    if (Wire.requestFrom((uint8_t)SGP41_I2C_ADDR, (uint8_t)SGP41_CONDITIONING_RESPONSE_LEN) < SGP41_CONDITIONING_RESPONSE_LEN) {
+        return false;
+    }
+    uint8_t buf[SGP41_CONDITIONING_RESPONSE_LEN];
+    for (int i = 0; i < SGP41_CONDITIONING_RESPONSE_LEN; i++) buf[i] = (uint8_t)Wire.read();
+    return sht40_compute_crc8(&buf[0], 2) == buf[2];
+}
 
-    float pm1_2 = 0, pm2_5_2 = 0, pm10_2 = 0;
-    bool pms2_ok = hardware_read_pms7003(SerialPMS2, &pm1_2, &pm2_5_2, &pm10_2);
-    out_sample->pm2_raw = pms2_ok ? pm2_5_2 : pm2_5_1;
+static bool hardware_read_sgp41(float temp_c, float rh_percent, float *out_gas_proxy) {
+    if (!s_sgp41_available || !out_gas_proxy) return false;
+    uint8_t cmd[SGP41_CMD_SIZE];
+    if (sgp41_build_measure_raw_cmd(cmd, sizeof(cmd), temp_c, rh_percent) != sizeof(cmd)) return false;
+    Wire.beginTransmission(SGP41_I2C_ADDR);
+    Wire.write(cmd, sizeof(cmd));
+    if (Wire.endTransmission() != 0) {
+        s_sgp41_available = false;
+        return false;
+    }
+    delay(50);
+    if (Wire.requestFrom((uint8_t)SGP41_I2C_ADDR, (uint8_t)SGP41_RESPONSE_SIZE) < SGP41_RESPONSE_SIZE) {
+        return false;
+    }
+    uint8_t buf[SGP41_RESPONSE_SIZE];
+    for (int i = 0; i < SGP41_RESPONSE_SIZE; i++) buf[i] = (uint8_t)Wire.read();
+    uint16_t sraw_voc = 0, sraw_nox = 0;
+    if (!sgp41_parse_raw_response(buf, sizeof(buf), &sraw_voc, &sraw_nox)) {
+        return false;
+    }
+    *out_gas_proxy = (float)sraw_voc;
+    return true;
+}
 
-    float temp_c = 25.0f, rh_pct = 70.0f;
-    bool sht_ok = hardware_read_sht40(&temp_c, &rh_pct);
-    out_sample->temp_c = sht_ok ? temp_c : -999.0f;
-    out_sample->rh_percent = sht_ok ? rh_pct : -1.0f;
-
-    out_sample->co2_ppm = 520.0f;
-    out_sample->gas_proxy = 110.0f;
-    return (pms1_ok && sht_ok);
+static bool hardware_read_sensor_sample(int sample_idx, RawSensorSample *out_sample) {
+    (void)sample_idx;
+    if (!out_sample) return false;
+    *out_sample = RawSensorSample{0, NAN, NAN, NAN, NAN, NAN, NAN, NAN};
+    float pm1, pm25, pm10;
+    bool pms1_ok = hardware_read_pms7003(SerialPMS1, &pm1, &pm25, &pm10);
+    if (pms1_ok) { out_sample->pm1_raw = pm25; out_sample->pm10_raw = pm10; }
+    bool pms2_ok = hardware_read_pms7003(SerialPMS2, &pm1, &pm25, &pm10);
+    if (pms2_ok) {
+        out_sample->pm2_raw = pm25;
+        if (!pms1_ok) out_sample->pm10_raw = pm10;
+    }
+    float temp_c = NAN, rh_percent = NAN;
+    if (hardware_read_sht40(&temp_c, &rh_percent)) {
+        out_sample->temp_c = temp_c;
+        out_sample->rh_percent = rh_percent;
+    }
+    float co2_ppm = NAN;
+    if (hardware_read_s8(&co2_ppm)) {
+        out_sample->co2_ppm = co2_ppm;
+    }
+    float gas_proxy = NAN;
+    if (hardware_read_sgp41(out_sample->temp_c, out_sample->rh_percent, &gas_proxy)) {
+        out_sample->gas_proxy = gas_proxy;
+    }
+    out_sample->timestamp = (uint32_t)time(nullptr);
+    return pms1_ok || pms2_ok;
 }
 
 #endif
@@ -202,6 +288,9 @@ static bool hardware_read_sensor_sample(int sample_idx, RawSensorSample *out_sam
 // Firmware Setup: Runs Once Every 15-Minute Boot Cycle
 // ============================================================================
 void setup(void) {
+#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
+    const uint32_t cycle_started_ms = millis();
+#endif
     printf("\n============================================================\n");
     printf("   ESP32-S3 AIR QUALITY MONITOR - 15-MIN DUTY CYCLE FIRMWARE \n");
     printf("============================================================\n");
@@ -210,7 +299,7 @@ void setup(void) {
     esp_sleep_wakeup_cause_t wakeup_cause = esp_sleep_get_wakeup_cause();
     if (wakeup_cause == ESP_SLEEP_WAKEUP_TIMER) {
         printf("[BOOT] Woke up from RTC Timer Deep Sleep. Boot Cycle: %u\n",
-               tinyml_get_boot_cycle_count() + 1);
+               (unsigned)(tinyml_get_boot_cycle_count() + 1));
         printf("[RTC] Retained Chamber Drift: %.3f ug/m3\n",
                tinyml_get_current_ema_drift());
     } else {
@@ -221,6 +310,9 @@ void setup(void) {
 
     // 2. Initialize GPIO with Octal PSRAM safety locking & ST7789 Display
     init_hardware_gpio_safely();
+#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
+    const uint32_t fan_started_ms = millis();
+#endif
     st7789_init();
 
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
@@ -231,48 +323,53 @@ void setup(void) {
 
     // 3. Sensor Warmup thực tế (chờ quạt PMS7003 và buồng đo ổn định tối thiểu 30 giây)
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
-    uint32_t t_power_on = millis();
-    while ((millis() - t_power_on) < 30000) {
-        delay(100);
+    const bool mqtt_online = telemetry_transport_begin();
+    uint32_t sgp41_cond_steps = 0;
+    while ((uint32_t)(millis() - fan_started_ms) < ESP_WARMUP_SEC * 1000U) {
+        hardware_drain_pms();
+#if defined(ARDUINO)
+        // Condition SGP41 NOx pixel up to 10s at 1 Hz during existing fan warmup (NACK disables immediately).
+        if (s_sgp41_available && sgp41_cond_steps < 10U &&
+            (uint32_t)(millis() - fan_started_ms) >= (sgp41_cond_steps + 1U) * 1000U) {
+            float wt = NAN, wrh = NAN;
+            hardware_read_sht40(&wt, &wrh);
+            hardware_condition_sgp41(wt, wrh);
+            ++sgp41_cond_steps;
+        }
+#endif
+        delay(25);
     }
-    float warmup_elapsed = (float)(millis() - t_power_on) / 1000.0f;
+    hardware_drain_pms(); // Never label warmup FIFO frames as new measurements.
+    float warmup_elapsed = (float)(uint32_t)(millis() - fan_started_ms) / 1000.0f;
 #else
+    const bool mqtt_online = false;
     const float warmup_elapsed = 30.2f; // Warmup complete (>30s) trên host test
 #endif
 
     SensorBurstAccumulator burst_acc;
     burst_accumulator_init(&burst_acc);
 
-    bool all_samples_valid = true;
+#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
+    const uint32_t acquisition_started_ms = millis();
+#endif
     for (int i = 0; i < SENSOR_BURST_SAMPLE_COUNT; i++) {
-        RawSensorSample sample;
-        if (hardware_read_sensor_sample(i, &sample)) {
-            burst_accumulator_push(&burst_acc, &sample);
-        } else {
-            all_samples_valid = false;
-        }
+        RawSensorSample sample{0, NAN, NAN, NAN, NAN, NAN, NAN, NAN};
+        hardware_read_sensor_sample(i, &sample);
+        burst_accumulator_push(&burst_acc, &sample); // Missing channels retain NaN and fault metadata.
+#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
+        if ((uint32_t)(millis() - acquisition_started_ms) >= 45000U) break;
+#endif
     }
-
-    // 4. Execute Complete 15-Minute FSM Duty Cycle with 30-Sample Burst Filter
-    const bool mqtt_online = true;      // 4G/WiFi connected
-
     EdgeCycleResult result = edge_execute_15min_duty_cycle_burst(&burst_acc, warmup_elapsed, mqtt_online);
-    if (!all_samples_valid) {
-        result.anomaly_code = TINYML_ANOMALY_SENSOR_FAULT;
-    }
 
     printf("[FSM] Status: AnomalyCode=%d, PM2.5_Cal=%.2f ug/m3, VN-AQI=%d\n",
            result.anomaly_code, result.pm25_calibrated, result.vn_aqi);
-    printf("[FSM] Actions: LCD=%s, MQTT=%s, SleepSec=%u, PMS_SET=%s\n",
+    printf("[FSM] Actions: LCD=%s, Telemetry=%s, PMS_SET=%s\n",
            result.lcd_updated ? "UPDATED" : "SKIPPED",
            result.telemetry_sent ? "SENT" : "QUEUED",
-           result.deep_sleep_duration_sec,
            result.pms_set_pin_level ? "HIGH" : "LOW");
 
-    // 5. Commit to Ultra-Low-Power Deep Sleep
-    printf("[POWER] Entering Deep Sleep for %u seconds (14m 28s)...\n",
-           result.deep_sleep_duration_sec);
-
+    // 5. One sleep owner: finish GPIO holds before measuring the complete awake interval.
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
     gpio_set_level((gpio_num_t)PIN_PMS_SET, 0);
     gpio_hold_en((gpio_num_t)PIN_PMS_SET);
@@ -281,7 +378,11 @@ void setup(void) {
     gpio_set_level((gpio_num_t)PIN_LCD_BL, 1);
     gpio_hold_en((gpio_num_t)PIN_LCD_BL);
 #endif
-    esp_sleep_enable_timer_wakeup(((uint64_t)result.deep_sleep_duration_sec) * 1000000ULL);
+    gpio_deep_sleep_hold_en();
+    const uint64_t sleep_us = edge_sleep_duration_us(cycle_started_ms, millis());
+    result.deep_sleep_duration_sec = (uint32_t)(sleep_us / 1000000ULL);
+    power_scheduler_set_state(EDGE_STATE_DEEP_SLEEP);
+    esp_sleep_enable_timer_wakeup(sleep_us);
     esp_deep_sleep_start();
 #endif
 }
@@ -301,6 +402,8 @@ void loop(void) {
 #endif
 #endif
 }
+
+#endif // Arduino ESP32 or host test build
 
 #if defined(ESP_PLATFORM) && !defined(ARDUINO)
 extern "C" void app_main(void) {

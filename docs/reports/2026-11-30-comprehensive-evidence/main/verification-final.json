@@ -1,0 +1,229 @@
+{
+  "checked_at_utc": "2026-11-30T17:08:25.227651+00:00",
+  "report_utf8_decoded": true,
+  "manifest_JSON_parsed": true,
+  "finding_ids_38_complete": true,
+  "source_files_208_accounted_for": true,
+  "initial_477_hashes_unchanged": true,
+  "all_recorded_input_hashes_unchanged": true,
+  "local_report_links": [
+    {
+      "target": "2026-11-30-comprehensive-audit.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/pytest.log",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/pytest.xml",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/timing-recheck.log",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/artifact-verification.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/hardware-build-result.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/audit.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/test-results.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/malformed-probe-results.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/single-station-verification.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/mlops/followup-probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/all-onnx-integrity.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/datasets.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/supplemental-csv.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/historical-junit-review.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/joblib-inspection.jsonl",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/audit-report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/tests/docx-pytest.xml",
+      "exists": true
+    },
+    {
+      "target": "../../esp/include/display_mqtt_hal.h#L62",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/probe-rtc-run.log",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/probe-gas-run.log",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/runtime-probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/mlops/probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/artifact-verification.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/tests/probe-e2e.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/tests/probe-parity.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/runtime-probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/runtime_probes.py",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/mlops/audit-report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/mlops/probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/mlops/followup-probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/mlops/publication-controls.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/probe-idf-build.log",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/audit-report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/browser-probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/additional-probes.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/cdn-startup-probe.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/light-units.png",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/tests/report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/tests/focused_probes.py",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/audit.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/docs/megaset-doc-provenance-check.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/tests/historical-experiments/report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/tests/historical-experiments/literal-evidence-proof.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/documents/audit-report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/web/documents/audit-report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/mlops/historical-snapshots/audit-report.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/firmware/planning-audit/audit.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/evidence-files.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/verification-final.json",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/numeric/critic-pass-1.md",
+      "exists": true
+    },
+    {
+      "target": "2026-11-30-comprehensive-evidence/main/critic-resolution.json",
+      "exists": true
+    }
+  ],
+  "broken_links": [],
+  "git_status_delta": {
+    "added_status_lines": [
+      "?? docs/reports/2026-11-30-comprehensive-audit.json",
+      "?? docs/reports/2026-11-30-comprehensive-audit.md",
+      "?? docs/reports/2026-11-30-comprehensive-evidence/"
+    ],
+    "removed_status_lines": []
+  },
+  "unexpected_product_status_changes": []
+}

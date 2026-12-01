@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-30",
+  "workspace": "D:\\AQ",
+  "status": "single-station exhibition implemented; three deployed M1 quality checks remain failing",
+  "deployment_mode": "single_station",
+  "configured_station_ids": [
+    "STATION_01"
+  ],
+  "active_model_weights_updated": false,
+  "full_suite": {
+    "tests": 690,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 687,
+    "seconds": 90.279,
+    "failed_tests": [
+      "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation::test_out_of_time_epa_test_metrics",
+      "tests.test_deep_learning_upgrade_4phases::test_phase2_edge_real_epa_collocation_r2_above_080",
+      "tests.test_deep_learning_upgrade_4phases::test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080"
+    ]
+  },
+  "browser": {
+    "browser": "158.0.8127.88",
+    "status": "PASS",
+    "page_errors": [],
+    "external_dependencies": "blocked",
+    "mobile_width": 390,
+    "configured_stations": 1,
+    "forecast_method": "damped_holt_single_station",
+    "gas_channels": "absent, never fabricated",
+    "evidence_kind": "recorded stdout from completed tests/dashboard_browser_smoke.py invocation"
+  },
+  "physical_calibrator_candidate": {
+    "provenance": {
+      "fit_rows": 106093,
+      "selection_rows": 11832,
+      "fit_end": "2022-11-25T12:00:00",
+      "selection_start": "2022-11-27T13:00:00",
+      "gap_hours": 48.0,
+      "legacy_source_train_cutoff": "2023-02-15T16:00:00",
+      "features": [
+        "pm_used",
+        "dual_pm_abs_diff",
+        "temp_c",
+        "rh_percent"
+      ],
+      "source_sha256": "2558e212594177ea85b81d2aa5329889275310ddbd2e1ade6137dab8b670917a"
+    },
+    "experiments": [
+      {
+        "algorithm": "hgb63",
+        "metrics": {
+          "r2": 0.679090255881856,
+          "mae": 1.672632264241777,
+          "rmse": 2.398446582289773
+        }
+      },
+      {
+        "algorithm": "hgb127",
+        "metrics": {
+          "r2": 0.6707961931840241,
+          "mae": 1.7036164539365546,
+          "rmse": 2.4292433503071225
+        }
+      },
+      {
+        "algorithm": "extra_trees",
+        "metrics": {
+          "r2": 0.668760632380132,
+          "mae": 1.6592288192050122,
+          "rmse": 2.436742127808383
+        }
+      },
+      {
+        "algorithm": "random_forest",
+        "metrics": {
+          "r2": 0.6849447747583717,
+          "mae": 1.6961944639013453,
+          "rmse": 2.376467841118359
+        }
+      }
+    ],
+    "selected": {
+      "algorithm": "random_forest",
+      "metrics": {
+        "r2": 0.6849447747583717,
+        "mae": 1.6961944639013453,
+        "rmse": 2.376467841118359
+      }
+    },
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.4",
+    "published": false,
+    "target_platform": "Python/Pi experiment; not ESP firmware",
+    "test_scope": "previously inspected historical periods; not independent field acceptance",
+    "frozen_artifact_hashes": {
+      "selection.json": "43d3a048c9e108250f3ba7a7ecd7f73a9acb0368f6f668197e21b0aaf770c806",
+      "selected.joblib": "dececad137bf036d129fce5fe93dc3f96b77dc7aa3a8299cdf41cd997e23919c"
+    },
+    "historical_test": {
+      "overall": {
+        "r2": 0.30861723059240687,
+        "mae": 14.168114070904034,
+        "rmse": 21.88895944279728
+      },
+      "epa": {
+        "r2": 0.7618457955036357,
+        "mae": 1.9658690162601185,
+        "rmse": 3.017067535509444
+      },
+      "wet": {
+        "r2": -0.11118274615621315,
+        "mae": 25.314531582563994,
+        "rmse": 29.855193867713922
+      }
+    },
+    "quality_passed": false
+  },
+  "protected": {
+    "mlops/models/robust_resmlp_19k.pt": true,
+    "mlops/models/robust_resmlp_19k_params.json": true,
+    "mlops/models/multisensor_resmlp.pt": true,
+    "mlops/models/multisensor_resmlp_params.json": true,
+    "mlops/models/multisensor_scaler.json": true,
+    "mlops/models/standard_mlp_lite.pt": true,
+    "mlops/models/central_forecaster.onnx": true,
+    "mlops/models/central_forecaster.pt": true,
+    "mlops/models/central_forecaster_params.json": true,
+    "mlops/models/central_unified_ai.onnx": true,
+    "mlops/models/central_unified_ai.pt": true,
+    "mlops/models/central_unified_ai_metrics.json": true,
+    "mlops/models/central_unified_ai_params.json": true,
+    "mlops/models/standard_mlp_lite_params.json": true,
+    "mlops/models/central_forecaster_interval_calibration.json": true,
+    "mlops/models/central_unified_ai_interval_calibration.json": true,
+    "mlops/models/central_autoencoder.pt": true,
+    "mlops/models/central_autoencoder.onnx": true,
+    "mlops/models/central_autoencoder_params.json": true,
+    "mlops/models/central_autoencoder_retraining_receipt.json": true,
+    "esp/include/model_data.h": true,
+    "mlops/data/multisensor_training_set.csv": true,
+    "mlops/data/multisensor_test_set.csv": true,
+    "mlops/data/hanoi_thanhxuan_multistation_real.csv": true
+  },
+  "limitations": [
+    "No firmware upload or physical board validation",
+    "Statistical 24h forecasts are not independently validated or interval-calibrated",
+    "Historical test periods have been inspected before; not blind field acceptance",
+    "Random Forest improves EPA quality but regresses on simulation and fails release gates"
+  ],
+  "evidence": [
+    {
+      "path": "pi/single_station_engine.py",
+      "sha256": "8b5756ccbc229775a1ba465262d24b3d8dc1775c1d2817ea45e7a3db899004da"
+    },
+    {
+      "path": "pi/config.py",
+      "sha256": "ad936d1f0e1923c6cd12b5e627e867697e29db8b727d43d6112061a2ade69f95"
+    },
+    {
+      "path": "pi/telemetry_store.py",
+      "sha256": "1dec8ea792b8060d9265380e90af18f18ebfea189e67508305baed3030b66721"
+    },
+    {
+      "path": "pi/web_server.py",
+      "sha256": "b8d16bfc00d852242aaf4219e1c2ed5513c76f0d4b32356a414f70d7af492f3e"
+    },
+    {
+      "path": "pi/web/index.html",
+      "sha256": "622363955ca53eeacfab21f5ac1dd66c26fd892a28d8368198dd0d5bef34ea21"
+    },
+    {
+      "path": "mlops/scripts/train_all_lite.py",
+      "sha256": "566affc6a0d5f58bc2933a85019ee4915f6f61a070d5ebd66d47c28fae34e825"
+    },
+    {
+      "path": "mlops/scripts/retrain_verified_models.py",
+      "sha256": "383300c8445f7cf9b255c58f26cf841595ff5cd65b90d38d761fa354766fa329"
+    },
+    {
+      "path": "mlops/scripts/compare_physical_calibrators.py",
+      "sha256": "da64c9c9b3a141708a0700a80f16229190db5024db265214ea2fc74101138a58"
+    },
+    {
+      "path": "mlops/requirements-experiments.txt",
+      "sha256": "d5ddb86799209084bf9b9c94e8ee1d2573a0ea122f173b1c67c4a33f19be211a"
+    },
+    {
+      "path": "tests/test_single_station_exhibition.py",
+      "sha256": "1294fec650b9b8698887cf7b5e9daa2809ad2dc3ccc6583cc6eeed1799a9918c"
+    },
+    {
+      "path": "tests/test_physical_calibrator_experiments.py",
+      "sha256": "819b978e14aa19abb4798934091d8a3a1150ab7794e4e553f518d4392504a12b"
+    },
+    {
+      "path": "tests/dashboard_browser_smoke.py",
+      "sha256": "20aae2da99c79899fef7fae6f38040d7f9d3dec46ed71e88a2cf7c1ce7419fd7"
+    },
+    {
+      "path": "docs/reports/2026-11-30-single-station.md",
+      "sha256": "f3729ad37b1ce6df4ae135182641ee57546c7a621a28cb98863ed4b7768e765a"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/full-pytest.xml",
+      "sha256": "0ee4004e995c84ce40d8ac260827265c55cb6def15a984b29590fa22ddcdb14d"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/full-pytest.log",
+      "sha256": "3fb1a8baea33fe4d3781941b40e502e8ab76f69b3053cb81b530f3a505466374"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/browser-smoke.json",
+      "sha256": "2f6180eb2fe93e76084ab930fd4d05f70e7d910baf69ea6057cd6a9897fd199a"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/protected-artifacts.json",
+      "sha256": "38a7bcaa36cedac7e21820d887d99aec14aaede183df4df1bc6182ab23047744"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/verified-physical-source/evaluation.json",
+      "sha256": "c97001697a14fed36ef3e5399a3ea2becae977ad0193de91f357f50cd5783c31"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/verified-physical-source/selection.json",
+      "sha256": "43d3a048c9e108250f3ba7a7ecd7f73a9acb0368f6f668197e21b0aaf770c806"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/verified-physical-source/selected.joblib",
+      "sha256": "dececad137bf036d129fce5fe93dc3f96b77dc7aa3a8299cdf41cd997e23919c"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/eight-feature-study/selection.json",
+      "sha256": "44a9375c917e194592f100e3638c7bbb736445523075f256d64594ff7d2b90e6"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/normalized-weight-study/boosted-selection.json",
+      "sha256": "85b4849d10e547694502db81509681c11ea8391bff45d7f9b5141a07c9536d92"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/boosted-selection.json",
+      "sha256": "70bdb478fdc7dbbdb53cdb0ef5bbf12666599c7cb899ed00ebcedf3ddc439b78"
+    }
+  ]
+}

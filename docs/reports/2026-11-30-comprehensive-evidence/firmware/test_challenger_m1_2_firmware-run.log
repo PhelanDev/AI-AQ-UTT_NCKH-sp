@@ -1,0 +1,50 @@
+================================================================================
+CHALLENGER 2: ADVERSARIAL FIRMWARE STRESS & MEMORY SAFETY HARNESS
+================================================================================
+
+[CHALLENGE 2.1: Stack Usage Profiling]
+ -> Stack watermark tinyml_infer_c_factor_multisensor: 0 bytes
+ -> Stack watermark tinyml_predict_pm25_multisensor:   0 bytes
+    PASS: Stack usage is strictly under 1KB limit (< 1024 bytes)
+
+[CHALLENGE 2.2: Dynamic Heap Allocation Interception (100,000 Inferences)]
+ -> Total inferences run: 100,000 (x2 function paths = 200,000 calls)
+ -> Heap allocations intercepted: 0
+ -> Heap bytes allocated:       0 bytes
+ -> Checksum accumulator:       45928260.00
+    PASS: Strictly 0B Dynamic Heap Allocation verified
+
+[CHALLENGE 2.3: Pathological Singularity & NaN/Inf Injections]
+ -> Case  1 [NaN in PM1                                   ]: pred=       nan, c=0.2933, anom=0
+ -> Case  2 [NaN in PM2                                   ]: pred=       nan, c=0.2933, anom=0
+ -> Case  3 [NaN in PM10                                  ]: pred=     42.48, c=0.2501, anom=0
+ -> Case  4 [NaN in Temp                                  ]: pred=     42.91, c=0.2933, anom=0
+ -> Case  5 [NaN in RH                                    ]: pred= -nan(ind), c=0.2933, anom=0
+ -> Case  6 [NaN in CO2                                   ]: pred= -nan(ind), c=0.2933, anom=0
+ -> Case  7 [NaN in Gas                                   ]: pred=     42.91, c=0.2933, anom=0
+ -> Case  8 [+Inf in PM                                   ]: pred=       inf, c=0.2933, anom=0
+ -> Case  9 [+Inf in Temp                                 ]: pred=     42.91, c=0.2563, anom=0
+ -> Case 10 [+Inf in RH                                   ]: pred=     19.21, c=0.2501, anom=0
+ -> Case 11 [+Inf in CO2                                  ]: pred=     50.00, c=1.0446, anom=0
+ -> Case 12 [+Inf in Gas                                  ]: pred=     49.69, c=0.9625, anom=0
+ -> Case 13 [-Inf in PM1                                  ]: pred=      -inf, c=0.9641, anom=1
+ -> Case 14 [Magnus-Tetens Singularity (Temp = -237.7 C)  ]: pred=     42.91, c=0.2500, anom=0
+ -> Case 15 [All Zeros (PM10=0 division test)             ]: pred=      0.00, c=0.2502, anom=0
+ -> Case 16 [All Negative Out-of-Bounds                   ]: pred=   -100.00, c=0.2500, anom=0
+ -> Case 17 [Massive Overflows (1,000,000)                ]: pred=1000000.00, c=0.2500, anom=0
+ -> Case 18 [Subnormal Underflows (1e-42)                 ]: pred=      0.00, c=0.2502, anom=0
+    PASS: Engine survived all 18 pathological input cases without segfault or crash
+
+[CHALLENGE 2.4: High-Resolution Latency Benchmark (100,000 Iterations)]
+ -> Total benchmark duration: 0.2168 seconds (100000 inferences)
+ -> Throughput:               461303 inferences/sec
+ -> Mean Latency:             2.168 us
+ -> P50  Latency:             0.600 us
+ -> P95  Latency:             0.700 us
+ -> P99  Latency:             0.800 us
+ -> Max  Latency:             64845.400 us
+    PASS: Mean latency 2.168 us is well below 50 us threshold
+
+================================================================================
+CHALLENGER 2 C++ FIRMWARE VERDICT: PASS (All memory, stack, NaN, latency tests PASSED)
+================================================================================

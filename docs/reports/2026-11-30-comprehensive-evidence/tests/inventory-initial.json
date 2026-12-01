@@ -1,0 +1,402 @@
+[
+  {
+    "path": "tests/__pycache__/adversarial_epa_m1_test.cpython-312-pytest-9.2.0.pyc",
+    "size": 16538
+  },
+  {
+    "path": "tests/__pycache__/test_15min_duty_cycle_sync.cpython-312-pytest-9.2.0.pyc",
+    "size": 32963
+  },
+  {
+    "path": "tests/__pycache__/test_adversarial_m3_2_sensitivity.cpython-312-pytest-9.2.0.pyc",
+    "size": 19353
+  },
+  {
+    "path": "tests/__pycache__/test_artifact_release_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 64354
+  },
+  {
+    "path": "tests/__pycache__/test_audit_fixes.cpython-312-pytest-9.2.0.pyc",
+    "size": 15594
+  },
+  {
+    "path": "tests/__pycache__/test_benchmark_memory_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 37474
+  },
+  {
+    "path": "tests/__pycache__/test_causal_calibration.cpython-312-pytest-9.2.0.pyc",
+    "size": 31582
+  },
+  {
+    "path": "tests/__pycache__/test_causal_calibrator_evaluation.cpython-312-pytest-9.2.0.pyc",
+    "size": 14349
+  },
+  {
+    "path": "tests/__pycache__/test_central_engine_init.cpython-312-pytest-9.2.0.pyc",
+    "size": 3938
+  },
+  {
+    "path": "tests/__pycache__/test_central_runtime_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 24441
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "size": 27057
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m1_deeplearning.cpython-312-pytest-9.2.0.pyc",
+    "size": 35005
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m1_r2_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "size": 34778
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m2_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "size": 47634
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m3_phase4_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "size": 17300
+  },
+  {
+    "path": "tests/__pycache__/test_challenger_m4_r2_multiseed_stress.cpython-312-pytest-9.2.0.pyc",
+    "size": 21306
+  },
+  {
+    "path": "tests/__pycache__/test_deep_learning_upgrade_4phases.cpython-312-pytest-9.2.0.pyc",
+    "size": 22609
+  },
+  {
+    "path": "tests/__pycache__/test_docx_report_verification.cpython-312-pytest-9.2.0.pyc",
+    "size": 34037
+  },
+  {
+    "path": "tests/__pycache__/test_firmware_audit_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 41801
+  },
+  {
+    "path": "tests/__pycache__/test_gateway_event_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 55638
+  },
+  {
+    "path": "tests/__pycache__/test_idw_unified.cpython-312-pytest-9.2.0.pyc",
+    "size": 4735
+  },
+  {
+    "path": "tests/__pycache__/test_m1_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "size": 66421
+  },
+  {
+    "path": "tests/__pycache__/test_m1_simulation.cpython-312-pytest-9.2.0.pyc",
+    "size": 109159
+  },
+  {
+    "path": "tests/__pycache__/test_m3_adversarial.cpython-312-pytest-9.2.0.pyc",
+    "size": 31459
+  },
+  {
+    "path": "tests/__pycache__/test_model_improvement_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 38560
+  },
+  {
+    "path": "tests/__pycache__/test_multisensor_training.cpython-312-pytest-9.2.0.pyc",
+    "size": 20359
+  },
+  {
+    "path": "tests/__pycache__/test_physical_calibrator_experiments.cpython-312-pytest-9.2.0.pyc",
+    "size": 11502
+  },
+  {
+    "path": "tests/__pycache__/test_regression_locks.cpython-312-pytest-9.2.0.pyc",
+    "size": 14124
+  },
+  {
+    "path": "tests/__pycache__/test_retraining_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 47861
+  },
+  {
+    "path": "tests/__pycache__/test_shallow_autoencoder.cpython-312-pytest-9.2.0.pyc",
+    "size": 5240
+  },
+  {
+    "path": "tests/__pycache__/test_single_station_exhibition.cpython-312-pytest-9.2.0.pyc",
+    "size": 29808
+  },
+  {
+    "path": "tests/__pycache__/test_single_station_neural_forecaster.cpython-312-pytest-9.2.0.pyc",
+    "size": 22853
+  },
+  {
+    "path": "tests/__pycache__/test_source_remediation_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 44315
+  },
+  {
+    "path": "tests/__pycache__/test_standard_mlp_lite_training_contract.cpython-312-pytest-9.2.0.pyc",
+    "size": 3976
+  },
+  {
+    "path": "tests/__pycache__/test_store_and_forward_sync.cpython-312-pytest-9.2.0.pyc",
+    "size": 8862
+  },
+  {
+    "path": "tests/__pycache__/test_tinyml_mlp_verification.cpython-312-pytest-9.2.0.pyc",
+    "size": 6946
+  },
+  {
+    "path": "tests/__pycache__/test_training_data_contracts.cpython-312-pytest-9.2.0.pyc",
+    "size": 57211
+  },
+  {
+    "path": "tests/__pycache__/test_unified_central_ai.cpython-312-pytest-9.2.0.pyc",
+    "size": 7259
+  },
+  {
+    "path": "tests/__pycache__/test_v5_multitier_dynamic_stations.cpython-312-pytest-9.2.0.pyc",
+    "size": 59530
+  },
+  {
+    "path": "tests/__pycache__/test_v5_prototype_and_heatmap.cpython-312-pytest-9.2.0.pyc",
+    "size": 41798
+  },
+  {
+    "path": "tests/__pycache__/test_vn_aqi_consistency.cpython-312-pytest-9.2.0.pyc",
+    "size": 21258
+  },
+  {
+    "path": "tests/__pycache__/test_web_server.cpython-312-pytest-9.2.0.pyc",
+    "size": 64545
+  },
+  {
+    "path": "tests/adversarial_epa_m1_test.py",
+    "size": 10206
+  },
+  {
+    "path": "tests/adversarial_m4_stress_harness.py",
+    "size": 16846
+  },
+  {
+    "path": "tests/dashboard_browser_smoke.py",
+    "size": 4622
+  },
+  {
+    "path": "tests/e2e/__init__.py",
+    "size": 7772
+  },
+  {
+    "path": "tests/e2e/__pycache__/__init__.cpython-312.pyc",
+    "size": 11964
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_runner.cpython-312-pytest-9.2.0.pyc",
+    "size": 12753
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier1_features.cpython-312-pytest-9.2.0.pyc",
+    "size": 69060
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier2_boundaries.cpython-312-pytest-9.2.0.pyc",
+    "size": 19782
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier3_combinations.cpython-312-pytest-9.2.0.pyc",
+    "size": 14956
+  },
+  {
+    "path": "tests/e2e/__pycache__/test_tier4_scenarios.cpython-312-pytest-9.2.0.pyc",
+    "size": 13913
+  },
+  {
+    "path": "tests/e2e/test_runner.py",
+    "size": 8408
+  },
+  {
+    "path": "tests/e2e/test_tier1_features.py",
+    "size": 39063
+  },
+  {
+    "path": "tests/e2e/test_tier2_boundaries.py",
+    "size": 10985
+  },
+  {
+    "path": "tests/e2e/test_tier3_combinations.py",
+    "size": 8893
+  },
+  {
+    "path": "tests/e2e/test_tier4_scenarios.py",
+    "size": 8447
+  },
+  {
+    "path": "tests/measure_m3_2_metrics.py",
+    "size": 4238
+  },
+  {
+    "path": "tests/run_m2_10k_monotonicity_stress.py",
+    "size": 8503
+  },
+  {
+    "path": "tests/test_15min_duty_cycle_sync.py",
+    "size": 10880
+  },
+  {
+    "path": "tests/test_adversarial_m3_2_sensitivity.py",
+    "size": 8995
+  },
+  {
+    "path": "tests/test_artifact_release_contracts.py",
+    "size": 18183
+  },
+  {
+    "path": "tests/test_audit_fixes.py",
+    "size": 5566
+  },
+  {
+    "path": "tests/test_benchmark_memory_contracts.py",
+    "size": 9344
+  },
+  {
+    "path": "tests/test_causal_calibration.py",
+    "size": 8685
+  },
+  {
+    "path": "tests/test_causal_calibrator_evaluation.py",
+    "size": 5579
+  },
+  {
+    "path": "tests/test_central_engine_init.py",
+    "size": 627
+  },
+  {
+    "path": "tests/test_central_runtime_contracts.py",
+    "size": 7866
+  },
+  {
+    "path": "tests/test_challenger_adversarial.py",
+    "size": 12529
+  },
+  {
+    "path": "tests/test_challenger_m1_deeplearning.py",
+    "size": 11825
+  },
+  {
+    "path": "tests/test_challenger_m1_r2_adversarial.py",
+    "size": 15289
+  },
+  {
+    "path": "tests/test_challenger_m2_adversarial.py",
+    "size": 15044
+  },
+  {
+    "path": "tests/test_challenger_m3_phase4_adversarial.py",
+    "size": 10245
+  },
+  {
+    "path": "tests/test_challenger_m4_r2_multiseed_stress.py",
+    "size": 13379
+  },
+  {
+    "path": "tests/test_deep_learning_upgrade_4phases.py",
+    "size": 7551
+  },
+  {
+    "path": "tests/test_docx_report_verification.py",
+    "size": 12874
+  },
+  {
+    "path": "tests/test_firmware_audit_contracts.py",
+    "size": 11317
+  },
+  {
+    "path": "tests/test_gateway_event_contracts.py",
+    "size": 13260
+  },
+  {
+    "path": "tests/test_idw_unified.py",
+    "size": 626
+  },
+  {
+    "path": "tests/test_m1_adversarial.py",
+    "size": 12751
+  },
+  {
+    "path": "tests/test_m1_simulation.py",
+    "size": 18362
+  },
+  {
+    "path": "tests/test_m3_adversarial.py",
+    "size": 12480
+  },
+  {
+    "path": "tests/test_model_improvement_contracts.py",
+    "size": 9967
+  },
+  {
+    "path": "tests/test_multisensor_training.py",
+    "size": 5564
+  },
+  {
+    "path": "tests/test_physical_calibrator_experiments.py",
+    "size": 3171
+  },
+  {
+    "path": "tests/test_regression_locks.py",
+    "size": 3587
+  },
+  {
+    "path": "tests/test_retraining_contracts.py",
+    "size": 12821
+  },
+  {
+    "path": "tests/test_shallow_autoencoder.py",
+    "size": 1296
+  },
+  {
+    "path": "tests/test_single_station_exhibition.py",
+    "size": 7484
+  },
+  {
+    "path": "tests/test_single_station_neural_forecaster.py",
+    "size": 5387
+  },
+  {
+    "path": "tests/test_source_remediation_contracts.py",
+    "size": 13703
+  },
+  {
+    "path": "tests/test_standard_mlp_lite_training_contract.py",
+    "size": 821
+  },
+  {
+    "path": "tests/test_store_and_forward_sync.py",
+    "size": 3129
+  },
+  {
+    "path": "tests/test_tinyml_mlp_verification.py",
+    "size": 1467
+  },
+  {
+    "path": "tests/test_training_data_contracts.py",
+    "size": 15057
+  },
+  {
+    "path": "tests/test_unified_central_ai.py",
+    "size": 2039
+  },
+  {
+    "path": "tests/test_v5_multitier_dynamic_stations.py",
+    "size": 12983
+  },
+  {
+    "path": "tests/test_v5_prototype_and_heatmap.py",
+    "size": 9016
+  },
+  {
+    "path": "tests/test_vn_aqi_consistency.py",
+    "size": 5049
+  },
+  {
+    "path": "tests/test_web_server.py",
+    "size": 11197
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "path": "mlops/reports/multinoise_training_evaluation.png",
+    "dimensions": [
+      3527,
+      2824
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "mlops/reports/training_curves.png",
+    "dimensions": [
+      2200,
+      960
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/training_curves.png",
+    "dimensions": [
+      2200,
+      960
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/training_curves.png",
+    "dimensions": [
+      2200,
+      960
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "docs/reports/training_curves.png",
+    "dimensions": [
+      2200,
+      960
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "docs/figures/fig1_robust_resmlp_architecture.png",
+    "dimensions": [
+      4650,
+      2760
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "docs/figures/fig2_residual_block_skip_connection.png",
+    "dimensions": [
+      3900,
+      2550
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "docs/figures/fig3_adaptive_humidity_gating.png",
+    "dimensions": [
+      3450,
+      2640
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "docs/figures/fig4_bounded_output_activation.png",
+    "dimensions": [
+      3450,
+      2340
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "docs/figures/fig1_two_tier_ai_architecture.png",
+    "dimensions": [
+      1800,
+      1260
+    ],
+    "format": "PNG",
+    "mode": "RGB"
+  },
+  {
+    "path": "docs/figures/fig2_model1_edge_pipeline.png",
+    "dimensions": [
+      1800,
+      1180
+    ],
+    "format": "PNG",
+    "mode": "RGB"
+  },
+  {
+    "path": "docs/figures/fig3_model2_forecasting_pipeline.png",
+    "dimensions": [
+      1800,
+      1180
+    ],
+    "format": "PNG",
+    "mode": "RGB"
+  },
+  {
+    "path": "docs/figures/fig_multinoise_training_evaluation.png",
+    "dimensions": [
+      3539,
+      2824
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  },
+  {
+    "path": "docs/figures/fig_central_ai_training_curves.png",
+    "dimensions": [
+      2200,
+      960
+    ],
+    "format": "PNG",
+    "mode": "RGBA"
+  }
+]

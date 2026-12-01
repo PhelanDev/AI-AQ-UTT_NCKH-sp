@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:/Users/LEGION/.platformio/penv/Scripts/platformio.exe",
+    "run",
+    "--project-dir",
+    "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp",
+    "--environment",
+    "esp32s3_n16r8",
+    "--jobs",
+    "2"
+  ],
+  "env_overrides": {
+    "PLATFORMIO_CORE_DIR": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-core",
+    "PLATFORMIO_CACHE_DIR": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-cache",
+    "PLATFORMIO_GLOBALLIB_DIR": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-global",
+    "PLATFORMIO_SETTING_ENABLE_TELEMETRY": "no"
+  },
+  "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78"
+}

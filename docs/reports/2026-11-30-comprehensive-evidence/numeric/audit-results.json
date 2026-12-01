@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T16:43:42.550784+00:00",
+  "root": "D:\\AQ",
+  "head_supplied": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "target": "85 initial-coverage JSON historical records only; preexisting dirty tree",
+  "coverage_sha256": "6906abed94bd93f161ee5dfeeb944b0205a6eea0d99ea8ad9b07fc3aa96c7a8f",
+  "records": 85,
+  "full_parse_count": 85,
+  "original_hashes_unchanged": 85,
+  "checks": 6266,
+  "failed_checks": [],
+  "compact_exact_subtree_references": 153,
+  "lineage": {
+    "rows": 15000,
+    "source_rows": 159648,
+    "fused_rows": 103541,
+    "contiguous_fused_suffix": true,
+    "unique_source_indices": 15000,
+    "identity_errors": [],
+    "numeric_errors": [],
+    "numeric_max_errors": {
+      "pm_avg": 0.005000000000009663,
+      "diff_pm": 0.0050000000000000044,
+      "temp": 0,
+      "rh": 0,
+      "ref_pm25": 0
+    },
+    "numeric_scope": "PM mean/difference, temperature, RH, reference target; proxies and derived dewpoint deliberately excluded",
+    "fold_counts": {
+      "fit": 13442,
+      "selection": 1501,
+      "purged": 57
+    },
+    "elapsed_gap_hours": 49.0,
+    "sensors": 12,
+    "sites": 7,
+    "source_hash_matches": true,
+    "fused_hash_matches": true
+  },
+  "complete_station_source": {
+    "station_rows": {
+      "STATION_01": 2280,
+      "STATION_02": 2280,
+      "STATION_03": 2280,
+      "STATION_04": 2280,
+      "STATION_05": 2280,
+      "STATION_06": 2280,
+      "STATION_07": 2280,
+      "STATION_08": 2280
+    },
+    "distinct_series": 4,
+    "duplicate_groups": [
+      [
+        "STATION_01",
+        "STATION_02",
+        "STATION_03",
+        "STATION_05",
+        "STATION_08"
+      ]
+    ],
+    "comparison": "All source timestamps and all six PM/weather/gas-source columns compared as recorded CSV values"
+  },
+  "limitations": [
+    "No retraining, checkpoint or joblib deserialization, pytest rerun, current-source audit, field validation, or source writes.",
+    "Existing main-agent evidence of 651 document hash checks (605 matches, 46 historical drift) and 32 NPZ metric checks was supplied and is not represented as freshly rerun here.",
+    "Numeric arrays, hashes, data lineage and inventory lists were fully machine processed, not individually human-read.",
+    "Historical record consistency is not independent validation of historical training or field quality."
+  ]
+}

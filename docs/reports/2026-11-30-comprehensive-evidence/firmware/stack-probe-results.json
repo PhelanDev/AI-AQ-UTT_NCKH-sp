@@ -1,0 +1,23 @@
+[
+  {
+    "tag": "probe-stack-build",
+    "command": [
+      "C:/msys64/ucrt64/bin/g++.exe",
+      "-std=c++17",
+      "-O3",
+      "-fstack-usage",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\stack_canary.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\stack_canary.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes",
+    "returncode": 0
+  },
+  {
+    "tag": "probe-stack-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\stack_canary.exe"
+    ],
+    "returncode": 0
+  }
+]

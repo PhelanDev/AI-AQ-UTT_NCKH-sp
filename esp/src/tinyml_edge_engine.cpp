@@ -24,6 +24,32 @@ float tinyml_calc_dew_point(float temp_c, float rh_percent) {
     return (b * alpha) / (a - alpha);
 }
 
+bool tinyml_inputs_in_trained_domain(float pm1_raw, float pm2_raw, float pm10_raw,
+                                     float temp_c, float rh_percent,
+                                     float co2_ppm, float gas_proxy) {
+    const float channels[] = {pm1_raw, pm2_raw, pm10_raw, temp_c, rh_percent, co2_ppm, gas_proxy};
+    for (float channel : channels) {
+        if (!isfinite(channel)) return false;
+    }
+    const float pm_avg = (pm1_raw + pm2_raw) * 0.5f;
+    float pm_ratio = pm10_raw > 0.1f ? pm_avg / pm10_raw : 0.70f;
+    if (pm_ratio > 1.0f) pm_ratio = 1.0f;
+    if (pm_ratio < 0.1f) pm_ratio = 0.1f;
+    const float raw_features[TINYML_INPUT_DIM] = {
+        pm_avg, fabsf(pm1_raw - pm2_raw),
+        pm_ratio,
+        temp_c, rh_percent, tinyml_calc_dew_point(temp_c, rh_percent),
+        co2_ppm, gas_proxy
+    };
+    for (int i = 0; i < TINYML_INPUT_DIM; ++i) {
+        if (!isfinite(raw_features[i]) ||
+            raw_features[i] < TINYML_FEATURE_MIN[i] || raw_features[i] > TINYML_X_MAX[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
 float tinyml_filter_dual_pm(float pm1, float pm2, bool *is_anomaly) {
     float diff = fabsf(pm1 - pm2);
     if (diff > 25.0f) {
@@ -150,7 +176,14 @@ float tinyml_predict_pm25_multisensor(float pm1_raw, float pm2_raw, float pm10_r
         pm_avg, diff_pm, r_pm, temp_c, rh_percent, dew_point, co2_ppm, gas_proxy
     );
 
-    // CỔNG CHUYỂN PHA DELIQUESCENCE KHẢ VI 2 CHIỀU (SMOOTH 2D SIGMOID GATE)
+#if defined(TINYML_CORRECTION_VERSION) && TINYML_CORRECTION_VERSION == 2
+    // V2 learns the complete correction from all eight features. Applying the
+    // legacy gate again would prevent the learned coefficient from being used.
+    return pm_avg * c_factor;
+#elif defined(TINYML_CORRECTION_VERSION) && TINYML_CORRECTION_VERSION != 1
+#error Unsupported TINYML_CORRECTION_VERSION
+#else
+    // Legacy checkpoint semantics must remain unchanged until a V2 release passes.
     float rh_safe = rh_percent;
     if (rh_safe < 0.0f) rh_safe = 0.0f;
     if (rh_safe > 100.0f) rh_safe = 100.0f;
@@ -164,6 +197,7 @@ float tinyml_predict_pm25_multisensor(float pm1_raw, float pm2_raw, float pm10_r
     float c_eff = (1.0f - w_del) * 1.0f + w_del * c_factor;
 
     return pm_avg * c_eff;
+#endif
 }
 
 float tinyml_predict_pm25(float pm1_raw, float pm2_raw,

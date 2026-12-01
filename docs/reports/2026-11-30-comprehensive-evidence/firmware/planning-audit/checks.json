@@ -1,0 +1,29 @@
+[
+  {
+    "command": "python \"C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\read_planning.py\" <chunk IDs 1 through 75, in bounded batches>",
+    "result": "All 75 chunks displayed and explicitly semantically reviewed; see source-readthrough.txt, chunks-displayed.jsonl, semantic-read-notes.jsonl. No displayed-but-unconfirmed chunks remain."
+  },
+  {
+    "command": "Read current anchor ranges using Python UTF-8 stdout",
+    "result": "PASS: four current path:line anchors rechecked. Initial attempt hit Windows cp1258 output encoding and was rerun successfully with UTF-8; no source mutation."
+  },
+  {
+    "command": "python \"C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\gate_formula_probe.py\"",
+    "exit_code": 0,
+    "result": "PASS: both written formulas evaluate successfully and disagree"
+  },
+  {
+    "command": "python \"C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\finalize_planning.py\"",
+    "result": "PASS: 75/75 chunks explicitly confirmed, every prose line covered without gaps, 48/48 prose snapshots match current disk, all 60 scoped hashes match, no scoped additions/removals."
+  },
+  {
+    "command": "git -C D:/AQ rev-parse HEAD",
+    "exit_code": 0,
+    "result": "31c72fee908cc21a1d01162e148d05a5651f4cc6"
+  },
+  {
+    "command": "git -C D:/AQ status --porcelain --untracked-files=normal",
+    "exit_code": 0,
+    "result": "Dirty worktree; 106 status entries. Read only; existing changes retained."
+  }
+]

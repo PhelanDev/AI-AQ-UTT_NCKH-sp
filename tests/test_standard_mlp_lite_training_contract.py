@@ -11,7 +11,7 @@ def test_lite_checkpoint_score_uses_balanced_domain_r2():
 
     score = module.validation_checkpoint_score(simulation, epa)
 
-    assert score == 0.75 * 0.65 + 0.25 * 0.08
+    assert score == 0.08
 
 
 def test_lite_checkpoint_score_can_prefer_epa_gain_over_small_simulation_loss():

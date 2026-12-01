@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="5" time="1.024" timestamp="2026-11-30T23:14:41.328429+07:00" hostname="PhelanLegion"><testcase classname="tests.test_docx_report_verification" name="test_file_validity" time="0.124" /><testcase classname="tests.test_docx_report_verification" name="test_structure" time="0.046"><failure message="AssertionError: Total document paragraph count 154 is &lt;= 400!&#10;assert 154 &gt; 400">doc = &lt;docx.document.Document object at 0x000001C740EC0EF0&gt;
+
+    def test_structure(doc):
+        print("\n" + "="*70)
+        print("2. STRUCTURE CHECK")
+        print("="*70)
+        body_p = len(doc.paragraphs)
+        table_p = sum(len(c.paragraphs) for t in doc.tables for r in t.rows for c in r.cells)
+        total_p = body_p + table_p
+    
+        with zipfile.ZipFile(DOCX_PATH, 'r') as zf:
+            xml_root = ET.fromstring(zf.read('word/document.xml'))
+            xml_p = len(xml_root.findall('.//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p'))
+    
+        print(f"Paragraphs (Body top-level): {body_p}")
+        print(f"Paragraphs (Table cells): {table_p}")
+        print(f"Total Document Paragraphs: {total_p}")
+        print(f"Total OpenXML &lt;w:p&gt; elements: {xml_p}")
+    
+&gt;       assert total_p &gt; 400, f"Total document paragraph count {total_p} is &lt;= 400!"
+E       AssertionError: Total document paragraph count 154 is &lt;= 400!
+E       assert 154 &gt; 400
+
+tests\test_docx_report_verification.py:90: AssertionError</failure></testcase><testcase classname="tests.test_docx_report_verification" name="test_image_insertion" time="0.125"><failure message="AssertionError: Expected 4 figure captions, found 0&#10;assert 0 == 4&#10; +  where 0 = len([])">doc = &lt;docx.document.Document object at 0x000001C740EC0EF0&gt;
+
+    def test_image_insertion(doc):
+        print("\n" + "="*70)
+        print("3. IMAGE INSERTION CHECK")
+        print("="*70)
+        expected_figures = [
+            ("fig1_robust_resmlp_architecture.png", "Hình 3.1"),
+            ("fig2_residual_block_skip_connection.png", "Hình 3.2"),
+            ("fig3_adaptive_humidity_gating.png", "Hình 3.3"),
+            ("fig4_bounded_output_activation.png", "Hình 3.4"),
+        ]
+    
+        print("Disk Assets in ai/docs_assets/:")
+        for fig_file, _ in expected_figures:
+            fig_path = os.path.join(ASSETS_DIR, fig_file)
+            assert os.path.exists(fig_path), f"Figure missing on disk: {fig_path}"
+            with Image.open(fig_path) as im:
+                dpi = im.info.get('dpi', (72, 72))
+                print(f"  - {fig_file}: {im.size[0]}x{im.size[1]} px | mode={im.mode} | dpi={dpi} | size={os.path.getsize(fig_path):,} bytes")
+    
+        with zipfile.ZipFile(DOCX_PATH, 'r') as zf:
+            media_names = [f for f in sorted(zf.namelist()) if f.startswith("word/media/")]
+            print(f"\nEmbedded media in docx zip ({len(media_names)} items):")
+            for m in media_names:
+                print(f"  - {m}: {len(zf.read(m)):,} bytes")
+            assert len(media_names) &gt;= 4, f"Expected 4 images, found {len(media_names)}"
+    
+        inline_shapes = []
+        for idx, p in enumerate(doc.paragraphs):
+            for run in p.runs:
+                drawings = run._r.xpath('.//w:drawing')
+                for drawing in drawings:
+                    inline = drawing.xpath('.//wp:inline')
+                    if inline:
+                        extent = inline[0].xpath('./wp:extent')
+                        docPr = inline[0].xpath('./wp:docPr')
+                        blip = inline[0].xpath('.//a:blip')
+                        cx = int(extent[0].get('cx')) if extent else 0
+                        cy = int(extent[0].get('cy')) if extent else 0
+                        name = docPr[0].get('name') if docPr else 'Unknown'
+                        r_id = blip[0].get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed') if blip else 'None'
+    
+                        width_cm = cx / 360000.0
+                        height_cm = cy / 360000.0
+                        inline_shapes.append((idx, name, r_id, width_cm, height_cm))
+    
+        print(f"\nInline Shapes in document ({len(inline_shapes)} found):")
+        for i, (p_idx, name, r_id, w, h) in enumerate(inline_shapes):
+            print(f"  Shape {i+1} at Paragraph {p_idx}: {name} ({r_id}) -&gt; {w:.2f} cm x {h:.2f} cm (aspect ratio: {w/h:.3f})")
+        assert len(inline_shapes) == 4, f"Expected 4 inline drawing shapes, found {len(inline_shapes)}"
+    
+        captions = []
+        for idx, p in enumerate(doc.paragraphs):
+            txt = p.text.strip()
+            for _, cap_prefix in expected_figures:
+                if txt.startswith(cap_prefix):
+                    captions.append((idx, cap_prefix, txt))
+                    print(f"  Caption found at P{idx}: {txt[:120]}...")
+                    break
+    
+&gt;       assert len(captions) == 4, f"Expected 4 figure captions, found {len(captions)}"
+E       AssertionError: Expected 4 figure captions, found 0
+E       assert 0 == 4
+E        +  where 0 = len([])
+
+tests\test_docx_report_verification.py:191: AssertionError</failure></testcase><testcase classname="tests.test_docx_report_verification" name="test_forbidden_strings" time="0.021"><failure message="AssertionError: Found 2 forbidden string occurrences!&#10;assert 2 == 0&#10; +  where 2 = len([('Table 1 Row 2 Col 3 P 0', 'pin mặt trời', 'Làm bay hơi sương rất tốt nhưng tiêu thụ công suất rất lớn (5W - 15W), không thể chạy bằng pin mặt t'), ('Raw XML word/document.xml', 'pin mặt trời', '(found in raw xml)')])">doc = &lt;docx.document.Document object at 0x000001C740EC0EF0&gt;
+
+    def test_forbidden_strings(doc):
+        print("\n" + "="*70)
+        print("4. STRING AUDIT (FORBIDDEN STRINGS)")
+        print("="*70)
+        violations = []
+    
+        for idx, p in enumerate(doc.paragraphs):
+            text_lower = p.text.lower()
+            for forbidden in FORBIDDEN_STRINGS:
+                if forbidden.lower() in text_lower:
+                    violations.append((f"Paragraph {idx}", forbidden, p.text[:100]))
+    
+        for t_idx, t in enumerate(doc.tables):
+            for r_idx, row in enumerate(t.rows):
+                for c_idx, cell in enumerate(row.cells):
+                    for p_idx, p in enumerate(cell.paragraphs):
+                        text_lower = p.text.lower()
+                        for forbidden in FORBIDDEN_STRINGS:
+                            if forbidden.lower() in text_lower:
+                                violations.append((f"Table {t_idx+1} Row {r_idx+1} Col {c_idx+1} P {p_idx}", forbidden, p.text[:100]))
+    
+        for s_idx, sec in enumerate(doc.sections):
+            for p_idx, p in enumerate(sec.header.paragraphs):
+                text_lower = p.text.lower()
+                for forbidden in FORBIDDEN_STRINGS:
+                    if forbidden.lower() in text_lower:
+                        violations.append((f"Section {s_idx+1} Header P {p_idx}", forbidden, p.text[:100]))
+    
+            for p_idx, p in enumerate(sec.footer.paragraphs):
+                text_lower = p.text.lower()
+                for forbidden in FORBIDDEN_STRINGS:
+                    if forbidden.lower() in text_lower:
+                        violations.append((f"Section {s_idx+1} Footer P {p_idx}", forbidden, p.text[:100]))
+    
+        with zipfile.ZipFile(DOCX_PATH, 'r') as zf:
+            for fname in zf.namelist():
+                if fname.endswith(".xml"):
+                    content = zf.read(fname).decode('utf-8', errors='ignore').lower()
+                    for forbidden in FORBIDDEN_STRINGS:
+                        if forbidden.lower() in content:
+                            violations.append((f"Raw XML {fname}", forbidden, "(found in raw xml)"))
+    
+        print(f"Total forbidden string occurrences: {len(violations)}")
+        if violations:
+            for v in violations:
+                print(f"  [VIOLATION] {v[0]}: matches '{v[1]}' -&gt; text: {v[2]}")
+&gt;       assert len(violations) == 0, f"Found {len(violations)} forbidden string occurrences!"
+E       AssertionError: Found 2 forbidden string occurrences!
+E       assert 2 == 0
+E        +  where 2 = len([('Table 1 Row 2 Col 3 P 0', 'pin mặt trời', 'Làm bay hơi sương rất tốt nhưng tiêu thụ công suất rất lớn (5W - 15W), không thể chạy bằng pin mặt t'), ('Raw XML word/document.xml', 'pin mặt trời', '(found in raw xml)')])
+
+tests\test_docx_report_verification.py:240: AssertionError</failure></testcase><testcase classname="tests.test_docx_report_verification" name="test_content_check" time="0.025"><failure message="AssertionError: Required term 'Magnus-Tetens' not found!&#10;assert 0 &gt; 0&#10; +  where 0 = len([])">doc = &lt;docx.document.Document object at 0x000001C740EC0EF0&gt;
+
+    def test_content_check(doc):
+        print("\n" + "="*70)
+        print("5. REQUIRED KEY TERMS CHECK")
+        print("="*70)
+        full_items = []
+        for idx, p in enumerate(doc.paragraphs):
+            if p.text.strip():
+                full_items.append((f"Body P{idx}", p.text))
+        for t_idx, t in enumerate(doc.tables):
+            for r_idx, r in enumerate(t.rows):
+                for c_idx, c in enumerate(r.cells):
+                    if c.text.strip():
+                        full_items.append((f"Table {t_idx+1} R{r_idx+1} C{c_idx+1}", c.text))
+        for s_idx, s in enumerate(doc.sections):
+            for p in s.header.paragraphs:
+                if p.text.strip():
+                    full_items.append((f"Section {s_idx+1} Header", p.text))
+            for p in s.footer.paragraphs:
+                if p.text.strip():
+                    full_items.append((f"Section {s_idx+1} Footer", p.text))
+    
+        for label, needles in REQUIRED_TERMS:
+            matches = []
+            for loc, text in full_items:
+                t_low = text.lower()
+                for n in needles:
+                    if n.lower() in t_low:
+                        idx = t_low.find(n.lower())
+                        snippet = text[max(0, idx - 30):min(len(text), idx + len(n) + 40)].replace('\n', ' ')
+                        matches.append((loc, snippet))
+                        break
+            print(f"Term '{label}': {len(matches)} occurrences")
+&gt;           assert len(matches) &gt; 0, f"Required term '{label}' not found!"
+E           AssertionError: Required term 'Magnus-Tetens' not found!
+E           assert 0 &gt; 0
+E            +  where 0 = len([])
+
+tests\test_docx_report_verification.py:275: AssertionError</failure></testcase></testsuite></testsuites>

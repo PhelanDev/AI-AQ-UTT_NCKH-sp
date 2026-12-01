@@ -1,0 +1,28 @@
+[
+  {
+    "tag": "probe-malformed-build",
+    "command": [
+      "C:/msys64/ucrt64/bin/g++.exe",
+      "-std=c++17",
+      "-O3",
+      "-include",
+      "initializer_list",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\include",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\malformed_scheduler.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\display_mqtt_hal.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\tinyml_edge_engine.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\power_scheduler.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\st7789_lcd_driver.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\malformed_scheduler.exe"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "probe-malformed-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\malformed_scheduler.exe"
+    ],
+    "returncode": 0
+  }
+]

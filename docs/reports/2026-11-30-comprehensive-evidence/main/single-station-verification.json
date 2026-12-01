@@ -1,0 +1,20 @@
+{
+  "pt_hash_matches_metadata": true,
+  "onnx_hash_matches_metadata": true,
+  "normalizer_hash_matches_metadata": true,
+  "calibration_loaded": true,
+  "parity": [
+    {
+      "batch": 1,
+      "max_abs_error": 8.940696716308594e-08,
+      "finite": true
+    },
+    {
+      "batch": 3,
+      "max_abs_error": 8.940696716308594e-08,
+      "finite": true
+    }
+  ],
+  "reported_test_coverage_80": 0.6948572907423839,
+  "quality_metrics_scope": "read from metadata, no holdout rerun here"
+}

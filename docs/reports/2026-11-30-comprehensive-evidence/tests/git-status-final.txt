@@ -1,0 +1,340 @@
+ M .gitignore
+ M README.md
+ M esp/include/display_mqtt_hal.h
+ M esp/include/power_scheduler.h
+ M esp/include/sensor_drivers.h
+ M esp/platformio.ini
+ M esp/src/display_mqtt_hal.cpp
+ M esp/src/main_firmware.cpp
+ M esp/src/power_scheduler.cpp
+ M esp/src/sensor_drivers.cpp
+ M esp/src/st7789_lcd_driver.cpp
+ M esp/src/tinyml_edge_engine.cpp
+ M esp/tests/test_firmware_15min_cycle.cpp
+ M mlops/README.md
+ M mlops/models/central_autoencoder.onnx
+ M mlops/models/central_autoencoder.pt
+ M mlops/models/central_autoencoder_params.json
+ M mlops/models/training_summary_report.json
+ M mlops/scripts/fetch_real_hanoi_multistation.py
+ M mlops/scripts/fetch_real_hanoi_multistation_extended.py
+ M mlops/scripts/quantize_multisensor_int8.py
+ M mlops/scripts/quantize_tinyml_int8.py
+ M mlops/scripts/run_training.bat
+ M mlops/scripts/train_all.py
+ M mlops/scripts/train_all_lite.py
+ M mlops/scripts/train_and_quantize_standard_mlp_lite.py
+ M mlops/scripts/train_central_autoencoder.py
+ M mlops/scripts/train_central_forecaster.py
+ M mlops/scripts/train_multisensor_resmlp.py
+ M mlops/scripts/train_unified_central_ai.py
+ M pi/benchmark_pi5.py
+ M pi/central_engine.py
+ M pi/config.py
+ M pi/data_pipeline.py
+ M pi/spatial_temporal_engine.py
+ M pi/web/index.html
+ M pi/web_server.py
+ M tests/test_adversarial_m3_2_sensitivity.py
+ M tests/test_audit_fixes.py
+ M tests/test_challenger_m1_deeplearning.py
+ M tests/test_challenger_m1_r2_adversarial.py
+ M tests/test_challenger_m3_phase4_adversarial.py
+ M tests/test_deep_learning_upgrade_4phases.py
+ M tests/test_standard_mlp_lite_training_contract.py
+ M tests/test_store_and_forward_sync.py
+ M tests/test_web_server.py
+?? docs/model-data-recovery.md
+?? docs/reports/2026-11-30-fix-verification.md
+?? docs/reports/2026-11-30-model-improvements.json
+?? docs/reports/2026-11-30-model-improvements.md
+?? docs/reports/2026-11-30-model-retraining.md
+?? docs/reports/2026-11-30-project-audit.md
+?? docs/reports/2026-11-30-project-readthrough.json
+?? docs/reports/2026-11-30-project-readthrough.md
+?? docs/reports/2026-11-30-retraining-results.json
+?? docs/reports/2026-11-30-single-station.json
+?? docs/reports/2026-11-30-single-station.md
+?? docs/reports/2026-11-30-source-remediation.json
+?? docs/reports/2026-11-30-source-remediation.md
+?? docs/reports/2026-11-30-threshold-push.json
+?? docs/reports/2026-11-30-threshold-push.md
+?? esp/include/firmware_config.h
+?? esp/include/telemetry_transport.h
+?? esp/src/telemetry_transport.cpp
+?? esp/tests/support/Arduino.h
+?? esp/tests/support/HTTPClient.h
+?? esp/tests/support/HardwareSerial.h
+?? esp/tests/support/SPI.h
+?? esp/tests/support/WiFi.h
+?? esp/tests/support/Wire.h
+?? esp/tests/support/audit_hal.h
+?? esp/tests/support/driver/gpio.h
+?? esp/tests/support/driver/rtc_io.h
+?? esp/tests/support/esp_attr.h
+?? esp/tests/support/esp_sleep.h
+?? esp/tests/support/esp_system.h
+?? esp/tests/test_firmware_audit_contracts.cpp
+?? mlops/models/central_autoencoder_retraining_receipt.json
+?? mlops/models/central_forecaster_interval_calibration.json
+?? mlops/models/central_unified_ai_interval_calibration.json
+?? mlops/models/single_station_forecaster.onnx
+?? mlops/models/single_station_forecaster.pt
+?? mlops/models/single_station_forecaster_interval_calibration.json
+?? mlops/models/single_station_forecaster_params.json
+?? mlops/requirements-experiments.txt
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/esp/src/tinyml_edge_engine.cpp
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/git-status.txt
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/manifest.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot
+?? mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot
+?? mlops/runs/2026-11-30-m1-m3-improvement/best-identity-scaler.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/best-identity.pt
+?? mlops/runs/2026-11-30-m1-m3-improvement/best-log-scaler.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/best-log.pt
+?? mlops/runs/2026-11-30-m1-m3-improvement/complete-source-station-audit.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/epa-only-validation-diagnostic.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/evaluation.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/training.log
+?? mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/summary-m3.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/full-pytest.log
+?? mlops/runs/2026-11-30-m1-m3-improvement/git-diff-check.log
+?? mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/protected-hashes.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/pytest-before-direct-source-gates.log
+?? mlops/runs/2026-11-30-m1-m3-improvement/pytest-collection-attempt.log
+?? mlops/runs/2026-11-30-m1-m3-improvement/selected-checkpoint-round-trip.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/validation-identity.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/validation-log.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/esp/include/model_data.h
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_test_set.csv
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_training_set.csv
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/models/standard_mlp_lite.pt
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/models/standard_mlp_lite_params.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/src/tinyml_edge_engine.cpp
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/training.log
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/evaluation.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/pi/anomaly_engine.py
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/training.log
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/summary-m1.json
+?? mlops/runs/2026-11-30-m1-m3-improvement/verified-run/summary-m3.json
+?? mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai.onnx
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai.pt
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_interval_calibration.json
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_metrics.json
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/evaluation.json
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/training.log
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/training_curves.png
+?? mlops/runs/2026-11-30-retraining-v5-fixed/v5/training_history.csv
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai.onnx
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai.pt
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_interval_calibration.json
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_metrics.json
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/evaluation.json
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/calibrate_prediction_intervals.py
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/pi/unified_model.py
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/training.log
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/training_curves.png
+?? mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/training_history.csv
+?? mlops/runs/2026-11-30-retraining/full-pytest.log
+?? mlops/runs/2026-11-30-retraining/m1/esp/include/model_data.h
+?? mlops/runs/2026-11-30-retraining/m1/evaluation.json
+?? mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_test_set.csv
+?? mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_training_set.csv
+?? mlops/runs/2026-11-30-retraining/m1/mlops/models/standard_mlp_lite.pt
+?? mlops/runs/2026-11-30-retraining/m1/mlops/models/standard_mlp_lite_params.json
+?? mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+?? mlops/runs/2026-11-30-retraining/m1/training.log
+?? mlops/runs/2026-11-30-retraining/m2/central_forecaster.onnx
+?? mlops/runs/2026-11-30-retraining/m2/central_forecaster.pt
+?? mlops/runs/2026-11-30-retraining/m2/central_forecaster_interval_calibration.json
+?? mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json
+?? mlops/runs/2026-11-30-retraining/m2/evaluation.json
+?? mlops/runs/2026-11-30-retraining/m2/training.log
+?? mlops/runs/2026-11-30-retraining/m3/central_autoencoder.onnx
+?? mlops/runs/2026-11-30-retraining/m3/central_autoencoder.pt
+?? mlops/runs/2026-11-30-retraining/m3/central_autoencoder_params.json
+?? mlops/runs/2026-11-30-retraining/m3/evaluation.json
+?? mlops/runs/2026-11-30-retraining/m3/previous-deployment/central_autoencoder.onnx
+?? mlops/runs/2026-11-30-retraining/m3/previous-deployment/central_autoencoder.pt
+?? mlops/runs/2026-11-30-retraining/m3/previous-deployment/central_autoencoder_params.json
+?? mlops/runs/2026-11-30-retraining/m3/training.log
+?? mlops/runs/2026-11-30-retraining/summary-m1.json
+?? mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json
+?? mlops/runs/2026-11-30-retraining/v5/central_unified_ai.pt
+?? mlops/runs/2026-11-30-retraining/v5/evaluation.json
+?? mlops/runs/2026-11-30-retraining/v5/training.log
+?? mlops/runs/2026-11-30-retraining/v5/training_history.csv
+?? mlops/runs/2026-11-30-single-station/boosted-selected.joblib
+?? mlops/runs/2026-11-30-single-station/boosted-selection.json
+?? mlops/runs/2026-11-30-single-station/boosted_diagnostic.py
+?? mlops/runs/2026-11-30-single-station/browser-smoke.json
+?? mlops/runs/2026-11-30-single-station/eight-feature-study/selected.joblib
+?? mlops/runs/2026-11-30-single-station/eight-feature-study/selection.json
+?? mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py
+?? mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py
+?? mlops/runs/2026-11-30-single-station/focused.xml
+?? mlops/runs/2026-11-30-single-station/full-pytest.log
+?? mlops/runs/2026-11-30-single-station/full-pytest.xml
+?? mlops/runs/2026-11-30-single-station/normalized-weight-study/boosted-selected.joblib
+?? mlops/runs/2026-11-30-single-station/normalized-weight-study/boosted-selection.json
+?? mlops/runs/2026-11-30-single-station/physical-source-study/frozen-test-evaluation.json
+?? mlops/runs/2026-11-30-single-station/physical-source-study/selected.joblib
+?? mlops/runs/2026-11-30-single-station/physical-source-study/selection.json
+?? mlops/runs/2026-11-30-single-station/protected-artifacts.json
+?? mlops/runs/2026-11-30-single-station/record_evidence.py
+?? mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py
+?? mlops/runs/2026-11-30-single-station/verified-physical-source/evaluation.json
+?? mlops/runs/2026-11-30-single-station/verified-physical-source/selected.joblib
+?? mlops/runs/2026-11-30-single-station/verified-physical-source/selection.json
+?? mlops/runs/2026-11-30-source-remediation/baseline-hashes.json
+?? mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic-scaler.json
+?? mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic.json
+?? mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic.pt
+?? mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/evaluation.json
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/station_sources.py
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/training.log
+?? mlops/runs/2026-11-30-source-remediation/final-guard-verification/summary-m3.json
+?? mlops/runs/2026-11-30-source-remediation/full-pytest-final.log
+?? mlops/runs/2026-11-30-source-remediation/full-pytest-final.xml
+?? mlops/runs/2026-11-30-source-remediation/full-pytest.log
+?? mlops/runs/2026-11-30-source-remediation/full-pytest.xml
+?? mlops/runs/2026-11-30-source-remediation/git-diff-check.log
+?? mlops/runs/2026-11-30-source-remediation/m1-final-verification.json
+?? mlops/runs/2026-11-30-source-remediation/protected-artifacts.json
+?? mlops/runs/2026-11-30-source-remediation/pytest-execution.json
+?? mlops/runs/2026-11-30-source-remediation/pytest-final-execution.json
+?? mlops/runs/2026-11-30-source-remediation/source-diagnostic-False.json
+?? mlops/runs/2026-11-30-source-remediation/source-diagnostic-True.json
+?? mlops/runs/2026-11-30-source-remediation/source_diagnostic.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/esp/include/model_data.h
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_test_set.csv
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_training_set.csv
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/real_collocation_hourly.csv
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/models/epa_training_lineage.json
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/models/standard_mlp_lite.pt
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/models/standard_mlp_lite_params.json
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/esp/src/tinyml_edge_engine.cpp
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/collocation_lineage.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m1/training.log
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m3/evaluation.json
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/station_sources.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/pi/anomaly_engine.py
+?? mlops/runs/2026-11-30-source-remediation/verified-run/m3/training.log
+?? mlops/runs/2026-11-30-source-remediation/verified-run/summary-m1-m3.json
+?? mlops/runs/2026-11-30-threshold-push/active-native-verification.json
+?? mlops/runs/2026-11-30-threshold-push/catboost_residual_d5.joblib
+?? mlops/runs/2026-11-30-threshold-push/catboost_residual_d7.joblib
+?? mlops/runs/2026-11-30-threshold-push/catboost_residual_d9.joblib
+?? mlops/runs/2026-11-30-threshold-push/domain-diagnostics.json
+?? mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py
+?? mlops/runs/2026-11-30-threshold-push/forest_residual.joblib
+?? mlops/runs/2026-11-30-threshold-push/frozen-ensemble-v2.json
+?? mlops/runs/2026-11-30-threshold-push/frozen-ensemble.json
+?? mlops/runs/2026-11-30-threshold-push/full-pytest.log
+?? mlops/runs/2026-11-30-threshold-push/full-pytest.xml
+?? mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/evaluation.json
+?? mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz
+?? mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/evaluation.json
+?? mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/frozen-joint.json
+?? mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz
+?? mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/joint-exponent-0.0.joblib
+?? mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/joint-exponent-0.5.joblib
+?? mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/joint-exponent-1.0.joblib
+?? mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/selection.json
+?? mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/simulation_train_features.npz
+?? mlops/runs/2026-11-30-threshold-push/joint/catboost-exponent-0.0.joblib
+?? mlops/runs/2026-11-30-threshold-push/joint/catboost-exponent-0.5.joblib
+?? mlops/runs/2026-11-30-threshold-push/joint/catboost-exponent-1.0.joblib
+?? mlops/runs/2026-11-30-threshold-push/joint/selection.json
+?? mlops/runs/2026-11-30-threshold-push/joint_study.py
+?? mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py
+?? mlops/runs/2026-11-30-threshold-push/loaded-artifact-probe.json
+?? mlops/runs/2026-11-30-threshold-push/local-selection.json
+?? mlops/runs/2026-11-30-threshold-push/local_study.py
+?? mlops/runs/2026-11-30-threshold-push/protected-artifacts.json
+?? mlops/runs/2026-11-30-threshold-push/pytest-execution.json
+?? mlops/runs/2026-11-30-threshold-push/record_evidence.py
+?? mlops/runs/2026-11-30-threshold-push/residual_study.py
+?? mlops/runs/2026-11-30-threshold-push/selection.json
+?? mlops/runs/2026-11-30-threshold-push/source_folds.npz
+?? mlops/runs/2026-11-30-threshold-push/temporal/causal_catboost_d5.joblib
+?? mlops/runs/2026-11-30-threshold-push/temporal/causal_catboost_d7.joblib
+?? mlops/runs/2026-11-30-threshold-push/temporal/causal_catboost_d9.joblib
+?? mlops/runs/2026-11-30-threshold-push/temporal/folds.npz
+?? mlops/runs/2026-11-30-threshold-push/temporal/selection.json
+?? mlops/runs/2026-11-30-threshold-push/temporal_study.py
+?? mlops/runs/2026-11-30-threshold-push/validation_predictions.npz
+?? mlops/runs/2026-11-30-threshold-push/xgboost_residual_d3.joblib
+?? mlops/runs/2026-11-30-threshold-push/xgboost_residual_d5.joblib
+?? mlops/runs/2026-11-30-threshold-push/xgboost_residual_d7.joblib
+?? mlops/scripts/artifact_release.py
+?? mlops/scripts/calibrate_prediction_intervals.py
+?? mlops/scripts/causal_calibration.py
+?? mlops/scripts/collocation_lineage.py
+?? mlops/scripts/compare_physical_calibrators.py
+?? mlops/scripts/evaluate_causal_calibrator.py
+?? mlops/scripts/retrain_verified_models.py
+?? mlops/scripts/station_sources.py
+?? mlops/scripts/train_single_station_forecaster.py
+?? pi/benchmarks/README.md
+?? pi/single_station_engine.py
+?? pi/single_station_model.py
+?? pi/telemetry_store.py
+?? tests/dashboard_browser_smoke.py
+?? tests/test_artifact_release_contracts.py
+?? tests/test_benchmark_memory_contracts.py
+?? tests/test_causal_calibration.py
+?? tests/test_causal_calibrator_evaluation.py
+?? tests/test_central_runtime_contracts.py
+?? tests/test_firmware_audit_contracts.py
+?? tests/test_gateway_event_contracts.py
+?? tests/test_model_improvement_contracts.py
+?? tests/test_physical_calibrator_experiments.py
+?? tests/test_retraining_contracts.py
+?? tests/test_single_station_exhibition.py
+?? tests/test_single_station_neural_forecaster.py
+?? tests/test_source_remediation_contracts.py
+?? tests/test_training_data_contracts.py
+?? tests/test_vn_aqi_consistency.py

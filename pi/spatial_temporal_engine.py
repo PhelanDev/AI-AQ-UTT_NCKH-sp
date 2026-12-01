@@ -25,23 +25,31 @@ from pi.config import (
 
 
 def _vectorized_vn_aqi_pm25(pm25_arr: np.ndarray) -> np.ndarray:
-    """Tính chỉ số VN-AQI vector hóa trên toàn mảng từ nồng độ PM2.5 theo QCVN."""
-    pm = np.maximum(0.0, np.asarray(pm25_arr, dtype=np.float32))
-    aqi = np.zeros_like(pm, dtype=np.float32)
+    """Tính chỉ số VN-AQI vector hóa từ PM2.5 (µg/m³) theo QĐ 1459/QĐ-TCMT."""
+    pm = np.maximum(0.0, np.asarray(pm25_arr, dtype=np.float64))
+    aqi = np.zeros_like(pm, dtype=np.float64)
     m1 = pm <= 25.0
     m2 = (pm > 25.0) & (pm <= 50.0)
     m3 = (pm > 50.0) & (pm <= 80.0)
     m4 = (pm > 80.0) & (pm <= 150.0)
     m5 = (pm > 150.0) & (pm <= 250.0)
-    m6 = pm > 250.0
+    m6 = (pm > 250.0) & (pm <= 350.0)
+    m7 = pm > 350.0
 
     aqi[m1] = (pm[m1] / 25.0) * 50.0
     aqi[m2] = 50.0 + ((pm[m2] - 25.0) / 25.0) * 50.0
     aqi[m3] = 100.0 + ((pm[m3] - 50.0) / 30.0) * 50.0
     aqi[m4] = 150.0 + ((pm[m4] - 80.0) / 70.0) * 50.0
     aqi[m5] = 200.0 + ((pm[m5] - 150.0) / 100.0) * 100.0
-    aqi[m6] = np.minimum(500.0, 300.0 + ((pm[m6] - 250.0) / 100.0) * 100.0)
+    aqi[m6] = 300.0 + ((pm[m6] - 250.0) / 100.0) * 100.0
+    aqi[m7] = np.minimum(500.0, 400.0 + ((pm[m7] - 350.0) / 150.0) * 100.0)
     return aqi
+
+
+def vn_aqi_pm25_int(pm25: float) -> int:
+    """Scalar integer VN-AQI with half-up rounding matching ESP firmware roundf()."""
+    val = float(_vectorized_vn_aqi_pm25(np.array([pm25], dtype=np.float64))[0])
+    return int(math.floor(val + 0.5))
 
 
 def compute_cross_correlation_matrix(

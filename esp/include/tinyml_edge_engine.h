@@ -28,6 +28,12 @@ typedef enum {
 
 float tinyml_calc_dew_point(float temp_c, float rh_percent);
 
+// True only when every measured and derived model feature is finite and lies
+// within the training bounds used by the active M1 checkpoint.
+bool tinyml_inputs_in_trained_domain(float pm1_raw, float pm2_raw, float pm10_raw,
+                                     float temp_c, float rh_percent,
+                                     float co2_ppm, float gas_proxy);
+
 float tinyml_filter_dual_pm(float pm1, float pm2, bool *is_anomaly);
 
 TinyML_AnomalyCode tinyml_update_drift_monitor(float pm1, float pm2, float *ema_drift);

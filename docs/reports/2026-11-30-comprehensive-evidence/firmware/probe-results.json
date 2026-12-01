@@ -1,0 +1,106 @@
+[
+  {
+    "tag": "probe-rtc-build",
+    "command": [
+      "C:/msys64/ucrt64/bin/g++.exe",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\include",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\tests\\support",
+      "-DARDUINO_ARCH_ESP32",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\rtc_constructor.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\rtc_constructor.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78",
+    "returncode": 0,
+    "log": "probe-rtc-build.log"
+  },
+  {
+    "tag": "probe-rtc-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\rtc_constructor.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78",
+    "returncode": 0,
+    "log": "probe-rtc-run.log"
+  },
+  {
+    "tag": "probe-gas-build",
+    "command": [
+      "C:/msys64/ucrt64/bin/g++.exe",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\include",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\tests\\support",
+      "-DARDUINO",
+      "-DARDUINO_ARCH_ESP32",
+      "-DESP_PLATFORM",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\gas_and_malformed.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\sensor_drivers.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\display_mqtt_hal.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\power_scheduler.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\tinyml_edge_engine.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\st7789_lcd_driver.cpp",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\telemetry_transport.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\gas_and_malformed.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78",
+    "returncode": 0,
+    "log": "probe-gas-build.log"
+  },
+  {
+    "tag": "probe-gas-run",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\gas_and_malformed.exe"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78",
+    "returncode": 0,
+    "log": "probe-gas-run.log"
+  },
+  {
+    "tag": "probe-idf-build",
+    "command": [
+      "C:/msys64/ucrt64/bin/g++.exe",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\include",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\tests\\support",
+      "-DESP_PLATFORM",
+      "-c",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\main_firmware.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\idf-main.o"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78",
+    "returncode": 1,
+    "log": "probe-idf-build.log"
+  },
+  {
+    "tag": "probe-rtc-xtensa-assembly",
+    "command": [
+      "C:/Users/LEGION/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-g++.exe",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\include",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\tests\\support",
+      "-DARDUINO_ARCH_ESP32",
+      "-S",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\display_mqtt_hal.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\display_mqtt_hal-xtensa.s"
+    ],
+    "cwd": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78",
+    "returncode": 0,
+    "log": "probe-rtc-xtensa-assembly.log"
+  }
+]

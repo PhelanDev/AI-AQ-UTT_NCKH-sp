@@ -23,6 +23,7 @@ Empirical verification of:
 
 import os
 import sys
+import math
 import csv
 import json
 import time
@@ -183,6 +184,12 @@ class TestM3CentralAIEmpiricalHarness:
 
             diff_fc = float(np.max(np.abs(pt_fc_np - onnx_fc_np)))
             diff_rc = float(np.max(np.abs(pt_rc_np - onnx_rc_np)))
+            assert np.all(np.isfinite(pt_fc_np))
+            assert np.all(np.isfinite(onnx_fc_np))
+            assert math.isfinite(diff_fc)
+            assert np.all(np.isfinite(pt_rc_np))
+            assert np.all(np.isfinite(onnx_rc_np))
+            assert math.isfinite(diff_rc)
 
             if diff_fc > max_diff_fc:
                 max_diff_fc = diff_fc

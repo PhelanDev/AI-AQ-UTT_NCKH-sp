@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Lượng tử hóa INT8 cho TinyML Edge Engine ESP32-S3.
-Wrapper gọi export_multisensor_int8 từ quantize_multisensor_int8.py.
+Legacy Full research exporter; writes model_data_multisensor_full.h only.
+This does not export the deployed Lite model. Use artifact_release.py to verify
+Lite, and train_all_lite.py for its staged training/publication pipeline.
 """
 
 import os

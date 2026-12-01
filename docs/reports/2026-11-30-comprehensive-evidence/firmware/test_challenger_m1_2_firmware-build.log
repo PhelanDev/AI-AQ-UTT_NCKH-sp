@@ -1,0 +1,12 @@
+esp/tests/test_challenger_m1_2_firmware.cpp: In function 'size_t measure_stack_watermark_predict()':
+esp/tests/test_challenger_m1_2_firmware.cpp:59:15: warning: unused variable 'canvas_top' [-Wunused-variable]
+   59 |     uintptr_t canvas_top = (uintptr_t)&stack_canvas[sizeof(stack_canvas) - 1];
+      |               ^~~~~~~~~~
+esp/tests/test_challenger_m1_2_firmware.cpp: In function 'int main()':
+esp/tests/test_challenger_m1_2_firmware.cpp:205:13: warning: unused variable 'crash_count' [-Wunused-variable]
+  205 |         int crash_count = 0;
+      |             ^~~~~~~~~~~
+esp/src/st7789_lcd_driver.cpp: In function 'void st7789_draw_char(uint16_t, uint16_t, char, uint16_t, uint16_t, uint8_t)':
+esp/src/st7789_lcd_driver.cpp:257:80: warning: unused parameter 'bg' [-Wunused-parameter]
+  257 | void st7789_draw_char(uint16_t x, uint16_t y, char c, uint16_t color, uint16_t bg, uint8_t size) {
+      |                                                                       ~~~~~~~~~^~

@@ -117,7 +117,10 @@ def calculate_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float
 
     ss_res = np.sum((yt - yp) ** 2)
     ss_tot = np.sum((yt - np.mean(yt)) ** 2)
-    r2 = float(1.0 - ss_res / (ss_tot + 1e-8)) if ss_tot > 1e-8 else 1.0
+    if ss_tot <= 1e-8:
+        r2 = 1.0 if ss_res <= 1e-12 else 0.0
+    else:
+        r2 = float(1.0 - ss_res / (ss_tot + 1e-8))
     r2 = max(-1.0, min(1.0, r2))
 
     mae = float(np.mean(np.abs(yt - yp)))

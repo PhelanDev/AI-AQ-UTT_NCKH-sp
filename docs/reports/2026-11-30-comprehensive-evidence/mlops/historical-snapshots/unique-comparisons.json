@@ -1,0 +1,4284 @@
+[
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/esp/src/tinyml_edge_engine.cpp",
+    "kind": "baseline",
+    "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "lines": 206,
+    "bytes": 7091,
+    "current_path": "esp/src/tinyml_edge_engine.cpp",
+    "current_exists": true,
+    "current_sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "current_lines": 206,
+    "identical_to_current": true,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/esp/src/tinyml_edge_engine.cpp",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          206
+        ],
+        "current": [
+          1,
+          206
+        ]
+      }
+    ],
+    "diff_file": "diffs/757489edb175f92a.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "kind": "baseline",
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581,
+    "bytes": 30472,
+    "current_path": "mlops/scripts/artifact_release.py",
+    "current_exists": true,
+    "current_sha256": "1101786ebfe8cbbc1b88f5d7f1cc885ee0cd60dd5536272116f8a6f03654553f",
+    "current_lines": 602,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          433
+        ],
+        "current": [
+          1,
+          433
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          434,
+          433
+        ],
+        "current": [
+          434,
+          435
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          434,
+          528
+        ],
+        "current": [
+          436,
+          530
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          529,
+          528
+        ],
+        "current": [
+          531,
+          549
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          529,
+          581
+        ],
+        "current": [
+          550,
+          602
+        ]
+      }
+    ],
+    "diff_file": "diffs/be1527520fd74023.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "kind": "baseline",
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426,
+    "bytes": 23626,
+    "current_path": "mlops/scripts/retrain_verified_models.py",
+    "current_exists": true,
+    "current_sha256": "383300c8445f7cf9b255c58f26cf841595ff5cd65b90d38d761fa354766fa329",
+    "current_lines": 453,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          55
+        ],
+        "current": [
+          1,
+          55
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          56,
+          57
+        ],
+        "current": [
+          56,
+          57
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          58,
+          90
+        ],
+        "current": [
+          58,
+          90
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          91,
+          90
+        ],
+        "current": [
+          91,
+          92
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          91,
+          103
+        ],
+        "current": [
+          93,
+          105
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          104,
+          104
+        ],
+        "current": [
+          106,
+          108
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          105,
+          205
+        ],
+        "current": [
+          109,
+          209
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          206,
+          207
+        ],
+        "current": [
+          210,
+          214
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          208,
+          209
+        ],
+        "current": [
+          215,
+          216
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          210,
+          210
+        ],
+        "current": [
+          217,
+          223
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          211,
+          211
+        ],
+        "current": [
+          224,
+          224
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          212,
+          211
+        ],
+        "current": [
+          225,
+          235
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          212,
+          254
+        ],
+        "current": [
+          236,
+          278
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          255,
+          255
+        ],
+        "current": [
+          279,
+          279
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          256,
+          376
+        ],
+        "current": [
+          280,
+          400
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          377,
+          377
+        ],
+        "current": [
+          401,
+          402
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          378,
+          381
+        ],
+        "current": [
+          403,
+          406
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          382,
+          381
+        ],
+        "current": [
+          407,
+          407
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          382,
+          403
+        ],
+        "current": [
+          408,
+          429
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          404,
+          404
+        ],
+        "current": [
+          430,
+          431
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          405,
+          426
+        ],
+        "current": [
+          432,
+          453
+        ]
+      }
+    ],
+    "diff_file": "diffs/e0e792272e654d69.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "kind": "baseline",
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540,
+    "bytes": 23393,
+    "current_path": "mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "current_exists": true,
+    "current_sha256": "67fb02c4f20268a0ad72662efaca4026c6df443bdbfcb74cf315973481e455a8",
+    "current_lines": 618,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          26
+        ],
+        "current": [
+          1,
+          26
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          27,
+          26
+        ],
+        "current": [
+          27,
+          28
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          27,
+          71
+        ],
+        "current": [
+          29,
+          73
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          72,
+          72
+        ],
+        "current": [
+          74,
+          75
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          73,
+          73
+        ],
+        "current": [
+          76,
+          76
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          74,
+          74
+        ],
+        "current": [
+          77,
+          77
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          75,
+          101
+        ],
+        "current": [
+          78,
+          104
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          102,
+          101
+        ],
+        "current": [
+          105,
+          105
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          102,
+          104
+        ],
+        "current": [
+          106,
+          108
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          105,
+          105
+        ],
+        "current": [
+          109,
+          113
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          106,
+          168
+        ],
+        "current": [
+          114,
+          176
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          169,
+          174
+        ],
+        "current": [
+          177,
+          211
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          175,
+          197
+        ],
+        "current": [
+          212,
+          234
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          198,
+          197
+        ],
+        "current": [
+          235,
+          235
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          198,
+          207
+        ],
+        "current": [
+          236,
+          245
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          208,
+          218
+        ],
+        "current": [
+          246,
+          255
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          219,
+          252
+        ],
+        "current": [
+          256,
+          289
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          253,
+          252
+        ],
+        "current": [
+          290,
+          292
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          253,
+          254
+        ],
+        "current": [
+          293,
+          294
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          255,
+          254
+        ],
+        "current": [
+          295,
+          295
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          255,
+          255
+        ],
+        "current": [
+          296,
+          296
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          256,
+          257
+        ],
+        "current": [
+          297,
+          298
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          258,
+          260
+        ],
+        "current": [
+          299,
+          301
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          261,
+          263
+        ],
+        "current": [
+          302,
+          307
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          264,
+          268
+        ],
+        "current": [
+          308,
+          312
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          269,
+          269
+        ],
+        "current": [
+          313,
+          312
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          270,
+          271
+        ],
+        "current": [
+          313,
+          314
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          272,
+          272
+        ],
+        "current": [
+          315,
+          314
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          273,
+          273
+        ],
+        "current": [
+          315,
+          315
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          274,
+          274
+        ],
+        "current": [
+          316,
+          315
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          275,
+          278
+        ],
+        "current": [
+          316,
+          319
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          279,
+          279
+        ],
+        "current": [
+          320,
+          320
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          280,
+          294
+        ],
+        "current": [
+          321,
+          335
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          295,
+          295
+        ],
+        "current": [
+          336,
+          336
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          296,
+          298
+        ],
+        "current": [
+          337,
+          339
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          299,
+          298
+        ],
+        "current": [
+          340,
+          341
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          299,
+          306
+        ],
+        "current": [
+          342,
+          349
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          307,
+          306
+        ],
+        "current": [
+          350,
+          369
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          307,
+          314
+        ],
+        "current": [
+          370,
+          377
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          315,
+          314
+        ],
+        "current": [
+          378,
+          378
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          315,
+          315
+        ],
+        "current": [
+          379,
+          379
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          316,
+          315
+        ],
+        "current": [
+          380,
+          380
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          316,
+          336
+        ],
+        "current": [
+          381,
+          401
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          337,
+          339
+        ],
+        "current": [
+          402,
+          405
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          340,
+          342
+        ],
+        "current": [
+          406,
+          408
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          343,
+          342
+        ],
+        "current": [
+          409,
+          409
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          343,
+          349
+        ],
+        "current": [
+          410,
+          416
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          350,
+          349
+        ],
+        "current": [
+          417,
+          417
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          350,
+          355
+        ],
+        "current": [
+          418,
+          423
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          356,
+          355
+        ],
+        "current": [
+          424,
+          425
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          356,
+          362
+        ],
+        "current": [
+          426,
+          432
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          363,
+          365
+        ],
+        "current": [
+          433,
+          440
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          366,
+          366
+        ],
+        "current": [
+          441,
+          441
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          367,
+          372
+        ],
+        "current": [
+          442,
+          441
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          373,
+          418
+        ],
+        "current": [
+          442,
+          487
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          419,
+          418
+        ],
+        "current": [
+          488,
+          489
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          419,
+          431
+        ],
+        "current": [
+          490,
+          502
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          432,
+          432
+        ],
+        "current": [
+          503,
+          504
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          433,
+          433
+        ],
+        "current": [
+          505,
+          505
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          434,
+          435
+        ],
+        "current": [
+          506,
+          512
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          436,
+          439
+        ],
+        "current": [
+          513,
+          516
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          440,
+          440
+        ],
+        "current": [
+          517,
+          517
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          441,
+          442
+        ],
+        "current": [
+          518,
+          519
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          443,
+          443
+        ],
+        "current": [
+          520,
+          520
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          444,
+          471
+        ],
+        "current": [
+          521,
+          548
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          472,
+          471
+        ],
+        "current": [
+          549,
+          549
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          472,
+          540
+        ],
+        "current": [
+          550,
+          618
+        ]
+      }
+    ],
+    "diff_file": "diffs/c8f56ea792a5d9f2.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "kind": "baseline",
+    "sha256": "1e3cd92c7a4c2c319f06e79bb213c1482f80850a3c3962187fa3ec64bd6910e9",
+    "lines": 355,
+    "bytes": 15188,
+    "current_path": "mlops/scripts/train_central_autoencoder.py",
+    "current_exists": true,
+    "current_sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "current_lines": 468,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          4
+        ],
+        "current": [
+          1,
+          4
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          5,
+          5
+        ],
+        "current": [
+          5,
+          5
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          6,
+          11
+        ],
+        "current": [
+          6,
+          11
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          12,
+          11
+        ],
+        "current": [
+          12,
+          13
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          12,
+          13
+        ],
+        "current": [
+          14,
+          15
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          14,
+          13
+        ],
+        "current": [
+          16,
+          16
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          14,
+          23
+        ],
+        "current": [
+          17,
+          26
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          24,
+          23
+        ],
+        "current": [
+          27,
+          116
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          24,
+          55
+        ],
+        "current": [
+          117,
+          148
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          56,
+          55
+        ],
+        "current": [
+          149,
+          153
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          56,
+          75
+        ],
+        "current": [
+          154,
+          173
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          76,
+          76
+        ],
+        "current": [
+          174,
+          174
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          77,
+          92
+        ],
+        "current": [
+          175,
+          190
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          93,
+          92
+        ],
+        "current": [
+          191,
+          194
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          93,
+          120
+        ],
+        "current": [
+          195,
+          222
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          121,
+          120
+        ],
+        "current": [
+          223,
+          227
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          121,
+          132
+        ],
+        "current": [
+          228,
+          239
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          133,
+          133
+        ],
+        "current": [
+          240,
+          240
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          134,
+          218
+        ],
+        "current": [
+          241,
+          325
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          219,
+          218
+        ],
+        "current": [
+          326,
+          331
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          219,
+          355
+        ],
+        "current": [
+          332,
+          468
+        ]
+      }
+    ],
+    "diff_file": "diffs/1e3cd92c7a4c2c31.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "kind": "baseline",
+    "sha256": "23426148bde6676b3a338d11586222e93123d1f0089fd357b44abdad3f8aa335",
+    "lines": 250,
+    "bytes": 11279,
+    "current_path": "tests/test_challenger_m3_phase4_adversarial.py",
+    "current_exists": true,
+    "current_sha256": "30ae1d78ab61a52f05f292aed3d548d8f56a2bb233ad12098356f8dd14283f26",
+    "current_lines": 222,
+    "identical_to_current": false,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          15
+        ],
+        "current": [
+          1,
+          15
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          16,
+          16
+        ],
+        "current": [
+          16,
+          18
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          17,
+          22
+        ],
+        "current": [
+          19,
+          24
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          23,
+          23
+        ],
+        "current": [
+          25,
+          25
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          24,
+          24
+        ],
+        "current": [
+          26,
+          26
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          25,
+          27
+        ],
+        "current": [
+          27,
+          29
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          28,
+          29
+        ],
+        "current": [
+          30,
+          31
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          30,
+          33
+        ],
+        "current": [
+          32,
+          33
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          34,
+          34
+        ],
+        "current": [
+          34,
+          34
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          35,
+          75
+        ],
+        "current": [
+          35,
+          47
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          76,
+          250
+        ],
+        "current": [
+          48,
+          222
+        ]
+      }
+    ],
+    "diff_file": "diffs/23426148bde6676b.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+    "kind": "baseline",
+    "sha256": "07d727b3c27d60d3888fd6c20c5dbfe6bfba7296d0ee40fd75a7bb0e86a5c90b",
+    "lines": 174,
+    "bytes": 8742,
+    "current_path": "tests/test_deep_learning_upgrade_4phases.py",
+    "current_exists": true,
+    "current_sha256": "0886a2f44b3bd9fb8bdb5cb2b57189195e79cca4f9cf972648cbbef174ff8744",
+    "current_lines": 151,
+    "identical_to_current": false,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          131
+        ],
+        "current": [
+          1,
+          131
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          132,
+          132
+        ],
+        "current": [
+          132,
+          136
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          133,
+          133
+        ],
+        "current": [
+          137,
+          137
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          134,
+          172
+        ],
+        "current": [
+          138,
+          149
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          173,
+          174
+        ],
+        "current": [
+          150,
+          151
+        ]
+      }
+    ],
+    "diff_file": "diffs/07d727b3c27d60d3.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "kind": "source-snapshot",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "lines": 600,
+    "bytes": 31683,
+    "current_path": "mlops/scripts/artifact_release.py",
+    "current_exists": true,
+    "current_sha256": "1101786ebfe8cbbc1b88f5d7f1cc885ee0cd60dd5536272116f8a6f03654553f",
+    "current_lines": 602,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          433
+        ],
+        "current": [
+          1,
+          433
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          434,
+          433
+        ],
+        "current": [
+          434,
+          435
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          434,
+          600
+        ],
+        "current": [
+          436,
+          602
+        ]
+      }
+    ],
+    "diff_file": "diffs/36e81d61cdde3fa5.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "kind": "source-snapshot",
+    "sha256": "c464e31e5d952001fa3e9d55362f37901140dbf0db38b28a6882a273e88291a0",
+    "lines": 440,
+    "bytes": 24406,
+    "current_path": "mlops/scripts/retrain_verified_models.py",
+    "current_exists": true,
+    "current_sha256": "383300c8445f7cf9b255c58f26cf841595ff5cd65b90d38d761fa354766fa329",
+    "current_lines": 453,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          55
+        ],
+        "current": [
+          1,
+          55
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          56,
+          57
+        ],
+        "current": [
+          56,
+          57
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          58,
+          90
+        ],
+        "current": [
+          58,
+          90
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          91,
+          90
+        ],
+        "current": [
+          91,
+          92
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          91,
+          103
+        ],
+        "current": [
+          93,
+          105
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          104,
+          104
+        ],
+        "current": [
+          106,
+          108
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          105,
+          205
+        ],
+        "current": [
+          109,
+          209
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          206,
+          206
+        ],
+        "current": [
+          210,
+          210
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          207,
+          212
+        ],
+        "current": [
+          211,
+          216
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          213,
+          213
+        ],
+        "current": [
+          217,
+          223
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          214,
+          223
+        ],
+        "current": [
+          224,
+          233
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          224,
+          224
+        ],
+        "current": [
+          234,
+          234
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          225,
+          268
+        ],
+        "current": [
+          235,
+          278
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          269,
+          269
+        ],
+        "current": [
+          279,
+          279
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          270,
+          390
+        ],
+        "current": [
+          280,
+          400
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          391,
+          391
+        ],
+        "current": [
+          401,
+          402
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          392,
+          395
+        ],
+        "current": [
+          403,
+          406
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          396,
+          395
+        ],
+        "current": [
+          407,
+          407
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          396,
+          417
+        ],
+        "current": [
+          408,
+          429
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          418,
+          418
+        ],
+        "current": [
+          430,
+          431
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          419,
+          440
+        ],
+        "current": [
+          432,
+          453
+        ]
+      }
+    ],
+    "diff_file": "diffs/c464e31e5d952001.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "kind": "source-snapshot",
+    "sha256": "5a0b06ba13fbcf43e3c4c5e21f9c9e6be91778a2f1c6778ace6aaa49be2d290f",
+    "lines": 456,
+    "bytes": 20624,
+    "current_path": "mlops/scripts/train_central_autoencoder.py",
+    "current_exists": true,
+    "current_sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "current_lines": 468,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          12
+        ],
+        "current": [
+          1,
+          12
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          13,
+          12
+        ],
+        "current": [
+          13,
+          13
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          13,
+          147
+        ],
+        "current": [
+          14,
+          148
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          148,
+          147
+        ],
+        "current": [
+          149,
+          153
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          148,
+          167
+        ],
+        "current": [
+          154,
+          173
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          168,
+          168
+        ],
+        "current": [
+          174,
+          174
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          169,
+          184
+        ],
+        "current": [
+          175,
+          190
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          185,
+          184
+        ],
+        "current": [
+          191,
+          194
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          185,
+          212
+        ],
+        "current": [
+          195,
+          222
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          213,
+          214
+        ],
+        "current": [
+          223,
+          226
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          215,
+          456
+        ],
+        "current": [
+          227,
+          468
+        ]
+      }
+    ],
+    "diff_file": "diffs/5a0b06ba13fbcf43.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "kind": "source-snapshot",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "lines": 226,
+    "bytes": 9129,
+    "current_path": "pi/anomaly_engine.py",
+    "current_exists": true,
+    "current_sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "current_lines": 226,
+    "identical_to_current": true,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          226
+        ],
+        "current": [
+          1,
+          226
+        ]
+      }
+    ],
+    "diff_file": "diffs/27d839128e203b13.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/esp/include/model_data.h",
+    "kind": "historical-generated-header",
+    "sha256": "bac500c3c5c4a014c898c6da22d524cedfac8a8a3750e0c490322b58530b86a5",
+    "lines": 102,
+    "bytes": 7331,
+    "current_path": "esp/include/model_data.h",
+    "current_exists": true,
+    "current_sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+    "current_lines": 100,
+    "identical_to_current": false,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/esp/include/model_data.h",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          15
+        ],
+        "current": [
+          1,
+          15
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          16,
+          17
+        ],
+        "current": [
+          16,
+          15
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          18,
+          19
+        ],
+        "current": [
+          16,
+          17
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          20,
+          20
+        ],
+        "current": [
+          18,
+          18
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          21,
+          23
+        ],
+        "current": [
+          19,
+          21
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          24,
+          24
+        ],
+        "current": [
+          22,
+          22
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          25,
+          27
+        ],
+        "current": [
+          23,
+          25
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          28,
+          28
+        ],
+        "current": [
+          26,
+          26
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          29,
+          29
+        ],
+        "current": [
+          27,
+          27
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          30,
+          33
+        ],
+        "current": [
+          28,
+          31
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          34,
+          35
+        ],
+        "current": [
+          32,
+          33
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          36,
+          67
+        ],
+        "current": [
+          34,
+          65
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          68,
+          70
+        ],
+        "current": [
+          66,
+          68
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          71,
+          71
+        ],
+        "current": [
+          69,
+          69
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          72,
+          72
+        ],
+        "current": [
+          70,
+          70
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          73,
+          74
+        ],
+        "current": [
+          71,
+          72
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          75,
+          76
+        ],
+        "current": [
+          73,
+          74
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          77,
+          92
+        ],
+        "current": [
+          75,
+          90
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          93,
+          95
+        ],
+        "current": [
+          91,
+          93
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          96,
+          97
+        ],
+        "current": [
+          94,
+          95
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          98,
+          98
+        ],
+        "current": [
+          96,
+          96
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          99,
+          99
+        ],
+        "current": [
+          97,
+          97
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          100,
+          102
+        ],
+        "current": [
+          98,
+          100
+        ]
+      }
+    ],
+    "diff_file": "diffs/bac500c3c5c4a014.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "kind": "copied-training-source",
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587,
+    "bytes": 26500,
+    "current_path": "mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "current_exists": true,
+    "current_sha256": "67fb02c4f20268a0ad72662efaca4026c6df443bdbfcb74cf315973481e455a8",
+    "current_lines": 618,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          26
+        ],
+        "current": [
+          1,
+          26
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          27,
+          26
+        ],
+        "current": [
+          27,
+          28
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          27,
+          71
+        ],
+        "current": [
+          29,
+          73
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          72,
+          72
+        ],
+        "current": [
+          74,
+          75
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          73,
+          73
+        ],
+        "current": [
+          76,
+          76
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          74,
+          74
+        ],
+        "current": [
+          77,
+          77
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          75,
+          101
+        ],
+        "current": [
+          78,
+          104
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          102,
+          101
+        ],
+        "current": [
+          105,
+          105
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          102,
+          104
+        ],
+        "current": [
+          106,
+          108
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          105,
+          105
+        ],
+        "current": [
+          109,
+          113
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          106,
+          281
+        ],
+        "current": [
+          114,
+          289
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          282,
+          281
+        ],
+        "current": [
+          290,
+          292
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          282,
+          283
+        ],
+        "current": [
+          293,
+          294
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          284,
+          283
+        ],
+        "current": [
+          295,
+          295
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          284,
+          284
+        ],
+        "current": [
+          296,
+          296
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          285,
+          286
+        ],
+        "current": [
+          297,
+          298
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          287,
+          289
+        ],
+        "current": [
+          299,
+          301
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          290,
+          292
+        ],
+        "current": [
+          302,
+          307
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          293,
+          297
+        ],
+        "current": [
+          308,
+          312
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          298,
+          298
+        ],
+        "current": [
+          313,
+          312
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          299,
+          300
+        ],
+        "current": [
+          313,
+          314
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          301,
+          301
+        ],
+        "current": [
+          315,
+          314
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          302,
+          302
+        ],
+        "current": [
+          315,
+          315
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          303,
+          303
+        ],
+        "current": [
+          316,
+          315
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          304,
+          307
+        ],
+        "current": [
+          316,
+          319
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          308,
+          308
+        ],
+        "current": [
+          320,
+          320
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          309,
+          342
+        ],
+        "current": [
+          321,
+          354
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          343,
+          342
+        ],
+        "current": [
+          355,
+          369
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          343,
+          460
+        ],
+        "current": [
+          370,
+          487
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          461,
+          460
+        ],
+        "current": [
+          488,
+          489
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          461,
+          478
+        ],
+        "current": [
+          490,
+          507
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          479,
+          479
+        ],
+        "current": [
+          508,
+          510
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          480,
+          587
+        ],
+        "current": [
+          511,
+          618
+        ]
+      }
+    ],
+    "diff_file": "diffs/f25a0891886aff67.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h",
+    "kind": "source-snapshot",
+    "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+    "lines": 68,
+    "bytes": 2488,
+    "current_path": "esp/include/tinyml_edge_engine.h",
+    "current_exists": true,
+    "current_sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+    "current_lines": 68,
+    "identical_to_current": true,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          68
+        ],
+        "current": [
+          1,
+          68
+        ]
+      }
+    ],
+    "diff_file": "diffs/74cb1be5fb062792.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "kind": "source-snapshot",
+    "sha256": "98b8fa05bc69e2b41f0cc725a944f61440b652b9734fca7aaf00239e5101bea7",
+    "lines": 459,
+    "bytes": 20784,
+    "current_path": "mlops/scripts/train_central_autoencoder.py",
+    "current_exists": true,
+    "current_sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "current_lines": 468,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          12
+        ],
+        "current": [
+          1,
+          12
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          13,
+          12
+        ],
+        "current": [
+          13,
+          13
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          13,
+          37
+        ],
+        "current": [
+          14,
+          38
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          38,
+          38
+        ],
+        "current": [
+          39,
+          39
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          39,
+          147
+        ],
+        "current": [
+          40,
+          148
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          148,
+          147
+        ],
+        "current": [
+          149,
+          153
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          148,
+          167
+        ],
+        "current": [
+          154,
+          173
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          168,
+          168
+        ],
+        "current": [
+          174,
+          174
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          169,
+          184
+        ],
+        "current": [
+          175,
+          190
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          185,
+          184
+        ],
+        "current": [
+          191,
+          194
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          185,
+          212
+        ],
+        "current": [
+          195,
+          222
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          213,
+          214
+        ],
+        "current": [
+          223,
+          226
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          215,
+          227
+        ],
+        "current": [
+          227,
+          239
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          228,
+          228
+        ],
+        "current": [
+          240,
+          240
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          229,
+          309
+        ],
+        "current": [
+          241,
+          321
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          310,
+          310
+        ],
+        "current": [
+          322,
+          321
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          311,
+          316
+        ],
+        "current": [
+          322,
+          327
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          317,
+          317
+        ],
+        "current": [
+          328,
+          328
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          318,
+          318
+        ],
+        "current": [
+          329,
+          329
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          319,
+          322
+        ],
+        "current": [
+          330,
+          331
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          323,
+          459
+        ],
+        "current": [
+          332,
+          468
+        ]
+      }
+    ],
+    "diff_file": "diffs/98b8fa05bc69e2b4.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/esp/include/model_data.h",
+    "kind": "historical-generated-header",
+    "sha256": "2f32a789ef02061a77c29b4c5f8b01527238ad92579078b4e9e951e3637bc7fc",
+    "lines": 102,
+    "bytes": 7330,
+    "current_path": "esp/include/model_data.h",
+    "current_exists": true,
+    "current_sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+    "current_lines": 100,
+    "identical_to_current": false,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-retraining/m1/esp/include/model_data.h",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          15
+        ],
+        "current": [
+          1,
+          15
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          16,
+          17
+        ],
+        "current": [
+          16,
+          15
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          18,
+          19
+        ],
+        "current": [
+          16,
+          17
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          20,
+          20
+        ],
+        "current": [
+          18,
+          18
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          21,
+          23
+        ],
+        "current": [
+          19,
+          21
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          24,
+          24
+        ],
+        "current": [
+          22,
+          22
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          25,
+          27
+        ],
+        "current": [
+          23,
+          25
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          28,
+          28
+        ],
+        "current": [
+          26,
+          26
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          29,
+          29
+        ],
+        "current": [
+          27,
+          27
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          30,
+          33
+        ],
+        "current": [
+          28,
+          31
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          34,
+          35
+        ],
+        "current": [
+          32,
+          33
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          36,
+          42
+        ],
+        "current": [
+          34,
+          40
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          43,
+          43
+        ],
+        "current": [
+          41,
+          41
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          44,
+          47
+        ],
+        "current": [
+          42,
+          45
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          48,
+          51
+        ],
+        "current": [
+          46,
+          49
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          52,
+          62
+        ],
+        "current": [
+          50,
+          60
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          63,
+          63
+        ],
+        "current": [
+          61,
+          61
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          64,
+          65
+        ],
+        "current": [
+          62,
+          63
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          66,
+          66
+        ],
+        "current": [
+          64,
+          64
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          67,
+          67
+        ],
+        "current": [
+          65,
+          65
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          68,
+          70
+        ],
+        "current": [
+          66,
+          68
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          71,
+          71
+        ],
+        "current": [
+          69,
+          69
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          72,
+          72
+        ],
+        "current": [
+          70,
+          70
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          73,
+          74
+        ],
+        "current": [
+          71,
+          72
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          75,
+          76
+        ],
+        "current": [
+          73,
+          74
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          77,
+          92
+        ],
+        "current": [
+          75,
+          90
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          93,
+          95
+        ],
+        "current": [
+          91,
+          93
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          96,
+          97
+        ],
+        "current": [
+          94,
+          95
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          98,
+          98
+        ],
+        "current": [
+          96,
+          96
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          99,
+          99
+        ],
+        "current": [
+          97,
+          97
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          100,
+          102
+        ],
+        "current": [
+          98,
+          100
+        ]
+      }
+    ],
+    "diff_file": "diffs/2f32a789ef02061a.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/calibrate_prediction_intervals.py",
+    "kind": "source-snapshot",
+    "sha256": "3bd215f9438ad6202a0bdd913028c3dc38dd44db009251dbe3ba0395daacc016",
+    "lines": 210,
+    "bytes": 11238,
+    "current_path": "mlops/scripts/calibrate_prediction_intervals.py",
+    "current_exists": true,
+    "current_sha256": "3bd215f9438ad6202a0bdd913028c3dc38dd44db009251dbe3ba0395daacc016",
+    "current_lines": 210,
+    "identical_to_current": true,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/calibrate_prediction_intervals.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          210
+        ],
+        "current": [
+          1,
+          210
+        ]
+      }
+    ],
+    "diff_file": "diffs/3bd215f9438ad620.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py",
+    "kind": "source-snapshot",
+    "sha256": "6ad3250f8f3d8f8f189f7ad17a41d9f637c58c5ef518043bf36ee32c8f0ff391",
+    "lines": 668,
+    "bytes": 33139,
+    "current_path": "mlops/scripts/train_unified_central_ai.py",
+    "current_exists": true,
+    "current_sha256": "d7e894ed444ba1f40206f64164f64484401477a83cb261e73dbc0b7b37b000d7",
+    "current_lines": 666,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          44
+        ],
+        "current": [
+          1,
+          44
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          45,
+          44
+        ],
+        "current": [
+          45,
+          47
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          45,
+          45
+        ],
+        "current": [
+          48,
+          48
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          46,
+          51
+        ],
+        "current": [
+          49,
+          49
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          52,
+          668
+        ],
+        "current": [
+          50,
+          666
+        ]
+      }
+    ],
+    "diff_file": "diffs/6ad3250f8f3d8f8f.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/pi/unified_model.py",
+    "kind": "source-snapshot",
+    "sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+    "lines": 84,
+    "bytes": 3045,
+    "current_path": "pi/unified_model.py",
+    "current_exists": true,
+    "current_sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+    "current_lines": 84,
+    "identical_to_current": true,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/pi/unified_model.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          84
+        ],
+        "current": [
+          1,
+          84
+        ]
+      }
+    ],
+    "diff_file": "diffs/008de70596396dde.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "kind": "source-snapshot",
+    "sha256": "ba8a7db3742dad9da428c04f870f0a47d7e8320ae805d1cf2175a2ae45fbfcc0",
+    "lines": 452,
+    "bytes": 25418,
+    "current_path": "mlops/scripts/retrain_verified_models.py",
+    "current_exists": true,
+    "current_sha256": "383300c8445f7cf9b255c58f26cf841595ff5cd65b90d38d761fa354766fa329",
+    "current_lines": 453,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          400
+        ],
+        "current": [
+          1,
+          400
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          401,
+          401
+        ],
+        "current": [
+          401,
+          402
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          402,
+          452
+        ],
+        "current": [
+          403,
+          453
+        ]
+      }
+    ],
+    "diff_file": "diffs/ba8a7db3742dad9d.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "kind": "source-snapshot",
+    "sha256": "0e50fd1bc57ebe0128e41b6e5f72fb52b61e185cb35a27cf9d6e294384f98615",
+    "lines": 212,
+    "bytes": 11400,
+    "current_path": "mlops/scripts/station_sources.py",
+    "current_exists": true,
+    "current_sha256": "0e50fd1bc57ebe0128e41b6e5f72fb52b61e185cb35a27cf9d6e294384f98615",
+    "current_lines": 212,
+    "identical_to_current": true,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          212
+        ],
+        "current": [
+          1,
+          212
+        ]
+      }
+    ],
+    "diff_file": "diffs/0e50fd1bc57ebe01.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "kind": "source-snapshot",
+    "sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "lines": 468,
+    "bytes": 21450,
+    "current_path": "mlops/scripts/train_central_autoencoder.py",
+    "current_exists": true,
+    "current_sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "current_lines": 468,
+    "identical_to_current": true,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          468
+        ],
+        "current": [
+          1,
+          468
+        ]
+      }
+    ],
+    "diff_file": "diffs/f780f123a5100de8.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/esp/include/model_data.h",
+    "kind": "historical-generated-header",
+    "sha256": "906db1ac72df6d617f47d49fab4e2b74b9912b2c625eccd4787cda7b91195a97",
+    "lines": 102,
+    "bytes": 7327,
+    "current_path": "esp/include/model_data.h",
+    "current_exists": true,
+    "current_sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+    "current_lines": 100,
+    "identical_to_current": false,
+    "current_read_by_this_lane": false,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/esp/include/model_data.h",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          15
+        ],
+        "current": [
+          1,
+          15
+        ]
+      },
+      {
+        "operation": "delete",
+        "historical": [
+          16,
+          17
+        ],
+        "current": [
+          16,
+          15
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          18,
+          19
+        ],
+        "current": [
+          16,
+          17
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          20,
+          20
+        ],
+        "current": [
+          18,
+          18
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          21,
+          23
+        ],
+        "current": [
+          19,
+          21
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          24,
+          24
+        ],
+        "current": [
+          22,
+          22
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          25,
+          27
+        ],
+        "current": [
+          23,
+          25
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          28,
+          28
+        ],
+        "current": [
+          26,
+          26
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          29,
+          29
+        ],
+        "current": [
+          27,
+          27
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          30,
+          33
+        ],
+        "current": [
+          28,
+          31
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          34,
+          35
+        ],
+        "current": [
+          32,
+          33
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          36,
+          67
+        ],
+        "current": [
+          34,
+          65
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          68,
+          70
+        ],
+        "current": [
+          66,
+          68
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          71,
+          71
+        ],
+        "current": [
+          69,
+          69
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          72,
+          72
+        ],
+        "current": [
+          70,
+          70
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          73,
+          74
+        ],
+        "current": [
+          71,
+          72
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          75,
+          76
+        ],
+        "current": [
+          73,
+          74
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          77,
+          92
+        ],
+        "current": [
+          75,
+          90
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          93,
+          95
+        ],
+        "current": [
+          91,
+          93
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          96,
+          97
+        ],
+        "current": [
+          94,
+          95
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          98,
+          98
+        ],
+        "current": [
+          96,
+          96
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          99,
+          99
+        ],
+        "current": [
+          97,
+          97
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          100,
+          102
+        ],
+        "current": [
+          98,
+          100
+        ]
+      }
+    ],
+    "diff_file": "diffs/906db1ac72df6d61.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py",
+    "kind": "copied-training-source",
+    "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+    "lines": 115,
+    "bytes": 6296,
+    "current_path": "mlops/scripts/collocation_lineage.py",
+    "current_exists": true,
+    "current_sha256": "335dfbe5e649ea7e168acc26954aea731832f76c108e1784f714e8d8308c5390",
+    "current_lines": 118,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          18
+        ],
+        "current": [
+          1,
+          18
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          19,
+          19
+        ],
+        "current": [
+          19,
+          22
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          20,
+          115
+        ],
+        "current": [
+          23,
+          118
+        ]
+      }
+    ],
+    "diff_file": "diffs/40540badcbdde8dd.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "kind": "copied-training-source",
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616,
+    "bytes": 28178,
+    "current_path": "mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "current_exists": true,
+    "current_sha256": "67fb02c4f20268a0ad72662efaca4026c6df443bdbfcb74cf315973481e455a8",
+    "current_lines": 618,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          26
+        ],
+        "current": [
+          1,
+          26
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          27,
+          26
+        ],
+        "current": [
+          27,
+          28
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          27,
+          616
+        ],
+        "current": [
+          29,
+          618
+        ]
+      }
+    ],
+    "diff_file": "diffs/4a5ecacd6a27b6fb.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "kind": "source-snapshot",
+    "sha256": "518011d7d20460d6de406015673d792116174374d59064c56507ea5a8c34a6db",
+    "lines": 451,
+    "bytes": 25320,
+    "current_path": "mlops/scripts/retrain_verified_models.py",
+    "current_exists": true,
+    "current_sha256": "383300c8445f7cf9b255c58f26cf841595ff5cd65b90d38d761fa354766fa329",
+    "current_lines": 453,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          107
+        ],
+        "current": [
+          1,
+          107
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          108,
+          107
+        ],
+        "current": [
+          108,
+          108
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          108,
+          399
+        ],
+        "current": [
+          109,
+          400
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          400,
+          400
+        ],
+        "current": [
+          401,
+          402
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          401,
+          451
+        ],
+        "current": [
+          403,
+          453
+        ]
+      }
+    ],
+    "diff_file": "diffs/518011d7d20460d6.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "kind": "source-snapshot",
+    "sha256": "2bd2ef42be8732280ca3f80f1e7c1a6a39321156f16ea863005ee12c52690674",
+    "lines": 190,
+    "bytes": 10267,
+    "current_path": "mlops/scripts/station_sources.py",
+    "current_exists": true,
+    "current_sha256": "0e50fd1bc57ebe0128e41b6e5f72fb52b61e185cb35a27cf9d6e294384f98615",
+    "current_lines": 212,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          11
+        ],
+        "current": [
+          1,
+          11
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          12,
+          11
+        ],
+        "current": [
+          12,
+          12
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          12,
+          22
+        ],
+        "current": [
+          13,
+          23
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          23,
+          22
+        ],
+        "current": [
+          24,
+          25
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          23,
+          23
+        ],
+        "current": [
+          26,
+          26
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          24,
+          23
+        ],
+        "current": [
+          27,
+          28
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          24,
+          24
+        ],
+        "current": [
+          29,
+          29
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          25,
+          25
+        ],
+        "current": [
+          30,
+          31
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          26,
+          26
+        ],
+        "current": [
+          32,
+          32
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          27,
+          26
+        ],
+        "current": [
+          33,
+          37
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          27,
+          44
+        ],
+        "current": [
+          38,
+          55
+        ]
+      },
+      {
+        "operation": "replace",
+        "historical": [
+          45,
+          45
+        ],
+        "current": [
+          56,
+          58
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          46,
+          91
+        ],
+        "current": [
+          59,
+          104
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          92,
+          91
+        ],
+        "current": [
+          105,
+          106
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          92,
+          123
+        ],
+        "current": [
+          107,
+          138
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          124,
+          123
+        ],
+        "current": [
+          139,
+          140
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          124,
+          143
+        ],
+        "current": [
+          141,
+          160
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          144,
+          143
+        ],
+        "current": [
+          161,
+          163
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          144,
+          162
+        ],
+        "current": [
+          164,
+          182
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          163,
+          162
+        ],
+        "current": [
+          183,
+          184
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          163,
+          190
+        ],
+        "current": [
+          185,
+          212
+        ]
+      }
+    ],
+    "diff_file": "diffs/2bd2ef42be873228.diff"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "kind": "source-snapshot",
+    "sha256": "d7303ca59ce1d30052e664c503b96fcbb137e150d2823f6d7a7b66ba3f4ee7b4",
+    "lines": 464,
+    "bytes": 21108,
+    "current_path": "mlops/scripts/train_central_autoencoder.py",
+    "current_exists": true,
+    "current_sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "current_lines": 468,
+    "identical_to_current": false,
+    "current_read_by_this_lane": true,
+    "content_representative": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "line_equivalence": [
+      {
+        "operation": "equal",
+        "historical": [
+          1,
+          190
+        ],
+        "current": [
+          1,
+          190
+        ]
+      },
+      {
+        "operation": "insert",
+        "historical": [
+          191,
+          190
+        ],
+        "current": [
+          191,
+          194
+        ]
+      },
+      {
+        "operation": "equal",
+        "historical": [
+          191,
+          464
+        ],
+        "current": [
+          195,
+          468
+        ]
+      }
+    ],
+    "diff_file": "diffs/d7303ca59ce1d300.diff"
+  }
+]

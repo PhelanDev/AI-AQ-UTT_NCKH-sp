@@ -9,7 +9,7 @@ import pytest
 import numpy as np
 
 from pi.web_server import AQServerState
-from pi.central_engine import CentralAIEngine
+from pi.telemetry_store import validate_packet
 
 
 class TestStoreAndForwardIntegration:
@@ -17,62 +17,55 @@ class TestStoreAndForwardIntegration:
 
     @pytest.fixture
     def app_state(self):
-        engine = CentralAIEngine()
-        return AQServerState(engine=engine)
+        return AQServerState()
 
     def test_backfill_telemetry_packet_parsing(self, app_state):
-        """Xác nhận định dạng gói tin MQTT Telemetry chứa cờ is_backfill và flags."""
-        # Gói tin bình thường (Realtime)
+        """Validate real STATION_01 wire packets and ingest delayed data by event time."""
+        import time
+        now = int(time.time())
         realtime_payload = {
-            "station_id": "esp32s3_node_01",
-            "timestamp": 1731063600,
-            "pm1_raw": 32.10,
-            "pm2_raw": 33.40,
-            "pm25_calibrated": 22.80,
-            "temp_c": 25.50,
-            "rh_percent": 79.00,
-            "co2_ppm": 510.0,
-            "aqi": 46,
-            "anomaly_code": 0,
-            "flags": 1,
-            "is_backfill": False
+            "station_id": "STATION_01", "timestamp": now,
+            "pm1_raw": 32.10, "pm2_raw": 33.40, "pm25_calibrated": 22.80,
+            "pm10_raw": 46.5, "temp_c": 25.50, "rh_percent": 79.00,
+            "co2_ppm": 510.0, "gas_proxy": 110.0, "aqi": 46,
+            "anomaly_code": 0, "flags": 1, "is_backfill": False,
+            "correction_mode": "tinyml",
         }
-
-        # Gói tin gửi bù sau khi phục hồi mạng (Store-and-Forward Backfill)
         backfill_payload = {
-            "station_id": "esp32s3_node_01",
-            "timestamp": 1731062700,  # 15 phút trước
-            "pm1_raw": 45.20,
-            "pm2_raw": 46.10,
-            "pm25_calibrated": 38.50,
-            "temp_c": 26.10,
-            "rh_percent": 81.00,
-            "co2_ppm": 530.0,
-            "aqi": 77,
-            "anomaly_code": 0,
-            "flags": 2,  # TELEMETRY_FLAG_BACKFILL = 0x02
-            "is_backfill": True
+            "station_id": "STATION_01", "timestamp": now - 900,
+            "pm1_raw": 45.20, "pm2_raw": 46.10, "pm25_calibrated": 38.50,
+            "pm10_raw": 64.0, "temp_c": 26.10, "rh_percent": 81.00,
+            "co2_ppm": 530.0, "gas_proxy": 120.0, "aqi": 77,
+            "anomaly_code": 0, "flags": 2, "is_backfill": True,
+            "correction_mode": "tinyml",
         }
-
-        assert realtime_payload["is_backfill"] is False
-        assert realtime_payload["flags"] == 1
-        assert backfill_payload["is_backfill"] is True
-        assert backfill_payload["flags"] & 2 != 0
+        realtime_row = validate_packet(realtime_payload)
+        backfill_row = validate_packet(backfill_payload)
+        assert realtime_row["station_id"] == backfill_row["station_id"] == "STATION_01"
+        assert realtime_row["pm10"] == 46.5 and backfill_row["pm10"] == 64.0
+        assert realtime_payload["is_backfill"] is False and realtime_payload["flags"] == 1
+        assert backfill_payload["is_backfill"] is True and backfill_payload["flags"] & 2 != 0
+        assert app_state.ingest_telemetry(realtime_payload)["ingestion_status"] == "INSERTED"
+        assert app_state.ingest_telemetry(backfill_payload)["ingestion_status"] == "INSERTED"
+        rows = app_state.store.rows()
+        assert [row["pm25"] for row in rows] == [38.5, 22.8]
+        assert all(row["is_demo"] is False for row in rows)
 
     def test_server_cycle_with_backfilled_telemetry(self, app_state):
-        """Khi nhận gói tin backfill, hệ thống cập nhật chuỗi thời gian bình thường."""
-        # Mô phỏng nhận 5 gói tin gửi bù (15 phút/gói = 75 phút mất mạng)
-        starting_pm25 = 35.0
+        """Backfill is durable and ordered without inventing 24 hours of history."""
+        import time
+        now = int(time.time())
+        base = {"station_id": "STATION_01", "pm10": 60., "temp_c": 25.,
+                "rh_percent": 70., "co2_ppm": 420., "gas_proxy": 100.}
+        app_state.ingest_telemetry(dict(base, timestamp=now, pm25=50.))
         for i in range(5):
-            pm = starting_pm25 + i * 2.0
-            app_state.current_6d[0] = pm
-            res = app_state.execute_cycle(reason="store_and_forward_backfill")
-            assert res["status"] == "COMPLETED"
-            assert res["trigger_reason"] == "store_and_forward_backfill"
-            assert res["execution_latency_ms"] > 0
-            assert res["active_stations_count"] >= 1
-            assert app_state.current_telemetry["pm25"] > 0
-
-        # Kiểm tra lịch sử 24 mẫu được bảo toàn liên tục không đứt gãy
-        assert len(app_state.history_24x1) == 24
-        assert not np.isnan(app_state.history_24x1).any()
+            sample = dict(base, timestamp=now - (5 - i) * 900, pm25=35. + i * 2,
+                          is_backfill=True)
+            result = app_state.ingest_telemetry(sample)
+            assert result["ingestion_status"] == "INSERTED"
+            assert result["status"] == "INSUFFICIENT_HISTORY"
+            assert app_state.current_telemetry["pm25"] == 50.
+        history = app_state.telemetry_snapshot()["history"]
+        assert len(history) == 6
+        assert [row["pm25"] for row in history] == [35., 37., 39., 41., 43., 50.]
+        assert np.diff([row["timestamp_epoch"] for row in history]).tolist() == [900.] * 5

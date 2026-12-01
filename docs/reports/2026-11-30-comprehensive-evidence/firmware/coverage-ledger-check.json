@@ -1,0 +1,8 @@
+{
+  "authored_files": 39,
+  "authored_lines": 5965,
+  "complete_read_flags": 39,
+  "chunk_entries": 53,
+  "ledger_gaps": [],
+  "distinction": "coverage.json is the machine inventory; read-coverage.jsonl and source-readthrough.txt record numbered chunks read fully in the preceding audit context. This consistency check is a machine validation of that ledger, not a replacement for those reads."
+}

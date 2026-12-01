@@ -1,0 +1,16 @@
+{
+  "files": 937,
+  "unique_texts": 850,
+  "text_files": 878,
+  "text_lines_all_paths": 714107,
+  "unique_text_lines": 480688,
+  "chunks": 3303,
+  "json_files": 86,
+  "csv_files": 10,
+  "xml_files": 5,
+  "office_files": 16,
+  "python_parsed": 136,
+  "snapshots": 51,
+  "snapshots_identical": 13,
+  "parse_errors": []
+}

@@ -1,0 +1,295 @@
+{
+  "checked_at": "2026-11-30T16:45:37.623564+00:00",
+  "root": "D:\\AQ",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "owned_files": 35,
+  "owned_lines": 9019,
+  "python_parse_count": 32,
+  "all_owned_paths_accounted_for": true,
+  "new_owned_files": [],
+  "removed_owned_files": [],
+  "all_lines_read": true,
+  "all_owned_hashes_unchanged": true,
+  "git_porcelain_unchanged": false,
+  "coverage": [
+    {
+      "path": "mlops/data/align_field_co_location.py",
+      "lines": 174,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/data/data_fusion_megaset.py",
+      "lines": 291,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/README.md",
+      "lines": 78,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/requirements-experiments.txt",
+      "lines": 6,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/artifact_release.py",
+      "lines": 602,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/calibrate_prediction_intervals.py",
+      "lines": 210,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/causal_calibration.py",
+      "lines": 189,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/collocation_lineage.py",
+      "lines": 118,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/compare_physical_calibrators.py",
+      "lines": 154,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/data_fusion_multisensor.py",
+      "lines": 554,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/evaluate_causal_calibrator.py",
+      "lines": 179,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/fetch_external_datasets.py",
+      "lines": 202,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/fetch_massive_multicity_dataset.py",
+      "lines": 182,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/fetch_real_hanoi_multistation.py",
+      "lines": 82,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/fetch_real_hanoi_multistation_extended.py",
+      "lines": 86,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/generate_publication_figures.py",
+      "lines": 582,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/multi_noise_simulator.py",
+      "lines": 275,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/process_beijing_jakarta_data.py",
+      "lines": 186,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/quantize_19k_int8.py",
+      "lines": 141,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/quantize_multisensor_int8.py",
+      "lines": 186,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/quantize_tinyml_int8.py",
+      "lines": 16,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/retrain_verified_models.py",
+      "lines": 453,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/run_training.bat",
+      "lines": 5,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/station_sources.py",
+      "lines": 212,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_all.py",
+      "lines": 15,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_all_lite.py",
+      "lines": 57,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_and_plot_multinoise.py",
+      "lines": 379,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "lines": 618,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_central_autoencoder.py",
+      "lines": 468,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_central_forecaster.py",
+      "lines": 356,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_lite_central_models.py",
+      "lines": 57,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_multisensor_resmlp.py",
+      "lines": 562,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_robust_resmlp_19k.py",
+      "lines": 293,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_single_station_forecaster.py",
+      "lines": 385,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    },
+    {
+      "path": "mlops/scripts/train_unified_central_ai.py",
+      "lines": 666,
+      "all_lines_read": true,
+      "missing_lines": [],
+      "hash_unchanged": true
+    }
+  ],
+  "parsed_python_files": [
+    "mlops/data/align_field_co_location.py",
+    "mlops/data/data_fusion_megaset.py",
+    "mlops/scripts/artifact_release.py",
+    "mlops/scripts/calibrate_prediction_intervals.py",
+    "mlops/scripts/causal_calibration.py",
+    "mlops/scripts/collocation_lineage.py",
+    "mlops/scripts/compare_physical_calibrators.py",
+    "mlops/scripts/data_fusion_multisensor.py",
+    "mlops/scripts/evaluate_causal_calibrator.py",
+    "mlops/scripts/fetch_external_datasets.py",
+    "mlops/scripts/fetch_massive_multicity_dataset.py",
+    "mlops/scripts/fetch_real_hanoi_multistation.py",
+    "mlops/scripts/fetch_real_hanoi_multistation_extended.py",
+    "mlops/scripts/generate_publication_figures.py",
+    "mlops/scripts/multi_noise_simulator.py",
+    "mlops/scripts/process_beijing_jakarta_data.py",
+    "mlops/scripts/quantize_19k_int8.py",
+    "mlops/scripts/quantize_multisensor_int8.py",
+    "mlops/scripts/quantize_tinyml_int8.py",
+    "mlops/scripts/retrain_verified_models.py",
+    "mlops/scripts/station_sources.py",
+    "mlops/scripts/train_all.py",
+    "mlops/scripts/train_all_lite.py",
+    "mlops/scripts/train_and_plot_multinoise.py",
+    "mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "mlops/scripts/train_central_autoencoder.py",
+    "mlops/scripts/train_central_forecaster.py",
+    "mlops/scripts/train_lite_central_models.py",
+    "mlops/scripts/train_multisensor_resmlp.py",
+    "mlops/scripts/train_robust_resmlp_19k.py",
+    "mlops/scripts/train_single_station_forecaster.py",
+    "mlops/scripts/train_unified_central_ai.py"
+  ]
+}

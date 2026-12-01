@@ -1,0 +1,258 @@
+[
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "overall",
+    "metric": "samples",
+    "computed": 8674,
+    "recorded": 8674,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "overall",
+    "metric": "r2",
+    "computed": 0.35418213484475036,
+    "recorded": 0.3541821483430736,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "overall",
+    "metric": "mae",
+    "computed": 13.996647647510239,
+    "recorded": 13.996647647510239,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "overall",
+    "metric": "rmse",
+    "computed": 21.155381594943947,
+    "recorded": 21.155381594943947,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "epa",
+    "metric": "samples",
+    "computed": 3000,
+    "recorded": 3000,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "epa",
+    "metric": "r2",
+    "computed": 0.8193228444087496,
+    "recorded": 0.8193228394066656,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "epa",
+    "metric": "mae",
+    "computed": 1.77509538540936,
+    "recorded": 1.77509538540936,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "epa",
+    "metric": "rmse",
+    "computed": 2.6278921257298062,
+    "recorded": 2.6278921257298062,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "simulation",
+    "metric": "samples",
+    "computed": 5674,
+    "recorded": 5674,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "simulation",
+    "metric": "r2",
+    "computed": 0.04607703956561937,
+    "recorded": 0.046077048341792715,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "simulation",
+    "metric": "mae",
+    "computed": 20.458518776573094,
+    "recorded": 20.458518776573094,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "simulation",
+    "metric": "rmse",
+    "computed": 26.08698853079133,
+    "recorded": 26.08698853079133,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "wet",
+    "metric": "samples",
+    "computed": 2558,
+    "recorded": 2558,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "wet",
+    "metric": "r2",
+    "computed": -0.10464768680533032,
+    "recorded": -0.10464766092239719,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "wet",
+    "metric": "mae",
+    "computed": 25.318970971368486,
+    "recorded": 25.318970971368486,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "domain": "wet",
+    "metric": "rmse",
+    "computed": 29.76727225962544,
+    "recorded": 29.76727225962544,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "overall",
+    "metric": "samples",
+    "computed": 8674,
+    "recorded": 8674,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "overall",
+    "metric": "r2",
+    "computed": 0.5711624161204524,
+    "recorded": 0.5711624250836425,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "overall",
+    "metric": "mae",
+    "computed": 9.367550793114635,
+    "recorded": 9.367550793114635,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "overall",
+    "metric": "rmse",
+    "computed": 17.23900740963331,
+    "recorded": 17.23900740963331,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "epa",
+    "metric": "samples",
+    "computed": 3000,
+    "recorded": 3000,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "epa",
+    "metric": "r2",
+    "computed": 0.8125627066294075,
+    "recorded": 0.8125627014401677,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "epa",
+    "metric": "mae",
+    "computed": 1.8385341088228755,
+    "recorded": 1.8385341088228755,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "epa",
+    "metric": "rmse",
+    "computed": 2.6766027100008327,
+    "recorded": 2.6766027100008327,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "simulation",
+    "metric": "samples",
+    "computed": 5674,
+    "recorded": 5674,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "simulation",
+    "metric": "r2",
+    "computed": 0.3684847841124581,
+    "recorded": 0.3684847899224525,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "simulation",
+    "metric": "mae",
+    "computed": 13.348349181002414,
+    "recorded": 13.348349181002414,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "simulation",
+    "metric": "rmse",
+    "computed": 21.225562370333027,
+    "recorded": 21.225562370333027,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "wet",
+    "metric": "samples",
+    "computed": 2558,
+    "recorded": 2558,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "wet",
+    "metric": "r2",
+    "computed": -0.0016421789484744043,
+    "recorded": -0.0016421554790571058,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "wet",
+    "metric": "mae",
+    "computed": 20.11991821846878,
+    "recorded": 20.11991821846878,
+    "matches": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "domain": "wet",
+    "metric": "rmse",
+    "computed": 28.345456006480113,
+    "recorded": 28.345456006480113,
+    "matches": true
+  }
+]

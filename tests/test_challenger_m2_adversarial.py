@@ -10,6 +10,7 @@ Adversarial Verification Suite for Milestone 2 (M2) Central Forecaster Deep Lear
 import os
 import sys
 import time
+import math
 import pytest
 import numpy as np
 import torch
@@ -245,6 +246,9 @@ class TestChallengerM2ONNXParity:
             onnx_out = self.ort_sess.run(None, {"input_timeseries": x})[0]
 
             diff = float(np.max(np.abs(py_out - onnx_out)))
+            assert np.all(np.isfinite(py_out))
+            assert np.all(np.isfinite(onnx_out))
+            assert math.isfinite(diff)
             if diff > max_diff:
                 max_diff = diff
 

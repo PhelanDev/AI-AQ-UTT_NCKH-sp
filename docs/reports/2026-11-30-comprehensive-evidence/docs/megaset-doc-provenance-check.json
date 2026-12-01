@@ -1,0 +1,42 @@
+{
+  "path": "mlops/data/unified_megaset.csv",
+  "sha256": "4f82948248d194e7e35a2ac0f926447c03f0ae6ee55a330570c91e2037b8eb98",
+  "bytes": 5580972,
+  "lines": 109121,
+  "rows": 109120,
+  "header": [
+    "pm_avg",
+    "diff_pm",
+    "temp",
+    "rh",
+    "dew_point",
+    "conc",
+    "source"
+  ],
+  "source_counts": {
+    "EPA_Hourly": 50000,
+    "EPA_National_Alaska": 360,
+    "EPA_National_Central Southwest": 1499,
+    "EPA_National_West": 3649,
+    "EPA_National_Southeast": 1031,
+    "EPA_National_North": 5578,
+    "Tropical_Hygroscopic_Wet": 10000,
+    "Indonesia_Tropical_Peatland": 10000,
+    "Hanoi_ThanhXuan_HUS_NguyenTrai": 2280,
+    "Hanoi_ThanhXuan_CV_NhanChinh": 2280,
+    "Hanoi_ThanhXuan_KhuongDinh": 2280,
+    "Hanoi_ThanhXuan_NguyenTuan": 2280,
+    "Hanoi_ThanhXuan_KimGiang": 2280,
+    "Hanoi_ThanhXuan_TrungHoa": 2280,
+    "Hanoi_ThanhXuan_ThanhXuanBac": 2280,
+    "Hanoi_ThanhXuan_CentralHub": 2280,
+    "Hanoi_1Year_Climate": 8763
+  },
+  "indonesia_formula_check": {
+    "formula": "conc = max(1, .524*pm_avg - .0862*rh + 5.75)",
+    "rows": 10000,
+    "maximum_absolute_difference_using_rounded_csv": 0.00760000000002492,
+    "within_0_01": 10000
+  },
+  "scope": "Narrow supporting data read for documentation provenance; no datasets regenerated or models loaded."
+}

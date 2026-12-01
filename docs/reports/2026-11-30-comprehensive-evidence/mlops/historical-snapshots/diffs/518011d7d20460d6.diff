@@ -1,0 +1,60 @@
+--- mlops/scripts/retrain_verified_models.py
+
++++ mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py
+
+@@ -96,25 +96,24 @@
+
+         shutil.copyfile(ROOT / relative, target)
+     for relative in RELEASE_FILES:
+         (destination / relative).parent.mkdir(parents=True, exist_ok=True)
+     command = [sys.executable, "-u", "-c",
+                "import torch,runpy;torch.set_num_threads(2);"
+                "m=runpy.run_path('mlops/scripts/train_and_quantize_standard_mlp_lite.py');"
+                f"m['main'](correction_version=2,max_epochs={int(epochs)})"]
+     subprocess.run(command, cwd=destination, check=True, stdout=sys.stdout, stderr=sys.stderr)
+     report = verify_lite_release(destination, source_root=ROOT)
+     report["test_independence"] = SPLIT_LIMITATION
+     report["training_sources"] = source_provenance(["multisensor_training_set.csv", "real_collocation_hourly.csv"])
+     report["data_provenance"] = json.loads((destination / RELEASE_FILES[1]).read_text(encoding="utf-8"))["data_provenance"]
+-    report["lineage_artifact"] = artifact(destination / "mlops/models/epa_training_lineage.json")
+     report["candidate_artifacts"] = [artifact(destination / p) for p in RELEASE_FILES]
+     try:
+         require_quality(report)
+     except ValueError as error:
+         report.update(published=False, release_decision="rejected", reason=str(error))
+     else:
+         publish_lite_release(destination, ROOT)
+         report.update(published=True, release_decision="published")
+     return report
+ 
+ 
+ def prediction_batches(model, inputs, batch_size=256):
+@@ -389,26 +388,25 @@
+
+     if (destination / f"{stem}_metrics.json").exists():
+         paths.append(f"{stem}_metrics.json")
+     report["candidate_artifacts"] = [artifact(destination / path) for path in paths]
+     report["published"] = all(checks.values())
+     report["release_decision"] = "published" if report["published"] else "rejected"
+     if report["published"]:
+         report["published_artifacts"] = publish_group(destination, paths, destination / "previous-deployment", checks=report["checks"])
+     return report
+ 
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--models", nargs="+", choices=["m1", "m3", "m2", "v5"], default=["m1", "m2", "v5"],
+-                        help='Eight-station m3 research is disabled by default; select m3 explicitly to evaluate it')
++    parser.add_argument("--models", nargs="+", choices=["m1", "m3", "m2", "v5"], default=["m1", "m3", "m2", "v5"])
+     parser.add_argument("--output", type=Path, default=ROOT / "mlops/runs" /
+                         (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-verified-retraining"))
+     parser.add_argument("--m1-epochs", type=int, default=60)
+     parser.add_argument("--m3-epochs", type=int, default=60)
+     parser.add_argument("--m3-data", type=Path, help="Accepted measured-station CSV (hash-bound manifest is read if present)")
+     parser.add_argument("--m2-epochs", type=int, default=25)
+     parser.add_argument("--v5-epochs", type=int, default=25)
+     args = parser.parse_args()
+     os.chdir(ROOT)
+     if any(value < 1 for value in (args.m1_epochs, args.m3_epochs, args.m2_epochs, args.v5_epochs)):
+         parser.error("Epoch budgets must be positive")
+     destination = args.output.resolve()

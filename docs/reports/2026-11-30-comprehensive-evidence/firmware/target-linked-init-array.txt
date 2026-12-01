@@ -1,0 +1,8 @@
+
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\.pio\build\esp32s3_n16r8\firmware.elf:     file format elf32-xtensa-le
+
+Contents of section .flash.rodata:
+ 3c053750 ac2d0042 002e0042 d8590042 905c0042  .-.B...B.Y.B.\.B
+ 3c053760 f0630042 58670042 ccda0042 04020142  .c.BXg.B...B...B
+ 3c053770 b4260342 74af3740 fc250342 84100242  .&.Bt.7@.%.B...B
+ 3c053780 fc120242                             ...B            

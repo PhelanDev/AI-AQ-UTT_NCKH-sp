@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "audit": "AQ limited generator closure",
+  "completed_utc": "2026-11-30T16:41:24.879251+00:00",
+  "repository": "D:\\AQ",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "worktree": "Pre-existing dirty working tree; no source edits by this lane.",
+  "evidence_directory": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0",
+  "scope": "All eight direct docs/generators/*.py files; supporting current artifact excerpts only. No internal .agents scan, external_refs, generators, training or tests.",
+  "method": "Every authored source line displayed in bounded numbered chunks and semantically interpreted. Raw-byte SHA256 and UTF-8-sig splitlines counts. Hashing/extraction is not counted as semantic reading. Precompaction reads retained from handoff are explicitly identified.",
+  "summary": {
+    "files_in_scope": 8,
+    "files_fully_semantically_read": 8,
+    "lines_in_scope": 3734,
+    "lines_fully_semantically_read": 3734,
+    "bytes_in_scope": 276831,
+    "unique_file_hashes": 8,
+    "hash_drift_files": [],
+    "unread_files": [],
+    "unread_ranges": [],
+    "machine_only_generator_files": 0
+  },
+  "files": [
+    {
+      "path": "docs/generators/build_2_ai_models_doc.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\build_2_ai_models_doc.py",
+      "bytes": 25354,
+      "line_count": 405,
+      "sha256_at_initial_read": "64fc1f1035462b9e6f78f831a338747d10838f083b6250a36ae85fa31b5c7076",
+      "sha256_at_closure": "64fc1f1035462b9e6f78f831a338747d10838f083b6250a36ae85fa31b5c7076",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          275
+        ],
+        [
+          276,
+          405
+        ]
+      ],
+      "read_line_count": 405,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [
+        [
+          1,
+          405
+        ]
+      ],
+      "semantic_review_notes": "Read all python-docx layout, table, image and save helpers and all Vietnamese proposal text. Explicit two-model research proposal, including residual edge calibration and planned TCN/GRU/attention quantile forecasting. Official output resolves under docs/reports; optional tailieu copy. Proposed capabilities are not treated as implemented capabilities."
+    },
+    {
+      "path": "docs/generators/build_academic_report_docx.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\build_academic_report_docx.py",
+      "bytes": 67050,
+      "line_count": 650,
+      "sha256_at_initial_read": "e9cf3aa022d4d5e4d33b6dbed20d15536b50937ffc942ae33814644a4550cc54",
+      "sha256_at_closure": "e9cf3aa022d4d5e4d33b6dbed20d15536b50937ffc942ae33814644a4550cc54",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          340
+        ],
+        [
+          341,
+          445
+        ],
+        [
+          446,
+          550
+        ],
+        [
+          551,
+          650
+        ]
+      ],
+      "read_line_count": 650,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [
+        [
+          1,
+          445
+        ]
+      ],
+      "semantic_review_notes": "Read every layout helper and every cover, approval, abstract, literature, hardware, pin table, model, metrics, roadmap, references and save statement. Distinguishes future project objectives from hardcoded purported completed results. Legacy 78k report writes a separate absolute D:/AQ root file."
+    },
+    {
+      "path": "docs/generators/build_clean_accessible_report.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\build_clean_accessible_report.py",
+      "bytes": 42237,
+      "line_count": 554,
+      "sha256_at_initial_read": "0a0abf797f2a9ba2f57a8fcbe398ad20c16d6d1c44b86c75694a0aac39950ed5",
+      "sha256_at_closure": "0a0abf797f2a9ba2f57a8fcbe398ad20c16d6d1c44b86c75694a0aac39950ed5",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          340
+        ],
+        [
+          341,
+          445
+        ],
+        [
+          446,
+          554
+        ]
+      ],
+      "read_line_count": 554,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [],
+      "semantic_review_notes": "Read all formatting and XML helpers, optional figures, tables, embedded C++ example, bounded output and gating descriptions, paired-ground-truth claims, objectives and roadmap. Currently recommended generator claims codebase agreement but embeds five-input 19k architecture and undeclared tinyml_19k_predict_pm25 API. Correct official docs/reports save and unconditional tailieu copy."
+    },
+    {
+      "path": "docs/generators/build_human_scientific_report.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\build_human_scientific_report.py",
+      "bytes": 32697,
+      "line_count": 459,
+      "sha256_at_initial_read": "888eefe2d3fadc309ebd447f10e3e327667b2d8c89fa0512fd96573ecaf0fef8",
+      "sha256_at_closure": "888eefe2d3fadc309ebd447f10e3e327667b2d8c89fa0512fd96573ecaf0fef8",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          300
+        ],
+        [
+          301,
+          385
+        ],
+        [
+          386,
+          459
+        ]
+      ],
+      "read_line_count": 459,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [],
+      "semantic_review_notes": "Read all formatting, table alignment rules, proposal text, data, five-input 19k model, gating, regularization, quantization, embedded old API example, acceptance targets and future fieldwork. Acceptance metrics are explicitly targets rather than achieved results. Saves to absolute D:/AQ root."
+    },
+    {
+      "path": "docs/generators/build_practical_edge_ai_doc.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\build_practical_edge_ai_doc.py",
+      "bytes": 37033,
+      "line_count": 492,
+      "sha256_at_initial_read": "d508a2ad4560a7167a98992517eacc7769f200d7d0cb60e3ecc67ebc694c9308",
+      "sha256_at_closure": "d508a2ad4560a7167a98992517eacc7769f200d7d0cb60e3ecc67ebc694c9308",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          315
+        ],
+        [
+          316,
+          405
+        ],
+        [
+          406,
+          492
+        ]
+      ],
+      "read_line_count": 492,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [],
+      "semantic_review_notes": "Read all document helpers and complete practical hardware, pinout, optional hardcoded diagram, MLOps workflow, five-input 78k architecture, historical metric tables, embedded 78k API example, PSRAM design and maintenance text. Current integration steps reference absent ai/edge exporter and absent firmware header/API. Saves outside official reports directory."
+    },
+    {
+      "path": "docs/generators/generate_bulletproof_edge_ai_doc.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\generate_bulletproof_edge_ai_doc.py",
+      "bytes": 29184,
+      "line_count": 434,
+      "sha256_at_initial_read": "6c12f992aec67b7e0e8e58c1b2df5dc1ce09080a68ae80d6bf7807c76556dc91",
+      "sha256_at_closure": "6c12f992aec67b7e0e8e58c1b2df5dc1ce09080a68ae80d6bf7807c76556dc91",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          300
+        ],
+        [
+          301,
+          370
+        ],
+        [
+          371,
+          434
+        ]
+      ],
+      "read_line_count": 434,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [],
+      "semantic_review_notes": "Read every formatting helper and full 19k architecture, bounded-output, humidity gate, data-provenance, cross-validation, memory and four-scenario claims plus embedded C++ example. Computer timing is explicitly computer timing and ESP timing is explicitly estimated. Undeclared old API; absolute root output collides with focused generator."
+    },
+    {
+      "path": "docs/generators/generate_focused_edge_ai_doc.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\generate_focused_edge_ai_doc.py",
+      "bytes": 27357,
+      "line_count": 427,
+      "sha256_at_initial_read": "ee8d7b98511ea3445775596631e2889f3c6a5050b3a906eadd07831f48a0fd60",
+      "sha256_at_closure": "ee8d7b98511ea3445775596631e2889f3c6a5050b3a906eadd07831f48a0fd60",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          300
+        ],
+        [
+          301,
+          370
+        ],
+        [
+          371,
+          427
+        ]
+      ],
+      "read_line_count": 427,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [],
+      "semantic_review_notes": "Read all helpers and complete 78k workflow, feature engineering, training, quantization, hardware and metric tables, integration example and next-step text. Historical 78k claims distinguished from current checked-in 833-parameter firmware. Integration references absent header/API. Absolute root output collides with bulletproof generator."
+    },
+    {
+      "path": "docs/generators/generate_pil_perfect_figures.py",
+      "absolute_path": "D:\\AQ\\docs\\generators\\generate_pil_perfect_figures.py",
+      "bytes": 15919,
+      "line_count": 313,
+      "sha256_at_initial_read": "5aade5b12545093d5e066e05e24038b6aa208296b4444fdd59b92273e43832a9",
+      "sha256_at_closure": "5aade5b12545093d5e066e05e24038b6aa208296b4444fdd59b92273e43832a9",
+      "hash_unchanged": true,
+      "coverage_kind": "FULL_SEMANTIC_READ",
+      "full_semantic_read": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          165
+        ],
+        [
+          166,
+          313
+        ]
+      ],
+      "read_line_count": 313,
+      "unread_ranges": [],
+      "retained_precompaction_full_read_ranges": [],
+      "semantic_review_notes": "Read font selection, wrapping, drawing primitives, all three complete figure functions, every caption and all coordinates, output saves and main guard. Figures illustrate proposed two-tier residual/TCN/GRU/attention architecture. Fixed D:/AQ output and Windows font paths inspected. No figure rendering or independent benchmark validation performed."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "path": "docs/README.md",
+      "bytes": 2702,
+      "line_count": 42,
+      "sha256": "2d51f8fd5c8326225c42735143b2af145c704dc390082e98e6f39ea48dd85651",
+      "coverage_kind": "SUPPORTING_EXCERPTS_ONLY_NOT_GENERATOR_COVERAGE",
+      "read_ranges_inclusive": [
+        [
+          1,
+          42
+        ]
+      ],
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 42,
+          "text": "1: # Tài Liệu & Báo Cáo Nghiên Cứu Khoa Học (NCKH)\n2: \n3: Thư mục này quản lý toàn bộ báo cáo khoa học, bản vẽ kỹ thuật phần cứng, biểu đồ trực quan hóa và bộ công cụ tự động tạo lập tài liệu nghiệm thu.\n4: \n5: ---\n6: \n7: ## 📂 1. Cấu Trúc Thư Mục\n8: ```\n9: docs/\n10: ├── reports/                     # Các tài liệu tổng hợp và báo cáo khoa học chính thức\n11: │   ├── Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx # Báo cáo khoa học ban đầu (Đầy đủ biểu đồ 300 DPI)\n12: │   ├── Bao_Cao_Huong_Di_Quy_Trinh_Edge_AI.docx\n13: │   ├── Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx\n14: │   ├── Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx\n15: │   ├── Tong_Quan_Du_An_AirGradient_OpenAir_Pi5_AI.docx\n16: │   ├── [nckh-air-quality-esp32s3-edge-ai-architecture.md](./reports/nckh-air-quality-esp32s3-edge-ai-architecture.md) # Living Architecture (ESP32-S3, Pinout & FSM 15p)\n17: │   ├── [nckh-ai-tinyml-architecture-and-training.md](./reports/nckh-ai-tinyml-architecture-and-training.md)      # Living AI & Training Specs (TinyML INT8 & Central DL)\n18: │   └── [nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md](./reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md) # Kế hoạch Firmware ESP32-S3 & Chu kỳ 15 phút (Deep Sleep / Pi 5 Kriging)\n19: ├── hardware/                    # Bản thiết kế phần cứng và danh mục linh kiện\n20: │   └── AirGradient_OpenAir_Final_CustomBOM.xlsx # Bảng BOM chi tiết từng linh kiện, chi phí, footprint\n21: ├── figures/                     # Hình vẽ kiến trúc & biểu đồ mô hình hóa (chuẩn xuất bản 300 DPI)\n22: │   ├── fig1_robust_resmlp_architecture.png\n23: │   ├── fig2_residual_block_skip_connection.png\n24: │   ├── fig3_adaptive_humidity_gating.png\n25: │   └── fig4_bounded_output_activation.png\n26: └── generators/                  # Bộ script Python tự động kết xuất văn bản Word (.docx)\n27:     ├── build_clean_accessible_report.py\n28:     ├── build_academic_report_docx.py\n29:     ├── build_human_scientific_report.py\n30:     ├── build_practical_edge_ai_doc.py\n31:     ├── generate_bulletproof_edge_ai_doc.py\n32:     └── generate_focused_edge_ai_doc.py\n33: ```\n34: \n35: ---\n36: \n37: ## 🛠️ 2. Hướng Dẫn Tái Tạo Báo Cáo Word\n38: Để sinh lại văn bản báo cáo khoa học hoàn chỉnh nhất từ mã nguồn:\n39: ```bash\n40: python docs/generators/build_clean_accessible_report.py\n41: ```\n42: File xuất ra sẽ được cập nhật trực tiếp tại `docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx`."
+        }
+      ]
+    },
+    {
+      "path": "esp/include/model_data.h",
+      "bytes": 7298,
+      "line_count": 100,
+      "sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+      "coverage_kind": "SUPPORTING_EXCERPTS_ONLY_NOT_GENERATOR_COVERAGE",
+      "read_ranges_inclusive": [
+        [
+          1,
+          55
+        ]
+      ],
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 55,
+          "text": "1: /*\n2:  * model_data.h - Standard MLP Lite (8D -> 32 -> 16 -> 1)\n3:  * Mạng Nơ-ron Chuẩn Sinh Viên cho Bản Phân Phối AQ_Lite\n4:  * Tổng số tham số: 833 | Kích thước INT8: 784 Bytes\n5:  */\n6: \n7: #ifndef MODEL_DATA_MULTISENSOR_H\n8: #define MODEL_DATA_MULTISENSOR_H\n9: \n10: #include <stdint.h>\n11: \n12: #define TINYML_INPUT_DIM 8\n13: #define TINYML_HIDDEN1_DIM 32\n14: #define TINYML_HIDDEN2_DIM 16\n15: \n16: // Ngưỡng Min/Max chuẩn hóa dữ liệu đầu vào\n17: static const float TINYML_FEATURE_MIN[TINYML_INPUT_DIM] = {\n18:     0.50999999f, 0.0f, 0.100000001f, -17.0744438f, 1.0f, -49.6699982f, 353.0f, 0.0f\n19: };\n20: \n21: static const float TINYML_X_MAX[TINYML_INPUT_DIM] = {\n22:     778.640015f, 225.520004f, 1.0f, 43.2222214f, 100.0f, 29.3299999f, 2967.5f, 1089.0f\n23: };\n24: \n25: // Tầng 1: fc1 (8 -> 32)\n26: static const float FC1_SCALE = 0.0249072015f;\n27: static const float FC1_BIAS[TINYML_HIDDEN1_DIM] = {\n28:     0.354602069f, -0.223391727f, 0.32707116f, 0.131797671f, 0.354849368f, -0.241149992f, 0.422829419f, -0.167142928f,\n29:     0.163100287f, 0.52866143f, 0.0820031017f, 0.118855767f, -0.0813987851f, -0.295211613f, 0.169671267f, -0.350978762f,\n30:     0.367534727f, 0.616157651f, 0.398450166f, -0.00590366079f, -0.290494293f, 0.228312105f, 0.6241678f, -0.351894766f,\n31:     -0.114099406f, -0.0589106567f, -0.0131016243f, -0.174023747f, 0.0336415395f, 0.0539247468f, -0.335983217f, 0.578844726f,\n32: };\n33: static const int8_t FC1_WEIGHT[TINYML_HIDDEN1_DIM][TINYML_INPUT_DIM] = {\n34:     {   55,    2,    2,   15,   -8,    7,  -27,  -11 },\n35:     {   87,  -15,   25,   -1,    4,    1,    5,   17 },\n36:     {   93,  -16,    6,    4,  -10,    2,  -13,   12 },\n37:     {  -11,   -7,   -5,   -9,    1,  -14,   12,  -13 },\n38:     {   73,  -13,    6,    8,   -2,   14,   -3,   -2 },\n39:     {   13,    7,    1,    0,   -6,  -17,   43,   11 },\n40:     {   65,  -20,   -5,   -3,  -15,   16,  -11,   -6 },\n41:     {    4,    0,   11,  -10,    1,  -10,    4,   -5 },\n42:     {  -94,    0,   17,   -2,   -2,   -6,   38,   29 },\n43:     {   79,  -22,   -2,   -8,  -12,   11,   -6,    9 },\n44:     {   53,  -21,   18,   -5,    6,    0,   -1,  -10 },\n45:     {   47,   -4,   12,   -2,    5,   13,  -21,  -13 },\n46:     {   13,   -5,   -5,  -14,   -8,    4,   -2,  -10 },\n47:     {    0,  -10,  -12,   -8,  -12,   -9,   14,    3 },\n48:     {    4,  -13,   -9,   -5,    2,  -12,   -6,   -8 },\n49:     {    0,   -5,   -1,  -10,  -10,   -8,   -5,  -11 },\n50:     {   74,  -19,   23,    6,  -16,   14,  -15,   -8 },\n51:     {   28,  -17,    2,    7,    4,   -2,  -34,  -63 },\n52:     {   52,  -12,   18,   10,    9,  -10,    0,    1 },\n53:     {   75,  -22,   24,  -12,    4,    6,    0,    3 },\n54:     {   13,    3,    2,  -13,    6,   -2,   -7,   12 },\n55:     {   71,  -19,    6,    1,    7,    1,  -10,    3 },"
+        }
+      ]
+    },
+    {
+      "path": "esp/include/tinyml_edge_engine.h",
+      "bytes": 2488,
+      "line_count": 68,
+      "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+      "coverage_kind": "SUPPORTING_EXCERPTS_ONLY_NOT_GENERATOR_COVERAGE",
+      "read_ranges_inclusive": [
+        [
+          1,
+          68
+        ]
+      ],
+      "excerpts": [
+        {
+          "start": 1,
+          "end": 68,
+          "text": "1: #ifndef TINYML_EDGE_ENGINE_H\n2: #define TINYML_EDGE_ENGINE_H\n3: \n4: #include <stdint.h>\n5: #include <stdbool.h>\n6: \n7: #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)\n8:   #include \"esp_attr.h\"\n9:   #define TINYML_RTC_ATTR RTC_DATA_ATTR\n10: #else\n11:   #define TINYML_RTC_ATTR\n12: #endif\n13: \n14: #ifdef __cplusplus\n15: extern \"C\" {\n16: #endif\n17: \n18: typedef enum {\n19:     TINYML_ANOMALY_OK = 0,\n20:     TINYML_ANOMALY_WARMUP_INCOMPLETE = 1,\n21:     TINYML_ANOMALY_TRANSIENT_SPIKE = 2,\n22:     TINYML_ANOMALY_CHAMBER_DRIFT = 3,\n23:     TINYML_ANOMALY_SENSOR_FAULT = 4\n24: } TinyML_AnomalyCode;\n25: \n26: #define PMS7003_WARMUP_SECONDS 30.0f\n27: #define PMS7003_DRIFT_THRESHOLD 15.0f\n28: \n29: float tinyml_calc_dew_point(float temp_c, float rh_percent);\n30: \n31: float tinyml_filter_dual_pm(float pm1, float pm2, bool *is_anomaly);\n32: \n33: TinyML_AnomalyCode tinyml_update_drift_monitor(float pm1, float pm2, float *ema_drift);\n34: \n35: void tinyml_reset_drift_monitor(void);\n36: float tinyml_get_current_ema_drift(void);\n37: uint32_t tinyml_get_boot_cycle_count(void);\n38: void tinyml_increment_boot_cycle_count(void);\n39: void tinyml_set_boot_cycle_count(uint32_t count);\n40: \n41: // Suy luận hệ số bù C với đầy đủ 8 cảm biến BOM: Dual PMS7003, SHT40, SenseAir S8 (CO2), Sensirion SGP41 (TVOC/NOx)\n42: float tinyml_infer_c_factor_multisensor(float pm_avg, float diff_pm, float r_pm,\n43:                                        float temp_c, float rh_percent, float dew_point,\n44:                                        float co2_ppm, float gas_proxy);\n45: \n46: // Hàm tương thích ngược 5 tham số (tự suy đoán giá trị nền cho CO2 và Gas nếu thiếu)\n47: float tinyml_infer_c_factor(float pm_avg, float diff_pm, float temp_c, float rh_percent, float dew_point);\n48: \n49: // Suy luận hoàn chỉnh nồng độ PM2.5 đã bù nồm ẩm & khử khói\n50: float tinyml_predict_pm25_multisensor(float pm1_raw, float pm2_raw, float pm10_raw,\n51:                                       float temp_c, float rh_percent,\n52:                                       float co2_ppm, float gas_proxy,\n53:                                       bool *is_anomaly);\n54: \n55: float tinyml_predict_pm25(float pm1_raw, float pm2_raw,\n56:                           float temp_c, float rh_percent,\n57:                           bool *is_anomaly);\n58: \n59: float tinyml_predict_pm25_advanced(float pm1_raw, float pm2_raw,\n60:                                    float temp_c, float rh_percent,\n61:                                    float warmup_elapsed_sec,\n62:                                    TinyML_AnomalyCode *anomaly_code_out);\n63: \n64: #ifdef __cplusplus\n65: }\n66: #endif\n67: \n68: #endif // TINYML_EDGE_ENGINE_H"
+        }
+      ]
+    },
+    {
+      "path": "esp/src/tinyml_edge_engine.cpp",
+      "bytes": 7091,
+      "line_count": 206,
+      "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+      "coverage_kind": "SUPPORTING_EXCERPTS_ONLY_NOT_GENERATOR_COVERAGE",
+      "read_ranges_inclusive": [
+        [
+          80,
+          137
+        ]
+      ],
+      "excerpts": [
+        {
+          "start": 80,
+          "end": 137,
+          "text": "80: float tinyml_infer_c_factor_multisensor(float pm_avg, float diff_pm, float r_pm,\n81:                                        float temp_c, float rh_percent, float dew_point,\n82:                                        float co2_ppm, float gas_proxy) {\n83:     float raw_in[TINYML_INPUT_DIM] = {\n84:         pm_avg, diff_pm, r_pm, temp_c, rh_percent, dew_point, co2_ppm, gas_proxy\n85:     };\n86:     float normalized_input[TINYML_INPUT_DIM];\n87: \n88:     // Chuan hoa Min-Max\n89:     for (int i = 0; i < TINYML_INPUT_DIM; i++) {\n90:         float range = TINYML_X_MAX[i] - TINYML_FEATURE_MIN[i];\n91:         if (range <= 1e-6f) range = 1.0f;\n92:         float val = (raw_in[i] - TINYML_FEATURE_MIN[i]) / range;\n93:         if (val < 0.0f) val = 0.0f;\n94:         if (val > 1.0f) val = 1.0f;\n95:         normalized_input[i] = val;\n96:     }\n97: \n98:     // Tang 1: fc1 (8 -> 32)\n99:     float h0[TINYML_HIDDEN1_DIM];\n100:     for (int i = 0; i < TINYML_HIDDEN1_DIM; i++) {\n101:         float sum = 0.0f;\n102:         for (int j = 0; j < TINYML_INPUT_DIM; j++) {\n103:             sum += normalized_input[j] * ((float)FC1_WEIGHT[i][j]);\n104:         }\n105:         h0[i] = relu(sum * FC1_SCALE + FC1_BIAS[i]);\n106:     }\n107: \n108:     // Tang 2: fc2 (32 -> 16)\n109:     float h1[TINYML_HIDDEN2_DIM];\n110:     for (int i = 0; i < TINYML_HIDDEN2_DIM; i++) {\n111:         float sum = 0.0f;\n112:         for (int j = 0; j < TINYML_HIDDEN1_DIM; j++) {\n113:             sum += h0[j] * ((float)FC2_WEIGHT[i][j]);\n114:         }\n115:         h1[i] = relu(sum * FC2_SCALE + FC2_BIAS[i]);\n116:     }\n117: \n118:     // Tang Output: fc_out (16 -> 1)\n119:     float raw_out = 0.0f;\n120:     for (int j = 0; j < TINYML_HIDDEN2_DIM; j++) {\n121:         raw_out += h1[j] * ((float)FC_OUT_WEIGHT[0][j]);\n122:     }\n123:     raw_out = raw_out * FC_OUT_SCALE + FC_OUT_BIAS[0];\n124: \n125:     // Bounded Physics Multiplier: C in [0.25, 1.05]\n126:     float c_mult = 0.25f + 0.80f * sigmoid(raw_out);\n127:     return c_mult;\n128: }\n129: \n130: float tinyml_infer_c_factor(float pm_avg, float diff_pm, float temp_c, float rh_percent, float dew_point) {\n131:     // Gia tri mac dinh SenseAir S8 = 420 ppm, SGP41 Gas = 100\n132:     float r_pm = 0.70f;\n133:     float co2_ppm = 420.0f;\n134:     float gas_proxy = 100.0f;\n135:     return tinyml_infer_c_factor_multisensor(pm_avg, diff_pm, r_pm, temp_c, rh_percent, dew_point, co2_ppm, gas_proxy);\n136: }\n137: "
+        }
+      ]
+    },
+    {
+      "path": "mlops/data/data_fusion_megaset.py",
+      "bytes": 13585,
+      "line_count": 291,
+      "sha256": "abf2ce81ce993c013e5184b4de242726258149d2c7f61d77626dbd0e66877ecc",
+      "coverage_kind": "SUPPORTING_EXCERPTS_ONLY_NOT_GENERATOR_COVERAGE",
+      "read_ranges_inclusive": [
+        [
+          95,
+          155
+        ],
+        [
+          160,
+          200
+        ],
+        [
+          210,
+          285
+        ]
+      ],
+      "excerpts": [
+        {
+          "start": 95,
+          "end": 155,
+          "text": "95:                     except Exception:\n96:                         continue\n97:     except Exception as e:\n98:         print(f\"    ! Cảnh báo Nguồn 2: {e}\")\n99:     print(f\"    + Lấy thành công {len(rows)} mẫu từ Nguồn 2.\")\n100:     return rows\n101: \n102: def process_source_tropical_wet(n_samples: int = 12000):\n103:     print(\" -> Đang gia cố Nguồn 3: Mẫu thực nghiệm nồm ẩm nhiệt đới cực đoan (RH > 80% - 98%)...\")\n104:     np.random.seed(999)\n105:     rows = []\n106:     for _ in range(n_samples):\n107:         pm_true = float(np.random.lognormal(mean=3.5, sigma=0.5))\n108:         temp = float(np.random.uniform(16.0, 32.0))\n109:         rh = float(np.random.uniform(75.0, 98.5))\n110:         dp = calc_dew_point(temp, rh)\n111: \n112:         growth = 1.0 + 0.35 * (rh / (100.0 - rh + 1e-4))\n113:         growth = min(3.2, growth)\n114: \n115:         p1 = pm_true * growth + np.random.normal(0, 1.8)\n116:         p2 = pm_true * growth + np.random.normal(0, 1.8)\n117:         diff_pm = abs(p1 - p2)\n118:         pm_avg = (p1 + p2) * 0.5\n119: \n120:         rows.append([round(pm_avg, 2), round(diff_pm, 2), round(temp, 2), round(rh, 2), round(dp, 2), round(pm_true, 2), \"Tropical_Hygroscopic_Wet\"])\n121:     print(f\"    + Lấy thành công {len(rows)} mẫu từ Nguồn 3.\")\n122:     return rows\n123: \n124: def process_source_indonesia_tropical(csv_path: str, max_rows: int = 12000):\n125:     print(\" -> Đang trích xuất Nguồn 4: Indonesia Tropical Peatland Dataset...\")\n126:     rows = []\n127:     if not os.path.exists(csv_path):\n128:         return rows\n129: \n130:     with open(csv_path, mode=\"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\n131:         reader = csv.DictReader(f)\n132:         for r in reader:\n133:             try:\n134:                 pma = float(r[\"pm25a\"])\n135:                 pmb = float(r[\"pm25b\"])\n136:                 temp = float(r[\"temp\"])\n137:                 rh = float(r[\"rh\"])\n138:                 dp = float(r[\"dp\"]) if r.get(\"dp\") else calc_dew_point(temp, rh)\n139: \n140:                 if pma < 0.5 or pmb < 0.5 or rh < 5.0 or rh > 100.0:\n141:                     continue\n142: \n143:                 diff_pm = abs(pma - pmb)\n144:                 pm_avg = (pma + pmb) * 0.5\n145:                 conc = max(1.0, 0.524 * pm_avg - 0.0862 * rh + 5.75)\n146: \n147:                 rows.append([round(pm_avg, 2), round(diff_pm, 2), round(temp, 2), round(rh, 2), round(dp, 2), round(conc, 2), \"Indonesia_Tropical_Peatland\"])\n148:                 if len(rows) >= max_rows:\n149:                     break\n150:             except Exception:\n151:                 continue\n152:     print(f\"    + Lấy thành công {len(rows)} mẫu từ Nguồn 4.\")\n153:     return rows\n154: \n155: def process_source_thanhxuan_real(csv_path: str):"
+        },
+        {
+          "start": 160,
+          "end": 200,
+          "text": "160:     Mô phỏng phản hồi tán xạ quang học thô của cặp cảm biến PMS7003 chịu ảnh hưởng của:\n161:     - Muội than giao thông xe máy mật độ cao (Black Carbon fraction)\n162:     - Tăng trưởng hút ẩm phi tuyến Köhler đặc trưng miền Bắc: a=0.28, b=1.35\n163:     - Nhiễu quang học kênh đôi |PM_A - PM_B| ngẫu nhiên\n164:     \"\"\"\n165:     print(\" -> Đang trích xuất Nguồn 5 (ĐỊA PHƯƠNG HÓA): Thực tế 8 trạm Quận Thanh Xuân, Hà Nội...\")\n166:     rows = []\n167:     if not os.path.exists(csv_path):\n168:         print(f\"    ! Không tìm thấy: {csv_path}\")\n169:         return rows\n170: \n171:     np.random.seed(42)\n172:     with open(csv_path, mode=\"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\n173:         reader = csv.DictReader(f)\n174:         for r in reader:\n175:             try:\n176:                 conc = float(r[\"pm25\"])\n177:                 temp = float(r[\"temperature_c\"])\n178:                 rh = float(r[\"relative_humidity\"])\n179:                 station_name = r.get(\"station_name\", \"ThanhXuan\")\n180: \n181:                 if conc < 0.5 or conc > 350.0 or rh < 5.0 or rh > 100.0:\n182:                     continue\n183: \n184:                 dp = calc_dew_point(temp, rh)\n185: \n186:                 # Mô hình tăng trưởng hút ẩm sol khí thực nghiệm Hà Nội (Hygroscopic Growth Factor)\n187:                 # a=0.28, b=1.35 là hệ số thực nghiệm cho bụi sol khí hỗn hợp amoni-sunfat và bụi giao thông Hà Nội\n188:                 rh_ratio = min(0.99, max(0.05, rh / 100.0))\n189:                 growth = 1.0 + 0.28 * (pow(rh_ratio, 1.35) / (1.0 - rh_ratio + 1e-4))\n190:                 growth = min(3.5, max(1.0, growth))\n191: \n192:                 # Kênh A và Kênh B của cảm biến quang học PMS7003\n193:                 noise_a = np.random.normal(0.0, 1.2)\n194:                 noise_b = np.random.normal(0.0, 1.2)\n195:                 pma = max(0.5, conc * growth + noise_a)\n196:                 pmb = max(0.5, conc * growth + noise_b)\n197:                 diff_pm = abs(pma - pmb)\n198:                 pm_avg = (pma + pmb) * 0.5\n199: \n200:                 rows.append([round(pm_avg, 2), round(diff_pm, 2), round(temp, 2), round(rh, 2), round(dp, 2), round(conc, 2), f\"Hanoi_ThanhXuan_{station_name}\"])"
+        },
+        {
+          "start": 210,
+          "end": 285,
+          "text": "210:     Bao quát trọn vẹn 4 mùa Hà Nội: mùa hè nắng gắt nhiệt độ cao, mùa thu hanh khô, mùa đông nghịch nhiệt tích tụ khói mù, và mùa xuân nồm ẩm sương mù ẩm ướt kéo dài.\n211:     \"\"\"\n212:     print(\" -> Đang trích xuất Nguồn 6 (ĐỊA PHƯƠNG HÓA): Chuỗi thời gian 1 năm Hà Nội (8.785 giờ)...\")\n213:     rows = []\n214:     if not os.path.exists(csv_path):\n215:         print(f\"    ! Không tìm thấy: {csv_path}\")\n216:         return rows\n217: \n218:     np.random.seed(123)\n219:     with open(csv_path, mode=\"r\", encoding=\"utf-8\", errors=\"ignore\") as f:\n220:         reader = csv.DictReader(f)\n221:         for r in reader:\n222:             try:\n223:                 conc = float(r[\"PM25\"])\n224:                 temp = float(r[\"Temperature\"])\n225:                 rh = float(r[\"Relative Humidity\"])\n226: \n227:                 if conc < 0.5 or conc > 350.0 or rh < 5.0 or rh > 100.0:\n228:                     continue\n229: \n230:                 dp = calc_dew_point(temp, rh)\n231:                 rh_ratio = min(0.99, max(0.05, rh / 100.0))\n232:                 growth = 1.0 + 0.28 * (pow(rh_ratio, 1.35) / (1.0 - rh_ratio + 1e-4))\n233:                 growth = min(3.5, max(1.0, growth))\n234: \n235:                 noise_a = np.random.normal(0.0, 1.2)\n236:                 noise_b = np.random.normal(0.0, 1.2)\n237:                 pma = max(0.5, conc * growth + noise_a)\n238:                 pmb = max(0.5, conc * growth + noise_b)\n239:                 diff_pm = abs(pma - pmb)\n240:                 pm_avg = (pma + pmb) * 0.5\n241: \n242:                 rows.append([round(pm_avg, 2), round(diff_pm, 2), round(temp, 2), round(rh, 2), round(dp, 2), round(conc, 2), \"Hanoi_1Year_Climate\"])\n243:             except Exception:\n244:                 continue\n245: \n246:     print(f\"    + Lấy thành công {len(rows)} mẫu thực tế 1 năm từ chuỗi thời gian Hà Nội.\")\n247:     return rows\n248: \n249: def main():\n250:     print(\"=\" * 80)\n251:     print(\" DATA FUSION MLOPS: HỢP NHẤT DỮ LIỆU ĐA MIỀN & ĐỊA PHƯƠNG HÓA QUẬN THANH XUÂN\")\n252:     print(\"=\" * 80)\n253:     base_dir = os.path.join(os.path.dirname(__file__))\n254: \n255:     # 1. Các nguồn dữ liệu toàn cầu (Physical Foundation)\n256:     src1 = process_source_epa_hourly(os.path.join(base_dir, \"real_collocation_hourly.csv\"), max_rows=50000)\n257:     src2 = process_source_epa_national_zip(os.path.join(base_dir, \"epa_national_50pairs.zip\"))\n258:     src3 = process_source_tropical_wet(n_samples=10000)\n259:     src4 = process_source_indonesia_tropical(os.path.join(base_dir, \"indonesia_tropical_colocation.csv\"), max_rows=10000)\n260: \n261:     # 2. Các nguồn dữ liệu thực tế địa phương hóa Quận Thanh Xuân & Hà Nội (Domain Adaptation)\n262:     src5 = process_source_thanhxuan_real(os.path.join(base_dir, \"hanoi_thanhxuan_multistation_real.csv\"))\n263:     src6 = process_source_hanoi_1year(os.path.join(base_dir, \"hanoi_hourly_aqi_weather.csv\"))\n264: \n265:     # Xuất tệp riêng địa phương hóa Thanh Xuân để phục vụ Fine-tuning chuyên sâu & đo kiểm đối chứng\n266:     tx_rows = src5 + src6\n267:     tx_csv = os.path.join(base_dir, \"hanoi_thanhxuan_localized_dataset.csv\")\n268:     with open(tx_csv, mode=\"w\", newline=\"\", encoding=\"utf-8\") as f:\n269:         writer = csv.writer(f)\n270:         writer.writerow([\"pm_avg\", \"diff_pm\", \"temp\", \"rh\", \"dew_point\", \"conc\", \"source\"])\n271:         for r in tx_rows:\n272:             writer.writerow(r)\n273:     print(f\"\\n -> ĐÃ TẠO TẬP ĐỊA PHƯƠNG HÓA THANH XUÂN: {len(tx_rows):,} MẪU ({tx_csv})\")\n274: \n275:     # Xuất Siêu tập dữ liệu hợp nhất toàn diện 6 nguồn\n276:     all_rows = src1 + src2 + src3 + src4 + src5 + src6\n277:     print(f\" -> TỔNG CỘNG ĐÃ HỢP NHẤT: {len(all_rows):,} MẪU ĐO ĐA MIỀN & ĐỊA PHƯƠNG HÓA!\")\n278: \n279:     out_csv = os.path.join(base_dir, \"unified_megaset.csv\")\n280:     with open(out_csv, mode=\"w\", newline=\"\", encoding=\"utf-8\") as f:\n281:         writer = csv.writer(f)\n282:         writer.writerow([\"pm_avg\", \"diff_pm\", \"temp\", \"rh\", \"dew_point\", \"conc\", \"source\"])\n283:         for r in all_rows:\n284:             writer.writerow(r)\n285: "
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "current_firmware_api_search": {
+      "command": [
+        "rg",
+        "-n",
+        "tinyml_19k_predict_pm25|tinyml_78k_init|tinyml_78k_predict",
+        "esp/include",
+        "esp/src"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "meaning": "No declaration or implementation of the documented old integration symbols in current firmware sources."
+    },
+    "path_existence": {
+      "ai/edge/export_to_c_header.py": false,
+      "esp/include/model_data_78k.h": false,
+      "esp/include/tinyml_edge_engine_78k.h": false,
+      "esp/src/tinyml_edge_engine_78k.cpp": false,
+      "word/media/image1.png": false
+    },
+    "stored_corpus_selected_rows": [
+      {
+        "source_label_pattern": "Tropical_Hygroscopic_Wet",
+        "selected_row_evidence": "62119:113.95,3.0,17.91,90.03,16.25,35.29,Tropical_Hygroscopic_Wet",
+        "coverage_kind": "SELECTED_ROW_ONLY_FULL_NUMERIC_AUDIT_DELEGATED_TO_MAIN"
+      },
+      {
+        "source_label_pattern": "Indonesia_Tropical_Peatland",
+        "selected_row_evidence": "72119:178.81,22.61,27.78,74.0,73.0,93.07,Indonesia_Tropical_Peatland",
+        "coverage_kind": "SELECTED_ROW_ONLY_FULL_NUMERIC_AUDIT_DELEGATED_TO_MAIN"
+      },
+      {
+        "source_label_pattern": "Hanoi_ThanhXuan_",
+        "selected_row_evidence": "82119:56.39,0.76,24.0,80.0,20.33,27.6,Hanoi_ThanhXuan_HUS_NguyenTrai",
+        "coverage_kind": "SELECTED_ROW_ONLY_FULL_NUMERIC_AUDIT_DELEGATED_TO_MAIN"
+      },
+      {
+        "source_label_pattern": "Hanoi_1Year_Climate",
+        "selected_row_evidence": "100359:123.58,2.5,21.2,86.0,18.76,47.0,Hanoi_1Year_Climate",
+        "coverage_kind": "SELECTED_ROW_ONLY_FULL_NUMERIC_AUDIT_DELEGATED_TO_MAIN"
+      }
+    ],
+    "official_docx_inventory_only": [
+      {
+        "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+        "exists": true,
+        "bytes": 60130,
+        "sha256": "37167dcb14719248ef4825e165d21fb906c1c14186bda9f7af0dd908a8c73304",
+        "coverage_kind": "EXISTENCE_AND_HASH_ONLY_BINARY_CONTENT_OWNED_BY_OTHER_LANE"
+      },
+      {
+        "path": "docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx",
+        "exists": true,
+        "bytes": 2579642,
+        "sha256": "aee4102a540fe9f367dc004bb8c0f5cc5249926c37a320d23002140dc6b5e9c2",
+        "coverage_kind": "EXISTENCE_AND_HASH_ONLY_BINARY_CONTENT_OWNED_BY_OTHER_LANE"
+      },
+      {
+        "path": "docs/reports/Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx",
+        "exists": true,
+        "bytes": 830979,
+        "sha256": "ec4e707831a3be1c77e12e5fb0a23910e7fdfa26a4f457ca6fae400fc332aa71",
+        "coverage_kind": "EXISTENCE_AND_HASH_ONLY_BINARY_CONTENT_OWNED_BY_OTHER_LANE"
+      },
+      {
+        "path": "docs/reports/Bao_Cao_Huong_Di_Quy_Trinh_Edge_AI.docx",
+        "exists": true,
+        "bytes": 44239,
+        "sha256": "a6a9043588086c8627cf5ebd8f5f7e88e9147268fe747a47a9b54e7927dbfd7e",
+        "coverage_kind": "EXISTENCE_AND_HASH_ONLY_BINARY_CONTENT_OWNED_BY_OTHER_LANE"
+      }
+    ]
+  },
+  "findings": [
+    "G01: Recommended report generation describes obsolete architecture as matching current sources.",
+    "G02: Generated firmware integration examples call undeclared old APIs; 78k examples also require absent files.",
+    "G03: Recommended generator describes all training records as measured BAM pairs, but current stored corpus and producer include synthetic and formula-label branches.",
+    "G04: Five generators save to absolute repository-root paths, bypassing official docs/reports."
+  ],
+  "gaps": {
+    "within_eight_generators": [],
+    "delegated_and_not_claimed_complete_by_this_ledger": [
+      "Other authored documents and DOCX/XLSX semantic review",
+      "Plans",
+      "Run source snapshots",
+      "Experiments and tests",
+      "Full numeric record analysis"
+    ],
+    "not_performed": [
+      "Generator execution",
+      "Training",
+      "Compilation or tests",
+      "Figure rendering",
+      "External citation/datasheet validation",
+      "New internal .agents scan"
+    ]
+  }
+}

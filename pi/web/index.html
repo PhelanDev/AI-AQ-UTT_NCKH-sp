@@ -20,11 +20,11 @@
     </script>
     
     <!-- Leaflet CSS & JS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onload="this.onload=null; this.rel='stylesheet'"/>
+    <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onload="window.aqLeafletLoaded=true; window.dispatchEvent(new Event('aq:leaflet-ready'))" onerror="window.aqLeafletFailed=true; window.dispatchEvent(new Event('aq:leaflet-error'))"></script>
     
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="window.aqChartLoaded=true; window.dispatchEvent(new Event('aq:chart-ready'))" onerror="window.aqChartFailed=true; window.dispatchEvent(new Event('aq:chart-error'))"></script>
 
     <style>
         /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · mobile-ergonomics: passed · web-guidelines: verified */
@@ -413,7 +413,7 @@
         .card-unit {
             font-size: 0.78rem;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.5);
+            color: var(--text-muted);
             font-family: var(--font-sans);
             letter-spacing: 0.01em;
         }
@@ -546,6 +546,35 @@
             background: var(--bg-surface);
             position: relative;
             overflow: hidden;
+        }
+
+        .map-data-status {
+            position: absolute;
+            z-index: 1000;
+            top: 12px;
+            right: 12px;
+            max-width: calc(100% - 76px);
+            padding: 7px 10px;
+            border: 1px solid var(--border-hairline);
+            border-radius: 6px;
+            color: var(--text-body);
+            background: var(--bg-card);
+            font-size: 0.75rem;
+        }
+
+        .map-data-status[hidden] { display: none; }
+
+        .forecast-text-summary {
+            margin: 8px 0 0;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .forecast-text-summary:focus-visible {
+            outline: 2px solid #F59E0B;
+            outline-offset: 3px;
+            border-radius: 3px;
         }
 
         .btn-map-fab {
@@ -1164,7 +1193,7 @@
             <div class="card">
                 <div class="card-header-row">
                     <span class="card-title">Khí CO₂ & Hợp Chất Khí (VOC)</span>
-                    <span class="sensor-tag">SenseAir S8 + SGP41</span>
+                    <span class="sensor-tag">Chưa lắp cảm biến khí</span>
                 </div>
                 <div class="card-big-value">
                     <span id="valCo2">--</span>
@@ -1187,7 +1216,7 @@
                     <div>
                         <span class="card-title">Vùng Phân Bố Bụi Mịn PM2.5</span>
                         <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
-                            Mô phỏng hướng phát tán bụi theo gió quanh trạm 54 Triều Khúc
+                            Minh họa quanh một trạm 54 Triều Khúc; chưa đo gió hoặc phân bố ngoài trạm
                         </div>
                     </div>
 
@@ -1218,6 +1247,7 @@
 
                 <!-- Leaflet Container -->
                 <div id="mapContainer">
+                    <div class="map-data-status" id="mapDataStatus" role="status" aria-live="polite">Waiting for map data...</div>
                     <button class="btn-map-fab" id="btnCenterStation" onclick="centerMapOnStation()" title="Căn giữa trạm đo UTT 54 Triều Khúc" aria-label="Căn giữa trạm đo">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="3"/>
@@ -1227,7 +1257,7 @@
                 </div>
             </div>
 
-            <!-- Right: 24-Hour GRU Forecaster -->
+            <!-- Right: single-station forecast; method reported by the API -->
             <div class="card forecast-card">
                 <div class="card-header-row" style="margin-bottom: 0;">
                     <div>
@@ -1235,8 +1265,8 @@
                             <span class="card-title">Dự Báo Bụi Mịn 24 Giờ Tới</span>
                             <span class="sensor-tag" style="font-size: 0.68rem;">(µg/m³)</span>
                         </div>
-                        <div class="card-subtitle-balanced">
-                            Dự báo chuỗi thời gian 24 giờ &amp; Ngưỡng an toàn QCVN
+                        <div class="card-subtitle-balanced" id="forecastMethodStatus">
+                            Một trạm: chờ đủ 24 giờ dữ liệu đo để dự báo
                         </div>
                     </div>
                 </div>
@@ -1261,8 +1291,9 @@
                 </div>
 
                 <div class="chart-box">
-                    <canvas id="forecastChart"></canvas>
+                    <canvas id="forecastChart" aria-describedby="forecastMethodStatus"></canvas>
                 </div>
+                <p class="forecast-text-summary" id="forecastTextSummary" role="status" aria-live="polite" tabindex="0">Forecast chart text summary will appear here.</p>
             </div>
         </section>
     </main>
@@ -1275,7 +1306,7 @@
         <div class="footer-status-bar">
             <div class="status-node-item">
                 <span class="status-dot-mini"></span>
-                <span>Trạm đo ESP32-S3: Ngủ tiết kiệm pin 96%</span>
+                <span id="stationDataStatus" role="status" aria-live="polite">Trạm đo ESP32-S3: Chưa có dữ liệu</span>
             </div>
             <span>•</span>
             <div class="status-node-item">
@@ -1285,7 +1316,7 @@
             <span>•</span>
             <div class="status-node-item">
                 <span class="status-dot-mini"></span>
-                <span>Độ trễ AI TinyML: &lt; 5ms</span>
+                <span>Trưng bày: 1 trạm vật lý</span>
             </div>
         </div>
     </footer>
@@ -1301,6 +1332,7 @@
         let stationMarker = null;
         let heatmapOverlay = null;
         let forecastChart = null;
+        let userHasPanned = false;
         let latestP10Arr = [];
         let latestP90Arr = [];
 
@@ -1433,6 +1465,7 @@
         // Căn giữa trạm quan trắc UTT 54 Triều Khúc và mở popup
         function centerMapOnStation() {
             if (!leafletMap) return;
+            userHasPanned = false;
             const isMobile = window.innerWidth <= 768;
             const targetZoom = isMobile ? 15 : 16;
             leafletMap.setView([20.983688, 105.797477], targetZoom, { animate: true });
@@ -1472,6 +1505,7 @@
 
         // Khởi tạo bản đồ đa lớp chuẩn Esri ArcGIS (100% Free, Siêu Tốc, NO API KEY)
         function initMap() {
+            if (leafletMap || typeof L === 'undefined') return;
             // Tọa độ chuẩn xác trạm thực nghiệm theo yêu cầu: 20.983688, 105.797477
             const uttLat = 20.983688;
             const uttLon = 105.797477;
@@ -1483,11 +1517,17 @@
                 attributionControl: true,
                 scrollWheelZoom: false
             }).setView([uttLat, uttLon], defaultZoom);
+            leafletMap.on('dragstart', event => {
+                if (event.originalEvent) userHasPanned = true;
+            });
+            leafletMap.on('zoomstart', event => {
+                if (event.originalEvent) userHasPanned = true;
+            });
 
             setTimeout(() => {
                 if (leafletMap) {
                     leafletMap.invalidateSize();
-                    leafletMap.panTo([uttLat, uttLon], { animate: false });
+                    if (!userHasPanned) leafletMap.panTo([uttLat, uttLon], { animate: false });
                 }
             }, 250);
 
@@ -1543,8 +1583,8 @@
                     <div style="font-size: 11px; line-height: 1.5;">
                         • Tọa độ: <strong>20.9837°B, 105.7975°Đ</strong><br/>
                         • Vị trí đặt trạm: <strong>ĐH Công nghệ Giao thông vận tải (UTT)</strong><br/>
-                        • Bán kính bao phủ: <strong>khoảng 500m</strong><br/>
-                        • Cảm biến tích hợp: <strong>PMS7003, SHT40, S8, SGP41</strong><br/>
+                        • Vùng minh họa: <strong>khoảng 500m, không phải vùng đã đo</strong><br/>
+                        • Cảm biến đang lắp: <strong>2 PMS7003, SHT40</strong><br/>
                         • Tần suất gửi tin: <strong>15 phút/lần</strong>
                     </div>
                 </div>
@@ -1560,6 +1600,7 @@
 
         // Vẽ lớp phủ nhiệt độ bụi tán xạ lên Canvas và gán vào Leaflet
         function renderHeatmapOverlay() {
+            if (!leafletMap) return;
             if (!webMapData || !webMapData.horizons || !webMapData.horizons[currentHorizon]) return;
 
             const horizonObj = webMapData.horizons[currentHorizon];
@@ -1627,15 +1668,13 @@
         }
 
         // Phân loại PM2.5 theo chuẩn QCVN 05:2023/BTNMT cho Scrubber HUD Bar
-        function getPm25Classification(val) {
-            if (val > 150) return { label: 'Nguy Hại', color: '#EF4444', bg: 'rgba(239, 68, 68, 0.15)' };
-            if (val > 80) return { label: 'Xấu', color: '#EF4444', bg: 'rgba(239, 68, 68, 0.15)' };
-            if (val > 50) return { label: 'Kém', color: '#F97316', bg: 'rgba(249, 115, 22, 0.15)' };
-            if (val > 25) return { label: 'Trung Bình', color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.15)' };
-            return { label: 'Tốt', color: '#10B981', bg: 'rgba(16, 185, 129, 0.15)' };
+        function getPm25Classification(pm25) {
+            const aqi = vnAqiFromPm25(pm25);
+            const category = getAqiCategory(aqi);
+            const color = getAqiColor(aqi);
+            return { label: category.title, color, bg: `${color}22` };
         }
 
-        // Cập nhật giá trị hiển thị trên thanh Scrubber HUD Bar khi rê chuột hoặc chạm lướt
         function updateForecastHud(index, val, p10, p90) {
             const hourChip = document.getElementById('hudHourChip');
             const pm25Val = document.getElementById('hudPm25Val');
@@ -1643,7 +1682,7 @@
             const hudRange = document.getElementById('hudRangeVal');
             if (!hourChip || !pm25Val || !aqiPill) return;
 
-            hourChip.textContent = (index === 0) ? 'Hiện Tại' : `+${index}h Tới`;
+            hourChip.textContent = index === 0 ? 'Current' : horizonLabel(index - 1);
             if (val !== undefined && val !== null && !isNaN(val)) {
                 pm25Val.textContent = Number(val).toFixed(1);
 
@@ -1761,14 +1800,17 @@
                             titleFont: { family: 'var(--font-mono)' },
                             bodyFont: { family: 'var(--font-mono)' },
                             callbacks: {
+                                title: function(items) {
+                                    const item = items && items[0];
+                                    if (!item) return '';
+                                    return item.dataIndex === 0
+                                        ? 'Current'
+                                        : horizonLabel(item.dataIndex - 1);
+                                },
                                 label: function(context) {
                                     if (context.datasetIndex === 0) {
                                         const val = context.parsed.y;
-                                        let level = 'Tốt';
-                                        if (val > 150) level = 'Nguy Hại';
-                                        else if (val > 80) level = 'Xấu';
-                                        else if (val > 50) level = 'Kém';
-                                        else if (val > 25) level = 'Trung Bình';
+                                        const level = getPm25Classification(val).label;
                                         if (context.dataIndex === 0) {
                                             return ` Đo thực tế: ${val.toFixed(1)} µg/m³ (${level})`;
                                         }
@@ -1793,8 +1835,8 @@
                                 callback: function(val, index) {
                                     const narrow = window.innerWidth <= 480;
                                     if (index === 0) return narrow ? 'Nay' : 'Hiện tại';
-                                    if (narrow) return (index % 6 === 0) ? `+${index}h` : '';
-                                    return (index % 3 === 0) ? `+${index}h` : '';
+                                    if (narrow) return (index % 6 === 0) ? horizonLabel(index - 1) : '';
+                                    return (index % 3 === 0) ? horizonLabel(index - 1) : '';
                                 }
                             }
                         },
@@ -1847,7 +1889,10 @@
         // Hàm vẽ Mini Sparkline SVG chìm
         function renderSparkline(svgId, points, strokeColor) {
             const svg = document.getElementById(svgId);
-            if (!svg || !points || points.length < 2) return;
+            if (!svg) return;
+            svg.replaceChildren();
+            points = (points || []).filter(Number.isFinite);
+            if (points.length < 2) return;
             const min = Math.min(...points);
             const max = Math.max(...points);
             const range = (max - min) || 1.0;
@@ -1865,161 +1910,347 @@
             const pathD = 'M ' + coords.join(' L ');
             const areaD = `${pathD} L ${w},${h} L 0,${h} Z`;
             
-            svg.innerHTML = `
-                <defs>
-                    <linearGradient id="grad_${svgId}" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.22"/>
-                        <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0"/>
-                    </linearGradient>
-                </defs>
-                <path d="${areaD}" fill="url(#grad_${svgId})"/>
-                <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            `;
+            const ns = 'http://www.w3.org/2000/svg';
+            const area = document.createElementNS(ns, 'path');
+            area.setAttribute('d', areaD);
+            area.setAttribute('fill', strokeColor);
+            area.setAttribute('fill-opacity', '0.12');
+            const line = document.createElementNS(ns, 'path');
+            for (const [name, value] of Object.entries({d: pathD, fill: 'none',
+                stroke: strokeColor, 'stroke-width': '1.5', 'stroke-linecap': 'round',
+                'stroke-linejoin': 'round'})) line.setAttribute(name, value);
+            svg.replaceChildren(area, line);
         }
 
-        // Tải dữ liệu Telemetry thời gian thực
-        async function fetchTelemetry() {
-            try {
-                const res = await fetch('/api/telemetry');
-                if (!res.ok) return;
-                const data = await res.json();
+        let latestTelemetry = null;
+        let latestForecastData = null;
+        let latestHorizonTimestamps = [];
+        let telemetryReqSeq = 0;
+        let mapReqSeq = 0;
+        let forecastReqSeq = 0;
+        let dashboardDomReady = false;
+        const telemetryStatusLabels = {
+            NO_DATA: 'Ch\u01b0a c\u00f3 d\u1eef li\u1ec7u',
+            STALE: 'D\u1eef li\u1ec7u c\u0169',
+            SENSOR_FAULT: 'L\u1ed7i c\u1ea3m bi\u1ebfn',
+            LIVE: '\u0110\u00e3 nh\u1eadn ph\u00e9p \u0111o',
+            INFERENCE_ERROR: 'L\u1ed7i suy lu\u1eadn m\u00f4 h\u00ecnh',
+            NETWORK_ERROR: 'M\u1ea5t k\u1ebft n\u1ed1i gateway'
+        };
 
-                document.getElementById('valPm25').textContent = data.pm25.toFixed(1);
-                document.getElementById('valPm10').textContent = data.pm10 ? data.pm10.toFixed(1) : (data.pm25 * 1.35).toFixed(1);
-                document.getElementById('valTemp').textContent = data.temp_c.toFixed(1);
-                document.getElementById('valHumidity').textContent = data.rh_percent.toFixed(0);
-                document.getElementById('valCo2').textContent = Math.round(data.co2_ppm);
-                document.getElementById('valGasProxy').textContent = Math.round(data.gas_proxy);
+        function setReading(id, value, digits = 1) {
+            document.getElementById(id).textContent = Number.isFinite(value)
+                ? value.toFixed(digits) : '--';
+        }
 
-                // Cập nhật thẻ VN-AQI & Quầng sáng động
-                const aqi = data.vn_aqi;
-                document.getElementById('valVnAqi').textContent = aqi;
-                const cat = getAqiCategory(aqi);
-                const aqiColor = getAqiColor(aqi);
-                const aqiBadge = document.getElementById('badgeAqiCategory');
-                aqiBadge.textContent = cat.title;
-                aqiBadge.style.background = `${aqiColor}22`;
-                aqiBadge.style.color = aqiColor;
-                document.getElementById('aqiAdvice').textContent = cat.advice;
-
-                const cardAqi = document.getElementById('cardVnAqi');
-                if (cardAqi) {
-                    cardAqi.style.setProperty('--aqi-glow', `${aqiColor}1f`);
-                    cardAqi.style.setProperty('--aqi-glow-border', `${aqiColor}40`);
-                }
-
-                // Vẽ 4 mini Sparkline biểu diễn biến thiên gần nhất
-                const pm25 = data.pm25;
-                renderSparkline('sparklineAqi', [aqi*0.92, aqi*0.96, aqi*1.02, aqi*0.97, aqi*1.03, aqi], aqiColor);
-                renderSparkline('sparklinePm25', [pm25*0.90, pm25*0.95, pm25*1.04, pm25*0.98, pm25*1.02, pm25], aqiColor);
-                renderSparkline('sparklineTemp', [data.temp_c - 0.8, data.temp_c - 0.4, data.temp_c - 0.2, data.temp_c + 0.3, data.temp_c + 0.1, data.temp_c], '#38BDF8');
-                renderSparkline('sparklineCo2', [data.co2_ppm - 18, data.co2_ppm - 10, data.co2_ppm + 12, data.co2_ppm - 5, data.co2_ppm + 8, data.co2_ppm], '#94A3B8');
-
-                updateLiveClock();
-
-            } catch (err) {
-                console.error('Lỗi tải dữ liệu telemetry:', err);
+        function setAqiUnavailableState(label, advice, tone = 'neutral') {
+            const badge = document.getElementById('badgeAqiCategory');
+            if (!badge) return;
+            badge.textContent = label;
+            badge.style.background = tone === 'warning'
+                ? 'rgba(245, 158, 11, 0.16)' : 'rgba(100, 116, 139, 0.15)';
+            badge.style.color = tone === 'warning' ? '#B45309' : '#64748B';
+            const adviceElement = document.getElementById('aqiAdvice');
+            if (adviceElement) adviceElement.textContent = advice;
+            const card = document.getElementById('cardVnAqi');
+            if (card) {
+                card.style.setProperty('--aqi-glow', 'rgba(100, 116, 139, 0.08)');
+                card.style.setProperty('--aqi-glow-border', 'rgba(100, 116, 139, 0.25)');
             }
         }
 
-        // Tải dữ liệu bản đồ
-        async function fetchMapData() {
-            try {
-                const res = await fetch('/api/map');
-                if (!res.ok) return;
-                const data = await res.json();
-                webMapData = data.web_map;
-
-                if (webMapData.markers && webMapData.markers.length > 0) {
-                    const m = webMapData.markers[0];
-                    if (stationMarker) {
-                        stationMarker.setLatLng([m.lat, m.lon]);
-                    }
-                }
-
-                renderHeatmapOverlay();
-                if (leafletMap) {
-                    leafletMap.invalidateSize();
-                    leafletMap.panTo([20.983688, 105.797477], { animate: false });
-                }
-            } catch (err) {
-                console.error('Lỗi tải dữ liệu bản đồ:', err);
-            }
+        function vnAqiFromPm25(pm25) {
+            if (!Number.isFinite(pm25)) return NaN;
+            const pm = Math.max(0, pm25);
+            let value;
+            if (pm <= 25) value = pm / 25 * 50;
+            else if (pm <= 50) value = 50 + (pm - 25) / 25 * 50;
+            else if (pm <= 80) value = 100 + (pm - 50) / 30 * 50;
+            else if (pm <= 150) value = 150 + (pm - 80) / 70 * 50;
+            else if (pm <= 250) value = 200 + (pm - 150) / 100 * 100;
+            else if (pm <= 350) value = 300 + (pm - 250) / 100 * 100;
+            else value = Math.min(500, 400 + (pm - 350) / 150 * 100);
+            return Math.floor(value + 0.5);
         }
 
-        // Tải dữ liệu dự báo chuỗi thời gian
-        async function fetchForecastData() {
-            try {
-                const res = await fetch('/api/forecast');
-                if (!res.ok) return;
-                const data = await res.json();
+        function setMapDataStatus(message, visible = true) {
+            const status = document.getElementById('mapDataStatus');
+            if (!status) return;
+            status.textContent = message;
+            status.hidden = !visible;
+        }
 
-                if (forecastChart && data.pm25_pred && data.pm25_pred.length > 0) {
-                    const curPm = (typeof data.current_pm25 === 'number') ? data.current_pm25 : data.pm25_pred[0];
-                    latestP10Arr = (data.pm25_p10 && data.pm25_p10.length > 0) ? data.pm25_p10 : [];
-                    latestP90Arr = (data.pm25_p90 && data.pm25_p90.length > 0) ? data.pm25_p90 : [];
+        function renderMapData(data) {
+            webMapData = data;
+            if ((!data.horizons || !data.horizons[currentHorizon]) && heatmapOverlay && leafletMap) {
+                leafletMap.removeLayer(heatmapOverlay);
+                heatmapOverlay = null;
+            }
+            if (data.markers && data.markers.length && stationMarker) {
+                const marker = data.markers[0];
+                stationMarker.setLatLng([marker.lat, marker.lon]);
+            }
+            renderHeatmapOverlay();
+            if (leafletMap) leafletMap.invalidateSize();
+            if (data.status === 'COMPLETED') setMapDataStatus('', false);
+            else setMapDataStatus(`Map status: ${data.status || 'unavailable'}`, true);
+        }
 
-                    forecastChart.data.datasets[0].data = [curPm, ...data.pm25_pred];
-                    if (forecastChart.data.datasets[1]) {
-                        forecastChart.data.datasets[1].data = Array(data.pm25_pred.length + 1).fill(50);
-                    }
+        function formatHorizonClock(value) {
+            if (!value) return '';
+            const date = new Date(value);
+            if (!Number.isFinite(date.getTime())) return '';
+            return new Intl.DateTimeFormat('vi-VN', {
+                hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh'
+            }).format(date);
+        }
 
-                    const allVals = [curPm, ...data.pm25_pred, 50];
-                    forecastChart.options.scales.y.min = Math.max(0, Math.floor((Math.min(...allVals) - 5) / 5) * 5);
-                    forecastChart.options.scales.y.max = Math.ceil((Math.max(...allVals) + 5) / 5) * 5;
+        function horizonLabel(index) {
+            const step = `+${index + 1}h`;
+            const clock = formatHorizonClock(latestHorizonTimestamps[index]);
+            return clock ? `${step} ${clock}` : step;
+        }
 
+        function setForecastFailure(message) {
+            const methodStatus = document.getElementById('forecastMethodStatus');
+            if (methodStatus) methodStatus.textContent = message;
+            const hudPill = document.getElementById('hudAqiPill');
+            if (hudPill) hudPill.textContent = 'Forecast unavailable';
+            const summary = document.getElementById('forecastTextSummary');
+            if (summary) summary.textContent = latestForecastData
+                ? 'The latest forecast could not be refreshed; the displayed forecast may be stale.'
+                : 'Could not load forecast data.';
+        }
+
+        function renderForecastData(data) {
+            const methodStatus = document.getElementById('forecastMethodStatus');
+            const methodText = data.method === 'single_station_gru_4ch'
+                ? 'GRU 4 kênh; PM2.5, PM10, temperature and humidity (chưa đo gió)'
+                : (data.method === 'damped_holt_single_station'
+                    ? 'Single-station damped Holt statistical forecast'
+                    : `Single-station forecast status: ${data.status || 'waiting for measurements'}`);
+            methodStatus.textContent = methodText;
+            const predictions = Array.isArray(data.pm25_pred) ? data.pm25_pred : [];
+            if (!predictions.length) {
+                latestP10Arr = [];
+                latestP90Arr = [];
+                latestHorizonTimestamps = [];
+                if (forecastChart) {
+                    for (const series of forecastChart.data.datasets) series.data = [];
+                    forecastChart.data.labels = ['Current', ...Array.from({length: 24}, (_, i) => `+${i + 1}h`)];
                     forecastChart.update();
-                    updateForecastHud(1, data.pm25_pred[0], latestP10Arr[0], latestP90Arr[0]);
                 }
-            } catch (err) {
-                console.error('Lỗi tải dữ liệu dự báo:', err);
+                updateForecastHud(1, null);
+                const status = telemetryStatusLabels[data.status] || data.status || 'Forecast unavailable';
+                document.getElementById('hudAqiPill').textContent = status;
+                document.getElementById('forecastTextSummary').textContent = status;
+                return;
+            }
+            if (predictions.length !== 24 || !predictions.every(Number.isFinite)) {
+                setForecastFailure('Forecast response was invalid; the latest forecast may be stale.');
+                return;
+            }
+
+            latestP10Arr = Array.isArray(data.pm25_p10) ? data.pm25_p10 : [];
+            latestP90Arr = Array.isArray(data.pm25_p90) ? data.pm25_p90 : [];
+            latestHorizonTimestamps = Array.isArray(data.horizon_timestamps)
+                ? data.horizon_timestamps : [];
+            const currentPm = Number.isFinite(data.current_pm25) ? data.current_pm25 : predictions[0];
+            const labels = ['Current', ...predictions.map((_, i) => horizonLabel(i))];
+            updateForecastHud(1, predictions[0], latestP10Arr[0], latestP90Arr[0]);
+            const firstTime = formatHorizonClock(latestHorizonTimestamps[0]);
+            const lastTime = formatHorizonClock(latestHorizonTimestamps[23]);
+            const summary = `24-hour PM2.5 forecast. +1h${firstTime ? ` (${firstTime})` : ''}: ${predictions[0].toFixed(1)} micrograms per cubic meter; +24h${lastTime ? ` (${lastTime})` : ''}: ${predictions[23].toFixed(1)} micrograms per cubic meter.`;
+            document.getElementById('forecastTextSummary').textContent = summary;
+            document.getElementById('hudAqiPill').textContent = getPm25Classification(predictions[0]).label;
+
+            if (forecastChart) {
+                forecastChart.data.labels = labels;
+                forecastChart.data.datasets[0].data = [currentPm, ...predictions];
+                if (forecastChart.data.datasets[1]) {
+                    forecastChart.data.datasets[1].data = Array(predictions.length + 1).fill(50);
+                }
+                const allValues = [currentPm, ...predictions, 50];
+                forecastChart.options.scales.y.min = Math.max(0, Math.floor((Math.min(...allValues) - 5) / 5) * 5);
+                forecastChart.options.scales.y.max = Math.ceil((Math.max(...allValues) + 5) / 5) * 5;
+                forecastChart.update();
             }
         }
 
-        // Kích hoạt chu kỳ tính toán mới
+        async function fetchTelemetry() {
+            const request = ++telemetryReqSeq;
+            try {
+                const response = await fetch('/api/telemetry');
+                if (request !== telemetryReqSeq) return;
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                if (request !== telemetryReqSeq) return;
+                latestTelemetry = data;
+                setReading('valPm25', data.pm25);
+                setReading('valPm10', data.pm10);
+                setReading('valTemp', data.temp_c);
+                setReading('valHumidity', data.rh_percent, 0);
+                setReading('valCo2', data.co2_ppm, 0);
+                setReading('valGasProxy', data.gas_proxy, 0);
+                const history = Array.isArray(data.history) ? data.history : [];
+                const label = telemetryStatusLabels[data.data_status] || data.data_status || 'Unknown status';
+                document.getElementById('stationDataStatus').textContent =
+                    `Station: ${label}${data.measurement_quality === 'DEGRADED' ? ' | Degraded measurement' : ''}${data.demo_mode ? ' | DEMO' : ''}`;
+                if (data.data_status !== 'LIVE' || !Number.isFinite(data.vn_aqi)) {
+                    setReading('valVnAqi', null, 0);
+                    setAqiUnavailableState(label,
+                        'Air-quality category and outdoor advice are unavailable until a fresh measurement arrives.',
+                        data.data_status === 'STALE' ? 'warning' : 'neutral');
+                    for (const id of ['sparklineAqi', 'sparklinePm25', 'sparklineTemp', 'sparklineCo2']) {
+                        renderSparkline(id, [], '#94A3B8');
+                    }
+                    updateLiveClock();
+                    return;
+                }
+                document.getElementById('valVnAqi').textContent = data.vn_aqi;
+                const category = getAqiCategory(data.vn_aqi);
+                const color = getAqiColor(data.vn_aqi);
+                const badge = document.getElementById('badgeAqiCategory');
+                badge.textContent = category.title;
+                badge.style.background = `${color}22`;
+                badge.style.color = color;
+                document.getElementById('aqiAdvice').textContent = category.advice;
+                const card = document.getElementById('cardVnAqi');
+                if (card) {
+                    card.style.setProperty('--aqi-glow', `${color}1f`);
+                    card.style.setProperty('--aqi-glow-border', `${color}40`);
+                }
+                renderSparkline('sparklineAqi', history.map(row => row.vn_aqi), color);
+                renderSparkline('sparklinePm25', history.map(row => row.pm25), color);
+                renderSparkline('sparklineTemp', history.map(row => row.temp_c), '#38BDF8');
+                renderSparkline('sparklineCo2', history.map(row => row.co2_ppm), '#94A3B8');
+                updateLiveClock();
+            } catch (error) {
+                if (request !== telemetryReqSeq) return;
+                if (latestTelemetry) latestTelemetry.data_status = 'NETWORK_ERROR';
+                document.getElementById('stationDataStatus').textContent = telemetryStatusLabels.NETWORK_ERROR;
+                setAqiUnavailableState('Mất kết nối',
+                    'Connection lost. The displayed reading may be stale; do not use it for outdoor advice.');
+                updateLiveClock();
+                console.error('Telemetry request failed:', error);
+            }
+        }
+
+        async function fetchMapData() {
+            const request = ++mapReqSeq;
+            try {
+                const response = await fetch('/api/map');
+                if (request !== mapReqSeq) return;
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                if (request !== mapReqSeq) return;
+                if (!data.web_map) throw new Error('Missing web_map');
+                renderMapData(data.web_map);
+            } catch (error) {
+                if (request !== mapReqSeq) return;
+                setMapDataStatus(`Map refresh failed (${error.message}); last map may be stale.`, true);
+                console.error('Map request failed:', error);
+            }
+        }
+
+        async function fetchForecastData() {
+            const request = ++forecastReqSeq;
+            try {
+                const response = await fetch('/api/forecast');
+                if (request !== forecastReqSeq) return;
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                if (request !== forecastReqSeq) return;
+                latestForecastData = data;
+                renderForecastData(data);
+            } catch (error) {
+                if (request !== forecastReqSeq) return;
+                setForecastFailure(`Forecast refresh failed (${error.message}); last forecast may be stale.`);
+                console.error('Forecast request failed:', error);
+            }
+        }
+
         async function triggerManualCycle() {
             const btn = document.getElementById('btnSyncCycle');
             const btnText = document.getElementById('syncText');
-
             btn.classList.add('loading');
-            btnText.textContent = 'Đang Cập Nhật...';
-
+            btnText.textContent = 'Updating...';
             try {
-                const res = await fetch('/api/trigger_cycle', {
+                const response = await fetch('/api/trigger_cycle', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ reason: 'manual_sync_trigger' })
                 });
-
-                if (res.ok) {
+                if (response.ok) {
                     await Promise.all([fetchTelemetry(), fetchMapData(), fetchForecastData()]);
+                } else {
+                    document.getElementById('stationDataStatus').textContent = response.status === 401
+                        ? 'Gateway requires an API token to trigger inference; measurements continue updating.'
+                        : `Could not trigger inference (HTTP ${response.status}).`;
                 }
-            } catch (err) {
-                console.error('Lỗi kích hoạt chu kỳ mới:', err);
+            } catch (error) {
+                document.getElementById('stationDataStatus').textContent = telemetryStatusLabels.NETWORK_ERROR;
+                setAqiUnavailableState('Mất kết nối',
+                    'Connection lost. The displayed reading may be stale; do not use it for outdoor advice.');
+                console.error('Manual cycle request failed:', error);
             } finally {
                 btn.classList.remove('loading');
-                btnText.textContent = 'Cập Nhật Dữ Liệu';
+                btnText.textContent = 'Update data';
             }
         }
 
-        // Cập nhật đồng hồ thời gian thực mỗi giây
         function updateLiveClock() {
-            const el = document.getElementById('telemetryTime');
-            if (el) {
-                el.textContent = new Date().toLocaleTimeString('vi-VN');
+            const element = document.getElementById('telemetryTime');
+            if (element) {
+                const timestamp = latestTelemetry && latestTelemetry.timestamp;
+                element.textContent = timestamp ? new Date(timestamp).toLocaleString('vi-VN',
+                    { timeZone: 'Asia/Ho_Chi_Minh' }) : 'No measurement received';
+            }
+            if (latestTelemetry && latestTelemetry.timestamp_epoch &&
+                Date.now() / 1000 - latestTelemetry.timestamp_epoch > 1800 &&
+                latestTelemetry.data_status === 'LIVE') {
+                latestTelemetry.data_status = 'STALE';
+                const label = telemetryStatusLabels.STALE;
+                document.getElementById('stationDataStatus').textContent = label;
+                setAqiUnavailableState(label,
+                    'The last measurement is stale. Wait for a fresh reading before using outdoor advice.',
+                    'warning');
             }
         }
 
-        // Khởi động
+        window.addEventListener('aq:leaflet-ready', () => {
+            if (dashboardDomReady) initMap();
+            if (webMapData && leafletMap) renderMapData(webMapData);
+        });
+        window.addEventListener('aq:leaflet-error', () => {
+            window.aqLeafletFailed = true;
+            setMapDataStatus('Map library unavailable; telemetry and forecast requests continue.', true);
+        });
+        window.addEventListener('aq:chart-ready', () => {
+            if (dashboardDomReady) initForecastChart();
+            if (latestForecastData) renderForecastData(latestForecastData);
+        });
+        window.addEventListener('aq:chart-error', () => {
+            window.aqChartFailed = true;
+            setForecastFailure('Chart library unavailable; use the text forecast summary below.');
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
+            dashboardDomReady = true;
             initThemeEngine();
-            initMap();
-            initForecastChart();
+            // Sensor status remains usable if a CDN or map provider is offline.
+            if (typeof L !== 'undefined' || window.aqLeafletLoaded) initMap();
+            if (typeof Chart !== 'undefined' || window.aqChartLoaded) initForecastChart();
+            if (window.aqLeafletFailed) {
+                setMapDataStatus('Map library unavailable; telemetry and forecast requests continue.', true);
+            }
+            if (window.aqChartFailed) {
+                setForecastFailure('Chart library unavailable; use the text forecast summary below.');
+            }
 
             window.addEventListener('resize', () => {
                 if (leafletMap) {
                     leafletMap.invalidateSize();
-                    leafletMap.panTo([20.983688, 105.797477], { animate: false });
                 }
                 if (forecastChart) {
                     const isMobile = window.innerWidth <= 768;

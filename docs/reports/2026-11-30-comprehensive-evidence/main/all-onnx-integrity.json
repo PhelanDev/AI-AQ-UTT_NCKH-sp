@@ -1,0 +1,47 @@
+[
+  {
+    "path": "mlops/models/central_autoencoder.onnx",
+    "status": "full_check_passed",
+    "nodes": 6
+  },
+  {
+    "path": "mlops/models/central_forecaster.onnx",
+    "status": "full_check_passed",
+    "nodes": 32
+  },
+  {
+    "path": "mlops/models/central_unified_ai.onnx",
+    "status": "full_check_passed",
+    "nodes": 25
+  },
+  {
+    "path": "mlops/models/single_station_forecaster.onnx",
+    "status": "full_check_passed",
+    "nodes": 25
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai.onnx",
+    "status": "full_check_passed",
+    "nodes": 25
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai.onnx",
+    "status": "full_check_passed",
+    "nodes": 25
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster.onnx",
+    "status": "full_check_passed",
+    "nodes": 32
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/central_autoencoder.onnx",
+    "status": "full_check_passed",
+    "nodes": 6
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/previous-deployment/central_autoencoder.onnx",
+    "status": "full_check_passed",
+    "nodes": 6
+  }
+]

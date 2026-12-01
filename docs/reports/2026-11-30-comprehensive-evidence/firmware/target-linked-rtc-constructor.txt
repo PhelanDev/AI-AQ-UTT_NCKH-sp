@@ -1,0 +1,37 @@
+
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\.pio\build\esp32s3_n16r8\firmware.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .rtc.text:
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+42002dac <_GLOBAL__sub_I_tinyml_compute_vn_aqi>:
+42002dac:	004136        	entry	a1, 32
+42002daf:	f4b781        	l32r	a8, 4200008c <_stext+0x6c> (50000210 <s_ringbuf>)
+42002db2:	00a092        	movi	a9, 0
+42002db5:	c0afc2        	movi	a12, -64
+42002db8:	7fa0b2        	movi	a11, 127
+42002dbb:	01a0d2        	movi	a13, 1
+42002dbe:	80a0a2        	movi	a10, 128
+42002dc1:	298a76        	loop	a10, 42002dee <_GLOBAL__sub_I_tinyml_compute_vn_aqi+0x42>
+42002dc4:	204892        	s8i	a9, a8, 32
+42002dc7:	214892        	s8i	a9, a8, 33
+42002dca:	2248c2        	s8i	a12, a8, 34
+42002dcd:	2348b2        	s8i	a11, a8, 35
+42002dd0:	244892        	s8i	a9, a8, 36
+42002dd3:	254892        	s8i	a9, a8, 37
+42002dd6:	2648c2        	s8i	a12, a8, 38
+42002dd9:	2748b2        	s8i	a11, a8, 39
+42002ddc:	284892        	s8i	a9, a8, 40
+42002ddf:	294892        	s8i	a9, a8, 41
+42002de2:	2a4892        	s8i	a9, a8, 42
+42002de5:	2b48d2        	s8i	a13, a8, 43
+42002de8:	0020c0        	memw
+42002deb:	2cc882        	addi	a8, a8, 44
+42002dee:	0020c0        	memw
+42002df1:	f01d      	retw.n

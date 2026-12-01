@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Lượng tử hóa mô hình MultiSensorResMLP (8D -> 96 -> 96 -> 96 -> 1) sang Full INT8
-và xuất tệp C/C++ Header nhúng (model_data.h) cho vi điều khiển ESP32-S3.
+Lượng tử hóa trọng số mô hình nghiên cứu MultiSensorResMLP (8D -> 96 -> 96 -> 96 -> 1).
+Xuất riêng model_data_multisensor_full.h, không tương thích consumer Lite hiện tại.
 Tích hợp Quantization Bias Calibration để triệt tiêu sai số trôi dạt trung bình.
 """
 
@@ -9,6 +9,7 @@ import sys
 import os
 import csv
 import json
+from pathlib import Path
 import numpy as np
 import torch
 
@@ -57,8 +58,13 @@ def export_multisensor_int8(
     model_path: str = "mlops/models/multisensor_resmlp.pt",
     params_path: str = "mlops/models/multisensor_resmlp_params.json",
     test_csv: str = "mlops/data/multisensor_test_set.csv",
-    out_header: str = "esp/include/model_data.h"
+    out_header: str = "esp/include/model_data_multisensor_full.h"
 ):
+    # This research architecture is incompatible with the deployed Lite engine.
+    protected = Path(__file__).resolve().parents[2] / "esp/include/model_data.h"
+    destination = Path(out_header).resolve()
+    if destination == protected.resolve() or destination.name.lower() == "model_data.h":
+        raise ValueError("model_data.h is protected for Lite; export Full to a separate header")
     print(f" -> Nạp mô hình Multi-Sensor từ: {model_path}...")
     state_dict = torch.load(model_path, map_location="cpu", weights_only=True)
 

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "WEB-01",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 1951,
+    "related_lines": [1074, 1283, 2077],
+    "title": "Connection failure leaves the AQI card reporting good conditions indefinitely",
+    "reproducer": "Render LIVE telemetry with PM2.5=10 and AQI=20. Abort the next telemetry fetch, then advance Date.now by two hours and call updateLiveClock().",
+    "observed": "Footer reports NETWORK_ERROR, while the card badge remains Tốt, outdoor-activity advice remains, and the header still reports TRỰC TUYẾN. The age transition runs only while data_status is LIVE.",
+    "fix": "Track connectivity and measurement age separately. Update the prominent card and connection indicator on failure, and continue aging retained samples regardless of the transport status.",
+    "evidence": ["browser-probes.json:network_loss_state", "browser-probes.json:network_loss_after_two_hours"]
+  },
+  {
+    "id": "WEB-02",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 1632,
+    "related_lines": [1459, 1769, 2016],
+    "title": "Forecast classifications disagree with the application's AQI contract above PM2.5=150",
+    "reproducer": "POST a real isolated-server measurement with PM2.5=151. The API returns vn_aqi=201. Compare getAqiCategory(201) and getPm25Classification(151).",
+    "observed": "The card classifier returns Rất Xấu, but the forecast HUD returns Nguy Hại. The tooltip duplicates the same incorrect >150 hazardous threshold. The API forecast already supplies aqi_pred.",
+    "fix": "Use one canonical AQI classifier for current and forecast data, consuming vn_aqi/aqi_pred where available. Correct both the HUD and tooltip mappings and test the 150/250 PM boundaries against the API contract.",
+    "evidence": ["api-warmup-contract.json", "additional-probes.json:real_pm151_aqi", "additional-probes.json:real_pm151_classification_disagreement"]
+  },
+  {
+    "id": "WEB-03",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 1991,
+    "related_lines": [1962, 1982, 2033],
+    "title": "Forecast/map refresh failures silently retain unmarked old results",
+    "reproducer": "Load valid forecast and map responses, then return HTTP 503 for /api/forecast and /api/map while keeping telemetry healthy.",
+    "observed": "The forecast retains all 25 plotted values and its +1h HUD/method label; the map retains its overlay. No error or last-success age is shown. Non-OK responses return silently, and network/JSON exceptions only reach the console.",
+    "fix": "Maintain explicit per-panel loading/error/freshness state. Mark retained results with their origin and age, or clear them on failure; surface HTTP and transport failures in the panel.",
+    "evidence": ["browser-probes.json:forecast_503_retained", "browser-probes.json:map_503_retained"]
+  },
+  {
+    "id": "WEB-04",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 1903,
+    "related_lines": [1964, 1992, 2054, 2123],
+    "title": "An older request can overwrite a newer LIVE measurement",
+    "reproducer": "Start telemetry request A for a sample 15 seconds old. Start and resolve B for a newer PM2.5=90 sample. Resolve A afterward with PM2.5=20.",
+    "observed": "The display changes from 90.0 back to 20.0 and remains LIVE. Requests run every 15 seconds and also during manual refresh, without cancellation, ordering guards, or timestamp checks. Map and forecast requests use the same unguarded pattern.",
+    "fix": "Apply a per-endpoint request generation guard or cancel superseded requests, and prevent older measurement timestamps from replacing newer current readings. Add finite request deadlines.",
+    "evidence": ["additional-probes.json:fresh_response_race"]
+  },
+  {
+    "id": "WEB-05",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 24,
+    "related_lines": [27, 2086, 2119],
+    "title": "A stalled optional CDN blocks the entire dashboard and telemetry startup",
+    "reproducer": "Hold the Leaflet script request pending for two seconds while serving the HTML, CSS, Chart.js, and every API normally. Then fail only that held request.",
+    "observed": "While pending: document.readyState=loading, document.body is absent, the measurement element is absent, and zero API requests occur. Once Leaflet fails, the dashboard loads and starts all three API requests. The undefined-library guards only help after loading resolves or fails.",
+    "fix": "Start baseline telemetry independently of external libraries. Load optional libraries asynchronously and initialize each visualization when both its DOM and library are ready, or serve dependable local assets. Adding defer alone still makes DOMContentLoaded wait for those scripts.",
+    "evidence": ["cdn-startup-probe.json"]
+  },
+  {
+    "id": "WEB-06",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 1264,
+    "related_lines": [1741, 1841, 2004, 2016],
+    "title": "Forecast values lack a keyboard-accessible or library-independent representation",
+    "reproducer": "Load a complete 24-hour forecast and navigate by keyboard. Separately block Chart.js while returning the same valid forecast response.",
+    "observed": "Chrome exposes an unnamed Canvas with only the model-method description. The canvas has tabindex=-1, no fallback content, no data table, and no hour selector. Only mouse/touch handlers can reveal hours 2-24 and intervals. With Chart.js blocked, HUD value remains -- and status remains Đang tải despite a successful response.",
+    "fix": "Render forecast state and an accessible table or hour selector independently of Chart.js. Give the chart a useful name and data description, and report unavailable visualizations explicitly. Keyboard input must expose the same hourly values and intervals as scrubbing.",
+    "evidence": ["browser-probes.json:canvas_accessibility", "browser-probes.json:canvas_ax_nodes", "browser-probes.json:keyboard_tab_stops", "browser-probes.json:blocked_cdn_forecast", "accessibility-tree.json"]
+  },
+  {
+    "id": "WEB-07",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 416,
+    "related_lines": [66, 1135, 1153, 1171],
+    "title": "Light mode makes primary measurement units invisible",
+    "reproducer": "Apply light mode, wait for the theme transition, and inspect a non-AQI card's .card-unit against its card background.",
+    "observed": "Unit color is rgba(255,255,255,0.5), while the card background is rgb(255,255,255). The composited unit is white on white. PM2.5, Celsius, and CO2 unit labels disappear.",
+    "fix": "Use a theme-aware text token for .card-unit and verify the resulting color against both card backgrounds.",
+    "evidence": ["additional-probes.json:light_units_after_transition", "light-units.png"]
+  },
+  {
+    "id": "WEB-08",
+    "severity": "MEDIUM",
+    "path": "pi/web/index.html",
+    "line": 1980,
+    "related_lines": [1221, 2095, 2125],
+    "title": "Every map poll discards the user's chosen view",
+    "reproducer": "Pan the map to latitude 21.01, longitude 105.82, then run fetchMapData() with a valid response, as the 15-second timer does.",
+    "observed": "The map immediately returns to latitude 20.983688, longitude 105.797477. The same reset happens on resize, despite the separate center-station button.",
+    "fix": "Preserve the center and zoom during data refresh and resize. Center on first initialization or explicit user action.",
+    "evidence": ["additional-probes.json:recenter_on_map_poll"]
+  },
+  {
+    "id": "WEB-09",
+    "severity": "LOW",
+    "path": "pi/web/index.html",
+    "line": 1690,
+    "related_lines": [1647, 1796, 2017],
+    "title": "Relative hour labels discard the returned forecast timeline",
+    "reproducer": "Replay the captured real forecast: measured_at=2026-11-30T16:06:46Z, history_reference_timestamp=2026-11-30T16:00:00Z, first horizon_timestamp=2026-11-30T17:00:00Z.",
+    "observed": "The first forecast is 53 minutes 14 seconds after the displayed measurement, but the UI labels it +1h Tới. Labels are hardcoded indexes; the forecast reference, measured_at, inferred_at, and horizon_timestamps are never shown. There is no way to distinguish model-relative hours from elapsed hours from the displayed current sample.",
+    "fix": "Use horizon_timestamps for the actual timeline and expose the forecast origin/age. If retaining relative horizon labels, explicitly anchor them to history_reference_timestamp instead of implying elapsed time from the displayed measurement.",
+    "evidence": ["api-contract-captures.json", "additional-probes.json:actual_horizon_timestamps_ignored"]
+  },
+  {
+    "id": "WEB-10",
+    "severity": "LOW",
+    "path": "pi/web/index.html",
+    "line": 2060,
+    "related_lines": [2056, 2063],
+    "title": "Manual refresh transport failures produce no user feedback",
+    "reproducer": "Return 401 for one manual refresh, then abort the next /api/trigger_cycle request.",
+    "observed": "The old token-required message remains unchanged. The second failure is logged only to the console, and the button returns to its normal label, leaving no indication of the latest failed attempt.",
+    "fix": "Set an explicit failure message in the catch path and clear or replace messages from previous attempts.",
+    "evidence": ["browser-probes.json:manual_401", "browser-probes.json:manual_network_error"]
+  }
+]

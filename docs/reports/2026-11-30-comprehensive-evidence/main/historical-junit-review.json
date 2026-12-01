@@ -1,0 +1,287 @@
+[
+  {
+    "path": "mlops/runs/2026-11-30-single-station/focused.xml",
+    "sha256": "6b2a75f11b8e3a47561752e88790c171f9e0bb165a7ba2063df50b9e2c0ca1c9",
+    "suite_attributes": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "2",
+        "skipped": "0",
+        "tests": "65",
+        "time": "27.840",
+        "timestamp": "2026-11-30T15:36:32.938707+07:00",
+        "hostname": "PhelanLegion"
+      }
+    ],
+    "testcase_count": 65,
+    "failures": [
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_collocation_r2_above_080",
+          "time": "0.396"
+        },
+        "type": "failure",
+        "message": "AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nassert 0.07873088121414185 >= 0.795",
+        "text": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_collocation_r2_above_080(lite_release_report):\n        \"\"\"The deployed Lite C++ release must meet the existing EPA requirement.\"\"\"\n        r2_epa = lite_release_report[\"domains\"][\"epa\"][\"r2\"]\n>       assert r2_epa >= 0.795, f\"Real EPA Lite R2 too low: {r2_epa:.4f} (expected >= 0.795)\"\nE       AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nE       assert 0.07873088121414185 >= 0.795\n\ntests\\test_deep_learning_upgrade_4phases.py:44: AssertionError"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+          "time": "0.001"
+        },
+        "type": "failure",
+        "message": "AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nassert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']",
+        "text": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080(lite_release_report):\n        \"\"\"Keep all original domain quality requirements on measured Lite outputs.\"\"\"\n        domains = lite_release_report[\"domains\"]\n        failures = []\n        if domains[\"overall\"][\"r2\"] < 0.80:\n            failures.append(f\"Overall test R2 too low: {domains['overall']['r2']}\")\n        if round(domains[\"epa\"][\"r2\"], 2) < 0.80:\n            failures.append(f\"EPA test R2 too low: {domains['epa']['r2']}\")\n        if domains[\"wet_season\"][\"r2\"] < 0.80:\n            failures.append(f\"Wet season test R2 too low: {domains['wet_season']['r2']}\")\n>       assert not failures, \"; \".join(failures)\nE       AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nE       assert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']\n\ntests\\test_deep_learning_upgrade_4phases.py:57: AssertionError"
+      }
+    ],
+    "skipped": [],
+    "method": "complete_XML_parse_all_testcase_nodes_failure_and_skip_messages_interpreted"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/full-pytest.xml",
+    "sha256": "0ee4004e995c84ce40d8ac260827265c55cb6def15a984b29590fa22ddcdb14d",
+    "suite_attributes": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "3",
+        "skipped": "0",
+        "tests": "690",
+        "time": "90.279",
+        "timestamp": "2026-11-30T15:47:28.305593+07:00",
+        "hostname": "PhelanLegion"
+      }
+    ],
+    "testcase_count": 690,
+    "failures": [
+      {
+        "case": {
+          "classname": "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation",
+          "name": "test_out_of_time_epa_test_metrics",
+          "time": "0.482"
+        },
+        "type": "failure",
+        "message": "AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nassert 0.07873088121414185 >= 0.795",
+        "text": "self = <test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation object at 0x0000022BDBCF57F0>\nlite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_out_of_time_epa_test_metrics(self, lite_release_report):\n        metrics = lite_release_report[\"domains\"][\"epa\"]\n        r2_epa, mae_epa = metrics[\"r2\"], metrics[\"mae\"]\n        assert metrics[\"samples\"] == 3000\n        print(f\"Lite native EPA: R2={r2_epa:.6f}, MAE={mae_epa:.6f}\")\n>       assert r2_epa >= 0.795, f\"EPA Out-of-Time R2 too low: {r2_epa:.4f} < 0.795\"\nE       AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nE       assert 0.07873088121414185 >= 0.795\n\ntests\\test_challenger_m1_r2_adversarial.py:309: AssertionError"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_collocation_r2_above_080",
+          "time": "0.467"
+        },
+        "type": "failure",
+        "message": "AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nassert 0.07873088121414185 >= 0.795",
+        "text": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_collocation_r2_above_080(lite_release_report):\n        \"\"\"The deployed Lite C++ release must meet the existing EPA requirement.\"\"\"\n        r2_epa = lite_release_report[\"domains\"][\"epa\"][\"r2\"]\n>       assert r2_epa >= 0.795, f\"Real EPA Lite R2 too low: {r2_epa:.4f} (expected >= 0.795)\"\nE       AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nE       assert 0.07873088121414185 >= 0.795\n\ntests\\test_deep_learning_upgrade_4phases.py:44: AssertionError"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+          "time": "0.001"
+        },
+        "type": "failure",
+        "message": "AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nassert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']",
+        "text": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080(lite_release_report):\n        \"\"\"Keep all original domain quality requirements on measured Lite outputs.\"\"\"\n        domains = lite_release_report[\"domains\"]\n        failures = []\n        if domains[\"overall\"][\"r2\"] < 0.80:\n            failures.append(f\"Overall test R2 too low: {domains['overall']['r2']}\")\n        if round(domains[\"epa\"][\"r2\"], 2) < 0.80:\n            failures.append(f\"EPA test R2 too low: {domains['epa']['r2']}\")\n        if domains[\"wet_season\"][\"r2\"] < 0.80:\n            failures.append(f\"Wet season test R2 too low: {domains['wet_season']['r2']}\")\n>       assert not failures, \"; \".join(failures)\nE       AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nE       assert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']\n\ntests\\test_deep_learning_upgrade_4phases.py:57: AssertionError"
+      }
+    ],
+    "skipped": [],
+    "method": "complete_XML_parse_all_testcase_nodes_failure_and_skip_messages_interpreted"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/full-pytest-final.xml",
+    "sha256": "f9af5632593720a2538aafba865c9ef0520dd2e4c62d049019337328d4758c20",
+    "suite_attributes": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "5",
+        "skipped": "0",
+        "tests": "656",
+        "time": "88.051",
+        "timestamp": "2026-11-30T14:42:55.991851+07:00",
+        "hostname": "PhelanLegion"
+      }
+    ],
+    "testcase_count": 656,
+    "failures": [
+      {
+        "case": {
+          "classname": "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation",
+          "name": "test_out_of_time_epa_test_metrics",
+          "time": "0.423"
+        },
+        "type": "failure",
+        "message": "AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nassert 0.07873088121414185 >= 0.795",
+        "text": "tests\\test_challenger_m1_r2_adversarial.py:309: in test_out_of_time_epa_test_metrics\n    assert r2_epa >= 0.795, f\"EPA Out-of-Time R2 too low: {r2_epa:.4f} < 0.795\"\nE   AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nE   assert 0.07873088121414185 >= 0.795"
+      },
+      {
+        "case": {
+          "classname": "tests.test_challenger_m3_phase4_adversarial.TestM3Phase4EmpiricalAdversarial",
+          "name": "test_distinct_station_sources_and_seed_invariant_clean_frames",
+          "time": "0.358"
+        },
+        "type": "failure",
+        "message": "ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]",
+        "text": "tests\\test_challenger_m3_phase4_adversarial.py:39: in test_distinct_station_sources_and_seed_invariant_clean_frames\n    require_multistation_quality(quality, required_stations=8)\nmlops\\scripts\\train_central_autoencoder.py:113: in require_multistation_quality\n    raise ValueError(\"Independent station input requirement failed: \"\nE   ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_collocation_r2_above_080",
+          "time": "0.470"
+        },
+        "type": "failure",
+        "message": "AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nassert 0.07873088121414185 >= 0.795",
+        "text": "tests\\test_deep_learning_upgrade_4phases.py:44: in test_phase2_edge_real_epa_collocation_r2_above_080\n    assert r2_epa >= 0.795, f\"Real EPA Lite R2 too low: {r2_epa:.4f} (expected >= 0.795)\"\nE   AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nE   assert 0.07873088121414185 >= 0.795"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+          "time": "0.001"
+        },
+        "type": "failure",
+        "message": "AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nassert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']",
+        "text": "tests\\test_deep_learning_upgrade_4phases.py:57: in test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080\n    assert not failures, \"; \".join(failures)\nE   AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nE   assert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase4_autoencoder_distinct_station_sources_and_robust_anomaly_detection",
+          "time": "0.352"
+        },
+        "type": "failure",
+        "message": "ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]",
+        "text": "tests\\test_deep_learning_upgrade_4phases.py:146: in test_phase4_autoencoder_distinct_station_sources_and_robust_anomaly_detection\n    require_multistation_quality(data[4]['dataset_quality'], required_stations=8)\nmlops\\scripts\\train_central_autoencoder.py:113: in require_multistation_quality\n    raise ValueError(\"Independent station input requirement failed: \"\nE   ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]"
+      }
+    ],
+    "skipped": [],
+    "method": "complete_XML_parse_all_testcase_nodes_failure_and_skip_messages_interpreted"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/full-pytest.xml",
+    "sha256": "442c3db5623bed07f40a616c1e42a284da8bd0c6ab862b096bec23c83a746de6",
+    "suite_attributes": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "5",
+        "skipped": "0",
+        "tests": "655",
+        "time": "92.815",
+        "timestamp": "2026-11-30T14:39:29.596214+07:00",
+        "hostname": "PhelanLegion"
+      }
+    ],
+    "testcase_count": 655,
+    "failures": [
+      {
+        "case": {
+          "classname": "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation",
+          "name": "test_out_of_time_epa_test_metrics",
+          "time": "0.426"
+        },
+        "type": "failure",
+        "message": "AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nassert 0.07873088121414185 >= 0.795",
+        "text": "tests\\test_challenger_m1_r2_adversarial.py:309: in test_out_of_time_epa_test_metrics\n    assert r2_epa >= 0.795, f\"EPA Out-of-Time R2 too low: {r2_epa:.4f} < 0.795\"\nE   AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nE   assert 0.07873088121414185 >= 0.795"
+      },
+      {
+        "case": {
+          "classname": "tests.test_challenger_m3_phase4_adversarial.TestM3Phase4EmpiricalAdversarial",
+          "name": "test_distinct_station_sources_and_seed_invariant_clean_frames",
+          "time": "0.543"
+        },
+        "type": "failure",
+        "message": "ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]",
+        "text": "tests\\test_challenger_m3_phase4_adversarial.py:39: in test_distinct_station_sources_and_seed_invariant_clean_frames\n    require_multistation_quality(quality, required_stations=8)\nmlops\\scripts\\train_central_autoencoder.py:113: in require_multistation_quality\n    raise ValueError(\"Independent station input requirement failed: \"\nE   ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_collocation_r2_above_080",
+          "time": "0.500"
+        },
+        "type": "failure",
+        "message": "AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nassert 0.07873088121414185 >= 0.795",
+        "text": "tests\\test_deep_learning_upgrade_4phases.py:44: in test_phase2_edge_real_epa_collocation_r2_above_080\n    assert r2_epa >= 0.795, f\"Real EPA Lite R2 too low: {r2_epa:.4f} (expected >= 0.795)\"\nE   AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nE   assert 0.07873088121414185 >= 0.795"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+          "time": "0.001"
+        },
+        "type": "failure",
+        "message": "AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nassert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']",
+        "text": "tests\\test_deep_learning_upgrade_4phases.py:57: in test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080\n    assert not failures, \"; \".join(failures)\nE   AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nE   assert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase4_autoencoder_distinct_station_sources_and_robust_anomaly_detection",
+          "time": "0.389"
+        },
+        "type": "failure",
+        "message": "ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]",
+        "text": "tests\\test_deep_learning_upgrade_4phases.py:146: in test_phase4_autoencoder_distinct_station_sources_and_robust_anomaly_detection\n    require_multistation_quality(data[4]['dataset_quality'], required_stations=8)\nmlops\\scripts\\train_central_autoencoder.py:113: in require_multistation_quality\n    raise ValueError(\"Independent station input requirement failed: \"\nE   ValueError: Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]"
+      }
+    ],
+    "skipped": [],
+    "method": "complete_XML_parse_all_testcase_nodes_failure_and_skip_messages_interpreted"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/full-pytest.xml",
+    "sha256": "11e1ecf3e4ce59d6102a0f4b6f73c43770b6601f5026e675c26c1378cccb6cac",
+    "suite_attributes": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "3",
+        "skipped": "0",
+        "tests": "762",
+        "time": "97.971",
+        "timestamp": "2026-11-30T17:02:56.289209+07:00",
+        "hostname": "PhelanLegion"
+      }
+    ],
+    "testcase_count": 762,
+    "failures": [
+      {
+        "case": {
+          "classname": "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation",
+          "name": "test_out_of_time_epa_test_metrics",
+          "time": "0.451"
+        },
+        "type": "failure",
+        "message": "AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nassert 0.07873088121414185 >= 0.795",
+        "text": "self = <test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation object at 0x0000022FC1AD80B0>\nlite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_out_of_time_epa_test_metrics(self, lite_release_report):\n        metrics = lite_release_report[\"domains\"][\"epa\"]\n        r2_epa, mae_epa = metrics[\"r2\"], metrics[\"mae\"]\n        assert metrics[\"samples\"] == 3000\n        print(f\"Lite native EPA: R2={r2_epa:.6f}, MAE={mae_epa:.6f}\")\n>       assert r2_epa >= 0.795, f\"EPA Out-of-Time R2 too low: {r2_epa:.4f} < 0.795\"\nE       AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nE       assert 0.07873088121414185 >= 0.795\n\ntests\\test_challenger_m1_r2_adversarial.py:309: AssertionError"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_collocation_r2_above_080",
+          "time": "0.486"
+        },
+        "type": "failure",
+        "message": "AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nassert 0.07873088121414185 >= 0.795",
+        "text": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_collocation_r2_above_080(lite_release_report):\n        \"\"\"The deployed Lite C++ release must meet the existing EPA requirement.\"\"\"\n        r2_epa = lite_release_report[\"domains\"][\"epa\"][\"r2\"]\n>       assert r2_epa >= 0.795, f\"Real EPA Lite R2 too low: {r2_epa:.4f} (expected >= 0.795)\"\nE       AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nE       assert 0.07873088121414185 >= 0.795\n\ntests\\test_deep_learning_upgrade_4phases.py:44: AssertionError"
+      },
+      {
+        "case": {
+          "classname": "tests.test_deep_learning_upgrade_4phases",
+          "name": "test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+          "time": "0.001"
+        },
+        "type": "failure",
+        "message": "AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nassert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']",
+        "text": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080(lite_release_report):\n        \"\"\"Keep all original domain quality requirements on measured Lite outputs.\"\"\"\n        domains = lite_release_report[\"domains\"]\n        failures = []\n        if domains[\"overall\"][\"r2\"] < 0.80:\n            failures.append(f\"Overall test R2 too low: {domains['overall']['r2']}\")\n        if round(domains[\"epa\"][\"r2\"], 2) < 0.80:\n            failures.append(f\"EPA test R2 too low: {domains['epa']['r2']}\")\n        if domains[\"wet_season\"][\"r2\"] < 0.80:\n            failures.append(f\"Wet season test R2 too low: {domains['wet_season']['r2']}\")\n>       assert not failures, \"; \".join(failures)\nE       AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nE       assert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']\n\ntests\\test_deep_learning_upgrade_4phases.py:57: AssertionError"
+      }
+    ],
+    "skipped": [],
+    "method": "complete_XML_parse_all_testcase_nodes_failure_and_skip_messages_interpreted"
+  }
+]

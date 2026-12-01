@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-30",
+  "workspace": "D:\\AQ",
+  "status": "source_pipeline_fixed; model_quality_acceptance_still_fails",
+  "active_model_weights_updated": false,
+  "tests": {
+    "total": 656,
+    "passed": 651,
+    "failed": 5,
+    "skipped": 0,
+    "failing_cases": [
+      "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation::test_out_of_time_epa_test_metrics",
+      "tests.test_challenger_m3_phase4_adversarial.TestM3Phase4EmpiricalAdversarial::test_distinct_station_sources_and_seed_invariant_clean_frames",
+      "tests.test_deep_learning_upgrade_4phases::test_phase2_edge_real_epa_collocation_r2_above_080",
+      "tests.test_deep_learning_upgrade_4phases::test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+      "tests.test_deep_learning_upgrade_4phases::test_phase4_autoencoder_distinct_station_sources_and_robust_anomaly_detection"
+    ]
+  },
+  "m1": {
+    "candidate_release_decision": "rejected",
+    "candidate_domains": {
+      "overall": {
+        "samples": 8674,
+        "r2": 0.8351939916610718,
+        "mae": 5.408764362335205,
+        "rmse": 10.686915397644043
+      },
+      "simulation": {
+        "samples": 5674,
+        "r2": 0.7651565670967102,
+        "mae": 6.941784858703613,
+        "rmse": 12.943642616271973
+      },
+      "epa": {
+        "samples": 3000,
+        "r2": 0.650732696056366,
+        "mae": 2.509310245513916,
+        "rmse": 3.653716802597046
+      },
+      "wet_season": {
+        "samples": 2558,
+        "r2": 0.87331223487854,
+        "mae": 7.078828811645508,
+        "rmse": 10.080788612365723
+      }
+    },
+    "data_provenance": {
+      "source_sha256": "2558e212594177ea85b81d2aa5329889275310ddbd2e1ade6137dab8b670917a",
+      "fused_train_sha256": "ea25b2cab7641bebcfc084bb8c75af48bc96c82382733d68c9f38dfbd9b4d9b3",
+      "matched_rows": 15000,
+      "recovery": "exact historical sampling and numeric row comparison",
+      "split": {
+        "method": "recovered source timestamp holdout; simulation selection remains random",
+        "gap_hours": 48.0,
+        "fit_count": 13442,
+        "selection_count": 1501,
+        "purged_count": 57,
+        "fit_end": "2022-11-22T18:00:00",
+        "selection_start": "2022-11-24T19:00:00",
+        "selection_end": "2023-02-15T16:00:00",
+        "sensor_count": 12,
+        "site_count": 7
+      },
+      "source_kind": "EPA collocation; PM ratio and gas channels in fused CSV are proxies",
+      "test_scope": "historical periods used before; not a new independent field test"
+    },
+    "parity": {
+      "max_coefficient_error": 2.384185791015625e-07,
+      "max_pm_error": 3.814697265625e-05,
+      "coefficient_atol": 2e-05,
+      "pm_atol": 0.0005,
+      "passed": true
+    },
+    "checks": {
+      "overall_r2_ge_0.80": true,
+      "epa_r2_ge_0.795": false,
+      "epa_mae_le_3": true,
+      "wet_season_r2_ge_0.80": true
+    }
+  },
+  "m1_expanded_fit_diagnostic": {
+    "architecture": "unchanged 833-parameter Lite",
+    "additional_epa_fit_rows": 92089,
+    "fit_rows": 185176,
+    "selection": {
+      "epoch": 5,
+      "score": 0.5879838466644287,
+      "simulation": {
+        "r2": 0.7933923006057739,
+        "mae": 8.70428466796875,
+        "rmse": 13.577350616455078
+      },
+      "epa": {
+        "r2": 0.5879838466644287,
+        "mae": 2.0054633617401123,
+        "rmse": 2.998344659805298
+      },
+      "wet": {
+        "r2": 0.8101988434791565,
+        "mae": 9.87512493133545,
+        "rmse": 12.8128080368042
+      }
+    },
+    "test": {
+      "overall": {
+        "r2": 0.8254073262214661,
+        "mae": 5.6725640296936035,
+        "rmse": 10.999649047851562
+      },
+      "epa": {
+        "r2": 0.6452968120574951,
+        "mae": 2.451413631439209,
+        "rmse": 3.682039737701416
+      },
+      "wet": {
+        "r2": 0.8536736965179443,
+        "mae": 7.697383403778076,
+        "rmse": 10.833988189697266
+      }
+    },
+    "published": false,
+    "gas_channels": "random proxies matching legacy training distribution; not measured gases"
+  },
+  "m3": {
+    "release_decision": "rejected",
+    "reason": "Independent station input requirement failed: 4 distinct series / 8 required; duplicate groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]; affine groups=[['STATION_01', 'STATION_02', 'STATION_03', 'STATION_05', 'STATION_08']]",
+    "optimizer_started": false,
+    "checks": {
+      "distinct_station_data": false
+    },
+    "fold_counts": {
+      "train": 1641,
+      "selection": 363,
+      "test": 180
+    }
+  },
+  "protected": {
+    "baseline": "previous improvement baseline; inventory excluded",
+    "checks": {
+      "mlops/models/robust_resmlp_19k.pt": true,
+      "mlops/models/robust_resmlp_19k_params.json": true,
+      "mlops/models/multisensor_resmlp.pt": true,
+      "mlops/models/multisensor_resmlp_params.json": true,
+      "mlops/models/multisensor_scaler.json": true,
+      "mlops/models/standard_mlp_lite.pt": true,
+      "mlops/models/central_forecaster.onnx": true,
+      "mlops/models/central_forecaster.pt": true,
+      "mlops/models/central_forecaster_params.json": true,
+      "mlops/models/central_unified_ai.onnx": true,
+      "mlops/models/central_unified_ai.pt": true,
+      "mlops/models/central_unified_ai_metrics.json": true,
+      "mlops/models/central_unified_ai_params.json": true,
+      "mlops/models/standard_mlp_lite_params.json": true,
+      "mlops/models/central_forecaster_interval_calibration.json": true,
+      "mlops/models/central_unified_ai_interval_calibration.json": true,
+      "mlops/models/central_autoencoder.pt": true,
+      "mlops/models/central_autoencoder.onnx": true,
+      "mlops/models/central_autoencoder_params.json": true,
+      "mlops/models/central_autoencoder_retraining_receipt.json": true,
+      "esp/include/model_data.h": true,
+      "mlops/data/multisensor_training_set.csv": true,
+      "mlops/data/multisensor_test_set.csv": true,
+      "mlops/data/hanoi_thanhxuan_multistation_real.csv": true
+    },
+    "all_unchanged": true
+  },
+  "live_api_smoke": {
+    "source": "observed successful tool stdout in this turn",
+    "requested_coordinate_groups": 1,
+    "past_days": 1,
+    "rows": 48,
+    "first_time": "2026-11-29T00:00",
+    "last_time": "2026-11-30T23:00",
+    "wrote_dataset": false,
+    "scope": "AQ/weather timestamp alignment only; no independent-sensor acceptance"
+  },
+  "limitations": [
+    "Historical test repeatedly inspected; no new blind field test",
+    "No eight independent local sensor histories with complete measured gas channels are present",
+    "Expanded EPA fit retained proxy gas channels, not measured CO2/VOC",
+    "Host/native tests do not establish board or field performance"
+  ],
+  "evidence": [
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/full-pytest-final.log",
+      "sha256": "9141f985ae5c3e748f723e6bea79c1564f2f8d2a167ec8544a6292341259dee4"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/full-pytest-final.xml",
+      "sha256": "f9af5632593720a2538aafba865c9ef0520dd2e4c62d049019337328d4758c20"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/pytest-final-execution.json",
+      "sha256": "6dcd1eac6f72c4a033b8392a8f2b7dfedee3aa0f165972b1b08121240e9057a6"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json",
+      "sha256": "7807b72f74b10a225623137f5d612c423001e22c76ead2c1fbd7b8a756a58c5f"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+      "sha256": "05b2b760181f1231a842567bfa944c9b0f60a099f2437e644a57351ebac71268"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/models/epa_training_lineage.json",
+      "sha256": "5be2047574a6dfe926aa39dc0cd00bab7a112366401d54277b6df207f9bb5650"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/evaluation.json",
+      "sha256": "93b11237d68f1dc707078399ce884ececa6942c85ff7d7c179a7bb280742864c"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic.json",
+      "sha256": "52a37a792ec8ee07dfd44e6b7c62b26e6f80d4053bc54a08ae251dff329e03cb"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+      "sha256": "ec3234b452594093a155115f374f7ee6d7a044189abfabd7645bad2b83733646"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/protected-artifacts.json",
+      "sha256": "fc4713efd6cd900bf97e4ef60ff241e350c5b74c44a062c858800f4344c142b6"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/source-diagnostic-True.json",
+      "sha256": "b73a29dc86486c00f7b266206b2e085a7587b13cf7f8dccbee777c0504720291"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/source-diagnostic-False.json",
+      "sha256": "b93c2e154a2e632e45b87e52045918e8fd090f2d2b805a5d2628659d23e902fd"
+    }
+  ]
+}

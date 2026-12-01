@@ -1,0 +1,16 @@
+{
+  "stall_seconds": 2,
+  "while_leaflet_pending": {
+    "ready": "loading",
+    "bodyPresent": false,
+    "measurementElementPresent": false,
+    "apiCalls": 0
+  },
+  "after_leaflet_fails": {
+    "ready": "complete",
+    "measurement": "80.0",
+    "chartPresent": true,
+    "apiCalls": 3
+  },
+  "page_errors": []
+}

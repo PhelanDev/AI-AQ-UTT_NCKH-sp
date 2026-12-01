@@ -1,0 +1,442 @@
+[
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\validation_experiment.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py",
+    "start": 1,
+    "end": 91,
+    "sha256": "71e31a3597159385f8672e72beedf9fbd755b6864ea4c37b633db5581830c2f7",
+    "lines": 91
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\boosted_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/boosted_diagnostic.py",
+    "start": 1,
+    "end": 89,
+    "sha256": "aee7f513a4a930c38320983ea9f7aff5106b4bd6da653193672a4666296b1850",
+    "lines": 89
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\eight_feature_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py",
+    "start": 1,
+    "end": 50,
+    "sha256": "5286c171e9ceace750f07e63db86d7870309ab349313f5d8d79e7875d1392df4",
+    "lines": 50
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\evaluate_frozen_physical.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py",
+    "start": 1,
+    "end": 29,
+    "sha256": "dccd4cdeab706730d593a41a9ea8d5ddb62c2154f2dd03996c1346e7bfa8140d",
+    "lines": 29
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\record_evidence.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+    "start": 1,
+    "end": 67,
+    "sha256": "b768d858389cef87df3299d341b0800dd32481bac8a352148b639d6c72e7dbaf",
+    "lines": 67
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\source_boosted_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py",
+    "start": 1,
+    "end": 76,
+    "sha256": "5823ca390581aa4fb80a16beb3498d7af36473c71d5de4b842423a2630ef4a82",
+    "lines": 76
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\expanded_fit_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+    "start": 1,
+    "end": 59,
+    "sha256": "ec3234b452594093a155115f374f7ee6d7a044189abfabd7645bad2b83733646",
+    "lines": 59
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\source_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/source_diagnostic.py",
+    "start": 1,
+    "end": 57,
+    "sha256": "9c46b3b197f92efc93e12acb4b4f2e7b39febdf9a8dfb394f18576723e7da182",
+    "lines": 57
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\evaluate_joint_temporal.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "6b890a6799a63e7aee073b4fa61ad61a84ec78bed77766770552ad7fef0016c3",
+    "lines": 120
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\joint_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/joint_study.py",
+    "start": 1,
+    "end": 73,
+    "sha256": "0642d26c2f2e4aa489916de06b4cf73044472090ef5a30c3f6a7437315dffbc8",
+    "lines": 73
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\joint_temporal_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "d0690a72ccfc3b8c8f5ca49a2905f4595e0b21db17c60140e57a0acf3733d7bb",
+    "lines": 138
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\joint_temporal_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+    "start": 121,
+    "end": 138,
+    "sha256": "d0690a72ccfc3b8c8f5ca49a2905f4595e0b21db17c60140e57a0acf3733d7bb",
+    "lines": 138
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\local_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/local_study.py",
+    "start": 1,
+    "end": 67,
+    "sha256": "ddb79a96b2c9d375a7e607d3e625c5bbaaa1f63db2c11df6e0a44aadbfa5147c",
+    "lines": 67
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\record_evidence.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+    "start": 1,
+    "end": 109,
+    "sha256": "4303dace63bde596e70a894df17e74de06e28b79f7938a139132d008f9f1b8c8",
+    "lines": 109
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\residual_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/residual_study.py",
+    "start": 1,
+    "end": 74,
+    "sha256": "450130ac3b7da06dbecb2e2ee518ddea15aa9480e721f8906e0762e64519ee1f",
+    "lines": 74
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\temporal_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+    "start": 1,
+    "end": 88,
+    "sha256": "9e43051e729d42a7bfaf4dab232e459d1c0f06b4feb12a5b3ca712138e45df2c",
+    "lines": 88
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\tests\\test_challenger_m3_phase4_adversarial.py.snapshot",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "start": 1,
+    "end": 120,
+    "sha256": "23426148bde6676b3a338d11586222e93123d1f0089fd357b44abdad3f8aa335",
+    "lines": 250
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\tests\\test_challenger_m3_phase4_adversarial.py.snapshot",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "start": 121,
+    "end": 240,
+    "sha256": "23426148bde6676b3a338d11586222e93123d1f0089fd357b44abdad3f8aa335",
+    "lines": 250
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\tests\\test_challenger_m3_phase4_adversarial.py.snapshot",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "start": 241,
+    "end": 250,
+    "sha256": "23426148bde6676b3a338d11586222e93123d1f0089fd357b44abdad3f8aa335",
+    "lines": 250
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\tests\\test_deep_learning_upgrade_4phases.py.snapshot",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+    "start": 1,
+    "end": 120,
+    "sha256": "07d727b3c27d60d3888fd6c20c5dbfe6bfba7296d0ee40fd75a7bb0e86a5c90b",
+    "lines": 174
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\tests\\test_deep_learning_upgrade_4phases.py.snapshot",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+    "start": 121,
+    "end": 174,
+    "sha256": "07d727b3c27d60d3888fd6c20c5dbfe6bfba7296d0ee40fd75a7bb0e86a5c90b",
+    "lines": 174
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\artifact_release.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\artifact_release.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "start": 121,
+    "end": 240,
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\artifact_release.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "start": 241,
+    "end": 360,
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\artifact_release.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "start": 361,
+    "end": 480,
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\artifact_release.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "start": 481,
+    "end": 581,
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "lines": 581
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\retrain_verified_models.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\retrain_verified_models.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "start": 121,
+    "end": 240,
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\retrain_verified_models.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "start": 241,
+    "end": 360,
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\retrain_verified_models.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "start": 361,
+    "end": 426,
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "lines": 426
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 121,
+    "end": 240,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 241,
+    "end": 360,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 361,
+    "end": 480,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 481,
+    "end": 540,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_central_autoencoder.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "1e3cd92c7a4c2c319f06e79bb213c1482f80850a3c3962187fa3ec64bd6910e9",
+    "lines": 355
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_central_autoencoder.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "start": 121,
+    "end": 240,
+    "sha256": "1e3cd92c7a4c2c319f06e79bb213c1482f80850a3c3962187fa3ec64bd6910e9",
+    "lines": 355
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_central_autoencoder.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "start": 241,
+    "end": 355,
+    "sha256": "1e3cd92c7a4c2c319f06e79bb213c1482f80850a3c3962187fa3ec64bd6910e9",
+    "lines": 355
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 121,
+    "end": 240,
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 241,
+    "end": 360,
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 361,
+    "end": 480,
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 481,
+    "end": 587,
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "lines": 587
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-retraining\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-retraining\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 121,
+    "end": 240,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-retraining\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 241,
+    "end": 360,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-retraining\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 361,
+    "end": 480,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-retraining\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 481,
+    "end": 540,
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "lines": 540
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\collocation_lineage.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py",
+    "start": 1,
+    "end": 115,
+    "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+    "lines": 115
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 1,
+    "end": 120,
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 121,
+    "end": 240,
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 241,
+    "end": 360,
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 361,
+    "end": 480,
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 481,
+    "end": 600,
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616
+  },
+  {
+    "path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "start": 601,
+    "end": 616,
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "lines": 616
+  }
+]

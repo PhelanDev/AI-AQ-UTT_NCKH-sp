@@ -1,0 +1,78 @@
+--- tests/test_deep_learning_upgrade_4phases.py
+
++++ mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot
+
+@@ -120,32 +120,55 @@
+
+             np.maximum(0., point + residuals["residual_q10"]))
+         np.testing.assert_allclose(forecast["pm25_p90"],
+             np.maximum(0., point + residuals["residual_q90"]))
+         assert forecast["interval_coverage_scope"] == "empirical_on_calibration_fold_not_independent_test"
+     assert abs(width_turb - width_calm) < 1e-5
+     assert all(p10 <= p50 <= p90 for p10, p50, p90 in zip(
+         res_turb["forecast_24h"]["pm25_p10"],
+         res_turb["forecast_24h"]["pm25_pred"],
+         res_turb["forecast_24h"]["pm25_p90"]
+     ))
+ 
+ 
+-def test_phase4_single_station_temporal_anomaly_detection():
+-    """Exhibition: detect a local temporal change without other stations or gases.
++def test_phase4_autoencoder_non_collinear_and_robust_anomaly_detection():
++    """
++    Phase 4: Verify 8-station Autoencoder breaks 6-rank collinearity (SVD top-6 ratio < 0.90),
++    maintains zero false alarms on natural wind oscillations (+-8%),
++    and reliably flags single-station sensor drift (PM2.5=260 vs 42) with score > 2.5x clean.
++    """
++    from mlops.scripts.train_central_autoencoder import prepare_48d_multistation_dataset
++    from pi.central_engine import CentralAIEngine
+ 
+-    A temporal alarm cannot establish sensor drift versus a real pollution event.
+-    Research-source rejection remains covered separately.
+-    """
+-    from pi.single_station_engine import SingleStationEngine
+-    engine = SingleStationEngine()
+-    hist = np.tile([42., 58., 26., 74.], (24, 1, 1)).astype(np.float32)
+-    hist[:, 0, 0] += np.random.default_rng(123).normal(0, 2, 24)
+-    clean = engine.process_telemetry_frame(hist, [44., 60., 26., 74.])
+-    changed = engine.process_telemetry_frame(hist, [260., 310., 26., 74.])
+-    assert clean['anomaly']['is_anomaly'] is False
+-    assert changed['anomaly']['is_anomaly'] is True
+-    assert changed['anomaly']['anomaly_score'] > clean['anomaly']['anomaly_score'] * 2.5
+-    assert changed['anomaly']['cause_status'] == 'UNDETERMINED_SINGLE_STATION'
+-    assert changed['web_map']['active_stations_count'] == 1
+-    assert len(changed['web_map']['markers']) == 1
++    X_tr_ae, X_val_ae, min_48, max_48 = prepare_48d_multistation_dataset()
++    # 1. Kiểm tra SVD: 6 trị riêng đầu tiên KHÔNG được chiếm > 90% phương sai
++    centered = X_tr_ae - np.mean(X_tr_ae, axis=0)
++    _, s_vals, _ = np.linalg.svd(centered, full_matrices=False)
++    top6_ratio = float(np.sum(s_vals[:6] ** 2) / np.sum(s_vals ** 2))
++    assert top6_ratio < 0.90, f"8 stations are still collinear copies! top6_ratio={top6_ratio:.4f}"
++
++    # 2. Kiểm tra trên CentralAIEngine: dao động gió tự nhiên +-8% giữa 8 trạm KHÔNG báo động giả,
++    # nhưng 1 trạm bị lỗi cảm biến nhảy vọt +150 ug/m3 PHẢI phát hiện được
++    engine = CentralAIEngine()
++    rng = np.random.default_rng(123)
++    hist_clean = np.full((24, 8), 42.0, dtype=np.float32) + rng.normal(0, 3.0, size=(24, 8)).astype(np.float32)
++    curr_clean = np.zeros((8, 6), dtype=np.float32)
++    for i in range(8):
++        curr_clean[i] = [
++            42.0 + rng.normal(0, 3.5),
++            58.0 + rng.normal(0, 4.5),
++            26.0 + rng.normal(0, 0.8),
++            74.0 + rng.normal(0, 3.0),
++            2.2,
++            115.0,
++        ]
++    res_clean = engine.process_telemetry_frame(hist_clean, curr_clean.ravel())
++    assert res_clean["anomaly"]["is_anomaly"] is False
++
++    # Tiêm lỗi hỏng cảm biến cục bộ tại Trạm 3 (PM2.5 = 260 ug/m3 trong khi 7 trạm khác = 42 ug/m3)
++    curr_fault = curr_clean.copy()
++    curr_fault[2, 0] = 260.0
++    curr_fault[2, 1] = 310.0
++    res_fault = engine.process_telemetry_frame(hist_clean, curr_fault.ravel())
++    assert res_fault["anomaly"]["is_anomaly"] is True
++    assert res_fault["anomaly"]["anomaly_score"] > res_clean["anomaly"]["anomaly_score"] * 2.5
+ 
+ 

@@ -1,0 +1,243 @@
+{
+  "scope": "Remaining authored human documentation plus reused Office extracted text only",
+  "generated_utc": "2026-11-30T17:00:29.907706+00:00",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "repo_state": "Existing dirty working tree; no repository write performed by this audit extension.",
+  "coverage": {
+    "files": 18,
+    "markdown": 10,
+    "docx": 7,
+    "xlsx": 1,
+    "observed_chunks": 40,
+    "text_lines": 3517,
+    "normalized_characters": 341639
+  },
+  "findings": [
+    {
+      "id": "DOC-D01",
+      "severity": "medium",
+      "kind": "additional_documentation_discrepancy",
+      "main_report_id": "A37",
+      "title": "Lite report calls weight-only INT8 a Full INT8 model and understates declared constants",
+      "anchors": [
+        {
+          "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+          "first_line": 48,
+          "last_line": 61,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+          "first_line": 138,
+          "last_line": 140,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+          "first_line": 24,
+          "last_line": 24,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "esp/include/model_data.h",
+          "first_line": 12,
+          "last_line": 33,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "esp/include/model_data.h",
+          "first_line": 69,
+          "last_line": 74,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "esp/include/model_data.h",
+          "first_line": 94,
+          "last_line": 96,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "esp/src/tinyml_edge_engine.cpp",
+          "first_line": 83,
+          "last_line": 115,
+          "line_basis": "repository text lines"
+        }
+      ],
+      "verified": "The report explicitly says weights and biases become int8_t and reports 784 bytes Flash for the exported 8-32-16-1 model. The named current header has 784 int8 weight bytes, 196 float bias bytes, 12 float scale bytes and 64 float normalization bytes: 1056 declared constant payload bytes assuming 4-byte float. The inference path normalizes, accumulates and activates in float.",
+      "reproducer": "Compare report line 50 with the float FC1_BIAS/FC2_BIAS/FC_OUT_BIAS declarations and float h0/h1 inference. Compute 8*32+32*16+16=784; add (32+16+1+3+2*8)*4=272.",
+      "reachability": "Documentation/acceptance and resource planning: reachable when the Lite report is used to describe the named shipped header. Not a proven numerical failure or heap allocation defect. The November 10 report is historical; its old accuracy metrics were not rerun.",
+      "fix": "Describe INT8 weight storage with float biases/scales/activations; distinguish 784 weight bytes from 1056 declared constant bytes and total linked image/stack. Identify the benchmark/artifact version. Preserve prior-version results with a historical label.",
+      "qualifications": "1056 is declaration arithmetic, not a linker map or on-device flash measurement. Existing 2026-11-30-project-readthrough.md:67 and model-improvements.md:30 already give the correct distinction."
+    },
+    {
+      "id": "DOC-D02",
+      "severity": "medium",
+      "kind": "additional_documentation_discrepancy",
+      "main_report_id": "A38",
+      "title": "Benchmark summary relabels a host measurement as actual chip latency",
+      "anchors": [
+        {
+          "path": "docs/reports/ai_training_evaluation_report.md",
+          "first_line": 68,
+          "last_line": 71,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/reports/ai_training_evaluation_report.md",
+          "first_line": 224,
+          "last_line": 224,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+          "first_line": 278,
+          "last_line": 282,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/SO_SANH_BAN_FULL_VA_LITE.md",
+          "first_line": 18,
+          "last_line": 18,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/SO_SANH_BAN_FULL_VA_LITE.md",
+          "first_line": 60,
+          "last_line": 60,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+          "first_line": 61,
+          "last_line": 61,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "docs/reports/2026-11-30-fix-verification.md",
+          "first_line": 72,
+          "last_line": 76,
+          "line_basis": "repository text lines"
+        }
+      ],
+      "verified": "The same evaluation report labels 9.80 microseconds as x86_64 at line 71, with 0.15-0.35ms only an MCU estimate, but calls 9.80 microseconds actual chip latency at line 224. The architecture report independently labels 9.80 microseconds a host run. Lite documents also leave conflicting MCU latency values (0.3 microseconds versus 0.28ms) without comparable measurement receipts.",
+      "reproducer": "Read ai_training_evaluation_report.md:71 and :224 together. Compare the host/estimated split in nckh-ai-tinyml-architecture-and-training.md:280-282. For unresolved Lite values, compare SO_SANH_BAN_FULL_VA_LITE.md:60 with the Lite training report:61.",
+      "reachability": "Documentation/acceptance: a reader can mistake a host timing for measured ESP timing and treat deployment/resource targets as verified. No board timing was run in this extension; it does not establish which historical Lite number is correct or that no historic board experiment ever occurred.",
+      "fix": "Keep hardware/OS/build/model identity, mean/p95, sample count and raw receipt beside each timing. Retain 9.80 microseconds as host-only unless a separate device receipt supports the chip claim. Mark estimates and historical measurements explicitly; resolve the Lite units against the original receipt.",
+      "qualifications": "The later fix-verification report explicitly rejects host timings as MCU/Pi evidence and states that board/power testing was not performed at that stage. Its historical rejection is not a new benchmark run here."
+    },
+    {
+      "id": "DOC-X32",
+      "severity": "medium",
+      "kind": "overlap_confirmation",
+      "main_report_id": "A32",
+      "title": "GPIO wiring document conflicts with the current firmware pin map",
+      "anchors": [
+        {
+          "path": "docs/reports/Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx",
+          "first_line": 46,
+          "last_line": 127,
+          "line_basis": "existing extraction, PART word/document.xml"
+        },
+        {
+          "path": "docs/reports/Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx",
+          "first_line": 145,
+          "last_line": 159,
+          "line_basis": "existing extraction, PART word/document.xml"
+        },
+        {
+          "path": "esp/include/board_pins.h",
+          "first_line": 15,
+          "last_line": 35,
+          "line_basis": "repository text lines"
+        }
+      ],
+      "verified": "The report allocates I2C to GPIO8/9 and fan/battery to GPIO5/4; current firmware uses I2C4/5 and S8 UART8/9. It also uses PMS1 RX40/TX39 versus firmware RX17/TX18, PMS2 RX43/TX44 versus RX15/TX16, and LCD DC14/RST21/BL47 versus DC13/RST14/BL7.",
+      "reproducer": "Compare the Office extracted wiring table at lines 54-127 and 145-159 with board_pins.h:15-35. The kickoff DOCX:181-206 and technical DOCX:50-69 describe the firmware-style mapping, confirming that documents themselves disagree.",
+      "reachability": "Conditional physical integration failure: follow this report's wiring while loading the current firmware. The real board, sensor wiring and electrical behavior were not inspected; no hardware damage or actual deployed mismatch is asserted.",
+      "fix": "Validate the actual board revision, designate a versioned authoritative schematic/pinout and align each current wiring guide and firmware header. Archive the alternate mapping as a different design rather than silently prescribing rewiring.",
+      "qualifications": "Already integrated by main as A32; do not count as a new independent finding. Office anchors are extraction lines, not Word pages or native paragraph numbers."
+    },
+    {
+      "id": "DOC-X33",
+      "severity": "medium",
+      "kind": "overlap_confirmation",
+      "main_report_id": "A33",
+      "title": "45-day PSRAM offline guarantee describes a different retention architecture",
+      "anchors": [
+        {
+          "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+          "first_line": 209,
+          "last_line": 211,
+          "line_basis": "existing extraction, PART word/document.xml"
+        },
+        {
+          "path": "docs/reports/Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx",
+          "first_line": 186,
+          "last_line": 195,
+          "line_basis": "existing extraction, PART word/document.xml"
+        },
+        {
+          "path": "esp/include/display_mqtt_hal.h",
+          "first_line": 49,
+          "last_line": 72,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "esp/include/display_mqtt_hal.h",
+          "first_line": 143,
+          "last_line": 143,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "esp/src/display_mqtt_hal.cpp",
+          "first_line": 171,
+          "last_line": 228,
+          "line_basis": "repository text lines"
+        },
+        {
+          "path": "esp/src/power_scheduler.cpp",
+          "first_line": 150,
+          "last_line": 160,
+          "line_basis": "repository text lines"
+        }
+      ],
+      "verified": "Office guides promise 4MiB PSRAM, 131072 32-byte records at 30-second cadence and 45 days without data loss; the technical guide says 50 records per burst. Current queue is 128 44-byte RTC-retained records (5632 bytes), drops the oldest on overflow, and the scheduler sends individual records before the current packet. Nominal 900-second sampling gives 32 hours of record capacity (31h45 oldest-to-newest span), not 45 days. Queue payload alone also exceeds the technical guide's unqualified 820-byte whole-MCU-RAM claim at line 195.",
+      "reproducer": "Read the Office retention guarantees, inspect OFFLINE_RINGBUF_CAPACITY and the record static_assert, RTC_DATA_ATTR storage, overflow path, and scheduler drain loop. Compute 128*44 and 128*900/3600. No outage simulation is required to establish the stated architectural mismatch.",
+      "reachability": "Reachable during a sustained uplink outage with valid sampled records: an operator relying on the documented 45-day guarantee can lose oldest records after the bounded queue fills. Exact retention time depends on actual acquisition/cadence; no physical outage/power-loss test was run.",
+      "fix": "Document RTC storage, actual record size/capacity, cadence, overflow counter, ACK/backfill behavior and reset/power-loss limits. If 45 days is a requirement, implement and validate appropriate persistent storage before promising it. Separate firmware buffering from gateway SQLite history.",
+      "qualifications": "Already integrated by main as A33; do not count again. The 45-day arithmetic itself is sound for the proposed 4MiB/32-byte design (45.51 days). The defect is that this is not the current implementation. pi/telemetry_store.py:128-138 is a SELECT limit, not a data-deletion retention policy."
+    },
+    {
+      "id": "DOC-X35",
+      "severity": "medium",
+      "kind": "overlap_confirmation",
+      "main_report_id": "A34",
+      "title": "Office deployment steps reference absent exporter and 78k headers/API",
+      "anchors": [
+        {
+          "path": "docs/reports/Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx",
+          "first_line": 159,
+          "last_line": 180,
+          "line_basis": "existing extraction, PART word/document.xml"
+        },
+        {
+          "path": "docs/reports/Bao_Cao_Huong_Di_Quy_Trinh_Edge_AI.docx",
+          "first_line": 102,
+          "last_line": 120,
+          "line_basis": "existing extraction, PART word/document.xml"
+        }
+      ],
+      "verified": "The step-by-step technical guide instructs ai/edge/export_to_c_header.py, model_data_78k.h, tinyml_edge_engine_78k.h/.cpp and tinyml_78k_init/predict. The documented exporter and the three files at the conventional current esp/include and esp/src locations are absent. Existing source uses the Lite implementation instead.",
+      "reproducer": "Read technical DOCX extraction lines 161-163 and 166-180. Test-Path the documented ai/edge/export_to_c_header.py and the 78k filenames under esp/include and esp/src; recorded checks are all false.",
+      "reachability": "Reachable if a user follows these steps against this checkout: the first named exporter cannot be opened. This is a historical/current documentation mismatch, not evidence that the present build fails.",
+      "fix": "Label the 78k walkthrough as a historical design and link the current supported exporter/header/API and verified build workflow. Keep generated paths synchronized when regenerating reports.",
+      "qualifications": "Already integrated by main as A34 (generator/API mismatch), not A35 (five output-path generators); do not count again. The local ID DOC-X35 is retained for continuity and does not identify the parent finding number. Generator source was explicitly excluded, so no generator implementation verdict is made. The first missing path is sufficient to reproduce the walkthrough failure; the file probes do not claim an exhaustive search of every possible artifact location."
+    }
+  ],
+  "counts": {
+    "additional_documentation_discrepancies": 2,
+    "overlap_confirmations": 3,
+    "new_verified_runtime_defects": 0
+  },
+  "historical_qualification": "Dated, commit-scoped audits and explicitly superseded verification stages are historical evidence, not current runtime claims. No generator-source review, JSON-content audit, new model/firmware/browser run, or Office rendering validation is included. Documentation/API evidence supplements main A34; DOC-D01/D02 are integrated as documentation-only A37/A38."
+}

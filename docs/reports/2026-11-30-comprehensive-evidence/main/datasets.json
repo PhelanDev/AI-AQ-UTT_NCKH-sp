@@ -1,0 +1,3409 @@
+[
+  {
+    "path": "mlops/data/airgradient_world_multisensor.csv",
+    "rows": 2874,
+    "columns": [
+      "location_id",
+      "location_name",
+      "lat",
+      "lon",
+      "model",
+      "timestamp",
+      "pm01",
+      "pm02",
+      "pm10",
+      "pm003_count",
+      "temp_c",
+      "rh_pct",
+      "co2_ppm",
+      "tvoc_ppb",
+      "tvoc_index",
+      "nox_index"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "location_id": {
+        "blank": 0,
+        "numeric": 2874,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 89.0,
+        "max": 212941.0
+      },
+      "location_name": {
+        "blank": 12,
+        "numeric": 1,
+        "nonfinite": 0,
+        "text": 2861,
+        "min": 321.0,
+        "max": 321.0
+      },
+      "lat": {
+        "blank": 16,
+        "numeric": 2858,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -83.2253354,
+        "max": 65.87048
+      },
+      "lon": {
+        "blank": 16,
+        "numeric": 2858,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -149.91040294494496,
+        "max": 178.4466
+      },
+      "model": {
+        "blank": 47,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 2827,
+        "min": null,
+        "max": null
+      },
+      "timestamp": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 2874,
+        "min": null,
+        "max": null
+      },
+      "pm01": {
+        "blank": 20,
+        "numeric": 2854,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 3479.5
+      },
+      "pm02": {
+        "blank": 0,
+        "numeric": 2874,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 3479.5
+      },
+      "pm10": {
+        "blank": 20,
+        "numeric": 2854,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 3479.5
+      },
+      "pm003_count": {
+        "blank": 23,
+        "numeric": 2851,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 65091.0
+      },
+      "temp_c": {
+        "blank": 0,
+        "numeric": 2874,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -1.1,
+        "max": 42.2
+      },
+      "rh_pct": {
+        "blank": 0,
+        "numeric": 2874,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 98.0
+      },
+      "co2_ppm": {
+        "blank": 550,
+        "numeric": 2324,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 254.0,
+        "max": 10000.0
+      },
+      "tvoc_ppb": {
+        "blank": 327,
+        "numeric": 2547,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 6829.0
+      },
+      "tvoc_index": {
+        "blank": 336,
+        "numeric": 2538,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 499.0
+      },
+      "nox_index": {
+        "blank": 337,
+        "numeric": 2537,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 500.0
+      }
+    },
+    "ids": {},
+    "first": [
+      "89",
+      "Prem Tinsulanonda International School 1",
+      "18.96255421231335",
+      "98.91562786546136",
+      "I-9PSL-DE",
+      "2026-11-02T03:35:46.000Z",
+      "4.2",
+      "7.7",
+      "7.7",
+      "422",
+      "29.9",
+      "75",
+      "453",
+      "137.3",
+      "143",
+      "4"
+    ],
+    "last": [
+      "212941",
+      "Summerville",
+      "33.020506491410615",
+      "-80.18778395341239",
+      "O-1PST",
+      "2026-11-02T03:35:33.000Z",
+      "0.0",
+      "0.0",
+      "0.0",
+      "120",
+      "21.8",
+      "48",
+      "313",
+      "27.7",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "path": "mlops/data/beijing_hourly_2yr.csv",
+    "rows": 35064,
+    "columns": [
+      "time",
+      "year",
+      "month",
+      "day",
+      "hour",
+      "pm25",
+      "pm10",
+      "so2",
+      "no2",
+      "co",
+      "o3",
+      "temperature",
+      "pressure",
+      "dew_point",
+      "relative_humidity",
+      "rain",
+      "wind_dir",
+      "wind_speed",
+      "city",
+      "station"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 35064,
+        "min": null,
+        "max": null
+      },
+      "year": {
+        "blank": 0,
+        "numeric": 35064,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2013.0,
+        "max": 2017.0
+      },
+      "month": {
+        "blank": 0,
+        "numeric": 35064,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 12.0
+      },
+      "day": {
+        "blank": 0,
+        "numeric": 35064,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 31.0
+      },
+      "hour": {
+        "blank": 0,
+        "numeric": 35064,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 23.0
+      },
+      "pm25": {
+        "blank": 925,
+        "numeric": 34139,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 3.0,
+        "max": 898.0
+      },
+      "pm10": {
+        "blank": 718,
+        "numeric": 34346,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2.0,
+        "max": 984.0
+      },
+      "so2": {
+        "blank": 935,
+        "numeric": 34129,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.2856,
+        "max": 341.0
+      },
+      "no2": {
+        "blank": 1023,
+        "numeric": 34041,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2.0,
+        "max": 290.0
+      },
+      "co": {
+        "blank": 1776,
+        "numeric": 33288,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 100.0,
+        "max": 10000.0
+      },
+      "o3": {
+        "blank": 1719,
+        "numeric": 33345,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.2142,
+        "max": 423.0
+      },
+      "temperature": {
+        "blank": 20,
+        "numeric": 35044,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -16.8,
+        "max": 40.5
+      },
+      "pressure": {
+        "blank": 20,
+        "numeric": 35044,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 985.9,
+        "max": 1042.0
+      },
+      "dew_point": {
+        "blank": 20,
+        "numeric": 35044,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -35.3,
+        "max": 28.5
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 35064,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.0,
+        "max": 100.0
+      },
+      "rain": {
+        "blank": 0,
+        "numeric": 35064,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 72.5
+      },
+      "wind_dir": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 35064,
+        "min": null,
+        "max": null
+      },
+      "wind_speed": {
+        "blank": 0,
+        "numeric": 35064,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 11.2
+      },
+      "city": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 35064,
+        "min": null,
+        "max": null
+      },
+      "station": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 35064,
+        "min": null,
+        "max": null
+      }
+    },
+    "ids": {
+      "station": [
+        "Aotizhongxin"
+      ]
+    },
+    "first": [
+      "2013-03-01 00:00",
+      "2013",
+      "3",
+      "1",
+      "0",
+      "4.0",
+      "4.0",
+      "4.0",
+      "7.0",
+      "300.0",
+      "77.0",
+      "-0.7",
+      "1023.0",
+      "-18.8",
+      "23.9",
+      "0.0",
+      "NNW",
+      "4.4",
+      "Beijing",
+      "Aotizhongxin"
+    ],
+    "last": [
+      "2017-02-28 23:00",
+      "2017",
+      "2",
+      "28",
+      "23",
+      "19.0",
+      "31.0",
+      "10.0",
+      "79.0",
+      "600.0",
+      "42.0",
+      "8.6",
+      "1014.1",
+      "-15.9",
+      "15.9",
+      "0.0",
+      "NNE",
+      "1.3",
+      "Beijing",
+      "Aotizhongxin"
+    ]
+  },
+  {
+    "path": "mlops/data/beijing_recent_multistation.csv",
+    "rows": 210384,
+    "columns": [
+      "time",
+      "city",
+      "station",
+      "district_type",
+      "latitude",
+      "longitude",
+      "pm25",
+      "pm10",
+      "co",
+      "no2",
+      "so2",
+      "o3",
+      "temperature",
+      "relative_humidity",
+      "dew_point",
+      "pressure",
+      "wind_speed",
+      "wind_dir"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 210384,
+        "min": null,
+        "max": null
+      },
+      "city": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 210384,
+        "min": null,
+        "max": null
+      },
+      "station": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 210384,
+        "min": null,
+        "max": null
+      },
+      "district_type": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 210384,
+        "min": null,
+        "max": null
+      },
+      "latitude": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 39.7265,
+        "max": 39.9593
+      },
+      "longitude": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 116.2863,
+        "max": 116.6572
+      },
+      "pm25": {
+        "blank": 0,
+        "numeric": 126864,
+        "nonfinite": 83520,
+        "text": 0,
+        "min": 0.5,
+        "max": 459.1
+      },
+      "pm10": {
+        "blank": 0,
+        "numeric": 126864,
+        "nonfinite": 83520,
+        "text": 0,
+        "min": 0.6,
+        "max": 661.2
+      },
+      "co": {
+        "blank": 0,
+        "numeric": 126864,
+        "nonfinite": 83520,
+        "text": 0,
+        "min": 0.0,
+        "max": 12876.0
+      },
+      "no2": {
+        "blank": 0,
+        "numeric": 126864,
+        "nonfinite": 83520,
+        "text": 0,
+        "min": 0.0,
+        "max": 324.4
+      },
+      "so2": {
+        "blank": 0,
+        "numeric": 126864,
+        "nonfinite": 83520,
+        "text": 0,
+        "min": 0.0,
+        "max": 497.8
+      },
+      "o3": {
+        "blank": 0,
+        "numeric": 126864,
+        "nonfinite": 83520,
+        "text": 0,
+        "min": -3.0,
+        "max": 299.0
+      },
+      "temperature": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -20.6,
+        "max": 41.8
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -40.6,
+        "max": 28.4
+      },
+      "pressure": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 981.7,
+        "max": 1044.9
+      },
+      "wind_speed": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 47.3
+      },
+      "wind_dir": {
+        "blank": 0,
+        "numeric": 210384,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 360.0
+      }
+    },
+    "ids": {
+      "station": [
+        "Chaoyang_CBD",
+        "Daxing_Airport_Zone",
+        "Dongcheng_Core",
+        "Fengtai_Industrial",
+        "Haidian_Tech",
+        "Tongzhou_Subcenter"
+      ]
+    },
+    "first": [
+      "2021-01-01 00:00",
+      "Beijing",
+      "Tongzhou_Subcenter",
+      "Major_Construction_Zone",
+      "39.9097",
+      "116.6572",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "-9.4",
+      "33",
+      "-22.7",
+      "1023.9",
+      "5.1",
+      "45"
+    ],
+    "last": [
+      "2024-12-31 23:00",
+      "Beijing",
+      "Dongcheng_Core",
+      "Urban_Core",
+      "39.9167",
+      "116.3833",
+      "109.2",
+      "118.5",
+      "1833.0",
+      "47.6",
+      "105.4",
+      "1.0",
+      "-1.4",
+      "29",
+      "-17.0",
+      "1018.2",
+      "9.8",
+      "20"
+    ]
+  },
+  {
+    "path": "mlops/data/chamber_calibration_purpleair.csv",
+    "rows": 21592,
+    "columns": [
+      "DateTime",
+      "Value",
+      "sensor",
+      "sensorid",
+      "Measurement",
+      "Unit",
+      "Test_Time",
+      "Test_ID"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "DateTime": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 21592,
+        "min": null,
+        "max": null
+      },
+      "Value": {
+        "blank": 0,
+        "numeric": 21341,
+        "nonfinite": 0,
+        "text": 251,
+        "min": 0.07,
+        "max": 2643.89
+      },
+      "sensor": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 21592,
+        "min": null,
+        "max": null
+      },
+      "sensorid": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 21592,
+        "min": null,
+        "max": null
+      },
+      "Measurement": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 21592,
+        "min": null,
+        "max": null
+      },
+      "Unit": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 21592,
+        "min": null,
+        "max": null
+      },
+      "Test_Time": {
+        "blank": 0,
+        "numeric": 21592,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 179.0
+      },
+      "Test_ID": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 21592,
+        "min": null,
+        "max": null
+      }
+    },
+    "ids": {},
+    "first": [
+      "2021-01-12T10:20:00Z",
+      "7.41",
+      "PAIR",
+      "PAIR01 _a",
+      "PM25",
+      "µg~m^{-3}",
+      "1",
+      "C_1000"
+    ],
+    "last": [
+      "2021-01-15T13:14:00Z",
+      "1182.67",
+      "PAIR",
+      "PAIR15 _b",
+      "PM25",
+      "µg~m^{-3}",
+      "179",
+      "C_1500b"
+    ]
+  },
+  {
+    "path": "mlops/data/hanoi_hourly_aqi_weather.csv",
+    "rows": 8785,
+    "columns": [
+      "Local Time",
+      "UTC Time",
+      "City",
+      "Country Code",
+      "Timezone",
+      "AQI",
+      "CO",
+      "NO2",
+      "O3",
+      "PM10",
+      "PM25",
+      "SO2",
+      "Clouds",
+      "Precipitation",
+      "Pressure",
+      "Relative Humidity",
+      "Temperature",
+      "UV Index",
+      "Wind Speed"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "Local Time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 8785,
+        "min": null,
+        "max": null
+      },
+      "UTC Time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 8785,
+        "min": null,
+        "max": null
+      },
+      "City": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 8785,
+        "min": null,
+        "max": null
+      },
+      "Country Code": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 8785,
+        "min": null,
+        "max": null
+      },
+      "Timezone": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 8785,
+        "min": null,
+        "max": null
+      },
+      "AQI": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.0,
+        "max": 500.0
+      },
+      "CO": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 9.0,
+        "max": 15956.2
+      },
+      "NO2": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2.0,
+        "max": 378.0
+      },
+      "O3": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 262.0
+      },
+      "PM10": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.3,
+        "max": 604.0
+      },
+      "PM25": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 446.0
+      },
+      "SO2": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 368.0
+      },
+      "Clouds": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 100.0
+      },
+      "Precipitation": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 22.75
+      },
+      "Pressure": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 994.0,
+        "max": 1033.0
+      },
+      "Relative Humidity": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 17.0,
+        "max": 100.0
+      },
+      "Temperature": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 8.6,
+        "max": 40.0
+      },
+      "UV Index": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 12.1
+      },
+      "Wind Speed": {
+        "blank": 0,
+        "numeric": 8785,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 5.2
+      }
+    },
+    "ids": {},
+    "first": [
+      "2023-03-08 00:00:00",
+      "2023-03-07T17:00:00",
+      "Hanoi",
+      "VN",
+      "Asia/Ho_Chi_Minh",
+      "131",
+      "170.6",
+      "29.3",
+      "53.3",
+      "58.8",
+      "47.0",
+      "67.3",
+      "91",
+      "0.0",
+      "1016",
+      "86",
+      "21.2",
+      "0.0",
+      "2.0"
+    ],
+    "last": [
+      "2024-03-08 00:00:00",
+      "2024-03-07T17:00:00",
+      "Hanoi",
+      "VN",
+      "Asia/Ho_Chi_Minh",
+      "159",
+      "4760.2",
+      "37.8",
+      "20.4",
+      "116.2",
+      "62.0",
+      "12.0",
+      "100",
+      "0.0",
+      "1015",
+      "82",
+      "20.2",
+      "0.0",
+      "1.0"
+    ]
+  },
+  {
+    "path": "mlops/data/hanoi_regional_5yr_continuous.csv",
+    "rows": 105685,
+    "columns": [
+      "timestamp",
+      "station_id",
+      "station_name",
+      "lat",
+      "lon",
+      "station_type",
+      "pm25",
+      "pm10",
+      "co",
+      "no2",
+      "so2",
+      "o3",
+      "temperature_c",
+      "relative_humidity",
+      "dew_point",
+      "surface_pressure",
+      "wind_speed_10m",
+      "wind_direction_10m",
+      "boundary_layer_height"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "timestamp": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 105685,
+        "min": null,
+        "max": null
+      },
+      "station_id": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 105685,
+        "min": null,
+        "max": null
+      },
+      "station_name": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 105685,
+        "min": null,
+        "max": null
+      },
+      "lat": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 20.8449,
+        "max": 21.1861
+      },
+      "lon": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 105.808,
+        "max": 106.6881
+      },
+      "station_type": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 105685,
+        "min": null,
+        "max": null
+      },
+      "pm25": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3,
+        "max": 596.0
+      },
+      "pm10": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.4,
+        "max": 858.7
+      },
+      "co": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 59.0,
+        "max": 5190.0
+      },
+      "no2": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 185.6
+      },
+      "so2": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.2,
+        "max": 261.5
+      },
+      "o3": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -2.0,
+        "max": 440.0
+      },
+      "temperature_c": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 6.4,
+        "max": 40.2
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 19.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -5.4,
+        "max": 29.7
+      },
+      "surface_pressure": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 963.3,
+        "max": 1033.5
+      },
+      "wind_speed_10m": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 78.9
+      },
+      "wind_direction_10m": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 360.0
+      },
+      "boundary_layer_height": {
+        "blank": 0,
+        "numeric": 105685,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 10.0,
+        "max": 2615.0
+      }
+    },
+    "ids": {
+      "station_id": [
+        "BN_YENPHONG",
+        "HN_DONGANH",
+        "HN_HOANKIEM",
+        "HN_THANHXUAN",
+        "HP_DINHVU"
+      ],
+      "station_name": [
+        "BacNinh_Industrial",
+        "HaiPhong_Port",
+        "Hanoi_DongAnh",
+        "Hanoi_HoanKiem",
+        "Hanoi_ThanhXuan"
+      ],
+      "station_type": [
+        "Coastal_Port_Logistics",
+        "Heavy_Industrial_Zone",
+        "Suburban_Industrial",
+        "Urban_Core",
+        "Urban_HighDensity"
+      ]
+    },
+    "first": [
+      "2022-08-04T07:00",
+      "HN_HOANKIEM",
+      "Hanoi_HoanKiem",
+      "21.0285",
+      "105.8542",
+      "Urban_Core",
+      "40.3",
+      "58.0",
+      "595.0",
+      "29.7",
+      "16.8",
+      "24.0",
+      "28.3",
+      "89.0",
+      "26.3",
+      "1002.6",
+      "4.8",
+      "132.0",
+      "145.0"
+    ],
+    "last": [
+      "2024-12-31T23:00",
+      "HP_DINHVU",
+      "HaiPhong_Port",
+      "20.8449",
+      "106.6881",
+      "Coastal_Port_Logistics",
+      "190.5",
+      "190.9",
+      "969.0",
+      "45.9",
+      "30.6",
+      "52.0",
+      "15.0",
+      "81.0",
+      "11.9",
+      "1018.4",
+      "6.7",
+      "324.0",
+      "85.0"
+    ]
+  },
+  {
+    "path": "mlops/data/hanoi_thanhxuan_localized_dataset.csv",
+    "rows": 27003,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "conc",
+      "source"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 27003,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.15,
+        "max": 1216.8
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 27003,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 6.87
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 27003,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 8.6,
+        "max": 40.0
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 27003,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 17.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 27003,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -5.63,
+        "max": 29.57
+      },
+      "conc": {
+        "blank": 0,
+        "numeric": 27003,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 350.0
+      },
+      "source": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 27003,
+        "min": null,
+        "max": null
+      }
+    },
+    "ids": {
+      "source": [
+        "Hanoi_1Year_Climate",
+        "Hanoi_ThanhXuan_CV_NhanChinh",
+        "Hanoi_ThanhXuan_CentralHub",
+        "Hanoi_ThanhXuan_HUS_NguyenTrai",
+        "Hanoi_ThanhXuan_KhuongDinh",
+        "Hanoi_ThanhXuan_KimGiang",
+        "Hanoi_ThanhXuan_NguyenTuan",
+        "Hanoi_ThanhXuan_ThanhXuanBac",
+        "Hanoi_ThanhXuan_TrungHoa"
+      ]
+    },
+    "first": [
+      "56.39",
+      "0.76",
+      "24.0",
+      "80.0",
+      "20.33",
+      "27.6",
+      "Hanoi_ThanhXuan_HUS_NguyenTrai"
+    ],
+    "last": [
+      "135.13",
+      "1.39",
+      "20.2",
+      "82.0",
+      "17.02",
+      "62.0",
+      "Hanoi_1Year_Climate"
+    ]
+  },
+  {
+    "path": "mlops/data/hanoi_thanhxuan_multistation_2yr.csv",
+    "rows": 128640,
+    "columns": [
+      "timestamp",
+      "station_id",
+      "station_name",
+      "latitude",
+      "longitude",
+      "pm25",
+      "pm10",
+      "temperature_c",
+      "relative_humidity",
+      "surface_pressure",
+      "wind_speed_ms",
+      "wind_direction_deg",
+      "co",
+      "no2"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "timestamp": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 128640,
+        "min": null,
+        "max": null
+      },
+      "station_id": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 128640,
+        "min": null,
+        "max": null
+      },
+      "station_name": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 128640,
+        "min": null,
+        "max": null
+      },
+      "latitude": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 20.982,
+        "max": 21.0075
+      },
+      "longitude": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 105.795,
+        "max": 105.8192
+      },
+      "pm25": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 3.0,
+        "max": 203.0
+      },
+      "pm10": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 4.3,
+        "max": 291.5
+      },
+      "temperature_c": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 6.4,
+        "max": 40.2
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 22.0,
+        "max": 100.0
+      },
+      "surface_pressure": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 983.2,
+        "max": 1033.5
+      },
+      "wind_speed_ms": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 61.3
+      },
+      "wind_direction_deg": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 360.0
+      },
+      "co": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 142.0,
+        "max": 4503.0
+      },
+      "no2": {
+        "blank": 0,
+        "numeric": 128640,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 202.5
+      }
+    },
+    "ids": {
+      "station_id": [
+        "STATION_01",
+        "STATION_02",
+        "STATION_03",
+        "STATION_04",
+        "STATION_05",
+        "STATION_06",
+        "STATION_07",
+        "STATION_08"
+      ],
+      "station_name": [
+        "CV_NhanChinh",
+        "CentralHub",
+        "HUS_NguyenTrai",
+        "KhuongDinh",
+        "KimGiang",
+        "NguyenTuan",
+        "ThanhXuanBac",
+        "TrungHoa"
+      ]
+    },
+    "first": [
+      "2023-01-01T00:00",
+      "STATION_01",
+      "HUS_NguyenTrai",
+      "20.9982",
+      "105.8065",
+      "69.2",
+      "98.7",
+      "10.8",
+      "80.0",
+      "1023.2",
+      "8.8",
+      "341.0",
+      "1153.0",
+      "52.6"
+    ],
+    "last": [
+      "2024-10-31T23:00",
+      "STATION_08",
+      "CentralHub",
+      "20.993",
+      "105.808",
+      "134.6",
+      "192.8",
+      "23.4",
+      "86.0",
+      "1009.7",
+      "6.1",
+      "114.0",
+      "2967.0",
+      "77.2"
+    ]
+  },
+  {
+    "path": "mlops/data/hanoi_thanhxuan_multistation_real.csv",
+    "rows": 18240,
+    "columns": [
+      "station_id",
+      "station_name",
+      "lat",
+      "lon",
+      "time",
+      "pm25",
+      "pm10",
+      "co",
+      "no2",
+      "temperature_c",
+      "relative_humidity",
+      "wind_speed_mps",
+      "wind_direction_deg",
+      "pressure_hpa"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "station_id": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 18240,
+        "min": null,
+        "max": null
+      },
+      "station_name": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 18240,
+        "min": null,
+        "max": null
+      },
+      "lat": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 20.982,
+        "max": 21.0075
+      },
+      "lon": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 105.795,
+        "max": 105.8192
+      },
+      "time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 18240,
+        "min": null,
+        "max": null
+      },
+      "pm25": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 7.5,
+        "max": 285.0
+      },
+      "pm10": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 7.5,
+        "max": 290.6
+      },
+      "co": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 195.0,
+        "max": 6878.0
+      },
+      "no2": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 154.5
+      },
+      "temperature_c": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 20.4,
+        "max": 35.3
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 43.0,
+        "max": 100.0
+      },
+      "wind_speed_mps": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 23.0
+      },
+      "wind_direction_deg": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 360.0
+      },
+      "pressure_hpa": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1002.5,
+        "max": 1019.9
+      }
+    },
+    "ids": {
+      "station_id": [
+        "STATION_01",
+        "STATION_02",
+        "STATION_03",
+        "STATION_04",
+        "STATION_05",
+        "STATION_06",
+        "STATION_07",
+        "STATION_08"
+      ],
+      "station_name": [
+        "CV_NhanChinh",
+        "CentralHub",
+        "HUS_NguyenTrai",
+        "KhuongDinh",
+        "KimGiang",
+        "NguyenTuan",
+        "ThanhXuanBac",
+        "TrungHoa"
+      ]
+    },
+    "first": [
+      "STATION_01",
+      "HUS_NguyenTrai",
+      "20.9982",
+      "105.8065",
+      "2026-08-03T00:00",
+      "27.6",
+      "28.5",
+      "621.0",
+      "28.0",
+      "24.0",
+      "80.0",
+      "2.5",
+      "45.0",
+      "1013.25"
+    ],
+    "last": [
+      "STATION_08",
+      "CentralHub",
+      "20.993",
+      "105.808",
+      "2026-11-05T23:00",
+      "26.0",
+      "27.4",
+      "605.0",
+      "39.9",
+      "23.4",
+      "97.0",
+      "6.6",
+      "158.0",
+      "1014.9"
+    ]
+  },
+  {
+    "path": "mlops/data/indonesia_tropical_colocation.csv",
+    "rows": 19187,
+    "columns": [
+      "date_2_min",
+      "date",
+      "mac_address",
+      "temp",
+      "rh",
+      "dp",
+      "pm1a",
+      "pm25a",
+      "pm10a",
+      "pm1b",
+      "pm25b",
+      "pm10b",
+      "sensorid"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "date_2_min": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 19187,
+        "min": null,
+        "max": null
+      },
+      "date": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 19187,
+        "min": null,
+        "max": null
+      },
+      "mac_address": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 19187,
+        "min": null,
+        "max": null
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 19187,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.56,
+        "max": 42.22
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 19187,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 22.0,
+        "max": 100.0
+      },
+      "dp": {
+        "blank": 0,
+        "numeric": 19187,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 33.0,
+        "max": 84.0
+      },
+      "pm1a": {
+        "blank": 0,
+        "numeric": 17532,
+        "nonfinite": 0,
+        "text": 1655,
+        "min": 14.34,
+        "max": 498.94
+      },
+      "pm25a": {
+        "blank": 0,
+        "numeric": 17532,
+        "nonfinite": 0,
+        "text": 1655,
+        "min": 21.65,
+        "max": 1006.3
+      },
+      "pm10a": {
+        "blank": 0,
+        "numeric": 17532,
+        "nonfinite": 0,
+        "text": 1655,
+        "min": 24.03,
+        "max": 1294.21
+      },
+      "pm1b": {
+        "blank": 0,
+        "numeric": 17532,
+        "nonfinite": 0,
+        "text": 1655,
+        "min": 15.7,
+        "max": 452.59
+      },
+      "pm25b": {
+        "blank": 0,
+        "numeric": 17532,
+        "nonfinite": 0,
+        "text": 1655,
+        "min": 24.62,
+        "max": 1015.41
+      },
+      "pm10b": {
+        "blank": 0,
+        "numeric": 17532,
+        "nonfinite": 0,
+        "text": 1655,
+        "min": 26.52,
+        "max": 1219.74
+      },
+      "sensorid": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 19187,
+        "min": null,
+        "max": null
+      }
+    },
+    "ids": {},
+    "first": [
+      "2019-08-15T13:40:00Z",
+      "2019-08-15T13:40:11Z",
+      "80:7d:3a:2f:be:80",
+      "27.78",
+      "74",
+      "73",
+      "106.73",
+      "190.11",
+      "225.3",
+      "95.42",
+      "167.5",
+      "188.39",
+      "PAIR01"
+    ],
+    "last": [
+      "2019-10-28T01:44:00Z",
+      "2019-10-28T01:44:50Z",
+      "84:f3:eb:7d:7:a5",
+      "38.89",
+      "37",
+      "71",
+      "35.75",
+      "56.17",
+      "58.75",
+      "37.53",
+      "56.32",
+      "58.61",
+      "PAIR10"
+    ]
+  },
+  {
+    "path": "mlops/data/jakarta_hourly_2yr.csv",
+    "rows": 17544,
+    "columns": [
+      "time",
+      "pm25",
+      "pm10",
+      "co",
+      "no2",
+      "so2",
+      "o3",
+      "temperature",
+      "relative_humidity",
+      "dew_point",
+      "pressure",
+      "wind_speed",
+      "wind_dir",
+      "city",
+      "station"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 17544,
+        "min": null,
+        "max": null
+      },
+      "pm25": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 3.4,
+        "max": 217.9
+      },
+      "pm10": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.0,
+        "max": 294.3
+      },
+      "co": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 99.0,
+        "max": 16786.0
+      },
+      "no2": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.2,
+        "max": 307.3
+      },
+      "so2": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2.2,
+        "max": 112.9
+      },
+      "o3": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 413.0
+      },
+      "temperature": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 20.1,
+        "max": 37.6
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 23.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 11.9,
+        "max": 26.5
+      },
+      "pressure": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1002.4,
+        "max": 1014.4
+      },
+      "wind_speed": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 25.4
+      },
+      "wind_dir": {
+        "blank": 0,
+        "numeric": 17544,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 360.0
+      },
+      "city": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 17544,
+        "min": null,
+        "max": null
+      },
+      "station": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 17544,
+        "min": null,
+        "max": null
+      }
+    },
+    "ids": {
+      "station": [
+        "Jakarta_Central_CAMS_ERA5"
+      ]
+    },
+    "first": [
+      "2023-01-01 00:00",
+      "7.2",
+      "10.6",
+      "586.0",
+      "22.3",
+      "5.8",
+      "19.0",
+      "22.6",
+      "96",
+      "21.8",
+      "1011.4",
+      "8.9",
+      "249",
+      "Jakarta",
+      "Jakarta_Central_CAMS_ERA5"
+    ],
+    "last": [
+      "2024-12-31 23:00",
+      "23.1",
+      "23.6",
+      "1019.0",
+      "24.1",
+      "29.4",
+      "11.0",
+      "24.4",
+      "89",
+      "22.4",
+      "1007.3",
+      "8.5",
+      "263",
+      "Jakarta",
+      "Jakarta_Central_CAMS_ERA5"
+    ]
+  },
+  {
+    "path": "mlops/data/jakarta_recent_multistation.csv",
+    "rows": 175320,
+    "columns": [
+      "time",
+      "city",
+      "station",
+      "district_type",
+      "latitude",
+      "longitude",
+      "pm25",
+      "pm10",
+      "co",
+      "no2",
+      "so2",
+      "o3",
+      "temperature",
+      "relative_humidity",
+      "dew_point",
+      "pressure",
+      "wind_speed",
+      "wind_dir"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 175320,
+        "min": null,
+        "max": null
+      },
+      "city": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 175320,
+        "min": null,
+        "max": null
+      },
+      "station": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 175320,
+        "min": null,
+        "max": null
+      },
+      "district_type": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 175320,
+        "min": null,
+        "max": null
+      },
+      "latitude": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -6.2615,
+        "max": -6.1384
+      },
+      "longitude": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 106.7637,
+        "max": 106.9004
+      },
+      "pm25": {
+        "blank": 0,
+        "numeric": 105720,
+        "nonfinite": 69600,
+        "text": 0,
+        "min": 0.4,
+        "max": 217.9
+      },
+      "pm10": {
+        "blank": 0,
+        "numeric": 105720,
+        "nonfinite": 69600,
+        "text": 0,
+        "min": 0.5,
+        "max": 294.3
+      },
+      "co": {
+        "blank": 0,
+        "numeric": 105720,
+        "nonfinite": 69600,
+        "text": 0,
+        "min": 0.0,
+        "max": 19559.0
+      },
+      "no2": {
+        "blank": 0,
+        "numeric": 105720,
+        "nonfinite": 69600,
+        "text": 0,
+        "min": 0.0,
+        "max": 333.9
+      },
+      "so2": {
+        "blank": 0,
+        "numeric": 105720,
+        "nonfinite": 69600,
+        "text": 0,
+        "min": 0.3,
+        "max": 149.4
+      },
+      "o3": {
+        "blank": 0,
+        "numeric": 105720,
+        "nonfinite": 69600,
+        "text": 0,
+        "min": -3.0,
+        "max": 528.0
+      },
+      "temperature": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 19.4,
+        "max": 38.2
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 11.7,
+        "max": 26.8
+      },
+      "pressure": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1000.9,
+        "max": 1014.9
+      },
+      "wind_speed": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 26.4
+      },
+      "wind_dir": {
+        "blank": 0,
+        "numeric": 175320,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 360.0
+      }
+    },
+    "ids": {
+      "station": [
+        "Jakarta_Barat",
+        "Jakarta_Pusat",
+        "Jakarta_Selatan",
+        "Jakarta_Timur",
+        "Jakarta_Utara"
+      ]
+    },
+    "first": [
+      "2021-01-01 00:00",
+      "Jakarta",
+      "Jakarta_Pusat",
+      "Central_Business_District",
+      "-6.1805",
+      "106.8284",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "24.4",
+      "93",
+      "23.2",
+      "1007.8",
+      "7.9",
+      "254"
+    ],
+    "last": [
+      "2024-12-31 23:00",
+      "Jakarta",
+      "Jakarta_Utara",
+      "Coastal_Port_Heavy_Industry",
+      "-6.1384",
+      "106.864",
+      "13.1",
+      "14.1",
+      "685.0",
+      "25.3",
+      "37.1",
+      "16.0",
+      "24.3",
+      "89",
+      "22.4",
+      "1007.7",
+      "9.8",
+      "253"
+    ]
+  },
+  {
+    "path": "mlops/data/massive_training_set_recent_200k.csv",
+    "rows": 385704,
+    "columns": [
+      "time",
+      "city",
+      "station",
+      "district_type",
+      "latitude",
+      "longitude",
+      "pm25",
+      "pm10",
+      "co",
+      "no2",
+      "so2",
+      "o3",
+      "temperature",
+      "relative_humidity",
+      "dew_point",
+      "pressure",
+      "wind_speed",
+      "wind_dir"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "time": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 385704,
+        "min": null,
+        "max": null
+      },
+      "city": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 385704,
+        "min": null,
+        "max": null
+      },
+      "station": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 385704,
+        "min": null,
+        "max": null
+      },
+      "district_type": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 385704,
+        "min": null,
+        "max": null
+      },
+      "latitude": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -6.2615,
+        "max": 39.9593
+      },
+      "longitude": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 106.7637,
+        "max": 116.6572
+      },
+      "pm25": {
+        "blank": 0,
+        "numeric": 232584,
+        "nonfinite": 153120,
+        "text": 0,
+        "min": 0.4,
+        "max": 459.1
+      },
+      "pm10": {
+        "blank": 0,
+        "numeric": 232584,
+        "nonfinite": 153120,
+        "text": 0,
+        "min": 0.5,
+        "max": 661.2
+      },
+      "co": {
+        "blank": 0,
+        "numeric": 232584,
+        "nonfinite": 153120,
+        "text": 0,
+        "min": 0.0,
+        "max": 19559.0
+      },
+      "no2": {
+        "blank": 0,
+        "numeric": 232584,
+        "nonfinite": 153120,
+        "text": 0,
+        "min": 0.0,
+        "max": 333.9
+      },
+      "so2": {
+        "blank": 0,
+        "numeric": 232584,
+        "nonfinite": 153120,
+        "text": 0,
+        "min": 0.0,
+        "max": 497.8
+      },
+      "o3": {
+        "blank": 0,
+        "numeric": 232584,
+        "nonfinite": 153120,
+        "text": 0,
+        "min": -3.0,
+        "max": 528.0
+      },
+      "temperature": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -20.6,
+        "max": 41.8
+      },
+      "relative_humidity": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -40.6,
+        "max": 28.4
+      },
+      "pressure": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 981.7,
+        "max": 1044.9
+      },
+      "wind_speed": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 47.3
+      },
+      "wind_dir": {
+        "blank": 0,
+        "numeric": 385704,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 360.0
+      }
+    },
+    "ids": {
+      "station": [
+        "Chaoyang_CBD",
+        "Daxing_Airport_Zone",
+        "Dongcheng_Core",
+        "Fengtai_Industrial",
+        "Haidian_Tech",
+        "Jakarta_Barat",
+        "Jakarta_Pusat",
+        "Jakarta_Selatan",
+        "Jakarta_Timur",
+        "Jakarta_Utara",
+        "Tongzhou_Subcenter"
+      ]
+    },
+    "first": [
+      "2021-01-01 00:00",
+      "Beijing",
+      "Tongzhou_Subcenter",
+      "Major_Construction_Zone",
+      "39.9097",
+      "116.6572",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "NaN",
+      "-9.4",
+      "33",
+      "-22.7",
+      "1023.9",
+      "5.1",
+      "45"
+    ],
+    "last": [
+      "2024-12-31 23:00",
+      "Jakarta",
+      "Jakarta_Utara",
+      "Coastal_Port_Heavy_Industry",
+      "-6.1384",
+      "106.864",
+      "13.1",
+      "14.1",
+      "685.0",
+      "25.3",
+      "37.1",
+      "16.0",
+      "24.3",
+      "89",
+      "22.4",
+      "1007.7",
+      "9.8",
+      "253"
+    ]
+  },
+  {
+    "path": "mlops/data/multi_noise_realistic_dataset.csv",
+    "rows": 18240,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25",
+      "growth_applied",
+      "is_combustion",
+      "station_id",
+      "time_idx"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 7.11,
+        "max": 391.72
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 151.61
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.441,
+        "max": 0.952
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.66,
+        "max": 37.69
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 37.65,
+        "max": 92.68
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 12.68,
+        "max": 26.88
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 486.8,
+        "max": 3540.8
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 80.7,
+        "max": 582.4
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 7.5,
+        "max": 285.0
+      },
+      "growth_applied": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 1.975
+      },
+      "is_combustion": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "station_id": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 18240,
+        "min": null,
+        "max": null
+      },
+      "time_idx": {
+        "blank": 0,
+        "numeric": 18240,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 2279.0
+      }
+    },
+    "ids": {
+      "station_id": [
+        "STATION_01",
+        "STATION_02",
+        "STATION_03",
+        "STATION_04",
+        "STATION_05",
+        "STATION_06",
+        "STATION_07",
+        "STATION_08"
+      ]
+    },
+    "first": [
+      "32.26",
+      "1.27",
+      "0.654",
+      "26.31",
+      "69.74",
+      "20.33",
+      "710.6",
+      "195.1",
+      "27.6",
+      "1.218",
+      "0.0",
+      "STATION_01",
+      "0"
+    ],
+    "last": [
+      "20.59",
+      "3.49",
+      "0.883",
+      "25.37",
+      "86.2",
+      "22.89",
+      "672.4",
+      "246.0",
+      "26.0",
+      "1.036",
+      "1.0",
+      "STATION_08",
+      "2279"
+    ]
+  },
+  {
+    "path": "mlops/data/multisensor_test_set.csv",
+    "rows": 8688,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.15,
+        "max": 505.23
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 102.78
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.154,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -3.88888888888889,
+        "max": 46.6111111111111
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 10.3,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -12.45,
+        "max": 28.98
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 369.0,
+        "max": 1844.2
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.0,
+        "max": 1048.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.01,
+        "max": 505.23
+      }
+    },
+    "ids": {},
+    "first": [
+      "4.98",
+      "0.35",
+      "1.0",
+      "10.3",
+      "49.0",
+      "0.05",
+      "475.0",
+      "62.0",
+      "4.98"
+    ],
+    "last": [
+      "3.18",
+      "1.69",
+      "0.663",
+      "22.9955555555556",
+      "50.575",
+      "12.18",
+      "421.5",
+      "100.6",
+      "5.3"
+    ]
+  },
+  {
+    "path": "mlops/data/multisensor_train_set.csv",
+    "rows": 103541,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 796.34
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 225.52
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.15,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -17.0744444444444,
+        "max": 43.2222222222222
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -49.67,
+        "max": 29.33
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 353.0,
+        "max": 2967.5
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 1089.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 597.56
+      }
+    },
+    "ids": {},
+    "first": [
+      "22.07",
+      "3.98",
+      "0.772",
+      "17.69",
+      "49.82",
+      "7.08",
+      "609.8",
+      "138.4",
+      "18.3"
+    ],
+    "last": [
+      "13.52",
+      "0.36",
+      "0.66",
+      "20.8144444444444",
+      "70.7",
+      "15.29",
+      "408.3",
+      "98.5",
+      "9.7"
+    ]
+  },
+  {
+    "path": "mlops/data/multisensor_training_set.csv",
+    "rows": 103541,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 796.34
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 225.52
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.15,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -17.0744444444444,
+        "max": 43.2222222222222
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -49.67,
+        "max": 29.33
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 353.0,
+        "max": 2967.5
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 1089.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 597.56
+      }
+    },
+    "ids": {},
+    "first": [
+      "22.07",
+      "3.98",
+      "0.772",
+      "17.69",
+      "49.82",
+      "7.08",
+      "609.8",
+      "138.4",
+      "18.3"
+    ],
+    "last": [
+      "13.52",
+      "0.36",
+      "0.66",
+      "20.8144444444444",
+      "70.7",
+      "15.29",
+      "408.3",
+      "98.5",
+      "9.7"
+    ]
+  },
+  {
+    "path": "mlops/data/real_collocation_daily.csv",
+    "rows": 5666,
+    "columns": [
+      "sensor_index",
+      "DAILY",
+      "conc",
+      "A_B_Avg",
+      "pm2.5_cf_1_a",
+      "pm2.5_cf_1_b",
+      "humidity_a",
+      "temp_Celsius",
+      "dewPoint",
+      "n"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "sensor_index": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 6008.0,
+        "max": 178279.0
+      },
+      "DAILY": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 5666,
+        "min": null,
+        "max": null
+      },
+      "conc": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 58.34166666666667
+      },
+      "A_B_Avg": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2.3339791666666665,
+        "max": 106.63752083333334
+      },
+      "pm2.5_cf_1_a": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2.164458333333333,
+        "max": 104.51990476190475
+      },
+      "pm2.5_cf_1_b": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 2.194,
+        "max": 112.53525
+      },
+      "humidity_a": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 16.426666666666666,
+        "max": 95.0375
+      },
+      "temp_Celsius": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -10.335772946859905,
+        "max": 41.35930555555556
+      },
+      "dewPoint": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -18.52685990338164,
+        "max": 27.34765462962963
+      },
+      "n": {
+        "blank": 0,
+        "numeric": 5666,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.0,
+        "max": 31.0
+      }
+    },
+    "ids": {},
+    "first": [
+      "101259",
+      "2023-04-22",
+      "8.591666666666667",
+      "7.880625",
+      "7.550291666666666",
+      "8.210958333333334",
+      "53.130833333333335",
+      "28.14761574074074",
+      "18.77378240740741",
+      "24"
+    ],
+    "last": [
+      "98623",
+      "2023-07-29",
+      "3.1166666666666667",
+      "4.94225",
+      "4.651041666666667",
+      "5.233458333333333",
+      "60.70970833333333",
+      "31.105671296296297",
+      "23.247612962962965",
+      "24"
+    ]
+  },
+  {
+    "path": "mlops/data/real_collocation_hourly.csv",
+    "rows": 159648,
+    "columns": [
+      "",
+      "date2",
+      "AQSID",
+      "conc",
+      "sensor_index",
+      "pm2.5_cf_1_a",
+      "pm2.5_cf_1_b",
+      "A_B_Avg",
+      "humidity_a",
+      "temp_Celsius",
+      "dewPoint",
+      "code",
+      "RH",
+      "air_temp",
+      "dew_point"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 179879.0
+      },
+      "date2": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 159648,
+        "min": null,
+        "max": null
+      },
+      "AQSID": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 120570113.0,
+        "max": 840518100008.0
+      },
+      "conc": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 98.8
+      },
+      "sensor_index": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 6008.0,
+        "max": 178279.0
+      },
+      "pm2.5_cf_1_a": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.502,
+        "max": 352.3
+      },
+      "pm2.5_cf_1_b": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.501,
+        "max": 336.332
+      },
+      "A_B_Avg": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.507,
+        "max": 344.316
+      },
+      "humidity_a": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 8.633,
+        "max": 100.0
+      },
+      "temp_Celsius": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -17.1294444444444,
+        "max": 50.1805555555556
+      },
+      "dewPoint": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -26.0544444444444,
+        "max": 33.3889555555556
+      },
+      "code": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 159648,
+        "min": null,
+        "max": null
+      },
+      "RH": {
+        "blank": 0,
+        "numeric": 158338,
+        "nonfinite": 0,
+        "text": 1310,
+        "min": 8.29535742684975,
+        "max": 100.0
+      },
+      "air_temp": {
+        "blank": 0,
+        "numeric": 158923,
+        "nonfinite": 0,
+        "text": 725,
+        "min": -16.3333333333333,
+        "max": 41.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 158340,
+        "nonfinite": 0,
+        "text": 1308,
+        "min": -22.2,
+        "max": 29.4
+      }
+    },
+    "ids": {},
+    "first": [
+      "1",
+      "2021-01-01",
+      "121150013",
+      "19.1",
+      "16317",
+      "42.829",
+      "42.688",
+      "42.7585",
+      "59.466",
+      "26.8333333333333",
+      "18.7265333333333",
+      "722115-12871",
+      "71.3238103301944",
+      "23.3",
+      "17.8"
+    ],
+    "last": [
+      "179879",
+      "2023-08-27 23:00:00",
+      "482010046",
+      "13.7",
+      "166421",
+      "17.438",
+      "18.874",
+      "18.156",
+      "17.033",
+      "44.4255555555556",
+      "27.8321555555556",
+      "720594-00188",
+      "21.3198881650304",
+      "40",
+      "14"
+    ]
+  },
+  {
+    "path": "mlops/data/unified_megaset.csv",
+    "rows": 109120,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "conc",
+      "source"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 109120,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.5,
+        "max": 1216.8
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 109120,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 123.73
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 109120,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -25.35,
+        "max": 44.45
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 109120,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.2,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 109120,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -35.76,
+        "max": 84.0
+      },
+      "conc": {
+        "blank": 0,
+        "numeric": 109120,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.5,
+        "max": 517.72
+      },
+      "source": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 109120,
+        "min": null,
+        "max": null
+      }
+    },
+    "ids": {
+      "source": [
+        "EPA_Hourly",
+        "EPA_National_Alaska",
+        "EPA_National_Central Southwest",
+        "EPA_National_North",
+        "EPA_National_Southeast",
+        "EPA_National_West",
+        "Hanoi_1Year_Climate",
+        "Hanoi_ThanhXuan_CV_NhanChinh",
+        "Hanoi_ThanhXuan_CentralHub",
+        "Hanoi_ThanhXuan_HUS_NguyenTrai",
+        "Hanoi_ThanhXuan_KhuongDinh",
+        "Hanoi_ThanhXuan_KimGiang",
+        "Hanoi_ThanhXuan_NguyenTuan",
+        "Hanoi_ThanhXuan_ThanhXuanBac",
+        "Hanoi_ThanhXuan_TrungHoa",
+        "Indonesia_Tropical_Peatland",
+        "Tropical_Hygroscopic_Wet"
+      ]
+    },
+    "first": [
+      "42.76",
+      "0.14",
+      "23.3",
+      "71.32",
+      "17.8",
+      "19.1",
+      "EPA_Hourly"
+    ],
+    "last": [
+      "135.13",
+      "1.39",
+      "20.2",
+      "82.0",
+      "17.02",
+      "62.0",
+      "Hanoi_1Year_Climate"
+    ]
+  }
+]

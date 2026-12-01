@@ -1,0 +1,615 @@
+[
+  {
+    "path": ".agents/teamwork/explorer_m1_r2_1/preprocessed_data.npz",
+    "sha256": "337d6b536d0aa939cf817b6014d21b598f1a04e58d8829da20f97b1f0b987e9a",
+    "arrays": [
+      {
+        "name": "X_train_raw",
+        "shape": [
+          29566,
+          8
+        ],
+        "dtype": "float32",
+        "elements": 236528,
+        "finite": 236528,
+        "nan": 0,
+        "inf": 0,
+        "min": -49.66999816894531,
+        "max": 2967.5
+      },
+      {
+        "name": "PM_train",
+        "shape": [
+          29566
+        ],
+        "dtype": "float32",
+        "elements": 29566,
+        "finite": 29566,
+        "nan": 0,
+        "inf": 0,
+        "min": -0.10999999940395355,
+        "max": 597.5599975585938
+      },
+      {
+        "name": "Ref_train",
+        "shape": [
+          29566
+        ],
+        "dtype": "float32",
+        "elements": 29566,
+        "finite": 29566,
+        "nan": 0,
+        "inf": 0,
+        "min": -0.10999999940395355,
+        "max": 597.5599975585938
+      },
+      {
+        "name": "RH_train",
+        "shape": [
+          29566
+        ],
+        "dtype": "float32",
+        "elements": 29566,
+        "finite": 29566,
+        "nan": 0,
+        "inf": 0,
+        "min": 1.0,
+        "max": 100.0
+      },
+      {
+        "name": "X_test_raw",
+        "shape": [
+          8688,
+          8
+        ],
+        "dtype": "float32",
+        "elements": 69504,
+        "finite": 69504,
+        "nan": 0,
+        "inf": 0,
+        "min": -12.449999809265137,
+        "max": 1844.199951171875
+      },
+      {
+        "name": "PM_test",
+        "shape": [
+          8688
+        ],
+        "dtype": "float32",
+        "elements": 8688,
+        "finite": 8688,
+        "nan": 0,
+        "inf": 0,
+        "min": -0.15000000596046448,
+        "max": 505.2300109863281
+      },
+      {
+        "name": "Ref_test",
+        "shape": [
+          8688
+        ],
+        "dtype": "float32",
+        "elements": 8688,
+        "finite": 8688,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.009999999776482582,
+        "max": 505.2300109863281
+      },
+      {
+        "name": "RH_test",
+        "shape": [
+          8688
+        ],
+        "dtype": "float32",
+        "elements": 8688,
+        "finite": 8688,
+        "nan": 0,
+        "inf": 0,
+        "min": 10.300000190734863,
+        "max": 100.0
+      },
+      {
+        "name": "x_min",
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "elements": 8,
+        "finite": 8,
+        "nan": 0,
+        "inf": 0,
+        "min": -49.66999816894531,
+        "max": 353.0
+      },
+      {
+        "name": "x_max",
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "elements": 8,
+        "finite": 8,
+        "nan": 0,
+        "inf": 0,
+        "min": 1.0,
+        "max": 2967.5
+      },
+      {
+        "name": "denom",
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "elements": 8,
+        "finite": 8,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.7829999923706055,
+        "max": 2614.5
+      },
+      {
+        "name": "X_epa_tr",
+        "shape": [
+          15000,
+          8
+        ],
+        "dtype": "float32",
+        "elements": 120000,
+        "finite": 120000,
+        "nan": 0,
+        "inf": 0,
+        "min": -23.920000076293945,
+        "max": 460.8999938964844
+      },
+      {
+        "name": "PM_epa_tr",
+        "shape": [
+          15000
+        ],
+        "dtype": "float32",
+        "elements": 15000,
+        "finite": 15000,
+        "nan": 0,
+        "inf": 0,
+        "min": 1.5199999809265137,
+        "max": 246.00999450683594
+      },
+      {
+        "name": "Ref_epa_tr",
+        "shape": [
+          15000
+        ],
+        "dtype": "float32",
+        "elements": 15000,
+        "finite": 15000,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.6000000238418579,
+        "max": 93.69999694824219
+      }
+    ]
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+    "sha256": "6f13684551ee63e9d45ac1ac2d8acc7ca3dc3bbbbbbdda5ef67900e909d7b929",
+    "arrays": [
+      {
+        "name": "prediction",
+        "shape": [
+          8674
+        ],
+        "dtype": "float64",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 2.1295587441601116,
+        "max": 146.03891760670066
+      },
+      {
+        "name": "target",
+        "shape": [
+          8674
+        ],
+        "dtype": "float32",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.5400000214576721,
+        "max": 505.2300109863281
+      },
+      {
+        "name": "epa",
+        "shape": [
+          8674
+        ],
+        "dtype": "bool",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "name": "wet",
+        "shape": [
+          8674
+        ],
+        "dtype": "bool",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "name": "csv_row_indices",
+        "shape": [
+          8674
+        ],
+        "dtype": "int64",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 8687.0
+      }
+    ],
+    "recomputed_domains": {
+      "overall": {
+        "samples": 8674,
+        "r2": 0.35418213484475036,
+        "mae": 13.996647647510239,
+        "rmse": 21.155381594943947
+      },
+      "epa": {
+        "samples": 3000,
+        "r2": 0.8193228444087496,
+        "mae": 1.77509538540936,
+        "rmse": 2.6278921257298062
+      },
+      "simulation": {
+        "samples": 5674,
+        "r2": 0.04607703956561937,
+        "mae": 20.458518776573094,
+        "rmse": 26.08698853079133
+      },
+      "wet": {
+        "samples": 2558,
+        "r2": -0.10464768680533032,
+        "mae": 25.318970971368486,
+        "rmse": 29.76727225962544
+      }
+    }
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+    "sha256": "b8f744f0f0ddeca4f1ebb8eedcac3d56aeb2356dc6cc7f879bdae9dfdcb930a9",
+    "arrays": [
+      {
+        "name": "prediction",
+        "shape": [
+          8674
+        ],
+        "dtype": "float64",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 418.53818273617685
+      },
+      {
+        "name": "target",
+        "shape": [
+          8674
+        ],
+        "dtype": "float32",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.5400000214576721,
+        "max": 505.2300109863281
+      },
+      {
+        "name": "epa",
+        "shape": [
+          8674
+        ],
+        "dtype": "bool",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "name": "wet",
+        "shape": [
+          8674
+        ],
+        "dtype": "bool",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "name": "csv_row_indices",
+        "shape": [
+          8674
+        ],
+        "dtype": "int64",
+        "elements": 8674,
+        "finite": 8674,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 8687.0
+      }
+    ],
+    "recomputed_domains": {
+      "overall": {
+        "samples": 8674,
+        "r2": 0.5711624161204524,
+        "mae": 9.367550793114635,
+        "rmse": 17.23900740963331
+      },
+      "epa": {
+        "samples": 3000,
+        "r2": 0.8125627066294075,
+        "mae": 1.8385341088228755,
+        "rmse": 2.6766027100008327
+      },
+      "simulation": {
+        "samples": 5674,
+        "r2": 0.3684847841124581,
+        "mae": 13.348349181002414,
+        "rmse": 21.225562370333027
+      },
+      "wet": {
+        "samples": 2558,
+        "r2": -0.0016421789484744043,
+        "mae": 20.11991821846878,
+        "rmse": 28.345456006480113
+      }
+    }
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/simulation_train_features.npz",
+    "sha256": "4bf2627f89c7b71bd02a30323a1a88d7149f1cb32c473dafd124d32e96f0b220",
+    "arrays": [
+      {
+        "name": "features",
+        "shape": [
+          88494,
+          19
+        ],
+        "dtype": "float32",
+        "elements": 1681386,
+        "finite": 1681386,
+        "nan": 0,
+        "inf": 0,
+        "min": -333.40753173828125,
+        "max": 778.6400146484375
+      },
+      {
+        "name": "target",
+        "shape": [
+          88494
+        ],
+        "dtype": "float32",
+        "elements": 88494,
+        "finite": 88494,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.5,
+        "max": 597.5599975585938
+      }
+    ]
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/source_folds.npz",
+    "sha256": "3f40a6fa87250b9e41d38a0861cd9eb836471bdb6f5a1897a41aee1b49c14988",
+    "arrays": [
+      {
+        "name": "X",
+        "shape": [
+          117925,
+          4
+        ],
+        "dtype": "float32",
+        "elements": 471700,
+        "finite": 471700,
+        "nan": 0,
+        "inf": 0,
+        "min": -17.129444122314453,
+        "max": 344.32000732421875
+      },
+      {
+        "name": "F",
+        "shape": [
+          117925,
+          9
+        ],
+        "dtype": "float32",
+        "elements": 1061325,
+        "finite": 1061325,
+        "nan": 0,
+        "inf": 0,
+        "min": -19.6654052734375,
+        "max": 2032.7301025390625
+      },
+      {
+        "name": "y",
+        "shape": [
+          117925
+        ],
+        "dtype": "float32",
+        "elements": 117925,
+        "finite": 117925,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.6000000238418579,
+        "max": 98.80000305175781
+      },
+      {
+        "name": "fit",
+        "shape": [
+          117925
+        ],
+        "dtype": "bool",
+        "elements": 117925,
+        "finite": 117925,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "name": "base",
+        "shape": [
+          117925
+        ],
+        "dtype": "float64",
+        "elements": 117925,
+        "finite": 117925,
+        "nan": 0,
+        "inf": 0,
+        "min": 1.5490235801531416,
+        "max": 148.49781829614713
+      },
+      {
+        "name": "base_weights",
+        "shape": [
+          4
+        ],
+        "dtype": "float64",
+        "elements": 4,
+        "finite": 4,
+        "nan": 0,
+        "inf": 0,
+        "min": -0.03923990600936505,
+        "max": 4.208919009635024
+      }
+    ]
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/temporal/folds.npz",
+    "sha256": "44c7bcc31c07a30ed2650f8fcc1e91d702d04ba365166b49b19bbba21465f481",
+    "arrays": [
+      {
+        "name": "X",
+        "shape": [
+          117925,
+          19
+        ],
+        "dtype": "float32",
+        "elements": 2240575,
+        "finite": 2240575,
+        "nan": 0,
+        "inf": 0,
+        "min": -94.86565399169922,
+        "max": 344.32000732421875
+      },
+      {
+        "name": "y",
+        "shape": [
+          117925
+        ],
+        "dtype": "float32",
+        "elements": 117925,
+        "finite": 117925,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.6000000238418579,
+        "max": 98.80000305175781
+      },
+      {
+        "name": "fit",
+        "shape": [
+          117925
+        ],
+        "dtype": "bool",
+        "elements": 117925,
+        "finite": 117925,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      {
+        "name": "source_row_indices",
+        "shape": [
+          117925
+        ],
+        "dtype": "int64",
+        "elements": 117925,
+        "finite": 117925,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.0,
+        "max": 156219.0
+      }
+    ]
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/validation_predictions.npz",
+    "sha256": "530cfb0cd00669d01c2e380d7fb473f9e9351c25d87495bdb6213e098ef01667",
+    "arrays": [
+      {
+        "name": "predictions",
+        "shape": [
+          7,
+          11832
+        ],
+        "dtype": "float64",
+        "elements": 82824,
+        "finite": 82824,
+        "nan": 0,
+        "inf": 0,
+        "min": 1.705196063525884,
+        "max": 92.71738407315281
+      },
+      {
+        "name": "target",
+        "shape": [
+          11832
+        ],
+        "dtype": "float32",
+        "elements": 11832,
+        "finite": 11832,
+        "nan": 0,
+        "inf": 0,
+        "min": 0.6000000238418579,
+        "max": 39.79999923706055
+      },
+      {
+        "name": "names",
+        "shape": [
+          7
+        ],
+        "dtype": "<U20",
+        "elements": 7,
+        "unique_values": [
+          "catboost_residual_d5",
+          "catboost_residual_d7",
+          "catboost_residual_d9",
+          "forest_residual",
+          "xgboost_residual_d3",
+          "xgboost_residual_d5",
+          "xgboost_residual_d7"
+        ]
+      }
+    ]
+  }
+]

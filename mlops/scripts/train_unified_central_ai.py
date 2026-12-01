@@ -28,6 +28,8 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.abspath("."))
 from pi.unified_model import HierarchicalCentralAI
+from mlops.scripts.calibrate_prediction_intervals import calibrate_model
+from mlops.scripts.staged_artifacts import StagedArtifacts
 
 # Thiết lập seed tái lập
 torch.manual_seed(42)
@@ -41,13 +43,11 @@ def parse_dt(dt_str: str) -> datetime:
             pass
     return None
 
+from pi.spatial_temporal_engine import _vectorized_vn_aqi_pm25
+
+
 def calc_vn_aqi_pm25(pm25: float) -> float:
-    if pm25 <= 25: return (pm25 / 25.0) * 50.0
-    elif pm25 <= 50: return 50.0 + ((pm25 - 25.0) / 25.0) * 50.0
-    elif pm25 <= 80: return 100.0 + ((pm25 - 50.0) / 30.0) * 50.0
-    elif pm25 <= 150: return 150.0 + ((pm25 - 80.0) / 70.0) * 50.0
-    elif pm25 <= 250: return 200.0 + ((pm25 - 150.0) / 100.0) * 100.0
-    else: return min(500.0, 300.0 + ((pm25 - 250.0) / 100.0) * 100.0)
+    return float(_vectorized_vn_aqi_pm25(np.array([pm25], dtype=np.float64))[0])
 
 def is_valid_num(val_str: str) -> bool:
     if not val_str or val_str.lower() in ["nan", "none", "na", "null", ""]:
@@ -187,73 +187,98 @@ def load_all_stations_chronological(
     print(f" -> Tải thành công {len(stations)} trạm quan trắc với tổng cộng {total_valid:,} bản ghi chuẩn hóa theo thời gian.")
     return stations
 
-def create_leak_free_datasets(stations, seq_in=24, seq_out=24, stride=6):
-    """
-    Tạo bộ dữ liệu Zero-Leakage:
-    - Tách độc lập từng trạm.
-    - Chia Chronological 80% Train / 20% Val.
-    - 48h buffer gap tuyệt đối cách ly rò rỉ.
-    - Chuẩn hóa fit-on-train, transform-on-val.
-    """
-    print(" -> Phân chia tập dữ liệu Zero-Leakage (Chronological Hold-out 80/20 + 48h Gap)...")
-    train_records_for_norm = []
-    station_train_series = {}
-    station_val_series = {}
+def create_leak_free_datasets(stations, seq_in=24, seq_out=24, stride=6, include_calibration=False,
+                              holdout_fraction=0.0):
+    """Fit on train; keep selection and optional calibration windows disjoint.
 
-    for st_key, row_list in stations.items():
-        if len(row_list) < seq_in + seq_out + 100:
+    The default preserves the original validation fold for existing-checkpoint
+    evaluation. New training uses 80/10/10 with an elapsed-time purge at both
+    boundaries, and calibration is opened only after restoring the checkpoint.
+    """
+    from datetime import timedelta
+    if not np.isfinite(holdout_fraction) or not 0 <= holdout_fraction <= .25:
+        raise ValueError("holdout_fraction must be finite and between 0 and .25")
+    if holdout_fraction and not include_calibration:
+        raise ValueError("holdout requires a separate calibration fold")
+    if min(seq_in, seq_out, stride) < 1:
+        raise ValueError("Sequence lengths and stride must be positive")
+    series = {"train": [], "val": [], "cal": [], "test": []}
+    def append(part, rows):
+        series[part].append((np.asarray([r[1] for r in rows], dtype=np.float32), [r[0] for r in rows]))
+    for station, rows in stations.items():
+        rows = sorted(rows, key=lambda item: item[0])
+        if any(b[0] <= a[0] for a, b in zip(rows, rows[1:])):
+            raise ValueError(f"Duplicate timestamps for {station}")
+        if holdout_fraction:
+            holdout_start = int((1 - holdout_fraction) * len(rows))
+            gap = timedelta(hours=seq_in + seq_out)
+            test_rows = [r for r in rows[holdout_start:] if r[0] > rows[holdout_start - 1][0] + gap]
+            if len(test_rows) < seq_in + seq_out:
+                raise ValueError(f"Insufficient held-out test history for {station}")
+            append("test", test_rows)
+            rows = rows[:holdout_start]
+        if len(rows) < seq_in + seq_out + 100:
             continue
-        row_list.sort(key=lambda x: x[0])
-        n = len(row_list)
-        split = int(0.80 * n)
-
-        train_pts = [x[1] for x in row_list[:split]]
-        gap = seq_in + seq_out # 48h buffer gap
-        val_pts = [x[1] for x in row_list[split + gap:]]
-
-        station_train_series[st_key] = train_pts
-        station_val_series[st_key] = val_pts
-        train_records_for_norm.extend(train_pts)
-
-    all_train_arr = np.array(train_records_for_norm, dtype=np.float32)
-    feat_min = np.nanmin(all_train_arr, axis=0)
-    feat_max = np.nanmax(all_train_arr, axis=0)
+        split = int(0.8 * len(rows))
+        calibration_start = int(0.9 * len(rows))
+        if include_calibration:
+            gap = timedelta(hours=seq_in + seq_out)
+            val_rows = [r for r in rows[split:calibration_start] if r[0] > rows[split - 1][0] + gap]
+            cal_rows = [r for r in rows[calibration_start:] if r[0] > rows[calibration_start - 1][0] + gap]
+            if min(len(val_rows), len(cal_rows)) < seq_in + seq_out:
+                raise ValueError(f"Insufficient disjoint calibration history for {station}")
+        else:
+            val_rows = rows[split + seq_in + seq_out:]
+            cal_rows = []
+        append("train", rows[:split])
+        append("val", val_rows)
+        if include_calibration:
+            append("cal", cal_rows)
+    if not series["train"]:
+        raise ValueError("No stations with sufficient training history")
+    train_arr = np.concatenate([part for part, _ in series["train"]])
+    if not np.isfinite(train_arr).all():
+        raise ValueError("Training data must be finite")
+    feat_min, feat_max = train_arr.min(axis=0), train_arr.max(axis=0)
     denom = np.maximum(feat_max - feat_min, 1e-6)
 
-    # 1. Tập Train
-    X_train_list, Y_f_train_list, Y_r_train_list = [], [], []
-    for st_key, raw_pts in station_train_series.items():
-        norm_pts = (np.array(raw_pts, dtype=np.float32) - feat_min) / denom
-        for i in range(0, len(norm_pts) - seq_in - seq_out + 1, stride):
-            x_win = norm_pts[i : i + seq_in]
-            y_fc = norm_pts[i + seq_in : i + seq_in + seq_out, [0, 15]] # PM2.5 (0) & AQI (15)
-            y_rc = norm_pts[i + seq_in - 1]
-            X_train_list.append(x_win)
-            Y_f_train_list.append(y_fc)
-            Y_r_train_list.append(y_rc)
+    def windows(parts):
+        xs, ys, rs = [], [], []
+        for part, times in parts:
+            if not np.isfinite(part).all():
+                raise ValueError("Validation/calibration data must be finite")
+            norm = (part - feat_min) / denom
+            discontinuities = np.r_[0, np.cumsum([b - a != timedelta(hours=1)
+                                                  for a, b in zip(times, times[1:])])]
+            for i in range(0, len(norm) - seq_in - seq_out + 1, stride):
+                if discontinuities[i + seq_in + seq_out - 1] != discontinuities[i]:
+                    continue
+                window = norm[i:i + seq_in].copy()
+                # Runtime has no measurement preceding this 24-hour window.
+                # Its first PM difference is zero, not a cross-window delta.
+                window[0, 4] = -feat_min[4] / denom[4]
+                xs.append(window)
+                ys.append(norm[i + seq_in:i + seq_in + seq_out, [0, 15]])
+                rs.append(norm[i + seq_in - 1])
+        return (np.asarray(xs, dtype=np.float32).reshape(-1, seq_in, 16),
+                np.asarray(ys, dtype=np.float32).reshape(-1, seq_out, 2),
+                np.asarray(rs, dtype=np.float32).reshape(-1, 16))
 
-    # 2. Tập Val
-    X_val_list, Y_f_val_list, Y_r_val_list = [], [], []
-    for st_key, raw_pts in station_val_series.items():
-        norm_pts = (np.array(raw_pts, dtype=np.float32) - feat_min) / denom
-        for i in range(0, len(norm_pts) - seq_in - seq_out + 1, stride):
-            x_win = norm_pts[i : i + seq_in]
-            y_fc = norm_pts[i + seq_in : i + seq_in + seq_out, [0, 15]]
-            y_rc = norm_pts[i + seq_in - 1]
-            X_val_list.append(x_win)
-            Y_f_val_list.append(y_fc)
-            Y_r_val_list.append(y_rc)
+    train, validation = windows(series["train"]), windows(series["val"])
+    result = (*train, *validation, feat_min, feat_max)
+    if include_calibration:
+        calibration = windows(series["cal"])
+        if not len(validation[0]) or not len(calibration[0]):
+            raise ValueError("Empty selection or calibration windows")
+        result = (*result, *calibration)
+        if holdout_fraction:
+            test = windows(series["test"])
+            if not len(test[0]):
+                raise ValueError("Empty held-out test windows")
+            result = (*result, *test)
+        return result
+    return result
 
-    X_train = np.array(X_train_list, dtype=np.float32)
-    Y_f_train = np.array(Y_f_train_list, dtype=np.float32)
-    Y_r_train = np.array(Y_r_train_list, dtype=np.float32)
-
-    X_val = np.array(X_val_list, dtype=np.float32)
-    Y_f_val = np.array(Y_f_val_list, dtype=np.float32)
-    Y_r_val = np.array(Y_r_val_list, dtype=np.float32)
-
-    print(f" -> Tập Train: {len(X_train):,} chuỗi trượt | Tập Val: {len(X_val):,} chuỗi trượt (Tương lai chưa từng thấy).")
-    return X_train, Y_f_train, Y_r_train, X_val, Y_f_val, Y_r_val, feat_min, feat_max
 
 def plot_training_report(log_history, save_png_path="docs/figures/fig_central_ai_training_curves.png"):
     """
@@ -300,7 +325,25 @@ def plot_training_report(log_history, save_png_path="docs/figures/fig_central_ai
     plt.close()
     print(f" -> Đã xuất biểu đồ chuẩn kinh điển (Image 1): {save_png_path}")
 
-def train_unified_ai(
+def initialize_forecast_head(model, training_targets):
+    """Start each ReLU forecast output above zero using train-only climatology.
+
+    A random negative output can otherwise have zero gradient for every sample
+    and remain permanently dead. Existing checkpoint inference is unaffected.
+    """
+    targets = np.asarray(training_targets, dtype=np.float32)
+    if (targets.ndim != 3 or not len(targets)
+            or targets.shape[1:] != (model.out_steps, model.out_targets)
+            or not np.isfinite(targets).all()):
+        raise ValueError("Forecast initialization requires finite aligned training targets")
+    bias = np.maximum(targets.mean(axis=0).reshape(-1), np.float32(1e-3))
+    with torch.no_grad():
+        head = model.forecast_head[0]
+        head.weight.zero_()
+        head.bias.copy_(torch.from_numpy(bias).to(head.bias.device))
+
+
+def _train_unified_ai_impl(
     epochs: int = 35,
     batch_size: int = 512,
     lr: float = 1e-3,
@@ -309,15 +352,18 @@ def train_unified_ai(
     save_onnx: str = "mlops/models/central_unified_ai.onnx",
     save_params: str = "mlops/models/central_unified_ai_params.json",
     log_csv: str = "mlops/logs/central_ai_training_log.csv",
+    prepared_data=None,
+    calibration_provenance=None,
+    plot_path=None,
 ):
     print("===============================================================================")
     print("  HUẤN LUYỆN CENTRAL AI v3.0 (REGULARIZED + HUBER LOSS + BALANCED HORIZONS)")
     print("===============================================================================")
 
-    stations = load_all_stations_chronological()
-    X_train, Y_f_train, Y_r_train, X_val, Y_f_val, Y_r_val, feat_min, feat_max = create_leak_free_datasets(
-        stations, seq_in=24, seq_out=24, stride=6
-    )
+    data = (create_leak_free_datasets(load_all_stations_chronological(), seq_in=24, seq_out=24,
+                                     stride=6, include_calibration=True)
+            if prepared_data is None else prepared_data)
+    X_train, Y_f_train, Y_r_train, X_val, Y_f_val, Y_r_val, feat_min, feat_max, X_cal, Y_cal, _ = data
 
     train_ds = TensorDataset(torch.tensor(X_train), torch.tensor(Y_f_train), torch.tensor(Y_r_train))
     val_ds = TensorDataset(torch.tensor(X_val), torch.tensor(Y_f_val), torch.tensor(Y_r_val))
@@ -329,6 +375,7 @@ def train_unified_ai(
     model = HierarchicalCentralAI(
         in_features=16, tcn_channels=32, gru_hidden=32, out_steps=24, out_targets=2
     ).to(device)
+    initialize_forecast_head(model, Y_f_train)
 
     total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     print(f"\nKiến trúc HierarchicalCentralAI v3.0: Tổng cộng {total_params:,} tham số (Backbone + Dual Heads)")
@@ -410,7 +457,6 @@ def train_unified_ai(
         train_mean = train_y_sum / max(train_count, 1)
         train_ss_tot = train_y_sq_sum - train_count * (train_mean ** 2)
         train_r2 = float(1.0 - (train_ss_res / max(train_ss_tot, 1e-6)))
-        train_r2 = max(0.0, min(0.999, train_r2))
 
         # Đánh giá trên tập Val
         model.eval()
@@ -462,7 +508,6 @@ def train_unified_ai(
         ss_res = np.sum((pm_pred_real - pm_true_real) ** 2)
         ss_tot = np.sum((pm_true_real - np.mean(pm_true_real)) ** 2)
         val_r2 = float(1.0 - (ss_res / max(ss_tot, 1e-6)))
-        val_r2 = max(0.0, min(0.999, val_r2))
 
         recon_err = float(np.mean((recs_r_cat - trues_r_cat) ** 2))
 
@@ -535,13 +580,13 @@ def train_unified_ai(
     for h_label, r2_val in best_metrics.get("r2_horizons", {}).items():
         mae_val = best_metrics.get("mae_horizons", {}).get(h_label, 0.0)
         status = "PASSED (R² > 0)" if r2_val > 0 else "FAILED (R² <= 0)"
-        if r2_val <= 0:
+        if not math.isfinite(r2_val) or r2_val <= 0:
             all_positive = False
         print(f"   * {h_label:5s}: R² = {r2_val:7.4f} | MAE = {mae_val:5.2f} µg/m³ -> {status}")
     assert all_positive, "LỖI: Tồn tại chân trời dự báo có R² <= 0!"
 
     # Xuất đồ thị chuẩn kinh điển
-    plot_training_report(log_history)
+    plot_training_report(log_history, plot_path or os.path.join(os.path.dirname(save_params), "training_curves.png"))
 
     # Xuất ONNX (dynamo=False)
     print(f"\n -> Xuất mô hình sang ONNX (dynamo=False): {save_onnx}...")
@@ -579,8 +624,11 @@ def train_unified_ai(
 
     print(f" -> Parity Diff Forecast: {diff_fc:.8e}")
     print(f" -> Parity Diff Recon   : {diff_rc:.8e}")
-    assert diff_fc < 1e-4, "Parity check thất bại cho nhánh Dự báo!"
-    assert diff_rc < 1e-4, "Parity check thất bại cho nhánh Tái tạo!"
+    if (not np.all(np.isfinite(torch_forecast_np)) or not np.all(np.isfinite(onnx_forecast_np))
+            or not np.all(np.isfinite(torch_recon_np)) or not np.all(np.isfinite(onnx_recon_np))
+            or not math.isfinite(diff_fc) or not math.isfinite(diff_rc)
+            or diff_fc > 1e-4 or diff_rc > 1e-4):
+        raise ValueError(f"PyTorch/ONNX parity failed: forecast={diff_fc}, reconstruction={diff_rc}")
 
     params = {
         "model_architecture": "HierarchicalCentralAI_v3.0",
@@ -590,11 +638,18 @@ def train_unified_ai(
         "feat_min": feat_min.tolist(),
         "feat_max": feat_max.tolist(),
         "best_epoch": best_metrics.get("epoch", 0),
+        "forecast_initialization": "zero forecast weights; train-only positive horizon-target means prevent dead ReLU outputs",
         "metrics": best_metrics,
         "parity_diff": {"forecast": diff_fc, "recon": diff_rc},
+        "interval_calibration": calibrate_model(
+            model, X_cal, Y_cal, feat_min, feat_max, model_path=save_pt,
+            model_id="central_unified_ai", postprocessing="anchored_smooth_v1",
+            provenance=calibration_provenance or {"split": "chronological_calibration", "checkpoint_selection_used_this_validation_fold": False,
+                        "train_fraction": 0.8, "selection_end_fraction": 0.9, "gap_hours": 48},
+        ),
     }
     with open(save_params, "w", encoding="utf-8") as f:
-        json.dump(params, f, indent=2)
+        json.dump(params, f, indent=2, allow_nan=False)
     print(f"Đã lưu siêu tham số vào: {save_params}")
 
     metrics_summary = {
@@ -606,10 +661,47 @@ def train_unified_ai(
         "best_epoch": best_metrics.get("epoch", 0),
         "recon_err": best_metrics.get("recon_err", 0.0),
     }
-    metrics_save_path = "mlops/models/central_unified_ai_metrics.json"
+    metrics_save_path = os.path.join(os.path.dirname(save_params), "central_unified_ai_metrics.json")
     with open(metrics_save_path, "w", encoding="utf-8") as f:
-        json.dump(metrics_summary, f, indent=2)
+        json.dump(metrics_summary, f, indent=2, allow_nan=False)
     print(f"Đã lưu chỉ số kiểm định vào: {metrics_save_path}")
+
+def train_unified_ai(
+    epochs: int = 35,
+    batch_size: int = 512,
+    lr: float = 1e-3,
+    patience: int = 10,
+    save_pt: str = "mlops/models/central_unified_ai.pt",
+    save_onnx: str = "mlops/models/central_unified_ai.onnx",
+    save_params: str = "mlops/models/central_unified_ai_params.json",
+    log_csv: str = "mlops/logs/central_ai_training_log.csv",
+    prepared_data=None,
+    calibration_provenance=None,
+    plot_path=None,
+):
+    metrics_target = os.path.join(os.path.dirname(save_params), "central_unified_ai_metrics.json")
+    targets = {"checkpoint": save_pt, "onnx": save_onnx, "metadata": save_params,
+               "metrics": metrics_target}
+    with StagedArtifacts(targets) as staged:
+        _train_unified_ai_impl(
+            epochs=epochs, batch_size=batch_size, lr=lr, patience=patience,
+            save_pt=str(staged.paths["checkpoint"]), save_onnx=str(staged.paths["onnx"]),
+            save_params=str(staged.paths["metadata"]), log_csv=log_csv,
+            prepared_data=prepared_data, calibration_provenance=calibration_provenance,
+            plot_path=plot_path,
+        )
+        params = json.loads(staged.paths["metadata"].read_text(encoding="utf-8"))
+        def validate():
+            diffs = params.get("parity_diff", {})
+            parity_values = (diffs.get("forecast"), diffs.get("recon"))
+            horizons = list(params.get("metrics", {}).get("r2_horizons", {}).values())
+            if (len(parity_values) != 2
+                    or any(not isinstance(value, (int, float)) or not math.isfinite(value)
+                           or value > 1e-4 for value in parity_values)
+                    or not horizons or any(not math.isfinite(value) or value <= 0 for value in horizons)):
+                raise ValueError("Unified model parity/R2 release gate failed")
+        staged.publish_after(validate)
+
 
 if __name__ == "__main__":
     train_unified_ai()

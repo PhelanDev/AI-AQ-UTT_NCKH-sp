@@ -1,0 +1,29 @@
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp: In function 'void setup()':
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:325:34: error: 'fan_started_ms' was not declared in this scope
+  325 |     while ((uint32_t)(millis() - fan_started_ms) < ESP_WARMUP_SEC * 1000U) {
+      |                                  ^~~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:326:9: error: 'hardware_drain_pms' was not declared in this scope
+  326 |         hardware_drain_pms();
+      |         ^~~~~~~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:339:5: error: 'hardware_drain_pms' was not declared in this scope
+  339 |     hardware_drain_pms(); // Never label warmup FIFO frames as new measurements.
+      |     ^~~~~~~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:340:57: error: 'fan_started_ms' was not declared in this scope
+  340 |     float warmup_elapsed = (float)(uint32_t)(millis() - fan_started_ms) / 1000.0f;
+      |                                                         ^~~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:354:9: error: 'hardware_read_sensor_sample' was not declared in this scope
+  354 |         hardware_read_sensor_sample(i, &sample);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:379:54: error: 'cycle_started_ms' was not declared in this scope
+  379 |     const uint64_t sleep_us = edge_sleep_duration_us(cycle_started_ms, millis());
+      |                                                      ^~~~~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:324:14: warning: unused variable 'sgp41_cond_steps' [-Wunused-variable]
+  324 |     uint32_t sgp41_cond_steps = 0;
+      |              ^~~~~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp: In function 'void loop()':
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:398:16: error: 'pdMS_TO_TICKS' was not declared in this scope
+  398 |     vTaskDelay(pdMS_TO_TICKS(1000));
+      |                ^~~~~~~~~~~~~
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\src\main_firmware.cpp:398:5: error: 'vTaskDelay' was not declared in this scope
+  398 |     vTaskDelay(pdMS_TO_TICKS(1000));
+      |     ^~~~~~~~~~

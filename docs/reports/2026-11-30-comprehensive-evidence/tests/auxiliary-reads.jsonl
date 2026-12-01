@@ -1,0 +1,25 @@
+{"path": "D:\\AQ\\tests\\test_regression_locks.py", "bytes": 3587, "sha256": "2965c9e0df57fdd9a9e5be5b0ea23819b317903fd2272179da59529c00e89b4f", "lines": 81, "read_range": [1, 81]}
+{"path": "D:\\AQ\\tests\\test_m3_adversarial.py", "bytes": 12480, "sha256": "e3f83f53bf4c491a29d94d922d0101c680603f0c3258e53271e236bd4452ec76", "lines": 257, "read_range": [35, 200]}
+{"path": "D:\\AQ\\pi\\forecasting_engine.py", "bytes": 7791, "sha256": "105b21dacebfea82651771c90d92cc78c308e6face65dbf3d98b00f2cf3fb492", "lines": 208, "read_range": [100, 140]}
+{"path": "D:\\AQ\\pi\\web_server.py", "bytes": 21998, "sha256": "b2d48681f5a395cbeef0b33281e6a137907c0ca646cc968a6117315a414b998b", "lines": 456, "read_range": [45, 175]}
+{"path": "D:\\AQ\\pi\\web_server.py", "bytes": 21998, "sha256": "b2d48681f5a395cbeef0b33281e6a137907c0ca646cc968a6117315a414b998b", "lines": 456, "read_range": [390, 430]}
+{"path": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\timing-recheck.log", "bytes": 202, "sha256": "7cdba663cb9ab411403b408756c1849da314e3ade755f0f09f93196f4386f8ee", "lines": 5, "full_read": true}
+{"path": "D:\\AQ\\pi\\central_engine.py", "bytes": 67516, "sha256": "d432d6cf9ba6bfc79d8970c71b56e67a1bb4686ab66aea08d19f8bc806e21b53", "lines": 1377, "read_range": [1, 125]}
+{"path": "D:\\AQ\\tests\\test_audit_fixes.py", "bytes": 5566, "sha256": "05614c5863968e238f0f1a9bf37a2df085efcd4a2d1e7d0de755a7a9ed139cfa", "lines": 132, "read_range": [1, 132]}
+{"path": "D:\\AQ\\pi\\__init__.py", "bytes": 3347, "sha256": "0cf664672c3149c218c99e92a3e179ccb73e6c1e6a9dba89dd9b90b710f6a9a2", "lines": 136, "read_range": [1, 136]}
+{"path": "D:\\AQ\\pi\\central_engine.py", "bytes": 67516, "sha256": "d432d6cf9ba6bfc79d8970c71b56e67a1bb4686ab66aea08d19f8bc806e21b53", "lines": 1377, "read_range": [185, 224]}
+{"path": "D:\\AQ\\tests\\test_central_runtime_contracts.py", "bytes": 7866, "sha256": "eb78393b044e6db218480ed12dbe8bb24a6f8499ca00dac2af8c57fd6950646a", "lines": 167, "read_range": [1, 87]}
+{"path": "D:\\AQ\\pytest.ini", "bytes": 85, "sha256": "e8783c96efc0bbb813ff561b618e69287bb0cfe542394b9e8916e3c6fdd3f626", "lines": 3, "read_range": [1, 3]}
+{"path": "D:\\AQ\\.gitignore", "bytes": 875, "sha256": "da3d952debf891671a96d0ae617464369ecd2ff0167cb55ed66c9636bf9d806b", "lines": 64, "read_range": [1, 64]}
+{"path": "D:\\AQ\\pi\\anomaly_engine.py", "bytes": 9129, "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3", "lines": 226, "read_range": [125, 170]}
+{"path": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\runtime-probes.json", "sha256": "045b7847e00d809a7a8ef7fb0f95e9bf1e803810516b526dea494c283c0ce32f", "bytes": 839, "lines": 32, "full_read": true}
+{"path": "D:\\AQ\\tests\\e2e\\test_tier1_features.py", "bytes": 39063, "sha256": "e2866acb2a9a4fe6b8c11e3ad4e513d942429df50d4a20f09b900b097de4e19a", "lines": 915, "read_range": [530, 555]}
+{"path": "D:\\AQ\\tests\\test_store_and_forward_sync.py", "bytes": 3129, "sha256": "0aeca20d9c76e1b947b4658ea297fafbb2ebe45131c224fdfc70e512a11a726e", "lines": 79, "read_range": [1, 79]}
+{"path": "D:\\AQ\\tests\\test_firmware_audit_contracts.py", "bytes": 11317, "sha256": "dfc85beb4b5761406cffa2e729074f0ac5995349b47c46692ab172e70cbc01fa", "lines": 236, "read_range": [1, 135]}
+{"path": "D:\\AQ\\tests\\adversarial_m4_stress_harness.py", "bytes": 16846, "sha256": "53377559cffcf0146cc161fdbae6e5f173bcea8e33e9d978506c3e743c0ff788", "lines": 364, "read_range": [215, 364]}
+{"path": "D:\\AQ\\tests\\measure_m3_2_metrics.py", "bytes": 4238, "sha256": "aa312d1375428a40ee7bc66cbf1294fe581d065cd2f35da2eb6b9c63f4375579", "lines": 102, "read_range": [1, 102]}
+{"path": "D:\\AQ\\tests\\dashboard_browser_smoke.py", "bytes": 4622, "sha256": "deb879c125acaac4cee1c8251b68e9997dd4e7dfef9b0aad2c8f75e927dacf05", "lines": 82, "read_range": [1, 82]}
+{"path": "D:\\AQ\\tests\\e2e\\test_runner.py", "bytes": 8408, "sha256": "24c9097d496ae90bbb0edaf66412b04e84bcb50357c1d9f9bddc68536c4d9751", "lines": 238, "read_range": [120, 200]}
+{"path": "D:\\AQ\\tests\\test_docx_report_verification.py", "bytes": 12874, "sha256": "17bfc04d639947449d7e9ee316cf75fb7ac333851af9b8bce502ee17249c3afd", "lines": 291, "read_range": [78, 167]}
+{"path": "D:\\AQ\\esp\\include\\display_mqtt_hal.h", "bytes": 8603, "sha256": "489288d1edc3fef101c8ddd3e5d4ad52776a8a15f1468b45eed1fdecb0673992", "lines": 218, "read_range": [65, 100]}
+{"path": "D:\\AQ\\pi\\telemetry_store.py", "bytes": 8518, "sha256": "8369b105e36ae06f26c5d37299c7e541ef80b430d6d404e909f07d999da87e88", "lines": 176, "read_range": [1, 122]}

@@ -1,0 +1,194 @@
+[
+  {
+    "probe": "fresh_single_station_holdout",
+    "samples": 2254,
+    "stations": [
+      "HANOI_GROUND",
+      "HN_HOANKIEM",
+      "HN_THANHXUAN",
+      "HP_DINHVU"
+    ],
+    "dropped": {
+      "HN_DONGANH": "HN_HOANKIEM",
+      "BN_YENPHONG": "HN_HOANKIEM"
+    },
+    "trainer_features_metrics": {
+      "mae_overall": 14.318300247192383,
+      "rmse_overall": 22.026611328125,
+      "r2_overall": 0.4283485067492565,
+      "mae_horizons": {
+        "+1h": 4.0414323806762695,
+        "+3h": 9.800849914550781,
+        "+6h": 13.143437385559082,
+        "+12h": 15.796769142150879,
+        "+24h": 16.64842987060547
+      },
+      "r2_horizons": {
+        "+1h": 0.9072603472346843,
+        "+3h": 0.691078887572419,
+        "+6h": 0.4867851755885555,
+        "+12h": 0.38190159174429505,
+        "+24h": 0.293981907505136
+      }
+    },
+    "trainer_features_coverage": 0.6948572907423839,
+    "metadata_metric_deltas": {
+      "mae_overall": 0.0,
+      "rmse_overall": 0.0,
+      "r2_overall": 0.0
+    },
+    "runtime_features_metrics": {
+      "mae_overall": 14.318304061889648,
+      "rmse_overall": 22.026517868041992,
+      "r2_overall": 0.4283533856144395,
+      "mae_horizons": {
+        "+1h": 4.041520595550537,
+        "+3h": 9.801310539245605,
+        "+6h": 13.143628120422363,
+        "+12h": 15.796699523925781,
+        "+24h": 16.64845085144043
+      },
+      "r2_horizons": {
+        "+1h": 0.9072569031376563,
+        "+3h": 0.6910609713445499,
+        "+6h": 0.4867804998994095,
+        "+12h": 0.38191297411597236,
+        "+24h": 0.29397693849102746
+      }
+    },
+    "runtime_features_coverage": 0.6948388050872523,
+    "runtime_vs_trainer_max_prediction_delta_ugm3": 0.15690231323242188,
+    "different_first_differences": 2200,
+    "fold_ranges": {
+      "HANOI_GROUND": {
+        "train": {
+          "start_epoch": 1678208400.0,
+          "end_epoch": 1698760800.0,
+          "rows": 5710
+        },
+        "val": {
+          "start_epoch": 1698937200.0,
+          "end_epoch": 1702555200.0,
+          "rows": 1006
+        },
+        "calib": {
+          "start_epoch": 1702731600.0,
+          "end_epoch": 1705716000.0,
+          "rows": 830
+        },
+        "test": {
+          "start_epoch": 1705892400.0,
+          "end_epoch": 1709830800.0,
+          "rows": 1095
+        }
+      },
+      "HN_HOANKIEM": {
+        "train": {
+          "start_epoch": 1659571200.0,
+          "end_epoch": 1709028000.0,
+          "rows": 13739
+        },
+        "val": {
+          "start_epoch": 1709204400.0,
+          "end_epoch": 1718157600.0,
+          "rows": 2488
+        },
+        "calib": {
+          "start_epoch": 1718334000.0,
+          "end_epoch": 1725768000.0,
+          "rows": 2066
+        },
+        "test": {
+          "start_epoch": 1725944400.0,
+          "end_epoch": 1735660800.0,
+          "rows": 2700
+        }
+      },
+      "HN_THANHXUAN": {
+        "train": {
+          "start_epoch": 1659571200.0,
+          "end_epoch": 1709028000.0,
+          "rows": 13739
+        },
+        "val": {
+          "start_epoch": 1709204400.0,
+          "end_epoch": 1718157600.0,
+          "rows": 2488
+        },
+        "calib": {
+          "start_epoch": 1718334000.0,
+          "end_epoch": 1725768000.0,
+          "rows": 2066
+        },
+        "test": {
+          "start_epoch": 1725944400.0,
+          "end_epoch": 1735660800.0,
+          "rows": 2700
+        }
+      },
+      "HP_DINHVU": {
+        "train": {
+          "start_epoch": 1659571200.0,
+          "end_epoch": 1709028000.0,
+          "rows": 13739
+        },
+        "val": {
+          "start_epoch": 1709204400.0,
+          "end_epoch": 1718157600.0,
+          "rows": 2488
+        },
+        "calib": {
+          "start_epoch": 1718334000.0,
+          "end_epoch": 1725768000.0,
+          "rows": 2066
+        },
+        "test": {
+          "start_epoch": 1725944400.0,
+          "end_epoch": 1735660800.0,
+          "rows": 2700
+        }
+      }
+    },
+    "regional_training_timestamps_inside_ground_test": {
+      "HN_HOANKIEM": 872,
+      "HN_THANHXUAN": 872,
+      "HP_DINHVU": 872
+    },
+    "artifacts_unchanged": true
+  },
+  {
+    "probe": "full_resmlp_epa_selection_time_overlap",
+    "source": "mlops/data/real_collocation_hourly.csv",
+    "fused_train": "mlops/data/multisensor_training_set.csv",
+    "exact_numeric_lineage_matched": 15000,
+    "fit_count": 12000,
+    "validation_count": 3000,
+    "fit_range": [
+      "2021-01-01T01:00:00",
+      "2023-02-15T16:00:00"
+    ],
+    "validation_range": [
+      "2021-01-01T01:00:00",
+      "2023-02-15T16:00:00"
+    ],
+    "shared_timestamps": 1296,
+    "fit_rows_at_or_after_validation_start": 12000,
+    "latest_fit_after_first_validation": true
+  },
+  {
+    "probe": "all_models_missing_single_station",
+    "central_inventory_stems": [
+      "central_forecaster",
+      "central_autoencoder",
+      "central_unified_ai"
+    ],
+    "system_adds": [
+      "M1_Edge_TinyML_ESP32S3"
+    ],
+    "missing_stem": "single_station_forecaster",
+    "active_artifacts_exist": true,
+    "runtime_default_uses_it": true,
+    "omitted": true,
+    "specification_line": 462
+  }
+]

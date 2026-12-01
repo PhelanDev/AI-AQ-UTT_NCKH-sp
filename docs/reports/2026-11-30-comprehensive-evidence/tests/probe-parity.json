@@ -1,0 +1,10 @@
+{
+  "probe": "parity",
+  "status": "completed",
+  "result": {
+    "calls": 1000,
+    "nan_batches": 200,
+    "nan_elements": 153600,
+    "original_test_returned_successfully": true
+  }
+}

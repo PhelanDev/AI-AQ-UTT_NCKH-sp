@@ -1,0 +1,17 @@
+
+============================================================
+   ESP32-S3 AIR QUALITY MONITOR - 15-MIN DUTY CYCLE FIRMWARE 
+============================================================
+[BOOT] Cold Boot / Power-On Reset. Initializing RTC drift state...
+[FSM] Status: AnomalyCode=4, PM2.5_Cal=120.00 ug/m3, VN-AQI=179
+[FSM] Actions: LCD=UPDATED, Telemetry=QUEUED, PMS_SET=LOW
+
+============================================================
+   ESP32-S3 AIR QUALITY MONITOR - 15-MIN DUTY CYCLE FIRMWARE 
+============================================================
+[BOOT] Cold Boot / Power-On Reset. Initializing RTC drift state...
+[FSM] Status: AnomalyCode=4, PM2.5_Cal=120.00 ug/m3, VN-AQI=179
+[FSM] Actions: LCD=UPDATED, Telemetry=SENT, PMS_SET=LOW
+PAYLOAD {"station_id":"STATION_01","timestamp":1731063645,"pm1_raw":120.00,"pm2_raw":120.00,"pm25_calibrated":120.00,"pm10_raw":166.00,"temp_c":22.00,"rh_percent":95.00,"co2_ppm":null,"gas_proxy":null,"aqi":179,"sensor_valid":true,"sensor_faults":24,"correction_mode":"raw_degraded","anomaly_code":4,"flags":2,"is_backfill":true}
+PAYLOAD {"station_id":"STATION_01","timestamp":1731063704,"pm1_raw":120.00,"pm2_raw":120.00,"pm25_calibrated":120.00,"pm10_raw":166.00,"temp_c":22.00,"rh_percent":95.00,"co2_ppm":null,"gas_proxy":null,"aqi":179,"sensor_valid":true,"sensor_faults":24,"correction_mode":"raw_degraded","anomaly_code":4,"flags":1,"is_backfill":false}
+PASS clock_recovery

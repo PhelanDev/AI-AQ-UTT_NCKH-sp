@@ -1,0 +1,315 @@
+test_f10_01_output_tensor_shape (tests.e2e.test_tier1_features.TestTier1Feature10ForecastingNetwork.test_f10_01_output_tensor_shape)
+Forecaster outputs tensor of shape (B, 24, 2). ... ok
+test_f10_02_gradient_flow (tests.e2e.test_tier1_features.TestTier1Feature10ForecastingNetwork.test_f10_02_gradient_flow)
+Simple model demonstrates non-zero gradient backpropagation. ... ok
+test_f10_03_dilated_receptive_field (tests.e2e.test_tier1_features.TestTier1Feature10ForecastingNetwork.test_f10_03_dilated_receptive_field)
+Dilation sequence 1, 2, 4 with kernel 3 covers >= 15 steps. ... ok
+test_f10_04_bigru_hidden_doubling (tests.e2e.test_tier1_features.TestTier1Feature10ForecastingNetwork.test_f10_04_bigru_hidden_doubling)
+Bidirectional GRU output feature dimension is 2 * hidden_size. ... ok
+test_f10_05_horizon_monotonic_uncertainty (tests.e2e.test_tier1_features.TestTier1Feature10ForecastingNetwork.test_f10_05_horizon_monotonic_uncertainty)
+Predicted variance increases or remains steady over 24h horizon. ... ok
+test_f11_01_huber_quadratic_for_small_errors (tests.e2e.test_tier1_features.TestTier1Feature11AsymmetricHuberLoss.test_f11_01_huber_quadratic_for_small_errors)
+Huber loss is 0.5 * e^2 for e <= delta. ... ok
+test_f11_02_huber_linear_for_large_errors (tests.e2e.test_tier1_features.TestTier1Feature11AsymmetricHuberLoss.test_f11_02_huber_linear_for_large_errors)
+Huber loss is linear for e > delta. ... ok
+test_f11_03_asymmetric_peak_penalty (tests.e2e.test_tier1_features.TestTier1Feature11AsymmetricHuberLoss.test_f11_03_asymmetric_peak_penalty)
+Under-predicting severe peaks (>50 ug/m3) incurs greater loss than over-predicting. ... ok
+test_f11_04_r2_score_calculation (tests.e2e.test_tier1_features.TestTier1Feature11AsymmetricHuberLoss.test_f11_04_r2_score_calculation)
+Perfect predictions yield R^2 = 1.0. ... ok
+test_f11_05_trend_penalty_cosine_loss (tests.e2e.test_tier1_features.TestTier1Feature11AsymmetricHuberLoss.test_f11_05_trend_penalty_cosine_loss)
+Trend penalty penalizes anti-correlated slopes. ... ok
+test_f12_01_bottleneck_dimension (tests.e2e.test_tier1_features.TestTier1Feature12DeepAutoencoder.test_f12_01_bottleneck_dimension)
+Latent representation has bottleneck dimension 16. ... ok
+test_f12_02_symmetric_reconstruction_shape (tests.e2e.test_tier1_features.TestTier1Feature12DeepAutoencoder.test_f12_02_symmetric_reconstruction_shape)
+Autoencoder reconstructed tensor matches input shape. ... ok
+test_f12_03_parameter_budget (tests.e2e.test_tier1_features.TestTier1Feature12DeepAutoencoder.test_f12_03_parameter_budget)
+Autoencoder parameter count is compact (< 15,000 params). ... ok
+test_f12_04_latent_space_boundedness (tests.e2e.test_tier1_features.TestTier1Feature12DeepAutoencoder.test_f12_04_latent_space_boundedness)
+Latent representations are finite without NaNs. ... ok
+test_f12_05_zero_input_reconstruction (tests.e2e.test_tier1_features.TestTier1Feature12DeepAutoencoder.test_f12_05_zero_input_reconstruction)
+Zero tensor forward pass computes clean finite output. ... ok
+test_f13_01_mahalanobis_identity_reduces_to_euclidean (tests.e2e.test_tier1_features.TestTier1Feature13MahalanobisAdaptiveThreshold.test_f13_01_mahalanobis_identity_reduces_to_euclidean)
+Mahalanobis distance with identity covariance equals Euclidean norm. ... ok
+test_f13_02_covariance_regularization (tests.e2e.test_tier1_features.TestTier1Feature13MahalanobisAdaptiveThreshold.test_f13_02_covariance_regularization)
+Singular covariance regularizes without raising LinAlgError. ... ok
+test_f13_03_ema_baseline_adaptation (tests.e2e.test_tier1_features.TestTier1Feature13MahalanobisAdaptiveThreshold.test_f13_03_ema_baseline_adaptation)
+EMA updates mean smoothly with beta = 0.98. ... ok
+test_f13_04_three_sigma_threshold_multiplier (tests.e2e.test_tier1_features.TestTier1Feature13MahalanobisAdaptiveThreshold.test_f13_04_three_sigma_threshold_multiplier)
+Dynamic threshold is mu + 3 * sigma. ... ok
+test_f13_05_clean_baseline_trigger_rate (tests.e2e.test_tier1_features.TestTier1Feature13MahalanobisAdaptiveThreshold.test_f13_05_clean_baseline_trigger_rate)
+Normal Gaussian distribution exceeds 3-sigma on < 1% of samples. ... ok
+test_f14_01_classify_fire (tests.e2e.test_tier1_features.TestTier1Feature14PhysicalSignatureClassifier.test_f14_01_classify_fire)
+Multi-station multi-gas elevation classifies as Fire (Class 1). ... ok
+test_f14_02_classify_sensor_drift (tests.e2e.test_tier1_features.TestTier1Feature14PhysicalSignatureClassifier.test_f14_02_classify_sensor_drift)
+Single-station elevation with isolated PM channel classifies as Drift (Class 2). ... ok
+test_f14_03_classify_local_spike (tests.e2e.test_tier1_features.TestTier1Feature14PhysicalSignatureClassifier.test_f14_03_classify_local_spike)
+Single-station transient spike (<15 min) classifies as Local Spike (Class 3). ... ok
+test_f14_04_classify_clean_normal (tests.e2e.test_tier1_features.TestTier1Feature14PhysicalSignatureClassifier.test_f14_04_classify_clean_normal)
+Zero elevated channels classified as Clean (Class 0). ... ok
+test_f14_05_confidence_probability_sum (tests.e2e.test_tier1_features.TestTier1Feature14PhysicalSignatureClassifier.test_f14_05_confidence_probability_sum)
+Classification probabilities sum to 1.0. ... ok
+test_f15_01_export_flag_dynamo_false (tests.e2e.test_tier1_features.TestTier1Feature15PyTorchToONNXExporter.test_f15_01_export_flag_dynamo_false)
+TorchScript backend specifies dynamo=False for stability in PyTorch 2.x. ... ok
+test_f15_02_onnx_numerical_parity_tolerance (tests.e2e.test_tier1_features.TestTier1Feature15PyTorchToONNXExporter.test_f15_02_onnx_numerical_parity_tolerance)
+Parity tolerance threshold is 1e-4. ... ok
+test_f15_03_dummy_input_shape_contract (tests.e2e.test_tier1_features.TestTier1Feature15PyTorchToONNXExporter.test_f15_03_dummy_input_shape_contract)
+Forecaster export dummy input has shape (1, 24, 14). ... ok
+test_f15_04_autoencoder_dummy_input_shape_contract (tests.e2e.test_tier1_features.TestTier1Feature15PyTorchToONNXExporter.test_f15_04_autoencoder_dummy_input_shape_contract)
+Autoencoder export dummy input has shape (1, 48). ... ok
+test_f15_05_opset_version_17_compliance (tests.e2e.test_tier1_features.TestTier1Feature15PyTorchToONNXExporter.test_f15_05_opset_version_17_compliance)
+Opset 17 is within modern ONNX runtime compatibility limits. ... ok
+test_f16_01_intra_op_threads_4 (tests.e2e.test_tier1_features.TestTier1Feature16CortexA76Runtime.test_f16_01_intra_op_threads_4)
+Thread count matches Quad-core ARM Cortex-A76. ... ok
+test_f16_02_sequential_execution_mode (tests.e2e.test_tier1_features.TestTier1Feature16CortexA76Runtime.test_f16_02_sequential_execution_mode)
+Sequential execution prevents thread contention. ... ok
+test_f16_03_enable_all_optimizations (tests.e2e.test_tier1_features.TestTier1Feature16CortexA76Runtime.test_f16_03_enable_all_optimizations)
+Optimization level set to ORT_ENABLE_ALL. ... ok
+test_f16_04_neon_simd_vector_alignment (tests.e2e.test_tier1_features.TestTier1Feature16CortexA76Runtime.test_f16_04_neon_simd_vector_alignment)
+NEON SIMD operates on 128-bit (4x 32-bit float) vectors. ... ok
+test_f16_05_batch_inference_continuity (tests.e2e.test_tier1_features.TestTier1Feature16CortexA76Runtime.test_f16_05_batch_inference_continuity)
+Sequential inference iterations process cleanly. ... ok
+test_f17_01_latency_threshold_50ms (tests.e2e.test_tier1_features.TestTier1Feature17LatencyAndMemoryBenchmark.test_f17_01_latency_threshold_50ms)
+Acceptance threshold requires latency < 50ms per sample. ... ok
+test_f17_02_memory_threshold_100mb (tests.e2e.test_tier1_features.TestTier1Feature17LatencyAndMemoryBenchmark.test_f17_02_memory_threshold_100mb)
+Acceptance threshold requires RSS RAM footprint < 100MB. ... ok
+test_f17_03_warmup_iteration_discard (tests.e2e.test_tier1_features.TestTier1Feature17LatencyAndMemoryBenchmark.test_f17_03_warmup_iteration_discard)
+Warm-up iterations (first 5) are excluded from statistics. ... ok
+test_f17_04_p95_latency_stability (tests.e2e.test_tier1_features.TestTier1Feature17LatencyAndMemoryBenchmark.test_f17_04_p95_latency_stability)
+p95 latency is bounded within 2x mean latency. ... ok
+test_f17_05_benchmark_results_dict_keys (tests.e2e.test_tier1_features.TestTier1Feature17LatencyAndMemoryBenchmark.test_f17_05_benchmark_results_dict_keys)
+Benchmark results report contains required summary keys. ... ok
+test_f18_01_file_exists (tests.e2e.test_tier1_features.TestTier1Feature18LivingArchitectureUpdate.test_f18_01_file_exists)
+Living architecture document 1 exists in workspace. ... ok
+test_f18_02_model_parameter_count (tests.e2e.test_tier1_features.TestTier1Feature18LivingArchitectureUpdate.test_f18_02_model_parameter_count)
+Living doc cites exact 19,297 parameters for edge TinyML. ... ok
+test_f18_03_isolated_psram_pins (tests.e2e.test_tier1_features.TestTier1Feature18LivingArchitectureUpdate.test_f18_03_isolated_psram_pins)
+Living doc cites GPIO33-37 isolation for Octal PSRAM. ... ok
+test_f18_04_dual_pms7003_diff_threshold (tests.e2e.test_tier1_features.TestTier1Feature18LivingArchitectureUpdate.test_f18_04_dual_pms7003_diff_threshold)
+Living doc cites dual PMS7003 difference threshold 25 ug/m3. ... ok
+test_f18_05_psram_circular_buffer_capacity (tests.e2e.test_tier1_features.TestTier1Feature18LivingArchitectureUpdate.test_f18_05_psram_circular_buffer_capacity)
+Living doc cites 4MB PSRAM Circular Ring Buffer capacity. ... ok
+test_f19_01_file_exists (tests.e2e.test_tier1_features.TestTier1Feature19TinyMLAndCentralTrainingUpdate.test_f19_01_file_exists)
+Living training document 2 exists in workspace. ... ok
+test_f19_02_r1_slowness_vector_math (tests.e2e.test_tier1_features.TestTier1Feature19TinyMLAndCentralTrainingUpdate.test_f19_02_r1_slowness_vector_math)
+Living doc 2 records Slowness Vector WLS equation (Milestone 6 update). ... ok
+test_f19_03_r2_forecasting_metrics (tests.e2e.test_tier1_features.TestTier1Feature19TinyMLAndCentralTrainingUpdate.test_f19_03_r2_forecasting_metrics)
+Living doc 2 records forecasting R^2 target > 0.85 (Milestone 6 update). ... ok
+test_f19_04_r3_autoencoder_architecture (tests.e2e.test_tier1_features.TestTier1Feature19TinyMLAndCentralTrainingUpdate.test_f19_04_r3_autoencoder_architecture)
+Living doc 2 records Deep Autoencoder architecture (Milestone 6 update). ... ok
+test_f19_05_r4_temporal_split_anti_leakage (tests.e2e.test_tier1_features.TestTier1Feature19TinyMLAndCentralTrainingUpdate.test_f19_05_r4_temporal_split_anti_leakage)
+Living doc 2 records chronological temporal split to prevent leakage. ... ok
+test_f1_01_station_count_and_keys (tests.e2e.test_tier1_features.TestTier1Feature1MultiStationMesh.test_f1_01_station_count_and_keys)
+Verify exactly 8 stations exist with expected IDs. ... ok
+test_f1_02_distance_matrix_symmetry_and_zeros (tests.e2e.test_tier1_features.TestTier1Feature1MultiStationMesh.test_f1_02_distance_matrix_symmetry_and_zeros)
+Distance matrix must be symmetric with zero diagonal. ... ok
+test_f1_03_adjacency_matrix_gaussian_decay (tests.e2e.test_tier1_features.TestTier1Feature1MultiStationMesh.test_f1_03_adjacency_matrix_gaussian_decay)
+Adjacency matrix values must be 1.0 on diagonal and decay with distance. ... ok
+test_f1_04_triangle_inequality (tests.e2e.test_tier1_features.TestTier1Feature1MultiStationMesh.test_f1_04_triangle_inequality)
+Metric distance between station nodes satisfies triangle inequality. ... ok
+test_f1_05_coordinate_bounds (tests.e2e.test_tier1_features.TestTier1Feature1MultiStationMesh.test_f1_05_coordinate_bounds)
+Station coordinates fall inside the designated Thanh Xuan bounding box. ... ok
+test_f20_01_report_file_presence (tests.e2e.test_tier1_features.TestTier1Feature20FinalScientificReport.test_f20_01_report_file_presence)
+Report file exists in docs or root directory. ... ok
+test_f20_02_report_academic_structure (tests.e2e.test_tier1_features.TestTier1Feature20FinalScientificReport.test_f20_02_report_academic_structure)
+Report structure contains standard academic sections. ... ok
+test_f20_03_scientific_metrics_table (tests.e2e.test_tier1_features.TestTier1Feature20FinalScientificReport.test_f20_03_scientific_metrics_table)
+Report tabulates R^2, RMSE, MAE, and F1. ... ok
+test_f20_04_pi5_hardware_benchmark_table (tests.e2e.test_tier1_features.TestTier1Feature20FinalScientificReport.test_f20_04_pi5_hardware_benchmark_table)
+Report tabulates Quad-core Cortex-A76 benchmark stats. ... ok
+test_f20_05_anti_slop_language_discipline (tests.e2e.test_tier1_features.TestTier1Feature20FinalScientificReport.test_f20_05_anti_slop_language_discipline)
+Report maintains academic rigor without superficial language. ... ok
+test_f2_01_gaussian_puff_peak_at_origin (tests.e2e.test_tier1_features.TestTier1Feature2AdvectionDiffusion.test_f2_01_gaussian_puff_peak_at_origin)
+Gaussian puff concentration has global maximum at center. ... ok
+test_f2_02_gaussian_puff_mass_conservation_scaling (tests.e2e.test_tier1_features.TestTier1Feature2AdvectionDiffusion.test_f2_02_gaussian_puff_mass_conservation_scaling)
+Concentration scales linearly with puff mass. ... ok
+test_f2_03_atmospheric_decay_loss (tests.e2e.test_tier1_features.TestTier1Feature2AdvectionDiffusion.test_f2_03_atmospheric_decay_loss)
+Pollution decays exponentially with time constant lambda_loss = 1.5e-5 s^-1. ... ok
+test_f2_04_ornstein_uhlenbeck_velocity_reversion (tests.e2e.test_tier1_features.TestTier1Feature2AdvectionDiffusion.test_f2_04_ornstein_uhlenbeck_velocity_reversion)
+Ornstein-Uhlenbeck wind speed reverts towards prevailing mean. ... ok
+test_f2_05_dispersion_width_expansion (tests.e2e.test_tier1_features.TestTier1Feature2AdvectionDiffusion.test_f2_05_dispersion_width_expansion)
+Pasquill-Gifford dispersion sigma increases monotonically with distance. ... ok
+test_f3_01_nocturnal_inversion_pblh (tests.e2e.test_tier1_features.TestTier1Feature3DiurnalPBLHandEmissions.test_f3_01_nocturnal_inversion_pblh)
+PBLH is compressed at night (00:00 - 05:00) around 250m. ... ok
+test_f3_02_daytime_convective_pblh_expansion (tests.e2e.test_tier1_features.TestTier1Feature3DiurnalPBLHandEmissions.test_f3_02_daytime_convective_pblh_expansion)
+PBLH expands to >= 1200m during solar heating peak (12:00 - 15:00). ... ok
+test_f3_03_morning_traffic_rush_hour_peak (tests.e2e.test_tier1_features.TestTier1Feature3DiurnalPBLHandEmissions.test_f3_03_morning_traffic_rush_hour_peak)
+Morning rush hour peaks near 08:00. ... ok
+test_f3_04_evening_traffic_rush_hour_peak (tests.e2e.test_tier1_features.TestTier1Feature3DiurnalPBLHandEmissions.test_f3_04_evening_traffic_rush_hour_peak)
+Evening rush hour peaks near 18:00. ... ok
+test_f3_05_weekend_traffic_reduction (tests.e2e.test_tier1_features.TestTier1Feature3DiurnalPBLHandEmissions.test_f3_05_weekend_traffic_reduction)
+Weekend factor reduces peak traffic emissions by 35%. ... ok
+test_f4_01_magnus_tetens_oracle (tests.e2e.test_tier1_features.TestTier1Feature4OpticalSensorSwellingAndEdge.test_f4_01_magnus_tetens_oracle)
+Magnus-Tetens calculation matches authoritative reference. ... ok
+test_f4_02_haenel_swelling_under_60_rh (tests.e2e.test_tier1_features.TestTier1Feature4OpticalSensorSwellingAndEdge.test_f4_02_haenel_swelling_under_60_rh)
+Hänel growth factor is exactly 1.0 when RH <= 60%. ... ok
+test_f4_03_haenel_swelling_extreme_rh (tests.e2e.test_tier1_features.TestTier1Feature4OpticalSensorSwellingAndEdge.test_f4_03_haenel_swelling_extreme_rh)
+Hänel growth exceeds 2.0 under high humidity (RH >= 85%). ... ok
+test_f4_04_sigmoid_humidity_gate_center (tests.e2e.test_tier1_features.TestTier1Feature4OpticalSensorSwellingAndEdge.test_f4_04_sigmoid_humidity_gate_center)
+Adaptive humidity gate is 0.5 at center RH = 55%. ... ok
+test_f4_05_resmlp_bounded_physics_factor (tests.e2e.test_tier1_features.TestTier1Feature4OpticalSensorSwellingAndEdge.test_f4_05_resmlp_bounded_physics_factor)
+Physics factor C is strictly bounded in [0.25, 1.05]. ... ok
+test_f5_01_fire_concurrent_spike (tests.e2e.test_tier1_features.TestTier1Feature5AnomalyPatternInjection.test_f5_01_fire_concurrent_spike)
+Fire anomaly causes concurrent elevation across PM2.5, PM10, CO2, VOC. ... ok
+test_f5_02_sensor_drift_isolation (tests.e2e.test_tier1_features.TestTier1Feature5AnomalyPatternInjection.test_f5_02_sensor_drift_isolation)
+Sensor drift alters single station without elevating gas channels. ... ok
+test_f5_03_hyper_local_spike_decay (tests.e2e.test_tier1_features.TestTier1Feature5AnomalyPatternInjection.test_f5_03_hyper_local_spike_decay)
+Hyper-local burst duration is short (< 15 min). ... ok
+test_f5_04_anomaly_classification_labels (tests.e2e.test_tier1_features.TestTier1Feature5AnomalyPatternInjection.test_f5_04_anomaly_classification_labels)
+Anomaly labels conform to 4 distinct classes: Clean=0, Fire=1, Drift=2, Spike=3. ... ok
+test_f5_05_fire_temporal_envelope (tests.e2e.test_tier1_features.TestTier1Feature5AnomalyPatternInjection.test_f5_05_fire_temporal_envelope)
+Fire envelope exhibits rapid rise and exponential decay. ... ok
+test_f6_01_strict_temporal_ordering (tests.e2e.test_tier1_features.TestTier1Feature6ChronologicalDataSplitting.test_f6_01_strict_temporal_ordering)
+Timestamps are strictly non-overlapping across Train, Val, and Test. ... ok
+test_f6_02_split_proportions (tests.e2e.test_tier1_features.TestTier1Feature6ChronologicalDataSplitting.test_f6_02_split_proportions)
+Split sizes conform to 70% / 15% / 15% specification. ... ok
+test_f6_03_zero_temporal_leakage (tests.e2e.test_tier1_features.TestTier1Feature6ChronologicalDataSplitting.test_f6_03_zero_temporal_leakage)
+No common indices exist across the three partitions. ... ok
+test_f6_04_sliding_window_tensor_shapes (tests.e2e.test_tier1_features.TestTier1Feature6ChronologicalDataSplitting.test_f6_04_sliding_window_tensor_shapes)
+Sliding window tensor dimensions match (B, T_in, N_stations, F). ... ok
+test_f6_05_dataloader_reproducibility (tests.e2e.test_tier1_features.TestTier1Feature6ChronologicalDataSplitting.test_f6_05_dataloader_reproducibility)
+DataLoader with fixed seed produces identical batches. ... ok
+test_f7_01_self_correlation_is_identity (tests.e2e.test_tier1_features.TestTier1Feature7TimeLagCrossCorrelation.test_f7_01_self_correlation_is_identity)
+R_ii(0) equals exactly 1.0 for standardized signals. ... ok
+test_f7_02_correlation_bounded (tests.e2e.test_tier1_features.TestTier1Feature7TimeLagCrossCorrelation.test_f7_02_correlation_bounded)
+Cross-correlation coefficients lie in [-1.0, 1.0]. ... ok
+test_f7_03_optimal_lag_anti_symmetry (tests.e2e.test_tier1_features.TestTier1Feature7TimeLagCrossCorrelation.test_f7_03_optimal_lag_anti_symmetry)
+Optimal time lag satisfies tau_ji* = -tau_ij*. ... ok
+test_f7_04_synthetic_plume_delay_recovery (tests.e2e.test_tier1_features.TestTier1Feature7TimeLagCrossCorrelation.test_f7_04_synthetic_plume_delay_recovery)
+Cross-correlation successfully identifies known injected time delay. ... ok
+test_f7_05_correlation_threshold_filtering (tests.e2e.test_tier1_features.TestTier1Feature7TimeLagCrossCorrelation.test_f7_05_correlation_threshold_filtering)
+Pairs with peak correlation below threshold 0.55 are rejected. ... ok
+test_f8_01_slowness_reversibility (tests.e2e.test_tier1_features.TestTier1Feature8SlownessVectorWLS.test_f8_01_slowness_reversibility)
+Slowness vector relation v = s / ||s||^2 correctly inverts. ... ok
+test_f8_02_oracle_wls_recovery (tests.e2e.test_tier1_features.TestTier1Feature8SlownessVectorWLS.test_f8_02_oracle_wls_recovery)
+Oracle WLS recovers wind velocity from synthetic time delays. ... ok
+test_f8_03_wind_bearing_range (tests.e2e.test_tier1_features.TestTier1Feature8SlownessVectorWLS.test_f8_03_wind_bearing_range)
+Calculated bearing is in [0, 360) degrees. ... ok
+test_f8_04_wls_weighted_matrix (tests.e2e.test_tier1_features.TestTier1Feature8SlownessVectorWLS.test_f8_04_wls_weighted_matrix)
+Weighted least squares downweights pairs with low correlation. ... ok
+test_f8_05_calm_condition_regularization (tests.e2e.test_tier1_features.TestTier1Feature8SlownessVectorWLS.test_f8_05_calm_condition_regularization)
+Near-zero delays regularize smoothly without division by zero. ... ok
+test_f9_01_plume_crosswind_falloff (tests.e2e.test_tier1_features.TestTier1Feature9InverseGaussianPlumeLocalization.test_f9_01_plume_crosswind_falloff)
+Concentration decays exponentially in crosswind direction. ... ok
+test_f9_02_source_upwind_projection (tests.e2e.test_tier1_features.TestTier1Feature9InverseGaussianPlumeLocalization.test_f9_02_source_upwind_projection)
+Source must lie in the upwind direction of observation point. ... ok
+test_f9_03_grid_search_localization (tests.e2e.test_tier1_features.TestTier1Feature9InverseGaussianPlumeLocalization.test_f9_03_grid_search_localization)
+Grid inversion identifies nearest source coordinates. ... ok
+test_f9_04_non_negative_emission_rate (tests.e2e.test_tier1_features.TestTier1Feature9InverseGaussianPlumeLocalization.test_f9_04_non_negative_emission_rate)
+Estimated emission strength Q is strictly non-negative. ... ok
+test_f9_05_multi_station_triangulation_consistency (tests.e2e.test_tier1_features.TestTier1Feature9InverseGaussianPlumeLocalization.test_f9_05_multi_station_triangulation_consistency)
+Triangulation with multiple stations narrows residual error. ... ok
+test_b1_01_zero_humidity_haenel_swelling (tests.e2e.test_tier2_boundaries.TestTier2AtmosphericBoundaries.test_b1_01_zero_humidity_haenel_swelling)
+RH = 0.0% (bone dry) yields exactly 1.0 swelling factor without division by zero. ... ok
+test_b1_02_saturation_humidity_dew_point (tests.e2e.test_tier2_boundaries.TestTier2AtmosphericBoundaries.test_b1_02_saturation_humidity_dew_point)
+At RH = 100.0%, Magnus-Tetens dew point equals ambient temperature. ... ok
+test_b1_03_supersaturation_clipping (tests.e2e.test_tier2_boundaries.TestTier2AtmosphericBoundaries.test_b1_03_supersaturation_clipping)
+RH > 100.0% (supersaturated mist) clips safely without negative or infinite denominator. ... ok
+test_b1_04_extreme_freezing_temperature (tests.e2e.test_tier2_boundaries.TestTier2AtmosphericBoundaries.test_b1_04_extreme_freezing_temperature)
+Magnus-Tetens handles extreme arctic temperature (-30 deg C) cleanly. ... ok
+test_b1_05_extreme_tropical_heat (tests.e2e.test_tier2_boundaries.TestTier2AtmosphericBoundaries.test_b1_05_extreme_tropical_heat)
+Magnus-Tetens handles extreme heat (+55 deg C) cleanly. ... ok
+test_b4_01_catastrophic_fire_spike_magnitude (tests.e2e.test_tier2_boundaries.TestTier2ExtremeSensorValuesAndSpikes.test_b4_01_catastrophic_fire_spike_magnitude)
+PM2.5 spike > 1500 ug/m3 processes through calibration without overflow. ... ok
+test_b4_02_zero_pm_baseline (tests.e2e.test_tier2_boundaries.TestTier2ExtremeSensorValuesAndSpikes.test_b4_02_zero_pm_baseline)
+Zero PM reading produces zero calibrated PM without negative glitch. ... ok
+test_b4_03_negative_raw_sensor_clipping (tests.e2e.test_tier2_boundaries.TestTier2ExtremeSensorValuesAndSpikes.test_b4_03_negative_raw_sensor_clipping)
+Negative raw sensor noise (-25.0 ug/m3) clips to non-negative zero. ... ok
+test_b4_04_severe_sensor_drift_boundary (tests.e2e.test_tier2_boundaries.TestTier2ExtremeSensorValuesAndSpikes.test_b4_04_severe_sensor_drift_boundary)
+Drift of +500 ug/m3 over time isolated to single station. ... ok
+test_b4_05_constant_flatlined_sensor (tests.e2e.test_tier2_boundaries.TestTier2ExtremeSensorValuesAndSpikes.test_b4_05_constant_flatlined_sensor)
+Zero variance signal (flatline at 35.0) detected by standard deviation check. ... ok
+test_b6_01_float32_dynamic_range (tests.e2e.test_tier2_boundaries.TestTier2HardwareAndResourceLimits.test_b6_01_float32_dynamic_range)
+All computed values remain within IEEE 754 float32 dynamic range [1e-38, 1e38]. ... ok
+test_b6_02_memory_budget_sliding_windows (tests.e2e.test_tier2_boundaries.TestTier2HardwareAndResourceLimits.test_b6_02_memory_budget_sliding_windows)
+1,000 sliding windows (B=1000, T=24, N=8, F=11) in float32 consumes < 10 MB. ... ok
+test_b6_03_gradient_norm_clipping (tests.e2e.test_tier2_boundaries.TestTier2HardwareAndResourceLimits.test_b6_03_gradient_norm_clipping)
+Gradient clipping caps norm at 1.0. ... ok
+test_b6_04_single_step_horizon_boundary (tests.e2e.test_tier2_boundaries.TestTier2HardwareAndResourceLimits.test_b6_04_single_step_horizon_boundary)
+Forecasting head supports single-step horizon slice. ... ok
+test_b6_05_long_lookback_window (tests.e2e.test_tier2_boundaries.TestTier2HardwareAndResourceLimits.test_b6_05_long_lookback_window)
+Lookback window of 144 steps (6 days at hourly resolution) tensor allocation. ... ok
+test_b5_01_minimal_batch_size_one (tests.e2e.test_tier2_boundaries.TestTier2MathematicalSingularities.test_b5_01_minimal_batch_size_one)
+Model forward pass supports minimal batch size B=1. ... ok
+test_b5_02_large_batch_size_sixty_four (tests.e2e.test_tier2_boundaries.TestTier2MathematicalSingularities.test_b5_02_large_batch_size_sixty_four)
+Model forward pass supports stress batch size B=64. ... ok
+test_b5_03_singular_covariance_matrix_mahalanobis (tests.e2e.test_tier2_boundaries.TestTier2MathematicalSingularities.test_b5_03_singular_covariance_matrix_mahalanobis)
+Completely singular rank-1 covariance matrix regularizes successfully. ... ok
+test_b5_04_loss_with_identical_predictions (tests.e2e.test_tier2_boundaries.TestTier2MathematicalSingularities.test_b5_04_loss_with_identical_predictions)
+Asymmetric Huber loss with zero error is approximately 0.0. ... ok
+test_b5_05_loss_with_massive_under_prediction (tests.e2e.test_tier2_boundaries.TestTier2MathematicalSingularities.test_b5_05_loss_with_massive_under_prediction)
+Massive under-prediction (300 vs 20 ug/m3) computes finite bounded loss. ... ok
+test_b3_01_single_station_dropout (tests.e2e.test_tier2_boundaries.TestTier2StationDropoutAndMeshBoundaries.test_b3_01_single_station_dropout)
+Mesh with 1 missing station retains 7 valid stations (21 pairwise interactions). ... ok
+test_b3_02_half_station_dropout (tests.e2e.test_tier2_boundaries.TestTier2StationDropoutAndMeshBoundaries.test_b3_02_half_station_dropout)
+Mesh with 4 offline stations (50% loss) still yields 6 valid pairs for WLS. ... ok
+test_b3_03_minimum_two_station_boundary (tests.e2e.test_tier2_boundaries.TestTier2StationDropoutAndMeshBoundaries.test_b3_03_minimum_two_station_boundary)
+Minimum viable pair count is 1 pair (underdetermined for 2D, requires fallback). ... ok
+test_b3_04_co_located_station_pair (tests.e2e.test_tier2_boundaries.TestTier2StationDropoutAndMeshBoundaries.test_b3_04_co_located_station_pair)
+Co-located stations (distance = 0) have time lag 0 and do not cause division error. ... ok
+test_b3_05_collinear_stations_regularization (tests.e2e.test_tier2_boundaries.TestTier2StationDropoutAndMeshBoundaries.test_b3_05_collinear_stations_regularization)
+Collinear stations regularize without numerical blowup. ... ok
+test_b2_01_calm_wind_zero_velocity (tests.e2e.test_tier2_boundaries.TestTier2WindAndDispersionBoundaries.test_b2_01_calm_wind_zero_velocity)
+Near-zero wind velocity (calm conditions) regularizes without division by zero. ... ok
+test_b2_02_gale_wind_speed (tests.e2e.test_tier2_boundaries.TestTier2WindAndDispersionBoundaries.test_b2_02_gale_wind_speed)
+High wind velocity (35 m/s) with near-instantaneous lags computes valid vector. ... ok
+test_b2_03_cardinal_bearing_boundaries (tests.e2e.test_tier2_boundaries.TestTier2WindAndDispersionBoundaries.test_b2_03_cardinal_bearing_boundaries)
+Wind bearing handles exact cardinal directions 0, 90, 180, 270 degrees. ... ok
+test_b2_04_gaussian_puff_near_infinite_distance (tests.e2e.test_tier2_boundaries.TestTier2WindAndDispersionBoundaries.test_b2_04_gaussian_puff_near_infinite_distance)
+At 20km distance, Gaussian puff contribution asymptotically approaches zero. ... ok
+test_b2_05_reversing_wind_vector (tests.e2e.test_tier2_boundaries.TestTier2WindAndDispersionBoundaries.test_b2_05_reversing_wind_vector)
+Opposite wind vectors produce exactly opposite bearings (+/- 180 deg). ... ok
+test_p6_fire_anomaly_detection_and_classification (tests.e2e.test_tier3_combinations.TestTier3PipelineAnomalyInjectionToClassification.test_p6_fire_anomaly_detection_and_classification)
+Injected catastrophic fire breaches threshold and is classified as Fire (Class 1). ... ok
+test_p5_baseline_autoencoder_reconstruction_and_threshold (tests.e2e.test_tier3_combinations.TestTier3PipelineCleanIngestionToAutoencoder.test_p5_baseline_autoencoder_reconstruction_and_threshold)
+Clean telemetry reconstructs with low residual, staying below 3-sigma threshold. ... ok
+test_p4_sliding_window_to_forecasting_loss (tests.e2e.test_tier3_combinations.TestTier3PipelineIngestionToForecasting.test_p4_sliding_window_to_forecasting_loss)
+Lookback window passes through model and evaluates with Asymmetric Huber loss. ... ok
+test_p2_cross_correlation_to_slowness_wls (tests.e2e.test_tier3_combinations.TestTier3PipelineIngestionToWindEstimation.test_p2_cross_correlation_to_slowness_wls)
+Cross-correlation extracted time delays accurately reconstruct simulated wind vector. ... ok
+test_p7_numerical_parity_check (tests.e2e.test_tier3_combinations.TestTier3PipelinePyTorchToONNXParity.test_p7_numerical_parity_check)
+PyTorch and simulated ONNX inference agree within 1e-4 tolerance. ... ok
+test_p1_end_to_end_swelling_and_calibration (tests.e2e.test_tier3_combinations.TestTier3PipelineSimulationToCalibration.test_p1_end_to_end_swelling_and_calibration)
+Swollen optical sensor readings are calibrated back towards ground truth. ... ok
+test_p3_wind_guided_source_localization (tests.e2e.test_tier3_combinations.TestTier3PipelineWindToSourceLocalization.test_p3_wind_guided_source_localization)
+Estimated wind bearing confines source search to upwind quadrant. ... ok
+test_s1_01_nocturnal_inversion_compression (tests.e2e.test_tier4_scenarios.TestTier4Scenario1HanoiSmogEpisode.test_s1_01_nocturnal_inversion_compression)
+Winter nighttime inversion compresses boundary layer to 250m, expanding to 1400m at midday. ... ok
+test_s1_02_morning_rush_hour_trapped_emissions (tests.e2e.test_tier4_scenarios.TestTier4Scenario1HanoiSmogEpisode.test_s1_02_morning_rush_hour_trapped_emissions)
+High traffic emissions at 08:00 inside shallow boundary layer yield severe PM surge. ... ok
+test_s1_03_high_humidity_edge_calibration_fidelity (tests.e2e.test_tier4_scenarios.TestTier4Scenario1HanoiSmogEpisode.test_s1_03_high_humidity_edge_calibration_fidelity)
+Winter nồm humidity (RH = 88%) optical swelling is accurately compensated by edge gate. ... ok
+test_s1_04_aqi_progression_and_ventilation (tests.e2e.test_tier4_scenarios.TestTier4Scenario1HanoiSmogEpisode.test_s1_04_aqi_progression_and_ventilation)
+Simulated daily concentration cycle rises to Unhealthy in morning and clears in afternoon. ... ok
+test_s2_01_synchronous_spatial_elevation (tests.e2e.test_tier4_scenarios.TestTier4Scenario2NocturnalInversionDynamics.test_s2_01_synchronous_spatial_elevation)
+Basin-wide inversion elevates all 8 stations uniformly without directional lag. ... ok
+test_s2_02_near_zero_cross_correlation_lags (tests.e2e.test_tier4_scenarios.TestTier4Scenario2NocturnalInversionDynamics.test_s2_02_near_zero_cross_correlation_lags)
+Uniform basin inversion produces near-zero time lags (tau* ~ 0) across all station pairs. ... ok
+test_s2_03_calm_wind_slowness_resolution (tests.e2e.test_tier4_scenarios.TestTier4Scenario2NocturnalInversionDynamics.test_s2_03_calm_wind_slowness_resolution)
+Stagnant air during nocturnal inversion resolves to calm wind (< 0.8 m/s). ... ok
+test_s2_04_autoencoder_ema_threshold_adaptation (tests.e2e.test_tier4_scenarios.TestTier4Scenario2NocturnalInversionDynamics.test_s2_04_autoencoder_ema_threshold_adaptation)
+EMA threshold tracks gradual nocturnal rise without false positive anomaly alarm. ... ok
+test_s3_01_downwind_arrival_delay (tests.e2e.test_tier4_scenarios.TestTier4Scenario3IndustrialFireOutbreak.test_s3_01_downwind_arrival_delay)
+Plume arrives at downwind station with lag matching physical distance / velocity. ... ok
+test_s3_02_combustion_gas_signature (tests.e2e.test_tier4_scenarios.TestTier4Scenario3IndustrialFireOutbreak.test_s3_02_combustion_gas_signature)
+Fire event elevates PM2.5, PM10, CO2, and VOC simultaneously. ... ok
+test_s3_03_autoencoder_anomaly_breach (tests.e2e.test_tier4_scenarios.TestTier4Scenario3IndustrialFireOutbreak.test_s3_03_autoencoder_anomaly_breach)
+Reconstruction error for fire sample spikes > 300% over baseline threshold. ... ok
+test_s3_04_source_triangulation_accuracy (tests.e2e.test_tier4_scenarios.TestTier4Scenario3IndustrialFireOutbreak.test_s3_04_source_triangulation_accuracy)
+Source inversion triangulates emission center within 150m of Nguyen Tuan. ... ok
+test_s3_05_fire_classification_confidence (tests.e2e.test_tier4_scenarios.TestTier4Scenario3IndustrialFireOutbreak.test_s3_05_fire_classification_confidence)
+Classifier assigns Fire (Class 1) with high probability (> 0.85). ... ok
+test_s4_01_monotonic_sensor_drift_accumulation (tests.e2e.test_tier4_scenarios.TestTier4Scenario4SensorDriftVsCombustion.test_s4_01_monotonic_sensor_drift_accumulation)
+Dust accumulation causes +1.5 ug/m3/day drift, totaling +21 ug/m3 at day 14. ... ok
+test_s4_02_drift_isolated_channel_and_station (tests.e2e.test_tier4_scenarios.TestTier4Scenario4SensorDriftVsCombustion.test_s4_02_drift_isolated_channel_and_station)
+Drift affects only Station 3 PM channel; CO2, VOC, and Station 4 remain baseline. ... ok
+test_s4_03_classifier_discriminates_drift_from_fire (tests.e2e.test_tier4_scenarios.TestTier4Scenario4SensorDriftVsCombustion.test_s4_03_classifier_discriminates_drift_from_fire)
+Classifier correctly tags drifted station as Drift (Class 2), not Fire (Class 1). ... ok
+test_s4_04_regional_smoke_classified_as_combustion (tests.e2e.test_tier4_scenarios.TestTier4Scenario4SensorDriftVsCombustion.test_s4_04_regional_smoke_classified_as_combustion)
+Regional agricultural smoke episode elevates 5 stations simultaneously -> Fire (Class 1). ... ok
+test_s4_05_drifted_station_isolated_from_forecasting (tests.e2e.test_tier4_scenarios.TestTier4Scenario4SensorDriftVsCombustion.test_s4_05_drifted_station_isolated_from_forecasting)
+Flagged drifted station is masked from multi-station spatial attention covariates. ... ok
+
+----------------------------------------------------------------------
+Ran 155 tests in 0.388s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "file": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\report.md",
+  "encoding": "UTF-8",
+  "representation": "plain ASCII notation",
+  "sha256_before": "de0f902472b59e1ac446869fc76a9fc895eab5092d2316d21ab7206fa35cb324",
+  "sha256_after": "0c3c64e2d72619b968c3409a2ef921cb11385d3c1cd36172c36e0a11a2a86794",
+  "bytes_before": 16173,
+  "bytes_after": 16347,
+  "question_marks_before": 54,
+  "question_marks_after": 0,
+  "replacement_characters_after": 0,
+  "replacements": {
+    "R?": 10,
+    "?2.63025875381902": 1,
+    "?Infinity": 1,
+    "?0.": 6,
+    "?unseen future samples?": 1,
+    "?quality lock?": 1,
+    "?packet parsing?": 1,
+    "demo?non-demo": 1,
+    "producer?HTTP?SQLite": 1,
+    "`calculate_metrics(zeros(24), full(24,100))` ? ": 1,
+    "range_separators": 16,
+    "heading_separators": 10
+  },
+  "graph_context_corrected": true,
+  "repo_source_reread": false
+}

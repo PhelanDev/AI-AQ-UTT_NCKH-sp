@@ -1,0 +1,275 @@
+﻿[
+    {
+        "path":  "esp/include/board_pins.h",
+        "lines":  87,
+        "bytes":  4616,
+        "sha256":  "1F840803899FCDEE089966930FE112265CC3B3800B47DE0F4219C04911A5015A",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/display_mqtt_hal.h",
+        "lines":  218,
+        "bytes":  8603,
+        "sha256":  "489288D1EDC3FEF101C8DDD3E5D4AD52776A8A15F1468B45EED1FDECB0673992",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/firmware_config.h",
+        "lines":  34,
+        "bytes":  780,
+        "sha256":  "676E290C9DD560877B55F2ADC54EA1EFAC8F9A5C2F32A582561B2206E17FF4B5",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/model_data.h",
+        "lines":  100,
+        "bytes":  7298,
+        "sha256":  "EC37DDE17B3F8D415C001DAC24AA95B51496E0F6735A2E57AB9DDF749004555B",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/power_scheduler.h",
+        "lines":  131,
+        "bytes":  5724,
+        "sha256":  "69F8FE1276AEFC3C7A180D47891105CD7F4B08297446FDF0D60C1F2FA430F87B",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/sensor_drivers.h",
+        "lines":  106,
+        "bytes":  4098,
+        "sha256":  "86F879FE2AC4606335A62BCEBD1F9A7750E2F14ED151EF7C2E77657DD8E2AC35",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/st7789_lcd_driver.h",
+        "lines":  147,
+        "bytes":  4976,
+        "sha256":  "5B8F62CEAD054D5413374F92ADA1A7748C990C2D5E5EF97F0B322E9D0090A6BD",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/telemetry_transport.h",
+        "lines":  10,
+        "bytes":  368,
+        "sha256":  "24448A0C69D91185386810F52D9B13C80E7BBB2569DBBDD83E9C74DEC6AAE7A2",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/include/tinyml_edge_engine.h",
+        "lines":  68,
+        "bytes":  2488,
+        "sha256":  "74CB1BE5FB0627921D47E5B19CF43466A97B196783D3D2C9CDCC51D30E7791FD",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/platformio.ini",
+        "lines":  47,
+        "bytes":  1632,
+        "sha256":  "9B5148A7C986E8CF497FD1BB2C694B3AA148110B6BB8E9FA0F8411A8AD36970B",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/README.md",
+        "lines":  165,
+        "bytes":  13673,
+        "sha256":  "099142E49A673F3690B381C12E4F864480C554929B5C7A31739EE0DF622EC322",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/src/display_mqtt_hal.cpp",
+        "lines":  291,
+        "bytes":  10183,
+        "sha256":  "136DFC4E1E7BE14DB118EE4F46DCE20D801D6719F210B61F7625C05C51A3D19F",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/src/main_firmware.cpp",
+        "lines":  410,
+        "bytes":  15903,
+        "sha256":  "23FAAEEEFDAC755BE3824F151A4746A9F7FCED3D85B5FB25EF68D62EE4F34215",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/src/power_scheduler.cpp",
+        "lines":  296,
+        "bytes":  13088,
+        "sha256":  "2FEE2849E76739B3320CB437E59A1AF1A2F93F1203AFF6BD1DE36AD661ACECEE",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/src/sensor_drivers.cpp",
+        "lines":  276,
+        "bytes":  8758,
+        "sha256":  "4732C3524640E5CACBAE5BD85F5D6CF6ABF27BF35B5D4B03AAC511CE60C44861",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/src/st7789_lcd_driver.cpp",
+        "lines":  356,
+        "bytes":  12797,
+        "sha256":  "E5582F9E72AEF21AC72DE203D4E7359316F626F7DCC7FEBE0E45EF4930BF3C80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/src/telemetry_transport.cpp",
+        "lines":  174,
+        "bytes":  6794,
+        "sha256":  "10CF47237E5435628138A0B31727145E64FBD3D7BE471FB4ABEFF10843DC846D",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/src/tinyml_edge_engine.cpp",
+        "lines":  206,
+        "bytes":  7091,
+        "sha256":  "757489EDB175F92A6BBBFD2B10FC7D0A4B16C4B3F1E54CF484AFD2542D4DB71C",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/Arduino.h",
+        "lines":  3,
+        "bytes":  63,
+        "sha256":  "F52EF378DBB3C9A11D869944AAAC0714783874F124DFAA33A6B85700D615BC90",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/audit_hal.h",
+        "lines":  121,
+        "bytes":  6243,
+        "sha256":  "84C68C1190649CE006E6EF6BB80FD8BD8526A31918E311F832E86ACA9FFEC8C2",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/driver/gpio.h",
+        "lines":  2,
+        "bytes":  38,
+        "sha256":  "2B02460BFF2F1AC90812E99E56F68C0481E0048FCDA23C6B85D733499639BD80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/driver/rtc_io.h",
+        "lines":  2,
+        "bytes":  38,
+        "sha256":  "2B02460BFF2F1AC90812E99E56F68C0481E0048FCDA23C6B85D733499639BD80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/esp_attr.h",
+        "lines":  2,
+        "bytes":  75,
+        "sha256":  "7DB0C51AE81447F83B983D9B28A141C5A67293EFEB559B12A2529AFDF875A3D3",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/esp_sleep.h",
+        "lines":  2,
+        "bytes":  38,
+        "sha256":  "2B02460BFF2F1AC90812E99E56F68C0481E0048FCDA23C6B85D733499639BD80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/esp_system.h",
+        "lines":  2,
+        "bytes":  38,
+        "sha256":  "2B02460BFF2F1AC90812E99E56F68C0481E0048FCDA23C6B85D733499639BD80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/HardwareSerial.h",
+        "lines":  2,
+        "bytes":  38,
+        "sha256":  "2B02460BFF2F1AC90812E99E56F68C0481E0048FCDA23C6B85D733499639BD80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/HTTPClient.h",
+        "lines":  17,
+        "bytes":  739,
+        "sha256":  "E5989321617500775616972B1E8CD4B606C68B9AC323672EC9B35731AAF6E089",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/SPI.h",
+        "lines":  2,
+        "bytes":  38,
+        "sha256":  "2B02460BFF2F1AC90812E99E56F68C0481E0048FCDA23C6B85D733499639BD80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/WiFi.h",
+        "lines":  12,
+        "bytes":  318,
+        "sha256":  "5662CE240788FD9EF6D45A26A16F4DB069C62921F03478621C3CEFA5F682AB96",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/support/Wire.h",
+        "lines":  2,
+        "bytes":  38,
+        "sha256":  "2B02460BFF2F1AC90812E99E56F68C0481E0048FCDA23C6B85D733499639BD80",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_adversarial_firmware.cpp",
+        "lines":  235,
+        "bytes":  9928,
+        "sha256":  "02D64F414F67EE946CEF10558413DA40B2D97BECA63000A7158EF641CC726EE9",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_adversarial_physical_bounds_m4_2.cpp",
+        "lines":  300,
+        "bytes":  11845,
+        "sha256":  "91C8F6B7496375F068FCE0CF8E82E7660000F627191DD097F5D799E3729BF85D",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_challenger_m1_2_firmware.cpp",
+        "lines":  292,
+        "bytes":  12329,
+        "sha256":  "490B2163E858513B682A425AEA3D22FB1DFE6CB164B50FF0C1A0E3CC05A219C0",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_challenger_m1_firmware.cpp",
+        "lines":  249,
+        "bytes":  10008,
+        "sha256":  "F05F05C1AD9A8F18651737CD8D77BF0A32FB7A9CF7760332AEEB9774AAC505C3",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_challenger_m1_r2_firmware.cpp",
+        "lines":  221,
+        "bytes":  9753,
+        "sha256":  "4697D0787DA2AFCB04084C746A245A8D3E34C911ADA189CE23017B96648BC964",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_firmware_15min_cycle.cpp",
+        "lines":  1009,
+        "bytes":  40096,
+        "sha256":  "4B0EBBC9B4C38FD591FDCC8F9D71CFCBB466FE80E343D4637DE79D26494ED317",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_firmware_audit_contracts.cpp",
+        "lines":  271,
+        "bytes":  15623,
+        "sha256":  "F54174D59CA31B80540F6F3CC51C5242A30B4FBDACBEFA53E7FCAA79D2A77287",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_main.cpp",
+        "lines":  72,
+        "bytes":  3570,
+        "sha256":  "0603B1E02528FE9F80917D08CEE82E3DD17A95391565208AAB58DCE52C8A4E53",
+        "read_complete":  false
+    },
+    {
+        "path":  "esp/tests/test_stack_depth_empirical.cpp",
+        "lines":  25,
+        "bytes":  614,
+        "sha256":  "BE4FF83520717DDA91FFD90F26F753291B0D3466069D1C4AAE7845042F3A6550",
+        "read_complete":  false
+    }
+]

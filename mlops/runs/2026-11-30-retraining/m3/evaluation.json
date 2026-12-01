@@ -1,0 +1,136 @@
+{
+  "test_independence": "Test reserved before this training run and opened after checkpoint freeze. These source CSVs and historical test periods were used by earlier project experiments; this is not a newly collected independent field test.",
+  "data_provenance": {
+    "station_order": [
+      "STATION_01",
+      "STATION_02",
+      "STATION_03",
+      "STATION_04",
+      "STATION_05",
+      "STATION_06",
+      "STATION_07",
+      "STATION_08"
+    ],
+    "channel_order": [
+      "pm25",
+      "pm10",
+      "temp_c",
+      "rh_percent",
+      "co2_ppm",
+      "gas_proxy"
+    ],
+    "synthetic_stations": false,
+    "augmentation": "training_corruption_only",
+    "gas_proxies": {
+      "co2_ppm": {
+        "formula": "1.2 * co + 420.0",
+        "count": 18240
+      },
+      "gas_proxy": {
+        "formula": "3.0 * no2 + 100.0",
+        "count": 18240
+      }
+    },
+    "train_count": 1641,
+    "validation_count": 363,
+    "train_end": "2026-10-10T08:00:00",
+    "validation_start": "2026-10-12T09:00:00",
+    "validation_end": "2026-10-27T11:00:00",
+    "test_start": "2026-10-29T12:00:00",
+    "test_end": "2026-11-05T23:00:00",
+    "test_count": 180
+  },
+  "sources": [
+    {
+      "path": "mlops/data/hanoi_thanhxuan_multistation_real.csv",
+      "sha256": "24710513d1ec8449cc41e975d4f90718d246422426e4aa78bc2fe09980beacd5"
+    }
+  ],
+  "fold_counts": {
+    "train": 1641,
+    "selection": 363,
+    "test": 180
+  },
+  "baseline_test": {
+    "clean": {
+      "normalized_mse": 0.007430771365761757,
+      "physical_pm25_mae": 19.682044982910156
+    },
+    "synthetic_pm_fault": {
+      "normalized_mse": 0.010523655451834202,
+      "physical_pm25_mae": 29.097532272338867
+    },
+    "synthetic_fault_auroc": 0.8899691358024692
+  },
+  "candidate_test": {
+    "clean": {
+      "normalized_mse": 0.0003828892658930272,
+      "physical_pm25_mae": 2.8501086235046387
+    },
+    "synthetic_pm_fault": {
+      "normalized_mse": 0.004391406662762165,
+      "physical_pm25_mae": 17.92306137084961
+    },
+    "synthetic_fault_auroc": 1.0
+  },
+  "anomaly_evaluation_scope": "synthetic +100 ug/m3 PM2.5 faults only; no labeled field-anomaly acceptance",
+  "onnx_parity": {
+    "passed": true,
+    "batches": [
+      1,
+      3
+    ],
+    "max_absolute_errors": {
+      "0": 1.7881393432617188e-07,
+      "1": 8.940696716308594e-08
+    },
+    "atol": 0.0001
+  },
+  "checks": {
+    "checkpoint_onnx_parity": true,
+    "clean_test_mse_not_worse": true,
+    "synthetic_fault_auroc_not_worse": true
+  },
+  "candidate_artifacts": [
+    {
+      "path": "mlops/runs/2026-11-30-retraining/m3/central_autoencoder.pt",
+      "sha256": "5c0fe9d67198b234ccd4281917dfe47beb0d76b11cac64665430ad040aef9589"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining/m3/central_autoencoder.onnx",
+      "sha256": "7f6140d01247f292d507c09a02af67d8e2d7eea33bf7fa133dc26e39f881e585"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining/m3/central_autoencoder_params.json",
+      "sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7"
+    }
+  ],
+  "published": true,
+  "release_decision": "published",
+  "published_artifacts": [
+    {
+      "path": "mlops/models/central_autoencoder.pt",
+      "sha256": "5c0fe9d67198b234ccd4281917dfe47beb0d76b11cac64665430ad040aef9589"
+    },
+    {
+      "path": "mlops/models/central_autoencoder.onnx",
+      "sha256": "7f6140d01247f292d507c09a02af67d8e2d7eea33bf7fa133dc26e39f881e585"
+    },
+    {
+      "path": "mlops/models/central_autoencoder_params.json",
+      "sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7"
+    }
+  ],
+  "model": "m3",
+  "elapsed_seconds": 23.521,
+  "completed_at_utc": "2026-11-30T06:16:24.700022+00:00",
+  "seed": 42,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "torch": "2.15.0+cpu",
+  "threads": 2,
+  "training_log": {
+    "path": "mlops/runs/2026-11-30-retraining/m3/training.log",
+    "sha256": "91d0b42b23cc1ae56156a7bc1600a8af6fc45e4343290e349df792587d09eb73"
+  },
+  "source_snapshot_limitation": "This first M3 run preceded source snapshot support; its execution log, data hashes, evaluated artifacts and deployment hashes are preserved."
+}

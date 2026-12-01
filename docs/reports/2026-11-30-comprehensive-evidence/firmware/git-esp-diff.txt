@@ -1,0 +1,1451 @@
+warning: in the working copy of 'esp/include/power_scheduler.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'esp/include/sensor_drivers.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'esp/platformio.ini', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'esp/src/display_mqtt_hal.cpp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'esp/src/sensor_drivers.cpp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'esp/src/st7789_lcd_driver.cpp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'esp/src/tinyml_edge_engine.cpp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'esp/tests/test_firmware_15min_cycle.cpp', LF will be replaced by CRLF the next time Git touches it
+diff --git a/esp/include/display_mqtt_hal.h b/esp/include/display_mqtt_hal.h
+index 41315fb..72962bb 100644
+--- a/esp/include/display_mqtt_hal.h
++++ b/esp/include/display_mqtt_hal.h
+@@ -4,6 +4,7 @@
+ #include <stdint.h>
+ #include <stddef.h>
+ #include <stdbool.h>
++#include <math.h>
+ 
+ #ifdef __cplusplus
+ extern "C" {
+@@ -25,7 +26,27 @@ typedef struct {
+     const char *status_msg;// Diagnostics message ("HEALTHY", "ANOMALY", etc.)
+ } EdgeDisplayPayload;
+ 
+-// 32-byte packed telemetry packet optimized for PSRAM offline ring buffer
++typedef enum {
++    EDGE_CORRECTION_TINYML = 0,
++    EDGE_CORRECTION_RAW_DEGRADED = 1,
++    EDGE_CORRECTION_UNAVAILABLE = 2
++} EdgeCorrectionMode;
++
++#define SENSOR_FAULT_PMS1             1U
++#define SENSOR_FAULT_PMS2             2U
++#define SENSOR_FAULT_SHT40            4U
++#define SENSOR_FAULT_CO2              8U
++#define SENSOR_FAULT_GAS             16U
++#define SENSOR_FAULT_BURST           32U
++#define SENSOR_FAULT_NUMBER          64U
++#define SENSOR_FAULT_CLOCK          128U
++
++#ifdef __cplusplus
++#define EDGE_DEFAULT(value) = value
++#else
++#define EDGE_DEFAULT(value)
++#endif
++// RTC-retained record, including nullable channels and their quality metadata.
+ #pragma pack(push, 1)
+ typedef struct {
+     uint32_t timestamp;      // 4 bytes: Unix epoch or boot timestamp
+@@ -38,13 +59,19 @@ typedef struct {
+     uint16_t aqi;            // 2 bytes: VN-AQI (0..500)
+     uint8_t anomaly_code;    // 1 byte: TinyML anomaly code
+     uint8_t flags;           // 1 byte: Connectivity & health flags
++    float pm10_raw EDGE_DEFAULT(NAN);
++    float gas_proxy EDGE_DEFAULT(NAN);
++    uint16_t sensor_faults EDGE_DEFAULT(0);
++    uint8_t correction_mode EDGE_DEFAULT(EDGE_CORRECTION_TINYML);
++    uint8_t schema_version EDGE_DEFAULT(1);
+ } EdgeTelemetryPacket;
+ #pragma pack(pop)
+ 
+-// Compile-time assertion for 32-byte packet
++// 128 records consume 5632 bytes of the 8 KiB RTC slow memory.
+ #ifdef __cplusplus
+-static_assert(sizeof(EdgeTelemetryPacket) == 32, "EdgeTelemetryPacket must be exactly 32 bytes for PSRAM storage");
++static_assert(sizeof(EdgeTelemetryPacket) == 44, "RTC telemetry record layout changed");
+ #endif
++#undef EDGE_DEFAULT
+ 
+ // ============================================================================
+ // Telemetry Packet Bitwise Flags (Connectivity & Store-and-Forward Status)
+@@ -113,14 +140,14 @@ int mqtt_format_telemetry_json(const EdgeTelemetryPacket *pkt, char *out_json, s
+ // Offline Circular Ring Buffer (Fault-Tolerant RTC Slow Memory Storage)
+ // ============================================================================
+ 
+-#define OFFLINE_RINGBUF_CAPACITY 128 // 128 * 32B = 4KB an toàn trong RTC Slow Memory (8KB)
++#define OFFLINE_RINGBUF_CAPACITY 128 // 5632-byte RTC queue; bounded overflow drops oldest and counts it.
+ 
+ typedef bool (*mqtt_transport_send_fn)(const char *topic, const char *json_payload, size_t len);
+ void mqtt_set_transport_sender(mqtt_transport_send_fn fn);
+ bool mqtt_send_telemetry_packet(const EdgeTelemetryPacket *pkt, const char *topic);
+ 
+ /**
+- * @brief Pushes a 32-byte telemetry packet into the static offline ring buffer.
++ * @brief Pushes a 44-byte telemetry packet into the static offline ring buffer.
+  *
+  * @param pkt Packet to insert.
+  * @return true if pushed successfully; false if ring buffer is full.
+@@ -128,7 +155,7 @@ bool mqtt_send_telemetry_packet(const EdgeTelemetryPacket *pkt, const char *topi
+ bool offline_ringbuf_push(const EdgeTelemetryPacket *pkt);
+ 
+ /**
+- * @brief Pushes a 32-byte telemetry packet into the static offline ring buffer.
++ * @brief Pushes a 44-byte telemetry packet into the static offline ring buffer.
+  * If buffer is full, automatically drops the oldest sample (FIFO circular overwrite)
+  * and increments dropped counter to maintain newest time series history.
+  *
+@@ -138,12 +165,16 @@ bool offline_ringbuf_push(const EdgeTelemetryPacket *pkt);
+ bool offline_ringbuf_push_overwrite(const EdgeTelemetryPacket *pkt);
+ 
+ /**
+- * @brief Pops the oldest 32-byte telemetry packet from the static offline ring buffer (FIFO).
++ * @brief Pops the oldest 44-byte telemetry packet from the static offline ring buffer (FIFO).
+  *
+  * @param out_pkt Destination packet buffer.
+  * @return true if an item was popped; false if buffer is empty.
+  */
+ bool offline_ringbuf_pop(EdgeTelemetryPacket *out_pkt);
++// Read without removing. Call pop only after an acknowledged send.
++bool offline_ringbuf_peek(EdgeTelemetryPacket *out_pkt);
++// Rebase only unsynchronized records after the first successful UTC sync.
++void offline_ringbuf_sync_clock(uint32_t before_sync, uint32_t after_sync);
+ 
+ /**
+  * @brief Returns the number of packets currently stored in the ring buffer.
+diff --git a/esp/include/power_scheduler.h b/esp/include/power_scheduler.h
+index 99e94f5..2007e86 100644
+--- a/esp/include/power_scheduler.h
++++ b/esp/include/power_scheduler.h
+@@ -22,8 +22,8 @@ typedef enum {
+     EDGE_STATE_WARMUP          = 1, // PIN_PMS_SET (GPIO6) = HIGH (fan & laser ON), 30s laminar flow stabilization
+     EDGE_STATE_ACQUIRE_INFER   = 2, // Acquire sensor samples, execute TinyML inference (<0.35ms), update drift
+     EDGE_STATE_DISPLAY_PUBLISH = 3, // Render to ST7789 SPI LCD and publish JSON telemetry (or offline ring buffer)
+-    EDGE_STATE_PREPARE_SLEEP   = 4, // PIN_PMS_SET = LOW, rtc_gpio_hold_en, configure RTC wakeup timer for 868s
+-    EDGE_STATE_DEEP_SLEEP      = 5  // Invoke esp_deep_sleep_start()
++    EDGE_STATE_PREPARE_SLEEP   = 4, // Scheduler returns; setup owns GPIO holds and the measured sleep timer
++    EDGE_STATE_DEEP_SLEEP      = 5  // setup invokes esp_deep_sleep_start()
+ } EdgeFsmState;
+ 
+ // Raw multisensor sample acquired during ACTIVE state
+@@ -82,11 +82,14 @@ typedef struct {
+     int vn_aqi;                         // Vietnam Air Quality Index (0..500)
+     bool lcd_updated;                   // Whether ST7789 LCD frame buffer was updated
+     bool telemetry_sent;                // Whether telemetry packet was sent to MQTT broker
+-    bool entered_deep_sleep;            // Whether system configured and entered deep sleep
+-    uint32_t deep_sleep_duration_sec;   // Programmed deep sleep duration (nominally 868s)
++    bool entered_deep_sleep;            // Only the final setup sleep owner may set this
++    uint32_t deep_sleep_duration_sec;   // Filled by setup after measuring total awake time
+     bool pms_set_pin_level;             // Final logic state of PIN_PMS_SET (GPIO6)
+     uint16_t offline_buffered_count;    // Number of packets currently buffered in offline ring buffer
+     uint16_t offline_backfilled_count;  // Number of buffered packets flushed/backfilled upon reconnection
++    uint16_t sensor_faults;
++    bool sensor_valid;
++    uint8_t correction_mode;
+ } EdgeCycleResult;
+ 
+ /**
+@@ -113,6 +116,8 @@ EdgeFsmState power_scheduler_get_state(void);
+  * @brief Sets the current state of the power scheduler FSM.
+  */
+ void power_scheduler_set_state(EdgeFsmState state);
++// Exact timer duration, including acquisition/network/rendering; minimum 1s on overrun.
++uint64_t edge_sleep_duration_us(uint32_t start_ms, uint32_t now_ms);
+ 
+ /**
+  * @brief Returns string description for an FSM state.
+diff --git a/esp/include/sensor_drivers.h b/esp/include/sensor_drivers.h
+index 6eaaa0b..7039522 100644
+--- a/esp/include/sensor_drivers.h
++++ b/esp/include/sensor_drivers.h
+@@ -86,6 +86,19 @@ uint8_t sht40_compute_crc8(const uint8_t *data, size_t len);
+ bool sht40_parse_response(const uint8_t *buf, size_t len, float *out_temp_c, float *out_rh_percent);
+ size_t sht40_build_measure_cmd(uint8_t *out_cmd, size_t max_len);
+ 
++// ============================================================================
++// Sensirion SGP41 VOC / NOx MOx Gas Sensor Driver (I2C, 0x59)
++// ============================================================================
++
++#define SGP41_I2C_ADDR                  0x59
++#define SGP41_CMD_SIZE                  8
++#define SGP41_CONDITIONING_RESPONSE_LEN 3
++#define SGP41_RESPONSE_SIZE             6
++
++size_t sgp41_build_conditioning_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent);
++size_t sgp41_build_measure_raw_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent);
++bool sgp41_parse_raw_response(const uint8_t *buf, size_t len, uint16_t *out_sraw_voc, uint16_t *out_sraw_nox);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/esp/platformio.ini b/esp/platformio.ini
+index 1ea98e8..fca4f48 100644
+--- a/esp/platformio.ini
++++ b/esp/platformio.ini
+@@ -9,7 +9,7 @@ include_dir = include
+ default_envs = esp32s3_n16r8
+ 
+ [env:esp32s3_n16r8]
+-platform = espressif32
++platform = espressif32@8.0.0
+ board = esp32-s3-devkitc-1
+ framework = arduino
+ 
+@@ -29,6 +29,7 @@ monitor_speed = 115200
+ monitor_filters = esp32_exception_decoder, time, colorize
+ 
+ ; Build Flags: Optimization, PSRAM, C++17 Standard
++build_unflags = -DCORE_DEBUG_LEVEL=0
+ build_flags =
+     -std=gnu++17
+     -O3
+@@ -38,4 +39,9 @@ build_flags =
+     -Iinclude
+ 
+ ; Library Dependencies (Embedded native frameworks Wire, SPI, HardwareSerial included)
++; WiFi and HTTPClient also ship with the Arduino ESP32 framework; no broker adapter is needed.
++; Private build flags must define quoted AQ_STATION_ID, AQ_WIFI_SSID,
++; AQ_WIFI_PASSWORD (empty only for an open network), and AQ_GATEWAY_URL
++; (complete http://host:port/api/telemetry URL). Defaults are unset/fail closed.
++; AQ_API_KEY must match the gateway token when the gateway binds a LAN interface.
+ lib_deps =
+diff --git a/esp/src/display_mqtt_hal.cpp b/esp/src/display_mqtt_hal.cpp
+index a3eaaf1..8d5d412 100644
+--- a/esp/src/display_mqtt_hal.cpp
++++ b/esp/src/display_mqtt_hal.cpp
+@@ -1,4 +1,5 @@
+ #include "display_mqtt_hal.h"
++#include "firmware_config.h"
+ #include <stdio.h>
+ #include <string.h>
+ #include <math.h>
+@@ -13,15 +14,17 @@ struct AQIBreakpoint {
+ };
+ 
+ static const AQIBreakpoint QCVN_BREAKPOINTS[] = {
+-    {0.0f,   25.0f,   0.0f,   50.0f},  // Tốt (Good)
+-    {25.0f,  50.0f,  50.0f,  100.0f},  // Trung bình (Moderate)
+-    {50.0f,  80.0f, 100.0f,  150.0f},  // Kém (Unhealthy for sensitive)
+-    {80.0f, 150.0f, 150.0f,  200.0f},  // Xấu (Unhealthy)
+-    {150.0f, 250.0f, 200.0f, 300.0f},  // Rất xấu (Very Unhealthy)
+-    {250.0f, 500.0f, 300.0f, 500.0f}   // Nguy hại (Hazardous)
++    {0.0f,    25.0f,   0.0f,   50.0f},  // Tốt (Good)
++    {25.0f,   50.0f,  50.0f,  100.0f},  // Trung bình (Moderate)
++    {50.0f,   80.0f, 100.0f,  150.0f},  // Kém (Unhealthy for sensitive)
++    {80.0f,  150.0f, 150.0f,  200.0f},  // Xấu (Unhealthy)
++    {150.0f, 250.0f, 200.0f,  300.0f},  // Rất xấu (Very Unhealthy)
++    {250.0f, 350.0f, 300.0f,  400.0f},  // Nguy hại (Hazardous)
++    {350.0f, 500.0f, 400.0f,  500.0f}   // Nguy hại (Hazardous)
+ };
+ 
+ int tinyml_compute_vn_aqi(float pm25_ugm3) {
++    if (!isfinite(pm25_ugm3) || pm25_ugm3 < 0.0f) return -1;
+     if (pm25_ugm3 <= 0.0f) {
+         return 0;
+     }
+@@ -49,6 +52,7 @@ int tinyml_compute_vn_aqi(float pm25_ugm3) {
+ }
+ 
+ const char *tinyml_get_aqi_category(int aqi) {
++    if (aqi < 0) return "Unavailable";
+     if (aqi <= 50)  return "Good";
+     if (aqi <= 100) return "Moderate";
+     if (aqi <= 150) return "Unhealthy for Sensitive";
+@@ -99,34 +103,55 @@ void lcd_format_screen_buffer(const EdgeDisplayPayload *payload, char *out_buf,
+ // MQTT Telemetry JSON Formatter
+ // ============================================================================
+ 
++static void json_number(float value, float lo, float hi, char *out, size_t size) {
++    if (!isfinite(value) || value < lo || value > hi) snprintf(out, size, "null");
++    else snprintf(out, size, "%.2f", value);
++}
++
+ int mqtt_format_telemetry_json(const EdgeTelemetryPacket *pkt, char *out_json, size_t max_len) {
+     if (!pkt || !out_json || max_len == 0) {
+         return -1;
+     }
+ 
+-    bool is_backfill = (pkt->flags & TELEMETRY_FLAG_BACKFILL) != 0;
+-
++    const bool is_backfill = (pkt->flags & TELEMETRY_FLAG_BACKFILL) != 0;
++    const bool valid = isfinite(pkt->pm25_calibrated) && pkt->pm25_calibrated >= 0 &&
++                       pkt->pm25_calibrated <= 65535 &&
++                       pkt->correction_mode != EDGE_CORRECTION_UNAVAILABLE;
++    char values[9][32];
++    const float channels[] = {pkt->pm1_raw, pkt->pm2_raw, pkt->pm25_calibrated,
++        pkt->pm10_raw, pkt->temp_c, pkt->rh_percent, pkt->co2_ppm, pkt->gas_proxy};
++    const float lo[] = {0, 0, 0, 0, -40, 0, 1, 0};
++    const float hi[] = {65535, 65535, 65535, 65535, 125, 100, 65535, 65535};
++    for (size_t i = 0; i < 8; ++i) json_number(channels[i], lo[i], hi[i], values[i], sizeof(values[i]));
++    if (!valid) snprintf(values[2], sizeof(values[2]), "null");
++    if (valid && pkt->aqi <= 500) snprintf(values[8], sizeof(values[8]), "%u", (unsigned)pkt->aqi);
++    else snprintf(values[8], sizeof(values[8]), "null");
++    const char *mode = !valid ? "unavailable" :
++        (pkt->correction_mode == EDGE_CORRECTION_TINYML ? "tinyml" : "raw_degraded");
++    // Configuration is not trusted to contain JSON-safe characters.
++    char station[385]; size_t used = 0;
++    const unsigned char *id = (const unsigned char *)AQ_STATION_ID;
++    if (strlen((const char *)id) > 63) return -1;
++    while (*id) {
++        if (*id < 32) used += (size_t)snprintf(station + used, sizeof(station) - used, "\\u%04x", *id);
++        else { if (*id == '"' || *id == '\\') station[used++] = '\\'; station[used++] = (char)*id; }
++        ++id;
++    }
++    station[used] = '\0';
+     int json_chars_written = snprintf(out_json, max_len,
+-        "{\"station_id\":\"esp32s3_node_01\","
++        "{\"station_id\":\"%s\","
+         "\"timestamp\":%u,"
+-        "\"pm1_raw\":%.2f,"
+-        "\"pm2_raw\":%.2f,"
+-        "\"pm25_calibrated\":%.2f,"
+-        "\"temp_c\":%.2f,"
+-        "\"rh_percent\":%.2f,"
+-        "\"co2_ppm\":%.1f,"
+-        "\"aqi\":%u,"
++        "\"pm1_raw\":%s,\"pm2_raw\":%s,\"pm25_calibrated\":%s,"
++        "\"pm10_raw\":%s,\"temp_c\":%s,\"rh_percent\":%s,"
++        "\"co2_ppm\":%s,\"gas_proxy\":%s,\"aqi\":%s,"
++        "\"sensor_valid\":%s,\"sensor_faults\":%u,\"correction_mode\":\"%s\","
+         "\"anomaly_code\":%u,"
+         "\"flags\":%u,"
+         "\"is_backfill\":%s}",
++        station,
+         (unsigned int)pkt->timestamp,
+-        pkt->pm1_raw,
+-        pkt->pm2_raw,
+-        pkt->pm25_calibrated,
+-        pkt->temp_c,
+-        pkt->rh_percent,
+-        pkt->co2_ppm,
+-        (unsigned int)pkt->aqi,
++        values[0], values[1], values[2], values[3], values[4], values[5], values[6], values[7], values[8],
++        valid ? "true" : "false", (unsigned)pkt->sensor_faults, mode,
+         (unsigned int)pkt->anomaly_code,
+         (unsigned int)pkt->flags,
+         is_backfill ? "true" : "false"
+@@ -157,15 +182,13 @@ void mqtt_set_transport_sender(mqtt_transport_send_fn fn) {
+ }
+ 
+ bool mqtt_send_telemetry_packet(const EdgeTelemetryPacket *pkt, const char *topic) {
+-    if (!pkt || !topic) return false;
+-    char json_buf[512];
++    if (!pkt || !topic || !s_transport_sender || pkt->timestamp < AQ_MIN_VALID_EPOCH ||
++        (pkt->sensor_faults & SENSOR_FAULT_CLOCK)) return false;
++    char json_buf[AQ_TELEMETRY_JSON_CAPACITY];
+     int json_len = mqtt_format_telemetry_json(pkt, json_buf, sizeof(json_buf));
+     if (json_len <= 0) return false;
+ 
+-    if (s_transport_sender) {
+-        return s_transport_sender(topic, json_buf, (size_t)json_len);
+-    }
+-    return true;
++    return s_transport_sender(topic, json_buf, (size_t)json_len);
+ }
+ 
+ RTC_PERSISTENT_ATTR static EdgeTelemetryPacket s_ringbuf[OFFLINE_RINGBUF_CAPACITY];
+@@ -215,6 +238,27 @@ bool offline_ringbuf_pop(EdgeTelemetryPacket *out_pkt) {
+     return true;
+ }
+ 
++bool offline_ringbuf_peek(EdgeTelemetryPacket *out_pkt) {
++    if (!out_pkt || s_count == 0) return false;
++    *out_pkt = s_ringbuf[s_tail];
++    return true;
++}
++
++void offline_ringbuf_sync_clock(uint32_t before_sync, uint32_t after_sync) {
++    if (before_sync >= AQ_MIN_VALID_EPOCH || after_sync < AQ_MIN_VALID_EPOCH) return;
++    const int64_t offset = (int64_t)after_sync - before_sync;
++    for (size_t i = 0; i < s_count; ++i) {
++        EdgeTelemetryPacket &pkt = s_ringbuf[(s_tail + i) % OFFLINE_RINGBUF_CAPACITY];
++        if (pkt.timestamp < AQ_MIN_VALID_EPOCH) {
++            const int64_t epoch = pkt.timestamp + offset;
++            if (epoch >= AQ_MIN_VALID_EPOCH && epoch <= UINT32_MAX) {
++                pkt.timestamp = (uint32_t)epoch;
++                pkt.sensor_faults &= (uint16_t)~SENSOR_FAULT_CLOCK;
++            }
++        }
++    }
++}
++
+ size_t offline_ringbuf_count(void) {
+     return s_count;
+ }
+diff --git a/esp/src/main_firmware.cpp b/esp/src/main_firmware.cpp
+index 60253fc..cdf3973 100644
+--- a/esp/src/main_firmware.cpp
++++ b/esp/src/main_firmware.cpp
+@@ -1,6 +1,8 @@
+ #include <stdio.h>
+ #include <stdint.h>
+ #include <stdbool.h>
++#include <math.h>
++#include <time.h>
+ 
+ #include "board_pins.h"
+ #include "sensor_drivers.h"
+@@ -8,6 +10,7 @@
+ #include "tinyml_edge_engine.h"
+ #include "power_scheduler.h"
+ #include "st7789_lcd_driver.h"
++#include "telemetry_transport.h"
+ 
+ // ============================================================================
+ // Hardware Platform Specific Inclusions & Emulation Layers
+@@ -75,9 +78,9 @@ static void init_hardware_gpio_safely(void) {
+     gpio_config(&io_conf);
+ 
+     // Turn ON PMS7003 fan & laser immediately upon wakeup
+-    gpio_set_level((gpio_num_t)PIN_PMS_SET, 1);
+-    // Unhold PMS_SET if it was previously held during deep sleep
+     gpio_hold_dis((gpio_num_t)PIN_PMS_SET);
++    gpio_hold_dis((gpio_num_t)PIN_LCD_BL);
++    gpio_set_level((gpio_num_t)PIN_PMS_SET, 1);
+ #endif
+ }
+ 
+@@ -87,16 +90,23 @@ static void init_hardware_gpio_safely(void) {
+ #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
+ #if defined(ARDUINO)
+ 
++static HardwareSerial SerialS8(0);
+ static HardwareSerial SerialPMS1(1);
+ static HardwareSerial SerialPMS2(2);
++static bool s_s8_available = true;
++static bool s_sgp41_available = true;
+ 
+ static void init_sensors_hardware_bus(void) {
+-    // 1. I2C0 Bus on GPIO4 (SDA) / GPIO5 (SCL) at Fast Mode 400 kHz
++    s_s8_available = true;
++    s_sgp41_available = true;
++
++    // 1. I2C0 Bus on GPIO4 (SDA) / GPIO5 (SCL) at Fast Mode 400 kHz (SHT40 + SGP41)
+     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, 400000);
+ 
+-    // 2. Dual PMS7003 Hardware UARTs
++    // 2. Dual PMS7003 + SenseAir S8 Hardware UARTs
+     SerialPMS1.begin(9600, SERIAL_8N1, PIN_PMS1_RX, PIN_PMS1_TX);
+     SerialPMS2.begin(9600, SERIAL_8N1, PIN_PMS2_RX, PIN_PMS2_TX);
++    SerialS8.begin(9600, SERIAL_8N1, PIN_S8_RX, PIN_S8_TX);
+ }
+ 
+ static bool hardware_read_sht40(float *out_temp, float *out_rh) {
+@@ -122,59 +132,132 @@ static bool hardware_read_sht40(float *out_temp, float *out_rh) {
+     return sht40_parse_response(buf, SHT40_RESPONSE_SIZE, out_temp, out_rh);
+ }
+ 
++static void hardware_drain_pms(void) {
++    while (SerialPMS1.available() > 0) SerialPMS1.read();
++    while (SerialPMS2.available() > 0) SerialPMS2.read();
++}
++
+ static bool hardware_read_pms7003(HardwareSerial &serial, float *out_pm1, float *out_pm2_5, float *out_pm10) {
+-    uint32_t start_ms = millis();
+-    while (serial.available() < PMS7003_FRAME_SIZE && (millis() - start_ms < 500)) {
++    const uint32_t started = millis();
++    do {
++        bool valid = false;
++        while (serial.available() >= PMS7003_FRAME_SIZE) {
++            if (serial.peek() == PMS7003_FRAME_HEADER_1) {
++                uint8_t frame[PMS7003_FRAME_SIZE];
++                serial.readBytes(frame, sizeof(frame));
++                float pm1, pm25, pm10;
++                if (pms7003_parse_frame(frame, sizeof(frame), &pm1, &pm25, &pm10)) {
++                    *out_pm1 = pm1; *out_pm2_5 = pm25; *out_pm10 = pm10;
++                    valid = true; // Keep the newest complete valid frame in the UART FIFO.
++                }
++            } else serial.read();
++        }
++        if (valid) return true;
+         delay(5);
+-    }
+-    if (serial.available() < PMS7003_FRAME_SIZE) {
+-        return false;
+-    }
++    } while ((uint32_t)(millis() - started) < 1200U);
++    return false;
++}
+ 
+-    while (serial.available() >= PMS7003_FRAME_SIZE) {
+-        if (serial.peek() == PMS7003_FRAME_HEADER_1) {
+-            uint8_t buf[PMS7003_FRAME_SIZE];
+-            serial.readBytes(buf, PMS7003_FRAME_SIZE);
+-            if (pms7003_parse_frame(buf, sizeof(buf), out_pm1, out_pm2_5, out_pm10)) {
++static bool hardware_read_s8(float *out_co2_ppm) {
++    if (!s_s8_available || !out_co2_ppm) return false;
++    while (SerialS8.available() > 0) SerialS8.read();
++    uint8_t cmd[8];
++    const size_t cmd_len = senseair_s8_build_read_co2_cmd(cmd, sizeof(cmd));
++    if (cmd_len != sizeof(cmd)) return false;
++    SerialS8.write(cmd, cmd_len);
++
++    const uint32_t started = millis();
++    uint8_t resp[16];
++    size_t got = 0;
++    while ((uint32_t)(millis() - started) < 120U) {
++        while (SerialS8.available() > 0 && got < sizeof(resp)) {
++            int b = SerialS8.read();
++            if (b >= 0) resp[got++] = (uint8_t)b;
++        }
++        if (got >= 7) {
++            float co2 = NAN;
++            if (senseair_s8_parse_response(resp, got, &co2) && isfinite(co2) && co2 >= 1.0f && co2 <= 65535.0f) {
++                *out_co2_ppm = co2;
+                 return true;
+             }
+-        } else {
+-            serial.read();
++            return false;
+         }
++        delay(5);
+     }
++    if (got == 0) s_s8_available = false; // No S8 attached on this board; skip repeated timeouts.
+     return false;
+ }
+ 
+-static bool hardware_read_sensor_sample(int sample_idx, RawSensorSample *out_sample) {
+-    if (!out_sample) return false;
+-    out_sample->timestamp = (uint32_t)time(NULL);
+-
+-    float pm1_1 = 0, pm2_5_1 = 0, pm10_1 = 0;
+-    bool pms1_ok = hardware_read_pms7003(SerialPMS1, &pm1_1, &pm2_5_1, &pm10_1);
+-    if (!pms1_ok) {
+-        // Cảm biến PMS1 lỗi: Báo lỗi ngay lập tức, không được tự ý điền số giả
+-        out_sample->pm1_raw = -1.0f;
+-        out_sample->pm10_raw = -1.0f;
+-        out_sample->pm2_raw = -1.0f;
+-        out_sample->temp_c = -999.0f;
+-        out_sample->rh_percent = -1.0f;
++static bool hardware_condition_sgp41(float temp_c, float rh_percent) {
++    if (!s_sgp41_available) return false;
++    uint8_t cmd[SGP41_CMD_SIZE];
++    if (sgp41_build_conditioning_cmd(cmd, sizeof(cmd), temp_c, rh_percent) != sizeof(cmd)) return false;
++    Wire.beginTransmission(SGP41_I2C_ADDR);
++    Wire.write(cmd, sizeof(cmd));
++    if (Wire.endTransmission() != 0) {
++        s_sgp41_available = false;
+         return false;
+     }
+-    out_sample->pm1_raw = pm2_5_1;
+-    out_sample->pm10_raw = pm10_1;
+-
+-    float pm1_2 = 0, pm2_5_2 = 0, pm10_2 = 0;
+-    bool pms2_ok = hardware_read_pms7003(SerialPMS2, &pm1_2, &pm2_5_2, &pm10_2);
+-    out_sample->pm2_raw = pms2_ok ? pm2_5_2 : pm2_5_1;
++    delay(50);
++    if (Wire.requestFrom((uint8_t)SGP41_I2C_ADDR, (uint8_t)SGP41_CONDITIONING_RESPONSE_LEN) < SGP41_CONDITIONING_RESPONSE_LEN) {
++        return false;
++    }
++    uint8_t buf[SGP41_CONDITIONING_RESPONSE_LEN];
++    for (int i = 0; i < SGP41_CONDITIONING_RESPONSE_LEN; i++) buf[i] = (uint8_t)Wire.read();
++    return sht40_compute_crc8(&buf[0], 2) == buf[2];
++}
+ 
+-    float temp_c = 25.0f, rh_pct = 70.0f;
+-    bool sht_ok = hardware_read_sht40(&temp_c, &rh_pct);
+-    out_sample->temp_c = sht_ok ? temp_c : -999.0f;
+-    out_sample->rh_percent = sht_ok ? rh_pct : -1.0f;
++static bool hardware_read_sgp41(float temp_c, float rh_percent, float *out_gas_proxy) {
++    if (!s_sgp41_available || !out_gas_proxy) return false;
++    uint8_t cmd[SGP41_CMD_SIZE];
++    if (sgp41_build_measure_raw_cmd(cmd, sizeof(cmd), temp_c, rh_percent) != sizeof(cmd)) return false;
++    Wire.beginTransmission(SGP41_I2C_ADDR);
++    Wire.write(cmd, sizeof(cmd));
++    if (Wire.endTransmission() != 0) {
++        s_sgp41_available = false;
++        return false;
++    }
++    delay(50);
++    if (Wire.requestFrom((uint8_t)SGP41_I2C_ADDR, (uint8_t)SGP41_RESPONSE_SIZE) < SGP41_RESPONSE_SIZE) {
++        return false;
++    }
++    uint8_t buf[SGP41_RESPONSE_SIZE];
++    for (int i = 0; i < SGP41_RESPONSE_SIZE; i++) buf[i] = (uint8_t)Wire.read();
++    uint16_t sraw_voc = 0, sraw_nox = 0;
++    if (!sgp41_parse_raw_response(buf, sizeof(buf), &sraw_voc, &sraw_nox)) {
++        return false;
++    }
++    *out_gas_proxy = (float)sraw_voc;
++    return true;
++}
+ 
+-    out_sample->co2_ppm = 520.0f;
+-    out_sample->gas_proxy = 110.0f;
+-    return (pms1_ok && sht_ok);
++static bool hardware_read_sensor_sample(int sample_idx, RawSensorSample *out_sample) {
++    (void)sample_idx;
++    if (!out_sample) return false;
++    *out_sample = RawSensorSample{0, NAN, NAN, NAN, NAN, NAN, NAN, NAN};
++    float pm1, pm25, pm10;
++    bool pms1_ok = hardware_read_pms7003(SerialPMS1, &pm1, &pm25, &pm10);
++    if (pms1_ok) { out_sample->pm1_raw = pm25; out_sample->pm10_raw = pm10; }
++    bool pms2_ok = hardware_read_pms7003(SerialPMS2, &pm1, &pm25, &pm10);
++    if (pms2_ok) {
++        out_sample->pm2_raw = pm25;
++        if (!pms1_ok) out_sample->pm10_raw = pm10;
++    }
++    float temp_c = NAN, rh_percent = NAN;
++    if (hardware_read_sht40(&temp_c, &rh_percent)) {
++        out_sample->temp_c = temp_c;
++        out_sample->rh_percent = rh_percent;
++    }
++    float co2_ppm = NAN;
++    if (hardware_read_s8(&co2_ppm)) {
++        out_sample->co2_ppm = co2_ppm;
++    }
++    float gas_proxy = NAN;
++    if (hardware_read_sgp41(out_sample->temp_c, out_sample->rh_percent, &gas_proxy)) {
++        out_sample->gas_proxy = gas_proxy;
++    }
++    out_sample->timestamp = (uint32_t)time(nullptr);
++    return pms1_ok || pms2_ok;
+ }
+ 
+ #endif
+@@ -202,6 +285,9 @@ static bool hardware_read_sensor_sample(int sample_idx, RawSensorSample *out_sam
+ // Firmware Setup: Runs Once Every 15-Minute Boot Cycle
+ // ============================================================================
+ void setup(void) {
++#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
++    const uint32_t cycle_started_ms = millis();
++#endif
+     printf("\n============================================================\n");
+     printf("   ESP32-S3 AIR QUALITY MONITOR - 15-MIN DUTY CYCLE FIRMWARE \n");
+     printf("============================================================\n");
+@@ -210,7 +296,7 @@ void setup(void) {
+     esp_sleep_wakeup_cause_t wakeup_cause = esp_sleep_get_wakeup_cause();
+     if (wakeup_cause == ESP_SLEEP_WAKEUP_TIMER) {
+         printf("[BOOT] Woke up from RTC Timer Deep Sleep. Boot Cycle: %u\n",
+-               tinyml_get_boot_cycle_count() + 1);
++               (unsigned)(tinyml_get_boot_cycle_count() + 1));
+         printf("[RTC] Retained Chamber Drift: %.3f ug/m3\n",
+                tinyml_get_current_ema_drift());
+     } else {
+@@ -221,6 +307,9 @@ void setup(void) {
+ 
+     // 2. Initialize GPIO with Octal PSRAM safety locking & ST7789 Display
+     init_hardware_gpio_safely();
++#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
++    const uint32_t fan_started_ms = millis();
++#endif
+     st7789_init();
+ 
+ #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
+@@ -231,48 +320,53 @@ void setup(void) {
+ 
+     // 3. Sensor Warmup thực tế (chờ quạt PMS7003 và buồng đo ổn định tối thiểu 30 giây)
+ #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
+-    uint32_t t_power_on = millis();
+-    while ((millis() - t_power_on) < 30000) {
+-        delay(100);
++    const bool mqtt_online = telemetry_transport_begin();
++    uint32_t sgp41_cond_steps = 0;
++    while ((uint32_t)(millis() - fan_started_ms) < ESP_WARMUP_SEC * 1000U) {
++        hardware_drain_pms();
++#if defined(ARDUINO)
++        // Condition SGP41 NOx pixel up to 10s at 1 Hz during existing fan warmup (NACK disables immediately).
++        if (s_sgp41_available && sgp41_cond_steps < 10U &&
++            (uint32_t)(millis() - fan_started_ms) >= (sgp41_cond_steps + 1U) * 1000U) {
++            float wt = NAN, wrh = NAN;
++            hardware_read_sht40(&wt, &wrh);
++            hardware_condition_sgp41(wt, wrh);
++            ++sgp41_cond_steps;
++        }
++#endif
++        delay(25);
+     }
+-    float warmup_elapsed = (float)(millis() - t_power_on) / 1000.0f;
++    hardware_drain_pms(); // Never label warmup FIFO frames as new measurements.
++    float warmup_elapsed = (float)(uint32_t)(millis() - fan_started_ms) / 1000.0f;
+ #else
++    const bool mqtt_online = false;
+     const float warmup_elapsed = 30.2f; // Warmup complete (>30s) trên host test
+ #endif
+ 
+     SensorBurstAccumulator burst_acc;
+     burst_accumulator_init(&burst_acc);
+ 
+-    bool all_samples_valid = true;
++#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
++    const uint32_t acquisition_started_ms = millis();
++#endif
+     for (int i = 0; i < SENSOR_BURST_SAMPLE_COUNT; i++) {
+-        RawSensorSample sample;
+-        if (hardware_read_sensor_sample(i, &sample)) {
+-            burst_accumulator_push(&burst_acc, &sample);
+-        } else {
+-            all_samples_valid = false;
+-        }
++        RawSensorSample sample{0, NAN, NAN, NAN, NAN, NAN, NAN, NAN};
++        hardware_read_sensor_sample(i, &sample);
++        burst_accumulator_push(&burst_acc, &sample); // Missing channels retain NaN and fault metadata.
++#if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
++        if ((uint32_t)(millis() - acquisition_started_ms) >= 45000U) break;
++#endif
+     }
+-
+-    // 4. Execute Complete 15-Minute FSM Duty Cycle with 30-Sample Burst Filter
+-    const bool mqtt_online = true;      // 4G/WiFi connected
+-
+     EdgeCycleResult result = edge_execute_15min_duty_cycle_burst(&burst_acc, warmup_elapsed, mqtt_online);
+-    if (!all_samples_valid) {
+-        result.anomaly_code = TINYML_ANOMALY_SENSOR_FAULT;
+-    }
+ 
+     printf("[FSM] Status: AnomalyCode=%d, PM2.5_Cal=%.2f ug/m3, VN-AQI=%d\n",
+            result.anomaly_code, result.pm25_calibrated, result.vn_aqi);
+-    printf("[FSM] Actions: LCD=%s, MQTT=%s, SleepSec=%u, PMS_SET=%s\n",
++    printf("[FSM] Actions: LCD=%s, Telemetry=%s, PMS_SET=%s\n",
+            result.lcd_updated ? "UPDATED" : "SKIPPED",
+            result.telemetry_sent ? "SENT" : "QUEUED",
+-           result.deep_sleep_duration_sec,
+            result.pms_set_pin_level ? "HIGH" : "LOW");
+ 
+-    // 5. Commit to Ultra-Low-Power Deep Sleep
+-    printf("[POWER] Entering Deep Sleep for %u seconds (14m 28s)...\n",
+-           result.deep_sleep_duration_sec);
+-
++    // 5. One sleep owner: finish GPIO holds before measuring the complete awake interval.
+ #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
+     gpio_set_level((gpio_num_t)PIN_PMS_SET, 0);
+     gpio_hold_en((gpio_num_t)PIN_PMS_SET);
+@@ -281,7 +375,11 @@ void setup(void) {
+     gpio_set_level((gpio_num_t)PIN_LCD_BL, 1);
+     gpio_hold_en((gpio_num_t)PIN_LCD_BL);
+ #endif
+-    esp_sleep_enable_timer_wakeup(((uint64_t)result.deep_sleep_duration_sec) * 1000000ULL);
++    gpio_deep_sleep_hold_en();
++    const uint64_t sleep_us = edge_sleep_duration_us(cycle_started_ms, millis());
++    result.deep_sleep_duration_sec = (uint32_t)(sleep_us / 1000000ULL);
++    power_scheduler_set_state(EDGE_STATE_DEEP_SLEEP);
++    esp_sleep_enable_timer_wakeup(sleep_us);
+     esp_deep_sleep_start();
+ #endif
+ }
+diff --git a/esp/src/power_scheduler.cpp b/esp/src/power_scheduler.cpp
+index 30ee078..0a24b57 100644
+--- a/esp/src/power_scheduler.cpp
++++ b/esp/src/power_scheduler.cpp
+@@ -2,6 +2,8 @@
+ #include "st7789_lcd_driver.h"
+ #include <string.h>
+ #include <stdio.h>
++#include <math.h>
++#include "firmware_config.h"
+ 
+ #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
+ #include "esp_sleep.h"
+@@ -31,177 +33,148 @@ const char *power_scheduler_state_str(EdgeFsmState state) {
+     }
+ }
+ 
+-EdgeCycleResult edge_execute_15min_duty_cycle(const RawSensorSample *raw_sample,
+-                                             float warmup_elapsed_sec,
+-                                             bool mqtt_connected) {
+-    EdgeCycleResult res;
+-    memset(&res, 0, sizeof(res));
++static bool in_range(float value, float lo, float hi) {
++    return isfinite(value) && value >= lo && value <= hi;
++}
+ 
+-    if (!raw_sample) {
+-        res.anomaly_code = TINYML_ANOMALY_WARMUP_INCOMPLETE;
+-        return res;
++static uint16_t sample_faults(const RawSensorSample &s) {
++    uint16_t faults = 0;
++    if (!in_range(s.pm1_raw, 0, 65535)) faults |= SENSOR_FAULT_PMS1;
++    if (!in_range(s.pm2_raw, 0, 65535)) faults |= SENSOR_FAULT_PMS2;
++    if (!in_range(s.pm10_raw, 0, 65535)) faults |= SENSOR_FAULT_PMS1;
++    if (!in_range(s.temp_c, -40, 125) || !in_range(s.rh_percent, 0, 100)) faults |= SENSOR_FAULT_SHT40;
++    if (!in_range(s.co2_ppm, 1, 65535)) faults |= SENSOR_FAULT_CO2;
++    if (!in_range(s.gas_proxy, 0, 65535)) faults |= SENSOR_FAULT_GAS;
++    const float values[] = {s.pm1_raw, s.pm2_raw, s.pm10_raw, s.temp_c, s.rh_percent, s.co2_ppm, s.gas_proxy};
++    const float lo[] = {0, 0, 0, -40, 0, 1, 0};
++    const float hi[] = {65535, 65535, 65535, 125, 100, 65535, 65535};
++    for (size_t i = 0; i < 7; ++i) {
++        if (!isnan(values[i]) && !in_range(values[i], lo[i], hi[i])) faults |= SENSOR_FAULT_NUMBER;
+     }
++    if (s.timestamp < AQ_MIN_VALID_EPOCH) faults |= SENSOR_FAULT_CLOCK;
++    return faults;
++}
++
++static RawSensorSample unavailable_sample(void) {
++    return RawSensorSample{0, NAN, NAN, NAN, NAN, NAN, NAN, NAN};
++}
+ 
+-    // ========================================================================
+-    // STATE 1: WARMUP TIME VALIDATION (< 30s blocks measurement)
+-    // ========================================================================
+-    if (warmup_elapsed_sec < PMS7003_WARMUP_SECONDS) {
++static EdgeCycleResult execute_cycle(const RawSensorSample *raw_sample,
++                                    float warmup_elapsed_sec, bool connected,
++                                    uint16_t extra_faults) {
++    EdgeCycleResult res{};
++    res.pm25_calibrated = NAN;
++    res.vn_aqi = -1;
++    if (!isfinite(warmup_elapsed_sec) || warmup_elapsed_sec < PMS7003_WARMUP_SECONDS) {
+         s_current_fsm_state = EDGE_STATE_WARMUP;
+         res.anomaly_code = TINYML_ANOMALY_WARMUP_INCOMPLETE;
+-        res.pm25_calibrated = (raw_sample->pm1_raw + raw_sample->pm2_raw) * 0.5f;
+-        res.vn_aqi = 0;
+-        res.lcd_updated = false;
+-        res.telemetry_sent = false;
+-        res.entered_deep_sleep = false;
+-        res.deep_sleep_duration_sec = 0;
+-        res.pms_set_pin_level = true; // PMS_SET stays HIGH: keep fan active to complete warmup
++        res.pms_set_pin_level = true;
+         return res;
+     }
++    RawSensorSample s = raw_sample ? *raw_sample : unavailable_sample();
++    uint16_t faults = sample_faults(s) | extra_faults;
++    // Invalid channels must remain unavailable in inference, the display and JSON.
++    if (!in_range(s.pm1_raw, 0, 65535)) s.pm1_raw = NAN;
++    if (!in_range(s.pm2_raw, 0, 65535)) s.pm2_raw = NAN;
++    if (!in_range(s.pm10_raw, 0, 65535)) s.pm10_raw = NAN;
++    if (!in_range(s.temp_c, -40, 125)) s.temp_c = NAN;
++    if (!in_range(s.rh_percent, 0, 100)) s.rh_percent = NAN;
++    if (!in_range(s.co2_ppm, 1, 65535)) s.co2_ppm = NAN;
++    if (!in_range(s.gas_proxy, 0, 65535)) s.gas_proxy = NAN;
+ 
+-    // ========================================================================
+-    // STATE 0: WAKEUP & PERIPHERAL INIT
+-    // ========================================================================
+-    s_current_fsm_state = EDGE_STATE_WAKEUP;
+-    tinyml_increment_boot_cycle_count();
+-    uint32_t boot_cycle = tinyml_get_boot_cycle_count();
+-
+-    // ========================================================================
+-    // STATE 1: WARMUP CONFIRMED (30 seconds elapsed)
+-    // ========================================================================
+-    s_current_fsm_state = EDGE_STATE_WARMUP;
+-    res.pms_set_pin_level = true;
+-
+-    // ========================================================================
+-    // STATE 2: ACQUIRE SENSOR SAMPLES & RUN TINYML INFERENCE (< 0.35ms)
+-    // ========================================================================
+     s_current_fsm_state = EDGE_STATE_ACQUIRE_INFER;
+-
+-    // 1. Update long-term dual PMS7003 chamber drift monitor in RTC memory
+-    float current_drift = 0.0f;
+-    TinyML_AnomalyCode drift_status = tinyml_update_drift_monitor(
+-        raw_sample->pm1_raw, raw_sample->pm2_raw, &current_drift
+-    );
+-
+-    // 2. Execute TinyML 2D Deliquescence gated neural network
+-    bool is_spike_anomaly = false;
+-    float pm25_cal = tinyml_predict_pm25_multisensor(
+-        raw_sample->pm1_raw, raw_sample->pm2_raw, raw_sample->pm10_raw,
+-        raw_sample->temp_c, raw_sample->rh_percent,
+-        raw_sample->co2_ppm, raw_sample->gas_proxy,
+-        &is_spike_anomaly
+-    );
+-
+-    int aqi = tinyml_compute_vn_aqi(pm25_cal);
+-
+-    if (drift_status == TINYML_ANOMALY_CHAMBER_DRIFT) {
+-        res.anomaly_code = TINYML_ANOMALY_CHAMBER_DRIFT;
+-    } else if (is_spike_anomaly) {
+-        res.anomaly_code = TINYML_ANOMALY_TRANSIENT_SPIKE;
+-    } else {
+-        res.anomaly_code = TINYML_ANOMALY_OK;
++    tinyml_increment_boot_cycle_count();
++    const bool pm1_ok = isfinite(s.pm1_raw), pm2_ok = isfinite(s.pm2_raw);
++    bool spike = false;
++    float raw_pm = NAN;
++    TinyML_AnomalyCode drift = TINYML_ANOMALY_OK;
++    if (pm1_ok && pm2_ok) {
++        raw_pm = tinyml_filter_dual_pm(s.pm1_raw, s.pm2_raw, &spike);
++        drift = tinyml_update_drift_monitor(s.pm1_raw, s.pm2_raw, nullptr);
++    } else if (pm1_ok || pm2_ok) {
++        raw_pm = pm1_ok ? s.pm1_raw : s.pm2_raw;
+     }
++    EdgeCorrectionMode mode = EDGE_CORRECTION_UNAVAILABLE;
++    if (isfinite(raw_pm)) {
++        mode = EDGE_CORRECTION_RAW_DEGRADED;
++        res.pm25_calibrated = raw_pm;
++        // Never invent missing gases or feed missing channels into the model.
++        if ((faults & ~SENSOR_FAULT_CLOCK) == 0) {
++            float predicted = tinyml_predict_pm25_multisensor(s.pm1_raw, s.pm2_raw, s.pm10_raw,
++                s.temp_c, s.rh_percent, s.co2_ppm, s.gas_proxy, &spike);
++            if (in_range(predicted, 0, 65535)) {
++                res.pm25_calibrated = predicted;
++                mode = EDGE_CORRECTION_TINYML;
++            } else faults |= SENSOR_FAULT_NUMBER;
++        }
++        res.vn_aqi = tinyml_compute_vn_aqi(res.pm25_calibrated);
++    }
++    res.anomaly_code = (faults & ~SENSOR_FAULT_CLOCK) ? TINYML_ANOMALY_SENSOR_FAULT :
++        (drift == TINYML_ANOMALY_CHAMBER_DRIFT ? drift :
++         (spike ? TINYML_ANOMALY_TRANSIENT_SPIKE : TINYML_ANOMALY_OK));
++    res.sensor_faults = faults;
++    res.sensor_valid = isfinite(res.pm25_calibrated);
++    res.correction_mode = (uint8_t)mode;
+ 
+-    res.pm25_calibrated = pm25_cal;
+-    res.vn_aqi = aqi;
+-
+-    // ========================================================================
+-    // STATE 3: DISPLAY TO LCD & PUBLISH MQTT TELEMETRY
+-    // ========================================================================
+     s_current_fsm_state = EDGE_STATE_DISPLAY_PUBLISH;
+-
+-    // 1. Update 2.8" SPI TFT LCD (ST7789) Screen Buffer
+-    EdgeDisplayPayload display_payload;
++    EdgeDisplayPayload display_payload{};
+     display_payload.pm25_calibrated = res.pm25_calibrated;
+-    display_payload.pm25_raw = (raw_sample->pm1_raw + raw_sample->pm2_raw) * 0.5f;
++    display_payload.pm25_raw = raw_pm;
+     display_payload.aqi = res.vn_aqi;
+-    display_payload.temp_c = raw_sample->temp_c;
+-    display_payload.rh_percent = raw_sample->rh_percent;
+-    display_payload.co2_ppm = raw_sample->co2_ppm;
+-    display_payload.gas_proxy = raw_sample->gas_proxy;
+-    display_payload.boot_cycle = boot_cycle;
+-    display_payload.status_msg = (res.anomaly_code == TINYML_ANOMALY_OK) ? "HEALTHY" : "ANOMALY";
+-
+-    char lcd_buffer[256];
+-    lcd_format_screen_buffer(&display_payload, lcd_buffer, sizeof(lcd_buffer));
++    display_payload.temp_c = s.temp_c;
++    display_payload.rh_percent = s.rh_percent;
++    display_payload.co2_ppm = s.co2_ppm;
++    display_payload.gas_proxy = s.gas_proxy;
++    display_payload.boot_cycle = tinyml_get_boot_cycle_count();
++    display_payload.status_msg = !res.sensor_valid ? "SENSOR FAULT" :
++        (mode == EDGE_CORRECTION_RAW_DEGRADED ? "DEGRADED" :
++         (res.anomaly_code == TINYML_ANOMALY_OK ? "HEALTHY" : "ANOMALY"));
+     st7789_render_dashboard(&display_payload);
+     res.lcd_updated = true;
+ 
+-    // 2. Prepare 32-byte Telemetry Packet
+-    EdgeTelemetryPacket pkt;
+-    pkt.timestamp = raw_sample->timestamp;
+-    pkt.pm1_raw = raw_sample->pm1_raw;
+-    pkt.pm2_raw = raw_sample->pm2_raw;
++    EdgeTelemetryPacket pkt{};
++    pkt.timestamp = s.timestamp;
++    pkt.pm1_raw = s.pm1_raw;
++    pkt.pm2_raw = s.pm2_raw;
+     pkt.pm25_calibrated = res.pm25_calibrated;
+-    pkt.temp_c = raw_sample->temp_c;
+-    pkt.rh_percent = raw_sample->rh_percent;
+-    pkt.co2_ppm = raw_sample->co2_ppm;
+-    pkt.aqi = (uint16_t)res.vn_aqi;
++    pkt.pm10_raw = s.pm10_raw;
++    pkt.temp_c = s.temp_c;
++    pkt.rh_percent = s.rh_percent;
++    pkt.co2_ppm = s.co2_ppm;
++    pkt.gas_proxy = s.gas_proxy;
++    pkt.aqi = res.vn_aqi < 0 ? UINT16_MAX : (uint16_t)res.vn_aqi;
+     pkt.anomaly_code = (uint8_t)res.anomaly_code;
+-    pkt.flags = mqtt_connected ? TELEMETRY_FLAG_REALTIME : 0x00;
+-
+-    if (mqtt_connected) {
+-        char json_buf[512];
+-        int json_len = mqtt_format_telemetry_json(&pkt, json_buf, sizeof(json_buf));
+-        bool sent_ok = (json_len > 0) && mqtt_send_telemetry_packet(&pkt, "aq/telemetry/utt_54_trieu_khuc");
+-        res.telemetry_sent = sent_ok;
+-
+-        if (sent_ok) {
+-            // Chỉ backfill khi gói realtime đã gửi thành công qua transport
+-            res.offline_backfilled_count = 0;
+-            EdgeTelemetryPacket queued_pkt;
+-            while (offline_ringbuf_count() > 0) {
+-                if (offline_ringbuf_pop(&queued_pkt)) {
+-                    queued_pkt.flags |= TELEMETRY_FLAG_BACKFILL;
+-                    bool backfill_ok = mqtt_send_telemetry_packet(&queued_pkt, "aq/telemetry/utt_54_trieu_khuc");
+-                    if (backfill_ok) {
+-                        res.offline_backfilled_count++;
+-                    } else {
+-                        // Thất bại: Đưa lại gói vào hàng đợi và dừng xả bộ đệm
+-                        offline_ringbuf_push(&queued_pkt);
+-                        break;
+-                    }
+-                }
+-            }
+-        } else {
+-            // Format lỗi hoặc Transport từ chối: Enqueue vào offline ringbuf
+-            offline_ringbuf_push_overwrite(&pkt);
++    pkt.sensor_faults = faults;
++    pkt.correction_mode = (uint8_t)mode;
++    pkt.flags = connected ? TELEMETRY_FLAG_REALTIME : 0;
++    if (connected) {
++        EdgeTelemetryPacket queued{};
++        while (offline_ringbuf_peek(&queued)) {
++            queued.flags = (queued.flags & ~TELEMETRY_FLAG_REALTIME) | TELEMETRY_FLAG_BACKFILL;
++            if (!mqtt_send_telemetry_packet(&queued, "aq/telemetry")) break;
++            offline_ringbuf_pop(&queued); // ACK received; the head can now be removed.
++            ++res.offline_backfilled_count;
+         }
+-        res.offline_buffered_count = (uint16_t)offline_ringbuf_count();
+-    } else {
+-        res.telemetry_sent = false;
+-        // Network offline: Enqueue into static 32-byte ring buffer (Zero Dynamic Allocation)
+-        offline_ringbuf_push_overwrite(&pkt);
+-        res.offline_buffered_count = (uint16_t)offline_ringbuf_count();
+-        res.offline_backfilled_count = 0;
++        if (offline_ringbuf_is_empty()) res.telemetry_sent = mqtt_send_telemetry_packet(&pkt, "aq/telemetry");
+     }
+-
+-    // ========================================================================
+-    // STATE 4: PREPARE DEEP SLEEP (Pull PMS_SET LOW, hold pin, set RTC timer)
+-    // ========================================================================
++    if (!res.telemetry_sent) offline_ringbuf_push_overwrite(&pkt);
++    res.offline_buffered_count = (uint16_t)offline_ringbuf_count();
+     s_current_fsm_state = EDGE_STATE_PREPARE_SLEEP;
+-    res.pms_set_pin_level = false; // Turn OFF fan and laser
+-    // Tính toán thời gian ngủ bù trừ chính xác thời gian thực thi (chu kỳ 900s)
+-    uint32_t elapsed_awake = (warmup_elapsed_sec > 0.0f) ? (uint32_t)(warmup_elapsed_sec + 2.0f) : 32;
+-    res.deep_sleep_duration_sec = (elapsed_awake < 900) ? (900 - elapsed_awake) : 10;
++    res.pms_set_pin_level = false;
+     st7789_enter_sleep();
++    // setup() alone measures the complete awake interval and enters deep sleep.
++    return res;
++}
+ 
+-#if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
+-    gpio_set_level((gpio_num_t)PIN_PMS_SET, 0);
+-    gpio_hold_en((gpio_num_t)PIN_PMS_SET);
+-    esp_sleep_enable_timer_wakeup(((uint64_t)ESP_DEEP_SLEEP_SEC) * 1000000ULL);
+-#endif
+-
+-    // ========================================================================
+-    // STATE 5: ENTER DEEP SLEEP (868 seconds)
+-    // ========================================================================
+-    s_current_fsm_state = EDGE_STATE_DEEP_SLEEP;
+-    res.entered_deep_sleep = true;
+-
+-#if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
+-    esp_deep_sleep_start();
+-#endif
++EdgeCycleResult edge_execute_15min_duty_cycle(const RawSensorSample *raw_sample,
++                                             float warmup_elapsed_sec, bool connected) {
++    return execute_cycle(raw_sample, warmup_elapsed_sec, connected, 0);
++}
+ 
+-    return res;
++uint64_t edge_sleep_duration_us(uint32_t start_ms, uint32_t now_ms) {
++    const uint32_t elapsed_ms = now_ms - start_ms; // unsigned subtraction handles millis wrap
++    const uint32_t period_ms = ESP_CYCLE_TOTAL_SEC * 1000U;
++    return elapsed_ms < period_ms ? (uint64_t)(period_ms - elapsed_ms) * 1000ULL : 1000000ULL;
+ }
+ 
+ 
+@@ -242,19 +215,14 @@ static void sort_floats_insertion(float *arr, size_t n) {
+ }
+ 
+ static float compute_trimmed_mean(const float *raw_vals, size_t n, uint8_t trim_count) {
+-    if (n == 0) return 0.0f;
+-    if (n <= (size_t)(2 * trim_count)) {
+-        // Fallback to simple arithmetic average if not enough samples to trim
+-        float sum = 0.0f;
+-        for (size_t i = 0; i < n; i++) sum += raw_vals[i];
+-        return sum / (float)n;
+-    }
++    if (n <= (size_t)(2 * trim_count)) return NAN;
+ 
+     float sorted[SENSOR_BURST_SAMPLE_COUNT];
+-    size_t count = (n < SENSOR_BURST_SAMPLE_COUNT) ? n : SENSOR_BURST_SAMPLE_COUNT;
+-    for (size_t i = 0; i < count; i++) {
+-        sorted[i] = raw_vals[i];
++    size_t count = 0;
++    for (size_t i = 0; i < n && i < SENSOR_BURST_SAMPLE_COUNT; i++) {
++        if (isfinite(raw_vals[i])) sorted[count++] = raw_vals[i];
+     }
++    if (count <= 2U * trim_count) return NAN;
+     sort_floats_insertion(sorted, count);
+ 
+     size_t first_core_index = trim_count;
+@@ -269,7 +237,8 @@ static float compute_trimmed_mean(const float *raw_vals, size_t n, uint8_t trim_
+ bool burst_filter_trimmed_mean(const SensorBurstAccumulator *acc,
+                                uint8_t trim_count,
+                                RawSensorSample *filtered_sample_out) {
+-    if (!acc || !filtered_sample_out || acc->count == 0) {
++    if (!acc || !filtered_sample_out || acc->count > SENSOR_BURST_SAMPLE_COUNT ||
++        acc->count <= 2U * trim_count) {
+         return false;
+     }
+ 
+@@ -280,31 +249,31 @@ bool burst_filter_trimmed_mean(const SensorBurstAccumulator *acc,
+     filtered_sample_out->timestamp = acc->samples[n / 2].timestamp;
+ 
+     // 1. pm1_raw
+-    for (size_t i = 0; i < n; i++) channel_buf[i] = acc->samples[i].pm1_raw;
++    for (size_t i = 0; i < n; i++) { float v = acc->samples[i].pm1_raw; channel_buf[i] = in_range(v, 0, 65535) ? v : NAN; }
+     filtered_sample_out->pm1_raw = compute_trimmed_mean(channel_buf, n, trim_count);
+ 
+     // 2. pm2_raw
+-    for (size_t i = 0; i < n; i++) channel_buf[i] = acc->samples[i].pm2_raw;
++    for (size_t i = 0; i < n; i++) { float v = acc->samples[i].pm2_raw; channel_buf[i] = in_range(v, 0, 65535) ? v : NAN; }
+     filtered_sample_out->pm2_raw = compute_trimmed_mean(channel_buf, n, trim_count);
+ 
+     // 3. pm10_raw
+-    for (size_t i = 0; i < n; i++) channel_buf[i] = acc->samples[i].pm10_raw;
++    for (size_t i = 0; i < n; i++) { float v = acc->samples[i].pm10_raw; channel_buf[i] = in_range(v, 0, 65535) ? v : NAN; }
+     filtered_sample_out->pm10_raw = compute_trimmed_mean(channel_buf, n, trim_count);
+ 
+     // 4. temp_c
+-    for (size_t i = 0; i < n; i++) channel_buf[i] = acc->samples[i].temp_c;
++    for (size_t i = 0; i < n; i++) { float v = acc->samples[i].temp_c; channel_buf[i] = in_range(v, -40, 125) ? v : NAN; }
+     filtered_sample_out->temp_c = compute_trimmed_mean(channel_buf, n, trim_count);
+ 
+     // 5. rh_percent
+-    for (size_t i = 0; i < n; i++) channel_buf[i] = acc->samples[i].rh_percent;
++    for (size_t i = 0; i < n; i++) { float v = acc->samples[i].rh_percent; channel_buf[i] = in_range(v, 0, 100) ? v : NAN; }
+     filtered_sample_out->rh_percent = compute_trimmed_mean(channel_buf, n, trim_count);
+ 
+     // 6. co2_ppm
+-    for (size_t i = 0; i < n; i++) channel_buf[i] = acc->samples[i].co2_ppm;
++    for (size_t i = 0; i < n; i++) { float v = acc->samples[i].co2_ppm; channel_buf[i] = in_range(v, 1, 65535) ? v : NAN; }
+     filtered_sample_out->co2_ppm = compute_trimmed_mean(channel_buf, n, trim_count);
+ 
+     // 7. gas_proxy
+-    for (size_t i = 0; i < n; i++) channel_buf[i] = acc->samples[i].gas_proxy;
++    for (size_t i = 0; i < n; i++) { float v = acc->samples[i].gas_proxy; channel_buf[i] = in_range(v, 0, 65535) ? v : NAN; }
+     filtered_sample_out->gas_proxy = compute_trimmed_mean(channel_buf, n, trim_count);
+ 
+     return true;
+@@ -313,17 +282,15 @@ bool burst_filter_trimmed_mean(const SensorBurstAccumulator *acc,
+ EdgeCycleResult edge_execute_15min_duty_cycle_burst(const SensorBurstAccumulator *burst_acc,
+                                                     float warmup_elapsed_sec,
+                                                     bool mqtt_connected) {
+-    if (!burst_acc || burst_acc->count == 0) {
+-        RawSensorSample zero_sample;
+-        memset(&zero_sample, 0, sizeof(zero_sample));
+-        return edge_execute_15min_duty_cycle(&zero_sample, warmup_elapsed_sec, mqtt_connected);
++    if (!burst_acc || burst_acc->count == 0 || burst_acc->count > SENSOR_BURST_SAMPLE_COUNT) {
++        return execute_cycle(nullptr, warmup_elapsed_sec, mqtt_connected, SENSOR_FAULT_BURST);
+     }
+ 
+     RawSensorSample clean_sample;
+-    bool ok = burst_filter_trimmed_mean(burst_acc, SENSOR_BURST_TRIM_COUNT, &clean_sample);
+-    if (!ok) {
+-        clean_sample = burst_acc->samples[0];
++    uint16_t faults = burst_acc->count == SENSOR_BURST_SAMPLE_COUNT ? 0 : SENSOR_FAULT_BURST;
++    for (size_t i = 0; i < burst_acc->count; ++i) faults |= sample_faults(burst_acc->samples[i]);
++    if (!burst_filter_trimmed_mean(burst_acc, SENSOR_BURST_TRIM_COUNT, &clean_sample)) {
++        return execute_cycle(nullptr, warmup_elapsed_sec, mqtt_connected, faults | SENSOR_FAULT_BURST);
+     }
+-
+-    return edge_execute_15min_duty_cycle(&clean_sample, warmup_elapsed_sec, mqtt_connected);
++    return execute_cycle(&clean_sample, warmup_elapsed_sec, mqtt_connected, faults);
+ }
+diff --git a/esp/src/sensor_drivers.cpp b/esp/src/sensor_drivers.cpp
+index fb91218..5314d2d 100644
+--- a/esp/src/sensor_drivers.cpp
++++ b/esp/src/sensor_drivers.cpp
+@@ -1,4 +1,5 @@
+ #include "sensor_drivers.h"
++#include <math.h>
+ 
+ // ============================================================================
+ // Plantower PMS7003 Laser Dust Sensor Driver
+@@ -214,3 +215,62 @@ bool sht40_parse_response(const uint8_t *buf, size_t len, float *out_temp_c, flo
+ 
+     return true;
+ }
++
++// ============================================================================
++// Sensirion SGP41 VOC / NOx MOx Gas Sensor Driver (I2C)
++// ============================================================================
++
++static size_t sgp41_build_compensated_cmd(uint8_t cmd_msb, uint8_t cmd_lsb,
++                                          uint8_t *out_cmd, size_t max_len,
++                                          float temp_c, float rh_percent) {
++    if (!out_cmd || max_len < SGP41_CMD_SIZE) {
++        return 0;
++    }
++    uint16_t rh_ticks = 0x8000; // Sensirion default: 50% RH
++    uint16_t t_ticks = 0x6666;  // Sensirion default: 25 C
++    if (isfinite(rh_percent) && rh_percent >= 0.0f && rh_percent <= 100.0f) {
++        long r = lroundf((rh_percent * 65535.0f) / 100.0f);
++        rh_ticks = (uint16_t)(r < 0 ? 0 : (r > 65535 ? 65535 : r));
++    }
++    if (isfinite(temp_c) && temp_c >= -45.0f && temp_c <= 130.0f) {
++        long t = lroundf(((temp_c + 45.0f) * 65535.0f) / 175.0f);
++        t_ticks = (uint16_t)(t < 0 ? 0 : (t > 65535 ? 65535 : t));
++    }
++    out_cmd[0] = cmd_msb;
++    out_cmd[1] = cmd_lsb;
++    out_cmd[2] = (uint8_t)(rh_ticks >> 8);
++    out_cmd[3] = (uint8_t)(rh_ticks & 0xFF);
++    out_cmd[4] = sht40_compute_crc8(&out_cmd[2], 2);
++    out_cmd[5] = (uint8_t)(t_ticks >> 8);
++    out_cmd[6] = (uint8_t)(t_ticks & 0xFF);
++    out_cmd[7] = sht40_compute_crc8(&out_cmd[5], 2);
++    return SGP41_CMD_SIZE;
++}
++
++size_t sgp41_build_conditioning_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent) {
++    return sgp41_build_compensated_cmd(0x26, 0x12, out_cmd, max_len, temp_c, rh_percent);
++}
++
++size_t sgp41_build_measure_raw_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent) {
++    return sgp41_build_compensated_cmd(0x26, 0x19, out_cmd, max_len, temp_c, rh_percent);
++}
++
++bool sgp41_parse_raw_response(const uint8_t *buf, size_t len,
++                              uint16_t *out_sraw_voc, uint16_t *out_sraw_nox) {
++    if (!buf || len < SGP41_RESPONSE_SIZE) {
++        return false;
++    }
++    if (sht40_compute_crc8(&buf[0], 2) != buf[2]) {
++        return false;
++    }
++    if (sht40_compute_crc8(&buf[3], 2) != buf[5]) {
++        return false;
++    }
++    if (out_sraw_voc) {
++        *out_sraw_voc = ((uint16_t)buf[0] << 8) | buf[1];
++    }
++    if (out_sraw_nox) {
++        *out_sraw_nox = ((uint16_t)buf[3] << 8) | buf[4];
++    }
++    return true;
++}
+diff --git a/esp/src/st7789_lcd_driver.cpp b/esp/src/st7789_lcd_driver.cpp
+index 6ef8767..54a98f4 100644
+--- a/esp/src/st7789_lcd_driver.cpp
++++ b/esp/src/st7789_lcd_driver.cpp
+@@ -2,6 +2,7 @@
+ #include "board_pins.h"
+ #include <stdio.h>
+ #include <string.h>
++#include <math.h>
+ 
+ // ============================================================================
+ // Host PC Mock State Implementation
+@@ -29,6 +30,7 @@ void st7789_reset_mock_state(void) {
+ // VN-AQI Dynamic Color Palette Mapping
+ // ============================================================================
+ uint16_t st7789_get_aqi_color_rgb565(int aqi) {
++    if (aqi < 0) return RGB565_DARKGREY;
+     if (aqi <= 50) {
+         return RGB565_AQI_GOOD;           // 0..50: Green
+     } else if (aqi <= 100) {
+@@ -293,34 +295,43 @@ void st7789_render_dashboard(const EdgeDisplayPayload *display_data) {
+     uint16_t aqi_color = st7789_get_aqi_color_rgb565(display_data->aqi);
+     st7789_fill_rect(10, 45, ST7789_LCD_WIDTH - 20, 70, aqi_color);
+     char aqi_str[32];
+-    snprintf(aqi_str, sizeof(aqi_str), "VN-AQI: %d", display_data->aqi);
++    if (display_data->aqi < 0) snprintf(aqi_str, sizeof(aqi_str), "AQI: N/A");
++    else snprintf(aqi_str, sizeof(aqi_str), "VN-AQI: %d", display_data->aqi);
+     st7789_draw_string(25, 68, aqi_str, RGB565_BLACK, aqi_color, 3);
+ 
+     // 4. Data Grid Cards (PM2.5, SHT40 T/RH, SenseAir CO2)
+     // Left Column: PM2.5 Calibrated & Raw
+     st7789_fill_rect(10, 125, 105, 50, RGB565_DARKGREY);
+     char pm_str[32];
+-    snprintf(pm_str, sizeof(pm_str), "PM:%.1f", display_data->pm25_calibrated);
++    if (!isfinite(display_data->pm25_calibrated)) snprintf(pm_str, sizeof(pm_str), "PM: N/A");
++    else snprintf(pm_str, sizeof(pm_str), "PM:%.1f", display_data->pm25_calibrated);
+     st7789_draw_string(15, 140, pm_str, RGB565_WHITE, RGB565_DARKGREY, 2);
+ 
+     // Right Column: SHT40 Temperature & Humidity
+     st7789_fill_rect(125, 125, 105, 50, RGB565_DARKGREY);
+     char env_str[32];
+-    snprintf(env_str, sizeof(env_str), "%.0fC/%.0f%%", display_data->temp_c, display_data->rh_percent);
++    if (!isfinite(display_data->temp_c) || !isfinite(display_data->rh_percent)) snprintf(env_str, sizeof(env_str), "T/RH N/A");
++    else snprintf(env_str, sizeof(env_str), "%.0fC/%.0f%%", display_data->temp_c, display_data->rh_percent);
+     st7789_draw_string(130, 140, env_str, RGB565_CYAN, RGB565_DARKGREY, 2);
+ 
+     // Bottom Row: CO2 & Gas Index
+     st7789_fill_rect(10, 185, 105, 45, RGB565_DARKGREY);
+     char co2_str[32];
+-    snprintf(co2_str, sizeof(co2_str), "CO2:%.0f", display_data->co2_ppm);
++    if (!isfinite(display_data->co2_ppm)) snprintf(co2_str, sizeof(co2_str), "CO2:N/A");
++    else snprintf(co2_str, sizeof(co2_str), "CO2:%.0f", display_data->co2_ppm);
+     st7789_draw_string(15, 198, co2_str, RGB565_WHITE, RGB565_DARKGREY, 2);
+ 
+     st7789_fill_rect(125, 185, 105, 45, RGB565_DARKGREY);
+-    st7789_draw_string(135, 198, "GAS:OK", RGB565_WHITE, RGB565_DARKGREY, 2);
++    char gas_str[32];
++    if (!isfinite(display_data->gas_proxy)) snprintf(gas_str, sizeof(gas_str), "GAS:N/A");
++    else snprintf(gas_str, sizeof(gas_str), "GAS:%.0f", display_data->gas_proxy);
++    st7789_draw_string(135, 198, gas_str, RGB565_WHITE, RGB565_DARKGREY, 2);
+ 
+     // 5. System Health Status Bar (Height = 30px)
+     st7789_fill_rect(0, ST7789_LCD_HEIGHT - 30, ST7789_LCD_WIDTH, 30, RGB565_NAVY);
+-    st7789_draw_string(20, ST7789_LCD_HEIGHT - 22, "STATUS: HEALTHY", RGB565_WHITE, RGB565_NAVY, 1);
++    char status_str[48];
++    snprintf(status_str, sizeof(status_str), "STATUS: %s", display_data->status_msg ? display_data->status_msg : "UNKNOWN");
++    st7789_draw_string(20, ST7789_LCD_HEIGHT - 22, status_str, RGB565_WHITE, RGB565_NAVY, 1);
+ }
+ 
+ void st7789_enter_sleep(void) {
+diff --git a/esp/src/tinyml_edge_engine.cpp b/esp/src/tinyml_edge_engine.cpp
+index 86aea0a..f597246 100644
+--- a/esp/src/tinyml_edge_engine.cpp
++++ b/esp/src/tinyml_edge_engine.cpp
+@@ -150,7 +150,14 @@ float tinyml_predict_pm25_multisensor(float pm1_raw, float pm2_raw, float pm10_r
+         pm_avg, diff_pm, r_pm, temp_c, rh_percent, dew_point, co2_ppm, gas_proxy
+     );
+ 
+-    // CỔNG CHUYỂN PHA DELIQUESCENCE KHẢ VI 2 CHIỀU (SMOOTH 2D SIGMOID GATE)
++#if defined(TINYML_CORRECTION_VERSION) && TINYML_CORRECTION_VERSION == 2
++    // V2 learns the complete correction from all eight features. Applying the
++    // legacy gate again would prevent the learned coefficient from being used.
++    return pm_avg * c_factor;
++#elif defined(TINYML_CORRECTION_VERSION) && TINYML_CORRECTION_VERSION != 1
++#error Unsupported TINYML_CORRECTION_VERSION
++#else
++    // Legacy checkpoint semantics must remain unchanged until a V2 release passes.
+     float rh_safe = rh_percent;
+     if (rh_safe < 0.0f) rh_safe = 0.0f;
+     if (rh_safe > 100.0f) rh_safe = 100.0f;
+@@ -164,6 +171,7 @@ float tinyml_predict_pm25_multisensor(float pm1_raw, float pm2_raw, float pm10_r
+     float c_eff = (1.0f - w_del) * 1.0f + w_del * c_factor;
+ 
+     return pm_avg * c_eff;
++#endif
+ }
+ 
+ float tinyml_predict_pm25(float pm1_raw, float pm2_raw,
+diff --git a/esp/tests/test_firmware_15min_cycle.cpp b/esp/tests/test_firmware_15min_cycle.cpp
+index 972575d..0114892 100644
+--- a/esp/tests/test_firmware_15min_cycle.cpp
++++ b/esp/tests/test_firmware_15min_cycle.cpp
+@@ -226,8 +226,10 @@ static void test_senseair_s8_parser(void) {
+ static void test_vn_aqi_computation(void) {
+     printf("[TEST 4] Testing VN-AQI calculation according to QCVN...\n");
+ 
+-    // Zero & Negative edge cases
+-    assert(tinyml_compute_vn_aqi(-10.0f) == 0);
++    // Fault values must not be reported as clean-air AQI zero.
++    assert(tinyml_compute_vn_aqi(-10.0f) == -1);
++    assert(tinyml_compute_vn_aqi(NAN) == -1);
++    assert(tinyml_compute_vn_aqi(INFINITY) == -1);
+     assert(tinyml_compute_vn_aqi(0.0f) == 0);
+ 
+     // Range 1: 0 - 25 ug/m3 -> AQI 0 - 50 (Good / Tot)
+@@ -253,9 +255,11 @@ static void test_vn_aqi_computation(void) {
+     assert(tinyml_compute_vn_aqi(200.0f) == 250);
+     assert(tinyml_compute_vn_aqi(250.0f) == 300);
+ 
+-    // Range 6: 250 - 500 ug/m3 -> AQI 300 - 500 (Hazardous / Nguy hai)
+-    // 375.0 is midpoint: 300 + (125/250)*200 = 400
+-    assert(tinyml_compute_vn_aqi(375.0f) == 400);
++    // Range 6-7 (Decision 1459/QD-TCMT): 250-350 -> 300-400, 350-500 -> 400-500
++    assert(tinyml_compute_vn_aqi(300.0f) == 350);
++    assert(tinyml_compute_vn_aqi(350.0f) == 400);
++    assert(tinyml_compute_vn_aqi(375.0f) == 417);
++    assert(tinyml_compute_vn_aqi(425.0f) == 450);
+     assert(tinyml_compute_vn_aqi(500.0f) == 500);
+ 
+     // Above 500 ug/m3 -> Capped at 500
+@@ -327,10 +331,10 @@ static void test_mqtt_json_formatter(void) {
+     pkt.anomaly_code = 0;
+     pkt.flags = 1;
+ 
+-    // Verify packet size is exactly 32 bytes for PSRAM storage
+-    assert(sizeof(EdgeTelemetryPacket) == 32);
++    // The RTC record includes PM10, gas and explicit validity metadata.
++    assert(sizeof(EdgeTelemetryPacket) == 44);
+ 
+-    char json[256];
++    char json[768];
+     memset(json, 0, sizeof(json));
+     int len = mqtt_format_telemetry_json(&pkt, json, sizeof(json));
+     assert(len > 0);
+@@ -499,7 +503,9 @@ static void test_fsm_warmup_incomplete(void) {
+ 
+     // Null safety
+     EdgeCycleResult null_res = edge_execute_15min_duty_cycle(NULL, 35.0f, true);
+-    assert(null_res.anomaly_code == TINYML_ANOMALY_WARMUP_INCOMPLETE);
++    assert(null_res.anomaly_code == TINYML_ANOMALY_SENSOR_FAULT);
++    assert(!isfinite(null_res.pm25_calibrated));
++    assert(null_res.vn_aqi == -1);
+ 
+     printf("  -> PASS: FSM strictly blocks premature measurement when warmup < 30s.\n");
+ }
+@@ -512,6 +518,7 @@ static void test_fsm_warmup_complete_nominal_cycle(void) {
+ 
+     tinyml_reset_drift_monitor();
+     tinyml_set_boot_cycle_count(0);
++    offline_ringbuf_clear();
+ 
+     RawSensorSample sample;
+     sample.timestamp = 1731063600;
+@@ -533,10 +540,11 @@ static void test_fsm_warmup_complete_nominal_cycle(void) {
+     assert(res.lcd_updated == true);
+     assert(res.telemetry_sent == true);
+     assert(res.pms_set_pin_level == false); // Fan and laser turned OFF for sleep
+-    assert(res.entered_deep_sleep == true);
+-    assert(res.deep_sleep_duration_sec == 868);
++    assert(res.entered_deep_sleep == false); // setup() owns the nonreturning sleep call.
++    assert(res.deep_sleep_duration_sec == 0);
++    assert(edge_sleep_duration_us(0, 32000) == 868000000ULL);
+     assert(tinyml_get_boot_cycle_count() == 1);
+-    assert(power_scheduler_get_state() == EDGE_STATE_DEEP_SLEEP);
++    assert(power_scheduler_get_state() == EDGE_STATE_PREPARE_SLEEP);
+ 
+     printf("  -> PASS: Nominal cycle verified: Calibrated=%.2f ug/m3, VN-AQI=%d, DeepSleep=%us, PMS_SET=LOW.\n",
+            res.pm25_calibrated, res.vn_aqi, res.deep_sleep_duration_sec);
+@@ -572,9 +580,9 @@ static void test_100_cycles_simulation_and_duty_timing(void) {
+         EdgeCycleResult res = edge_execute_15min_duty_cycle(&sample, 30.0f, online);
+ 
+         assert(res.anomaly_code == TINYML_ANOMALY_OK);
+-        assert(res.entered_deep_sleep == true);
++        assert(res.entered_deep_sleep == false);
+         assert(res.pms_set_pin_level == false);
+-        assert(res.deep_sleep_duration_sec == ESP_DEEP_SLEEP_SEC);
++        assert(res.deep_sleep_duration_sec == 0);
+         assert(res.lcd_updated == true);
+ 
+         if (!online) {
+@@ -593,8 +601,11 @@ static void test_100_cycles_simulation_and_duty_timing(void) {
+             assert(res.offline_backfilled_count == 0);
+         }
+ 
+-        // Validate exact timing breakdown: 30s + 2s + 868s = 900s
+-        uint32_t cycle_seconds = ESP_WARMUP_SEC + ESP_ACTIVE_PROCESS_SEC + res.deep_sleep_duration_sec;
++        // Vary actual awake time; sleep compensates for the measured work.
++        uint32_t awake_ms = 30000 + c * 113;
++        uint64_t total_us = uint64_t(awake_ms) * 1000 + edge_sleep_duration_us(0, awake_ms);
++        assert(total_us == 900000000ULL);
++        uint32_t cycle_seconds = uint32_t(total_us / 1000000ULL);
+         assert(cycle_seconds == ESP_CYCLE_TOTAL_SEC);
+         simulated_elapsed_seconds += cycle_seconds;
+ 
+@@ -726,9 +737,9 @@ static void test_burst_duty_cycle_integration(void) {
+ 
+     // Warmup >= 30s -> nominal cycle completion
+     assert(res.anomaly_code == TINYML_ANOMALY_OK);
+-    assert(res.entered_deep_sleep == true);
++    assert(res.entered_deep_sleep == false);
+     assert(res.pms_set_pin_level == false);
+-    assert(res.deep_sleep_duration_sec == ESP_DEEP_SLEEP_SEC);
++    assert(res.deep_sleep_duration_sec == 0);
+     assert(res.lcd_updated == true);
+     assert(res.telemetry_sent == true);
+ 
+@@ -739,12 +750,16 @@ static void test_burst_duty_cycle_integration(void) {
+ 
+     // Fallback safety test: NULL accumulator or empty accumulator
+     EdgeCycleResult fallback_null = edge_execute_15min_duty_cycle_burst(NULL, 30.5f, true);
+-    assert(fallback_null.entered_deep_sleep == true);
++    assert(fallback_null.entered_deep_sleep == false);
++    assert(fallback_null.anomaly_code == TINYML_ANOMALY_SENSOR_FAULT);
++    assert(!isfinite(fallback_null.pm25_calibrated));
+ 
+     SensorBurstAccumulator empty_acc;
+     burst_accumulator_init(&empty_acc);
+     EdgeCycleResult fallback_empty = edge_execute_15min_duty_cycle_burst(&empty_acc, 30.5f, true);
+-    assert(fallback_empty.entered_deep_sleep == true);
++    assert(fallback_empty.entered_deep_sleep == false);
++    assert(fallback_empty.anomaly_code == TINYML_ANOMALY_SENSOR_FAULT);
++    assert(!isfinite(fallback_empty.pm25_calibrated));
+ 
+     printf("  -> PASS: Burst FSM cycle complete (Calibrated: %.2f ug/m3, VN-AQI: %d, Sleep: %u s).\n",
+            res.pm25_calibrated, res.vn_aqi, res.deep_sleep_duration_sec);
+@@ -959,7 +974,10 @@ static void test_store_and_forward_advanced_outage_resilience(void) {
+     printf("  -> PASS: Store-and-Forward overwrite FIFO and JSON backfill flag verified.\n");
+ }
+ 
++static bool acknowledge_test_packet(const char *, const char *, size_t) { return true; }
++
+ int main(void) {
++    mqtt_set_transport_sender(acknowledge_test_packet);
+     printf("====================================================================\n");
+     printf("   ESP32-S3 FIRMWARE & 15-MIN DUTY CYCLE TEST SUITE (TASKS 1 & 2)  \n");
+     printf("====================================================================\n");

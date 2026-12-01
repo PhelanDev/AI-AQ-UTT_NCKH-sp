@@ -10,7 +10,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import csv
 import math
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 import numpy as np
 import torch
 import torch.nn as nn
@@ -19,6 +19,8 @@ from torch.utils.data import TensorDataset, DataLoader
 # Import kiến trúc từ pi package
 sys.path.insert(0, os.path.abspath("."))
 from pi.forecasting_engine import DilatedTCNBiGRUForecaster
+from mlops.scripts.calibrate_prediction_intervals import calibrate_model
+from mlops.scripts.staged_artifacts import StagedArtifacts
 
 def calc_dew_point(t: float, rh: float) -> float:
     a, b = 17.27, 237.7
@@ -26,21 +28,26 @@ def calc_dew_point(t: float, rh: float) -> float:
     alpha = ((a * t) / (b + t)) + math.log(clipped_humidity / 100.0)
     return (b * alpha) / (a - alpha)
 
+from pi.spatial_temporal_engine import _vectorized_vn_aqi_pm25
+
+
 def calc_vn_aqi_pm25(pm25: float) -> float:
-    if pm25 <= 25: return (pm25 / 25.0) * 50.0
-    elif pm25 <= 50: return 50.0 + ((pm25 - 25.0) / 25.0) * 50.0
-    elif pm25 <= 80: return 100.0 + ((pm25 - 50.0) / 30.0) * 50.0
-    elif pm25 <= 150: return 150.0 + ((pm25 - 80.0) / 70.0) * 50.0
-    elif pm25 <= 250: return 200.0 + ((pm25 - 150.0) / 100.0) * 100.0
-    else: return min(500.0, 300.0 + ((pm25 - 250.0) / 100.0) * 100.0)
+    return float(_vectorized_vn_aqi_pm25(np.array([pm25], dtype=np.float64))[0])
 
 def prepare_time_series_data(
     hanoi_path: str = "mlops/data/hanoi_hourly_aqi_weather.csv",
     seq_in: int = 24,
     seq_out: int = 24,
+    include_calibration: bool = False,
+    holdout_fraction: float = 0.0,
 ):
+    if not np.isfinite(holdout_fraction) or not 0 <= holdout_fraction <= .25:
+        raise ValueError("holdout_fraction must be finite and between 0 and .25")
+    if holdout_fraction and not include_calibration:
+        raise ValueError("holdout requires a separate calibration fold")
     print(" -> Nạp dữ liệu chuỗi thời gian 1 năm thực tế Hà Nội...")
     time_series = []
+    timestamps = []
 
     if os.path.exists(hanoi_path):
         with open(hanoi_path, "r", encoding="utf-8") as f:
@@ -60,6 +67,7 @@ def prepare_time_series_data(
                     month = (idx // 720) % 12 + 1
                     hour = idx % 24
                     if dt_str:
+                        dt_parsed = None
                         for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S"):
                             try:
                                 dt_parsed = datetime.strptime(dt_str, fmt)
@@ -68,6 +76,10 @@ def prepare_time_series_data(
                                 break
                             except ValueError:
                                 pass
+                        if dt_parsed is None:
+                            raise ValueError("Invalid timestamp")
+                    else:
+                        raise ValueError("Missing timestamp")
 
                     press = float(r["Pressure"]) if r.get("Pressure") else 1013.2
                     base_wd = 45.0 if (month in [11, 12, 1, 2, 3] or t < 22.0) else 135.0
@@ -81,17 +93,28 @@ def prepare_time_series_data(
                     time_series.append([
                         pm25, pm10, t, rh, dp, co2, voc, wind_u, wind_v, h_sin, h_cos, press, aqi, 1.0
                     ])
+                    timestamps.append(dt_parsed)
                 except (ValueError, TypeError):
                     continue
 
     ts_np = np.array(time_series, dtype=np.float32)
+    if len(ts_np) < 400 or not np.isfinite(ts_np).all():
+        raise ValueError("Insufficient finite hourly measurements")
+    if any(b <= a for a, b in zip(timestamps, timestamps[1:])):
+        raise ValueError("Hourly timestamps must be unique and increasing")
+    total_rows = len(ts_np)
+    holdout_start = int((1 - holdout_fraction) * total_rows)
+    full_ts, full_times = ts_np, timestamps
+    ts_np, timestamps = ts_np[:holdout_start], timestamps[:holdout_start]
     print(f" -> Thu thập được {len(ts_np)} mốc thời gian liên tục.")
 
     # Chronological Split TRƯỚC KHI tính Min-Max với BUFFER_HOURS = 48
     BUFFER_HOURS = 48
     split_raw = int(0.75 * len(ts_np))
     ts_train = ts_np[:split_raw]
-    ts_val = ts_np[split_raw + 48:]
+    calibration_start = int(0.875 * len(ts_np))
+    ts_val = ts_np[split_raw + BUFFER_HOURS:calibration_start] if include_calibration else ts_np[split_raw + BUFFER_HOURS:]
+    ts_cal = ts_np[calibration_start + BUFFER_HOURS:] if include_calibration else None
 
     # Min-Max Normalization nghiêm ngặt trên tập Train
     feat_min = ts_train.min(axis=0)
@@ -101,30 +124,54 @@ def prepare_time_series_data(
     ts_val_norm = (ts_val - feat_min) / denom
 
     # Tạo sliding windows riêng biệt trên ts_train_norm và ts_val_norm
-    def _build_windows(arr_norm):
+    def _build_windows(arr_norm, times):
         X_list, Y_list = [], []
         total_len = len(arr_norm)
+        discontinuities = np.r_[0, np.cumsum([b - a != timedelta(hours=1)
+                                              for a, b in zip(times, times[1:])])]
         for i in range(total_len - seq_in - seq_out + 1):
+            if discontinuities[i + seq_in + seq_out - 1] != discontinuities[i]:
+                continue
             x_window = arr_norm[i : i + seq_in]
             y_window = arr_norm[i + seq_in : i + seq_in + seq_out, [0, 12]]
             X_list.append(x_window)
             Y_list.append(y_window)
-        return np.array(X_list, dtype=np.float32), np.array(Y_list, dtype=np.float32)
+        return (np.asarray(X_list, dtype=np.float32).reshape(-1, seq_in, 14),
+                np.asarray(Y_list, dtype=np.float32).reshape(-1, seq_out, 2))
 
-    X_train, Y_train = _build_windows(ts_train_norm)
-    X_val, Y_val = _build_windows(ts_val_norm)
+    X_train, Y_train = _build_windows(ts_train_norm, timestamps[:split_raw])
+    X_val, Y_val = _build_windows(ts_val_norm, timestamps[split_raw + BUFFER_HOURS:calibration_start]
+                                 if include_calibration else timestamps[split_raw + BUFFER_HOURS:])
 
-    return X_train, Y_train, X_val, Y_val, feat_min, feat_max
+    result = (X_train, Y_train, X_val, Y_val, feat_min, feat_max)
+    if include_calibration:
+        X_cal, Y_cal = _build_windows((ts_cal - feat_min) / denom, timestamps[calibration_start + BUFFER_HOURS:])
+        if not len(X_train) or not len(X_val) or not len(X_cal):
+            raise ValueError("Insufficient history for disjoint train, selection and calibration windows")
+        result = (*result, X_cal, Y_cal)
+        if holdout_fraction:
+            test_start = next((i for i in range(holdout_start, total_rows)
+                               if full_times[i] > full_times[holdout_start - 1] + timedelta(hours=BUFFER_HOURS)), total_rows)
+            X_test, Y_test = _build_windows((full_ts[test_start:] - feat_min) / denom, full_times[test_start:])
+            if not len(X_test):
+                raise ValueError("Insufficient held-out test history")
+            result = (*result, X_test, Y_test)
+        return result
+    return result
 
-def train_forecaster(
+def _train_forecaster_impl(
     epochs: int = 15,
     batch_size: int = 64,
     lr: float = 1.5e-3,
     save_pt: str = "mlops/models/central_forecaster.pt",
     save_onnx: str = "mlops/models/central_forecaster.onnx",
     save_params: str = "mlops/models/central_forecaster_params.json",
+    prepared_data=None,
+    calibration_provenance=None,
 ):
-    X_train, Y_train, X_val, Y_val, feat_min, feat_max = prepare_time_series_data()
+    X_train, Y_train, X_val, Y_val, feat_min, feat_max, X_cal, Y_cal = (
+        prepare_time_series_data(include_calibration=True) if prepared_data is None else prepared_data
+    )
 
     train_ds = TensorDataset(torch.tensor(X_train), torch.tensor(Y_train))
     val_ds = TensorDataset(torch.tensor(X_val), torch.tensor(Y_val))
@@ -283,6 +330,9 @@ def train_forecaster(
     sess = ort.InferenceSession(save_onnx, providers=["CPUExecutionProvider"])
     onnx_out = sess.run(None, {"input_timeseries": dummy_in.numpy()})[0]
     parity_diff = float(np.max(np.abs(py_out - onnx_out)))
+    if (not np.all(np.isfinite(py_out)) or not np.all(np.isfinite(onnx_out))
+            or not np.isfinite(parity_diff) or parity_diff > 1e-4):
+        raise ValueError(f"PyTorch/ONNX parity failed: {parity_diff}")
     print(f" -> Numerical Parity Diff giữa PyTorch và ONNX: {parity_diff:.8e} (Hợp lệ < 1e-4)")
 
     # Lưu siêu tham số
@@ -290,15 +340,48 @@ def train_forecaster(
         "architecture": "DilatedTCNBiGRUForecaster",
         "total_params": total_params,
         "metrics": best_metrics,
-        "horizon_std_pm25": best_horizon_std if "best_horizon_std" in locals() else [4.0 + 0.5 * h for h in range(24)],
+        "horizon_rmse_pm25": best_horizon_std,
+        "interval_calibration": calibrate_model(
+            model, X_cal, Y_cal, feat_min, feat_max, model_path=save_pt,
+            model_id="central_forecaster", postprocessing="forecaster_raw_v1",
+            provenance=calibration_provenance or {"split": "chronological_calibration", "checkpoint_selection_used_this_validation_fold": False,
+                        "train_fraction": 0.75, "selection_end_fraction": 0.875, "gap_hours": 48},
+        ),
         "parity_diff": parity_diff,
         "feat_min": feat_min.tolist(),
         "feat_max": feat_max.tolist(),
     }
     with open(save_params, "w", encoding="utf-8") as f:
-        json.dump(meta, f, indent=2)
+        json.dump(meta, f, indent=2, allow_nan=False)
 
     return model, meta
+
+
+def train_forecaster(
+    epochs: int = 15,
+    batch_size: int = 32,
+    lr: float = 1e-3,
+    hanoi_path: str = "mlops/data/hanoi_hourly_aqi_weather.csv",
+    save_pt: str = "mlops/models/central_forecaster.pt",
+    save_onnx: str = "mlops/models/central_forecaster.onnx",
+    save_params: str = "mlops/models/central_forecaster_params.json",
+    prepared_data=None,
+    calibration_provenance=None,
+):
+    targets = {"checkpoint": save_pt, "onnx": save_onnx, "metadata": save_params}
+    with StagedArtifacts(targets) as staged:
+        model, meta = _train_forecaster_impl(
+            epochs=epochs, batch_size=batch_size, lr=lr, hanoi_path=hanoi_path,
+            save_pt=str(staged.paths["checkpoint"]), save_onnx=str(staged.paths["onnx"]),
+            save_params=str(staged.paths["metadata"]), prepared_data=prepared_data,
+            calibration_provenance=calibration_provenance,
+        )
+        def validate():
+            diff = meta.get("parity_diff")
+            if not isinstance(diff, (int, float)) or not np.isfinite(diff) or diff > 1e-4:
+                raise ValueError(f"PyTorch/ONNX parity failed: {diff}")
+        staged.publish_after(validate)
+        return model, meta
 
 if __name__ == "__main__":
     train_forecaster()

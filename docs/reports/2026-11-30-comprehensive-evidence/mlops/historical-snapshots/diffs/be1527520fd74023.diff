@@ -1,0 +1,77 @@
+--- mlops/scripts/artifact_release.py
+
++++ mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py
+
+@@ -422,26 +422,24 @@
+
+                         temporary = Path(handle.name)
+                     os.replace(temporary, target)
+             raise
+     return report
+ 
+ 
+ def train_staged_lite(root=ROOT):
+     """Run the unchanged trainer only in a scratch project, then gate publication."""
+     root = Path(root)
+     with tempfile.TemporaryDirectory(prefix="aq-lite-train-") as directory:
+         stage = Path(directory)
+         inputs = (Path("mlops/scripts/train_and_quantize_standard_mlp_lite.py"),
+-                  Path("mlops/scripts/collocation_lineage.py"),
+-                  Path("mlops/data/real_collocation_hourly.csv"),
+                   Path("mlops/data/multisensor_training_set.csv"), TEST_DATA)
+         for relative in inputs:
+             target = stage / relative
+             target.parent.mkdir(parents=True, exist_ok=True)
+             shutil.copyfile(root / relative, target)
+         (stage / "mlops/models").mkdir(parents=True, exist_ok=True)
+         (stage / "esp/include").mkdir(parents=True, exist_ok=True)
+         subprocess.run([sys.executable, "-B", str(stage / inputs[0])], cwd=stage, check=True)
+         return publish_lite_release(stage, root)
+ 
+ 
+ def central_artifact_report(root=ROOT):
+@@ -519,43 +517,24 @@
+
+                                        "max_absolute_errors": errors},
+             "evaluation_status": "metadata reported; dataset quality not re-evaluated",
+             "training_status": "existing checkpoint; historical training not attested",
+             "reported_training_metrics": {key: meta[key] for key in (
+                 "metrics", "best_val_loss", "baseline_mse_mean", "baseline_mse_std") if key in meta},
+             "metrics_binding": "metadata hash recorded; historical quality metrics not independently reproduced",
+         }
+         receipt = read_retraining_receipt(root, stem, result[name]["artifacts"])
+         if receipt is not None:
+             result[name]["training_status"] = "retrained; artifact-bound execution receipt verified"
+             result[name]["retraining_receipt"] = receipt
+             result[name]["metrics_binding"] = "reserved-fold evaluation and execution report hash-bound; quality not recomputed by this inventory"
+-        if stem == "central_autoencoder":
+-            dataset = root / "mlops/data/hanoi_thanhxuan_multistation_real.csv"
+-            if dataset.exists():
+-                from mlops.scripts.train_central_autoencoder import prepare_48d_multistation_dataset
+-                data = prepare_48d_multistation_dataset(
+-                    str(dataset), return_metadata=True, holdout_fraction=.1)
+-                quality = data[4]["dataset_quality"]
+-                result[name]["current_training_data_check"] = {
+-                    "dataset": artifact(dataset), "quality": quality,
+-                    "eight_distinct_series_requirement_met": bool(
+-                        quality["station_count"] == 8 and quality["passed"]),
+-                    "field_measurement_provenance": "not verified; distinct series alone are insufficient",
+-                    "historical_receipt_scope": "execution/artifact binding remains valid; not an independent-station acceptance",
+-                }
+-            else:
+-                result[name]["current_training_data_check"] = {
+-                    "eight_distinct_series_requirement_met": False,
+-                    "status": "not_checked_source_csv_missing",
+-                }
+     return result
+ 
+ 
+ def read_retraining_receipt(root, stem, current_artifacts):
+     """A stale run receipt must never be attached to different model weights."""
+     root = Path(root).resolve()
+     path = root / "mlops/models" / f"{stem}_retraining_receipt.json"
+     if not path.exists():
+         return None
+     receipt = json.loads(path.read_text(encoding="utf-8"))
+     if receipt.get("schema_version") != 1 or receipt.get("model_id") != stem:
+         raise ValueError("Invalid retraining receipt identity")

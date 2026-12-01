@@ -100,6 +100,7 @@ def test_post_telemetry_endpoint_updates_state():
         url = f"http://127.0.0.1:{port}/api/telemetry"
         packet = {
             "station_id": "STATION_01",
+            "timestamp": int(__import__("time").time()),
             "pm25": 180.0,
             "pm10": 240.0,
             "temp_c": 28.5,

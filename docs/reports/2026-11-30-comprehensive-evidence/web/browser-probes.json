@@ -1,0 +1,635 @@
+[
+  {
+    "name": "runtime",
+    "observed": {
+      "chart": "4.4.1",
+      "leaflet": "1.9.4"
+    }
+  },
+  {
+    "name": "baseline_chart",
+    "observed": {
+      "points": 25,
+      "labels": 25,
+      "first": 80,
+      "last": 104,
+      "yMin": 45,
+      "yMax": 110
+    },
+    "expected": {
+      "points": 25,
+      "labels": 25,
+      "first": 80,
+      "last": 104,
+      "yMin": 45,
+      "yMax": 110
+    },
+    "pass": true
+  },
+  {
+    "name": "baseline_hud",
+    "observed": "+1h Tới\nPM2.5: 81.0 µg/m³ [71.0 - 91.0]\nXấu"
+  },
+  {
+    "name": "gas_absence",
+    "observed": [
+      "--",
+      "--"
+    ],
+    "expected": [
+      "--",
+      "--"
+    ],
+    "pass": true
+  },
+  {
+    "name": "map_orientation",
+    "observed": {
+      "north": [
+        128,
+        29,
+        29,
+        178
+      ],
+      "south": [
+        16,
+        185,
+        129,
+        178
+      ]
+    },
+    "expected": {
+      "north": [
+        128,
+        29,
+        29,
+        178
+      ],
+      "south": [
+        16,
+        185,
+        129,
+        178
+      ]
+    },
+    "pass": true
+  },
+  {
+    "name": "horizon_selection",
+    "observed": [
+      [
+        "current",
+        "Hiện Tại"
+      ],
+      [
+        "+1h",
+        "+1h"
+      ],
+      [
+        "+3h",
+        "+3h"
+      ],
+      [
+        "+6h",
+        "+6h"
+      ],
+      [
+        "+12h",
+        "+12h"
+      ],
+      [
+        "+24h",
+        "+24h"
+      ]
+    ]
+  },
+  {
+    "name": "unavailable_horizon_overlay",
+    "observed": {
+      "requested": "+24h",
+      "available": [
+        "current"
+      ],
+      "visible": true
+    }
+  },
+  {
+    "name": "unavailable_horizon_after_next_poll",
+    "observed": false,
+    "expected": false,
+    "pass": true
+  },
+  {
+    "name": "forecast_503_retained",
+    "observed": {
+      "points": 25,
+      "firstForecast": 81,
+      "method": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)",
+      "hud": "\n                    +1h Tới\n                    PM2.5: 81.0 µg/m³ [71.0 - 91.0]\n                    Xấu\n                "
+    }
+  },
+  {
+    "name": "map_503_retained",
+    "observed": true,
+    "expected": true,
+    "pass": true
+  },
+  {
+    "name": "network_loss_state",
+    "observed": {
+      "status": "Mất kết nối gateway",
+      "badge": "Tốt",
+      "advice": "Không khí sạch, thích hợp hoạt động ngoài trời",
+      "header": "TRỰC TUYẾN • 15 PHÚT/LẦN",
+      "pm": "10.0"
+    }
+  },
+  {
+    "name": "network_loss_after_two_hours",
+    "observed": {
+      "status": "NETWORK_ERROR",
+      "badge": "Tốt"
+    }
+  },
+  {
+    "name": "stale_clock_boundary",
+    "observed": {
+      "exact": "LIVE",
+      "above": "STALE",
+      "badge": "Dữ liệu đã cũ"
+    }
+  },
+  {
+    "name": "overlapping_telemetry",
+    "observed": {
+      "newest": "90.0",
+      "afterOldResponse": "20.0",
+      "timestamp": "2023-11-14T22:13:20Z"
+    }
+  },
+  {
+    "name": "injection_payload",
+    "observed": {
+      "literal": "Trạm đo ESP32-S3: <img src=x onerror=\"window.auditXss=true\"> · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô",
+      "executed": false,
+      "insertedImages": 0
+    }
+  },
+  {
+    "name": "valid_pm_missing_aqi_sparklines",
+    "observed": {
+      "pm": "80.0",
+      "history": 2,
+      "paths": 0
+    }
+  },
+  {
+    "name": "telemetry_status_NO_DATA",
+    "observed": "Trạm đo ESP32-S3: Chưa có dữ liệu · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô"
+  },
+  {
+    "name": "telemetry_status_STALE",
+    "observed": "Trạm đo ESP32-S3: Dữ liệu đã cũ · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô"
+  },
+  {
+    "name": "telemetry_status_SENSOR_FAULT",
+    "observed": "Trạm đo ESP32-S3: Lỗi cảm biến · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô"
+  },
+  {
+    "name": "telemetry_status_LIVE",
+    "observed": "Trạm đo ESP32-S3: Đã nhận phép đo · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô"
+  },
+  {
+    "name": "telemetry_status_INFERENCE_ERROR",
+    "observed": "Trạm đo ESP32-S3: Lỗi suy luận mô hình · Dữ liệu suy giảm, thiếu kênh hoặc dùng PM thô"
+  },
+  {
+    "name": "timestamp_utc_formatting",
+    "observed": "23:13:30 30/11/2026"
+  },
+  {
+    "name": "classification_boundaries",
+    "observed": [
+      {
+        "pm": 12,
+        "map": [
+          16,
+          185,
+          129
+        ],
+        "hud": "Tốt"
+      },
+      {
+        "pm": 12.01,
+        "map": [
+          245,
+          158,
+          11
+        ],
+        "hud": "Tốt"
+      },
+      {
+        "pm": 25,
+        "map": [
+          245,
+          158,
+          11
+        ],
+        "hud": "Tốt"
+      },
+      {
+        "pm": 25.01,
+        "map": [
+          249,
+          115,
+          22
+        ],
+        "hud": "Trung Bình"
+      },
+      {
+        "pm": 37.5,
+        "map": [
+          249,
+          115,
+          22
+        ],
+        "hud": "Trung Bình"
+      },
+      {
+        "pm": 50,
+        "map": [
+          234,
+          88,
+          12
+        ],
+        "hud": "Trung Bình"
+      },
+      {
+        "pm": 50.01,
+        "map": [
+          239,
+          68,
+          68
+        ],
+        "hud": "Kém"
+      },
+      {
+        "pm": 80,
+        "map": [
+          239,
+          68,
+          68
+        ],
+        "hud": "Kém"
+      },
+      {
+        "pm": 80.01,
+        "map": [
+          168,
+          85,
+          247
+        ],
+        "hud": "Xấu"
+      },
+      {
+        "pm": 150,
+        "map": [
+          168,
+          85,
+          247
+        ],
+        "hud": "Xấu"
+      },
+      {
+        "pm": 150.01,
+        "map": [
+          127,
+          29,
+          29
+        ],
+        "hud": "Nguy Hại"
+      }
+    ]
+  },
+  {
+    "name": "sparkline_calculation",
+    "observed": [
+      "M 0.0,22.0 L 60.0,12.0 L 120.0,2.0 L 120,24 L 0,24 Z",
+      "M 0.0,22.0 L 60.0,12.0 L 120.0,2.0"
+    ]
+  },
+  {
+    "name": "canvas_accessibility",
+    "observed": {
+      "tabindex": -1,
+      "role": null,
+      "label": null,
+      "fallback": "",
+      "describedby": "forecastMethodStatus",
+      "tables": 0,
+      "rangeControls": 0
+    }
+  },
+  {
+    "name": "canvas_ax_nodes",
+    "observed": [
+      {
+        "role": {
+          "type": "internalRole",
+          "value": "Canvas"
+        },
+        "name": {
+          "type": "computedString",
+          "value": "",
+          "sources": [
+            {
+              "type": "relatedElement",
+              "attribute": "aria-labelledby"
+            },
+            {
+              "type": "attribute",
+              "attribute": "aria-label"
+            },
+            {
+              "type": "attribute",
+              "attribute": "title"
+            }
+          ]
+        },
+        "description": {
+          "type": "computedString",
+          "value": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)"
+        },
+        "ignored": false
+      }
+    ]
+  },
+  {
+    "name": "keyboard_tab_stops",
+    "observed": [
+      {
+        "tag": "BUTTON",
+        "id": "btnSyncCycle",
+        "text": "Cập Nhật Dữ Liệu"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Hiện Tại"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+1h"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+3h"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+6h"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+12h"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+24h"
+      },
+      {
+        "tag": "DIV",
+        "id": "mapContainer",
+        "text": "+− Đường phố Google Vệ tinh Google Vệ tinh Esri Op"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btnCenterStation",
+        "text": ""
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "+"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "−"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Leaflet"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "text": "QUAN TRẮC & DỰ BÁO CHẤT LƯỢNG KHÔNG KHÍ\n          "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btnThemeToggle",
+        "text": "Tự Động"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "btnSyncCycle",
+        "text": "Cập Nhật Dữ Liệu"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Hiện Tại"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+1h"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+3h"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+6h"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "+12h"
+      }
+    ]
+  },
+  {
+    "name": "layout_320",
+    "observed": {
+      "viewport": 320,
+      "scroll": 320,
+      "main": 320,
+      "chart": 282
+    }
+  },
+  {
+    "name": "layout_390",
+    "observed": {
+      "viewport": 390,
+      "scroll": 390,
+      "main": 390,
+      "chart": 352
+    }
+  },
+  {
+    "name": "layout_768",
+    "observed": {
+      "viewport": 768,
+      "scroll": 768,
+      "main": 768,
+      "chart": 710
+    }
+  },
+  {
+    "name": "layout_1050",
+    "observed": {
+      "viewport": 1050,
+      "scroll": 1050,
+      "main": 1050,
+      "chart": 952
+    }
+  },
+  {
+    "name": "layout_1280",
+    "observed": {
+      "viewport": 1280,
+      "scroll": 1280,
+      "main": 1280,
+      "chart": 470.5625
+    }
+  },
+  {
+    "name": "theme_light",
+    "observed": {
+      "mode": "light",
+      "resolved": "light",
+      "unit": "rgba(255, 255, 255, 0.5)",
+      "background": "rgb(18, 20, 28)"
+    }
+  },
+  {
+    "name": "manual_401",
+    "observed": "Gateway yêu cầu token API để kích hoạt suy luận. Dữ liệu đo vẫn tự cập nhật."
+  },
+  {
+    "name": "manual_network_error",
+    "observed": "Gateway yêu cầu token API để kích hoạt suy luận. Dữ liệu đo vẫn tự cập nhật."
+  },
+  {
+    "name": "forecast_empty_INSUFFICIENT_HISTORY",
+    "observed": {
+      "points": 0,
+      "hud": "Chưa đủ 24 giờ dữ liệu",
+      "method": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)"
+    }
+  },
+  {
+    "name": "forecast_empty_MISSING_CHANNELS",
+    "observed": {
+      "points": 0,
+      "hud": "Thiếu kênh cảm biến",
+      "method": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)"
+    }
+  },
+  {
+    "name": "forecast_empty_STALE",
+    "observed": {
+      "points": 0,
+      "hud": "Dữ liệu đã cũ",
+      "method": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)"
+    }
+  },
+  {
+    "name": "forecast_empty_NO_DATA",
+    "observed": {
+      "points": 0,
+      "hud": "Chưa có dữ liệu",
+      "method": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)"
+    }
+  },
+  {
+    "name": "forecast_empty_INFERENCE_ERROR",
+    "observed": {
+      "points": 0,
+      "hud": "Lỗi suy luận mô hình",
+      "method": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)"
+    }
+  },
+  {
+    "name": "blocked_cdn_forecast",
+    "observed": {
+      "chart": false,
+      "pm": "80.0",
+      "hud": "--",
+      "method": "Mạng neural GRU 4 kênh · 1 trạm · PM2.5, PM10, nhiệt độ, độ ẩm (không dùng khí giả)",
+      "emptyStatus": "Đang tải"
+    }
+  },
+  {
+    "name": "page_errors",
+    "observed": [],
+    "expected": [],
+    "pass": true
+  },
+  {
+    "name": "console_errors",
+    "observed": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: net::ERR_FAILED",
+      "Lỗi tải dữ liệu telemetry: TypeError: Failed to fetch\n    at fetchTelemetry (http://aq.audit/:1900:35)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:1)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:370:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: net::ERR_FAILED",
+      "Lỗi kích hoạt chu kỳ mới: TypeError: Failed to fetch\n    at triggerManualCycle (http://aq.audit/:2047:35)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:1)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:370:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "name": "browser_version",
+    "observed": "158.0.8127.88"
+  }
+]

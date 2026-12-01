@@ -22,8 +22,8 @@ typedef enum {
     EDGE_STATE_WARMUP          = 1, // PIN_PMS_SET (GPIO6) = HIGH (fan & laser ON), 30s laminar flow stabilization
     EDGE_STATE_ACQUIRE_INFER   = 2, // Acquire sensor samples, execute TinyML inference (<0.35ms), update drift
     EDGE_STATE_DISPLAY_PUBLISH = 3, // Render to ST7789 SPI LCD and publish JSON telemetry (or offline ring buffer)
-    EDGE_STATE_PREPARE_SLEEP   = 4, // PIN_PMS_SET = LOW, rtc_gpio_hold_en, configure RTC wakeup timer for 868s
-    EDGE_STATE_DEEP_SLEEP      = 5  // Invoke esp_deep_sleep_start()
+    EDGE_STATE_PREPARE_SLEEP   = 4, // Scheduler returns; setup owns GPIO holds and the measured sleep timer
+    EDGE_STATE_DEEP_SLEEP      = 5  // setup invokes esp_deep_sleep_start()
 } EdgeFsmState;
 
 // Raw multisensor sample acquired during ACTIVE state
@@ -82,11 +82,14 @@ typedef struct {
     int vn_aqi;                         // Vietnam Air Quality Index (0..500)
     bool lcd_updated;                   // Whether ST7789 LCD frame buffer was updated
     bool telemetry_sent;                // Whether telemetry packet was sent to MQTT broker
-    bool entered_deep_sleep;            // Whether system configured and entered deep sleep
-    uint32_t deep_sleep_duration_sec;   // Programmed deep sleep duration (nominally 868s)
+    bool entered_deep_sleep;            // Only the final setup sleep owner may set this
+    uint32_t deep_sleep_duration_sec;   // Filled by setup after measuring total awake time
     bool pms_set_pin_level;             // Final logic state of PIN_PMS_SET (GPIO6)
     uint16_t offline_buffered_count;    // Number of packets currently buffered in offline ring buffer
     uint16_t offline_backfilled_count;  // Number of buffered packets flushed/backfilled upon reconnection
+    uint16_t sensor_faults;
+    bool sensor_valid;
+    uint8_t correction_mode;
 } EdgeCycleResult;
 
 /**
@@ -113,6 +116,8 @@ EdgeFsmState power_scheduler_get_state(void);
  * @brief Sets the current state of the power scheduler FSM.
  */
 void power_scheduler_set_state(EdgeFsmState state);
+// Exact timer duration, including acquisition/network/rendering; minimum 1s on overrun.
+uint64_t edge_sleep_duration_us(uint32_t start_ms, uint32_t now_ms);
 
 /**
  * @brief Returns string description for an FSM state.

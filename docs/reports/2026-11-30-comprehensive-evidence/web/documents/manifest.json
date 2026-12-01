@@ -1,0 +1,742 @@
+{
+  "scope": "remaining-docs.txt after requested exclusions",
+  "reused_inventory": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\coverage.json",
+  "documents": [
+    {
+      "id": 1,
+      "path": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\dbd89b375b9af07a8a72456899fe22801810da73ee4ba2129bcb1f24b1e38f03.txt",
+      "kind": "existing_office_extraction",
+      "lines": 39,
+      "characters": 30513,
+      "coverage_extracted": "extracted/dbd89b375b9af07a8a72456899fe22801810da73ee4ba2129bcb1f24b1e38f03.txt",
+      "inventory_text_sha256": "82cfef52a90a89fe59dd750008113c2959ab15822129613841b7ee5b142bc86a",
+      "matches_existing_extraction": true,
+      "chunks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "path": "docs/reports/2026-11-17-project-audit.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-17-project-audit.md",
+      "kind": "current_authored_markdown",
+      "lines": 93,
+      "characters": 10758,
+      "coverage_extracted": "extracted/76557666982806b425fdc7a8e6e1261a4286031ce4087a6ca5ffe1c2eaf785b1.txt",
+      "inventory_text_sha256": "76557666982806b425fdc7a8e6e1261a4286031ce4087a6ca5ffe1c2eaf785b1",
+      "matches_existing_extraction": true,
+      "chunks": [
+        4
+      ]
+    },
+    {
+      "id": 3,
+      "path": "docs/reports/2026-11-30-fix-verification.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-fix-verification.md",
+      "kind": "current_authored_markdown",
+      "lines": 99,
+      "characters": 11900,
+      "coverage_extracted": "extracted/00b69db0bbd82f913e4acacf4722ea7be2ebd066cb33d36a4edf02479d9208ed.txt",
+      "inventory_text_sha256": "00b69db0bbd82f913e4acacf4722ea7be2ebd066cb33d36a4edf02479d9208ed",
+      "matches_existing_extraction": true,
+      "chunks": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 4,
+      "path": "docs/reports/2026-11-30-model-improvements.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-model-improvements.md",
+      "kind": "current_authored_markdown",
+      "lines": 72,
+      "characters": 7802,
+      "coverage_extracted": "extracted/826b1bfbf78233109c6f6a1f934f7e49b1bb032547f65f31bd572f8fdd0fb5b7.txt",
+      "inventory_text_sha256": "826b1bfbf78233109c6f6a1f934f7e49b1bb032547f65f31bd572f8fdd0fb5b7",
+      "matches_existing_extraction": true,
+      "chunks": [
+        7
+      ]
+    },
+    {
+      "id": 5,
+      "path": "docs/reports/2026-11-30-project-audit.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-project-audit.md",
+      "kind": "current_authored_markdown",
+      "lines": 265,
+      "characters": 26121,
+      "coverage_extracted": "extracted/f41a1c77dedb05a99a8f112c2f8ffe5b939a36241e35646d66d56706482bf602.txt",
+      "inventory_text_sha256": "f41a1c77dedb05a99a8f112c2f8ffe5b939a36241e35646d66d56706482bf602",
+      "matches_existing_extraction": true,
+      "chunks": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": 6,
+      "path": "docs/reports/2026-11-30-project-readthrough.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-project-readthrough.md",
+      "kind": "current_authored_markdown",
+      "lines": 176,
+      "characters": 15791,
+      "coverage_extracted": "extracted/f43741ee1520354e4c8f98b2e28aab0a63f75342596f5089627888245ded6ff3.txt",
+      "inventory_text_sha256": "f43741ee1520354e4c8f98b2e28aab0a63f75342596f5089627888245ded6ff3",
+      "matches_existing_extraction": true,
+      "chunks": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": 7,
+      "path": "docs/reports/ai_training_evaluation_report.md",
+      "source": "D:\\AQ\\docs\\reports\\ai_training_evaluation_report.md",
+      "kind": "current_authored_markdown",
+      "lines": 437,
+      "characters": 37234,
+      "coverage_extracted": "extracted/ff61c830c7ea0aec1d5da9519b1ffd0873ee3720b335099b05e934dec6cb05d8.txt",
+      "inventory_text_sha256": "ff61c830c7ea0aec1d5da9519b1ffd0873ee3720b335099b05e934dec6cb05d8",
+      "matches_existing_extraction": true,
+      "chunks": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": 8,
+      "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+      "source": "D:\\AQ\\docs\\reports\\bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+      "kind": "current_authored_markdown",
+      "lines": 86,
+      "characters": 9508,
+      "coverage_extracted": "extracted/b33b0c18e115156bfb59f7acef8bafc07478c0c9ca8b46d2683010fb35260751.txt",
+      "inventory_text_sha256": "b33b0c18e115156bfb59f7acef8bafc07478c0c9ca8b46d2683010fb35260751",
+      "matches_existing_extraction": true,
+      "chunks": [
+        17
+      ]
+    },
+    {
+      "id": 9,
+      "path": "docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\aee4102a540fe9f367dc004bb8c0f5cc5249926c37a320d23002140dc6b5e9c2.txt",
+      "kind": "existing_office_extraction",
+      "lines": 182,
+      "characters": 19709,
+      "coverage_extracted": "extracted/aee4102a540fe9f367dc004bb8c0f5cc5249926c37a320d23002140dc6b5e9c2.txt",
+      "inventory_text_sha256": "c9b795045c41664ee52ad39507e284db81cc598b1f6925507c4d032e0c994fc1",
+      "matches_existing_extraction": true,
+      "chunks": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": 10,
+      "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "source": "D:\\AQ\\docs\\reports\\bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "kind": "current_authored_markdown",
+      "lines": 195,
+      "characters": 14994,
+      "coverage_extracted": "extracted/9fb6f5f6b1e74a600e10106ad241323c9da407621131a517e17f16d9a55d0e0e.txt",
+      "inventory_text_sha256": "9fb6f5f6b1e74a600e10106ad241323c9da407621131a517e17f16d9a55d0e0e",
+      "matches_existing_extraction": true,
+      "chunks": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": 11,
+      "path": "docs/reports/Bao_Cao_Huong_Di_Quy_Trinh_Edge_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\a6a9043588086c8627cf5ebd8f5f7e88e9147268fe747a47a9b54e7927dbfd7e.txt",
+      "kind": "existing_office_extraction",
+      "lines": 136,
+      "characters": 10316,
+      "coverage_extracted": "extracted/a6a9043588086c8627cf5ebd8f5f7e88e9147268fe747a47a9b54e7927dbfd7e.txt",
+      "inventory_text_sha256": "6c68159bee350ad2e6ebd504385975da9e7145d4b68bbe7649685c552e45d017",
+      "matches_existing_extraction": true,
+      "chunks": [
+        22
+      ]
+    },
+    {
+      "id": 12,
+      "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\37167dcb14719248ef4825e165d21fb906c1c14186bda9f7af0dd908a8c73304.txt",
+      "kind": "existing_office_extraction",
+      "lines": 378,
+      "characters": 36961,
+      "coverage_extracted": "extracted/37167dcb14719248ef4825e165d21fb906c1c14186bda9f7af0dd908a8c73304.txt",
+      "inventory_text_sha256": "b403bdea09d52b76129dbc345461a626e2642eb1105059aff6dc6b7bdaeb4b9e",
+      "matches_existing_extraction": true,
+      "chunks": [
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": 13,
+      "path": "docs/reports/Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\2e6c695e12a4efe479f97eea67124d2e9c0fc4715ba96f9294b0d550612c4fa8.txt",
+      "kind": "existing_office_extraction",
+      "lines": 330,
+      "characters": 11641,
+      "coverage_extracted": "extracted/2e6c695e12a4efe479f97eea67124d2e9c0fc4715ba96f9294b0d550612c4fa8.txt",
+      "inventory_text_sha256": "1bd38a2ec836635d0574fbf214e2176788603371f0b91161506fe6f8d4756fb8",
+      "matches_existing_extraction": true,
+      "chunks": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": 14,
+      "path": "docs/reports/Du_Kien_Xay_Dung_2_Mo_Hinh_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\386fc69ebdc26015a13bc4311b80b551ac52d8eee482ddd8be7ac0244f328f1a.txt",
+      "kind": "existing_office_extraction",
+      "lines": 87,
+      "characters": 8651,
+      "coverage_extracted": "extracted/386fc69ebdc26015a13bc4311b80b551ac52d8eee482ddd8be7ac0244f328f1a.txt",
+      "inventory_text_sha256": "2fc1b896d07c0cc30ec9075e4911124fa8c5b02efdfff34570d07f7ac5a769b0",
+      "matches_existing_extraction": true,
+      "chunks": [
+        29
+      ]
+    },
+    {
+      "id": 15,
+      "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+      "source": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+      "kind": "current_authored_markdown",
+      "lines": 538,
+      "characters": 49845,
+      "coverage_extracted": "extracted/7e265aa71d9b3bb4936b2087dddd4d7f059ff19875f8f7f81b10cd7dc61e6259.txt",
+      "inventory_text_sha256": "7e265aa71d9b3bb4936b2087dddd4d7f059ff19875f8f7f81b10cd7dc61e6259",
+      "matches_existing_extraction": true,
+      "chunks": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": 16,
+      "path": "docs/reports/Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\ec4e707831a3be1c77e12e5fb0a23910e7fdfa26a4f457ca6fae400fc332aa71.txt",
+      "kind": "existing_office_extraction",
+      "lines": 201,
+      "characters": 16958,
+      "coverage_extracted": "extracted/ec4e707831a3be1c77e12e5fb0a23910e7fdfa26a4f457ca6fae400fc332aa71.txt",
+      "inventory_text_sha256": "4f6561f47b30e7138383f112cbba9003930cb06e534208c4ab83178a10bfff6c",
+      "matches_existing_extraction": true,
+      "chunks": [
+        35,
+        36
+      ]
+    },
+    {
+      "id": 17,
+      "path": "docs/reports/Tong_Quan_Du_An_AirGradient_OpenAir_Pi5_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\7144f8bedac977ee54451030a087765788dfa15c6db2131afefa7c2e65934e46.txt",
+      "kind": "existing_office_extraction",
+      "lines": 96,
+      "characters": 11043,
+      "coverage_extracted": "extracted/7144f8bedac977ee54451030a087765788dfa15c6db2131afefa7c2e65934e46.txt",
+      "inventory_text_sha256": "3009e760d2ddcdc66f1890ab6b0a335c9d17ddd29512399f4171848bb25ff015",
+      "matches_existing_extraction": true,
+      "chunks": [
+        37,
+        38
+      ]
+    },
+    {
+      "id": 18,
+      "path": "docs/SO_SANH_BAN_FULL_VA_LITE.md",
+      "source": "D:\\AQ\\docs\\SO_SANH_BAN_FULL_VA_LITE.md",
+      "kind": "current_authored_markdown",
+      "lines": 107,
+      "characters": 11894,
+      "coverage_extracted": "extracted/87e029d8a6cb1920fe31f1432bf369c4984356c232606a72c8a2e53c4bdaa554.txt",
+      "inventory_text_sha256": "87e029d8a6cb1920fe31f1432bf369c4984356c232606a72c8a2e53c4bdaa554",
+      "matches_existing_extraction": true,
+      "chunks": [
+        39,
+        40
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "id": 1,
+      "document": 1,
+      "path": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\dbd89b375b9af07a8a72456899fe22801810da73ee4ba2129bcb1f24b1e38f03.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 10418,
+      "first_line": 1,
+      "last_line": 14,
+      "characters": 10418
+    },
+    {
+      "id": 2,
+      "document": 1,
+      "path": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\dbd89b375b9af07a8a72456899fe22801810da73ee4ba2129bcb1f24b1e38f03.txt",
+      "start_offset": 10418,
+      "end_offset_exclusive": 21328,
+      "first_line": 15,
+      "last_line": 25,
+      "characters": 10910
+    },
+    {
+      "id": 3,
+      "document": 1,
+      "path": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\dbd89b375b9af07a8a72456899fe22801810da73ee4ba2129bcb1f24b1e38f03.txt",
+      "start_offset": 21328,
+      "end_offset_exclusive": 30513,
+      "first_line": 26,
+      "last_line": 39,
+      "characters": 9185
+    },
+    {
+      "id": 4,
+      "document": 2,
+      "path": "docs/reports/2026-11-17-project-audit.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-17-project-audit.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10758,
+      "first_line": 1,
+      "last_line": 93,
+      "characters": 10758
+    },
+    {
+      "id": 5,
+      "document": 3,
+      "path": "docs/reports/2026-11-30-fix-verification.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-fix-verification.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10964,
+      "first_line": 1,
+      "last_line": 91,
+      "characters": 10964
+    },
+    {
+      "id": 6,
+      "document": 3,
+      "path": "docs/reports/2026-11-30-fix-verification.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-fix-verification.md",
+      "start_offset": 10964,
+      "end_offset_exclusive": 11900,
+      "first_line": 92,
+      "last_line": 99,
+      "characters": 936
+    },
+    {
+      "id": 7,
+      "document": 4,
+      "path": "docs/reports/2026-11-30-model-improvements.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-model-improvements.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 7802,
+      "first_line": 1,
+      "last_line": 72,
+      "characters": 7802
+    },
+    {
+      "id": 8,
+      "document": 5,
+      "path": "docs/reports/2026-11-30-project-audit.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-project-audit.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10751,
+      "first_line": 1,
+      "last_line": 116,
+      "characters": 10751
+    },
+    {
+      "id": 9,
+      "document": 5,
+      "path": "docs/reports/2026-11-30-project-audit.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-project-audit.md",
+      "start_offset": 10751,
+      "end_offset_exclusive": 21689,
+      "first_line": 117,
+      "last_line": 219,
+      "characters": 10938
+    },
+    {
+      "id": 10,
+      "document": 5,
+      "path": "docs/reports/2026-11-30-project-audit.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-project-audit.md",
+      "start_offset": 21689,
+      "end_offset_exclusive": 26121,
+      "first_line": 220,
+      "last_line": 265,
+      "characters": 4432
+    },
+    {
+      "id": 11,
+      "document": 6,
+      "path": "docs/reports/2026-11-30-project-readthrough.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-project-readthrough.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10919,
+      "first_line": 1,
+      "last_line": 132,
+      "characters": 10919
+    },
+    {
+      "id": 12,
+      "document": 6,
+      "path": "docs/reports/2026-11-30-project-readthrough.md",
+      "source": "D:\\AQ\\docs\\reports\\2026-11-30-project-readthrough.md",
+      "start_offset": 10919,
+      "end_offset_exclusive": 15791,
+      "first_line": 133,
+      "last_line": 176,
+      "characters": 4872
+    },
+    {
+      "id": 13,
+      "document": 7,
+      "path": "docs/reports/ai_training_evaluation_report.md",
+      "source": "D:\\AQ\\docs\\reports\\ai_training_evaluation_report.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10979,
+      "first_line": 1,
+      "last_line": 136,
+      "characters": 10979
+    },
+    {
+      "id": 14,
+      "document": 7,
+      "path": "docs/reports/ai_training_evaluation_report.md",
+      "source": "D:\\AQ\\docs\\reports\\ai_training_evaluation_report.md",
+      "start_offset": 10979,
+      "end_offset_exclusive": 21903,
+      "first_line": 137,
+      "last_line": 259,
+      "characters": 10924
+    },
+    {
+      "id": 15,
+      "document": 7,
+      "path": "docs/reports/ai_training_evaluation_report.md",
+      "source": "D:\\AQ\\docs\\reports\\ai_training_evaluation_report.md",
+      "start_offset": 21903,
+      "end_offset_exclusive": 32737,
+      "first_line": 260,
+      "last_line": 375,
+      "characters": 10834
+    },
+    {
+      "id": 16,
+      "document": 7,
+      "path": "docs/reports/ai_training_evaluation_report.md",
+      "source": "D:\\AQ\\docs\\reports\\ai_training_evaluation_report.md",
+      "start_offset": 32737,
+      "end_offset_exclusive": 37234,
+      "first_line": 376,
+      "last_line": 437,
+      "characters": 4497
+    },
+    {
+      "id": 17,
+      "document": 8,
+      "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+      "source": "D:\\AQ\\docs\\reports\\bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 9508,
+      "first_line": 1,
+      "last_line": 86,
+      "characters": 9508
+    },
+    {
+      "id": 18,
+      "document": 9,
+      "path": "docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\aee4102a540fe9f367dc004bb8c0f5cc5249926c37a320d23002140dc6b5e9c2.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 10839,
+      "first_line": 1,
+      "last_line": 75,
+      "characters": 10839
+    },
+    {
+      "id": 19,
+      "document": 9,
+      "path": "docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\aee4102a540fe9f367dc004bb8c0f5cc5249926c37a320d23002140dc6b5e9c2.txt",
+      "start_offset": 10839,
+      "end_offset_exclusive": 19709,
+      "first_line": 76,
+      "last_line": 182,
+      "characters": 8870
+    },
+    {
+      "id": 20,
+      "document": 10,
+      "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "source": "D:\\AQ\\docs\\reports\\bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10983,
+      "first_line": 1,
+      "last_line": 137,
+      "characters": 10983
+    },
+    {
+      "id": 21,
+      "document": 10,
+      "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "source": "D:\\AQ\\docs\\reports\\bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "start_offset": 10983,
+      "end_offset_exclusive": 14994,
+      "first_line": 138,
+      "last_line": 195,
+      "characters": 4011
+    },
+    {
+      "id": 22,
+      "document": 11,
+      "path": "docs/reports/Bao_Cao_Huong_Di_Quy_Trinh_Edge_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\a6a9043588086c8627cf5ebd8f5f7e88e9147268fe747a47a9b54e7927dbfd7e.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 10316,
+      "first_line": 1,
+      "last_line": 136,
+      "characters": 10316
+    },
+    {
+      "id": 23,
+      "document": 12,
+      "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\37167dcb14719248ef4825e165d21fb906c1c14186bda9f7af0dd908a8c73304.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 10625,
+      "first_line": 1,
+      "last_line": 91,
+      "characters": 10625
+    },
+    {
+      "id": 24,
+      "document": 12,
+      "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\37167dcb14719248ef4825e165d21fb906c1c14186bda9f7af0dd908a8c73304.txt",
+      "start_offset": 10625,
+      "end_offset_exclusive": 21579,
+      "first_line": 92,
+      "last_line": 208,
+      "characters": 10954
+    },
+    {
+      "id": 25,
+      "document": 12,
+      "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\37167dcb14719248ef4825e165d21fb906c1c14186bda9f7af0dd908a8c73304.txt",
+      "start_offset": 21579,
+      "end_offset_exclusive": 32540,
+      "first_line": 209,
+      "last_line": 321,
+      "characters": 10961
+    },
+    {
+      "id": 26,
+      "document": 12,
+      "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\37167dcb14719248ef4825e165d21fb906c1c14186bda9f7af0dd908a8c73304.txt",
+      "start_offset": 32540,
+      "end_offset_exclusive": 36961,
+      "first_line": 322,
+      "last_line": 378,
+      "characters": 4421
+    },
+    {
+      "id": 27,
+      "document": 13,
+      "path": "docs/reports/Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\2e6c695e12a4efe479f97eea67124d2e9c0fc4715ba96f9294b0d550612c4fa8.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 10898,
+      "first_line": 1,
+      "last_line": 326,
+      "characters": 10898
+    },
+    {
+      "id": 28,
+      "document": 13,
+      "path": "docs/reports/Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\2e6c695e12a4efe479f97eea67124d2e9c0fc4715ba96f9294b0d550612c4fa8.txt",
+      "start_offset": 10898,
+      "end_offset_exclusive": 11641,
+      "first_line": 327,
+      "last_line": 330,
+      "characters": 743
+    },
+    {
+      "id": 29,
+      "document": 14,
+      "path": "docs/reports/Du_Kien_Xay_Dung_2_Mo_Hinh_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\386fc69ebdc26015a13bc4311b80b551ac52d8eee482ddd8be7ac0244f328f1a.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 8651,
+      "first_line": 1,
+      "last_line": 87,
+      "characters": 8651
+    },
+    {
+      "id": 30,
+      "document": 15,
+      "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+      "source": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10824,
+      "first_line": 1,
+      "last_line": 154,
+      "characters": 10824
+    },
+    {
+      "id": 31,
+      "document": 15,
+      "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+      "source": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+      "start_offset": 10824,
+      "end_offset_exclusive": 21730,
+      "first_line": 155,
+      "last_line": 227,
+      "characters": 10906
+    },
+    {
+      "id": 32,
+      "document": 15,
+      "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+      "source": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+      "start_offset": 21730,
+      "end_offset_exclusive": 32717,
+      "first_line": 228,
+      "last_line": 344,
+      "characters": 10987
+    },
+    {
+      "id": 33,
+      "document": 15,
+      "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+      "source": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+      "start_offset": 32717,
+      "end_offset_exclusive": 43589,
+      "first_line": 345,
+      "last_line": 462,
+      "characters": 10872
+    },
+    {
+      "id": 34,
+      "document": 15,
+      "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+      "source": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+      "start_offset": 43589,
+      "end_offset_exclusive": 49845,
+      "first_line": 463,
+      "last_line": 538,
+      "characters": 6256
+    },
+    {
+      "id": 35,
+      "document": 16,
+      "path": "docs/reports/Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\ec4e707831a3be1c77e12e5fb0a23910e7fdfa26a4f457ca6fae400fc332aa71.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 10952,
+      "first_line": 1,
+      "last_line": 98,
+      "characters": 10952
+    },
+    {
+      "id": 36,
+      "document": 16,
+      "path": "docs/reports/Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\ec4e707831a3be1c77e12e5fb0a23910e7fdfa26a4f457ca6fae400fc332aa71.txt",
+      "start_offset": 10952,
+      "end_offset_exclusive": 16958,
+      "first_line": 99,
+      "last_line": 201,
+      "characters": 6006
+    },
+    {
+      "id": 37,
+      "document": 17,
+      "path": "docs/reports/Tong_Quan_Du_An_AirGradient_OpenAir_Pi5_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\7144f8bedac977ee54451030a087765788dfa15c6db2131afefa7c2e65934e46.txt",
+      "start_offset": 0,
+      "end_offset_exclusive": 10816,
+      "first_line": 1,
+      "last_line": 95,
+      "characters": 10816
+    },
+    {
+      "id": 38,
+      "document": 17,
+      "path": "docs/reports/Tong_Quan_Du_An_AirGradient_OpenAir_Pi5_AI.docx",
+      "source": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\extracted\\7144f8bedac977ee54451030a087765788dfa15c6db2131afefa7c2e65934e46.txt",
+      "start_offset": 10816,
+      "end_offset_exclusive": 11043,
+      "first_line": 96,
+      "last_line": 96,
+      "characters": 227
+    },
+    {
+      "id": 39,
+      "document": 18,
+      "path": "docs/SO_SANH_BAN_FULL_VA_LITE.md",
+      "source": "D:\\AQ\\docs\\SO_SANH_BAN_FULL_VA_LITE.md",
+      "start_offset": 0,
+      "end_offset_exclusive": 10982,
+      "first_line": 1,
+      "last_line": 100,
+      "characters": 10982
+    },
+    {
+      "id": 40,
+      "document": 18,
+      "path": "docs/SO_SANH_BAN_FULL_VA_LITE.md",
+      "source": "D:\\AQ\\docs\\SO_SANH_BAN_FULL_VA_LITE.md",
+      "start_offset": 10982,
+      "end_offset_exclusive": 11894,
+      "first_line": 101,
+      "last_line": 107,
+      "characters": 912
+    }
+  ],
+  "excluded": [
+    "docs/generators/build_2_ai_models_doc.py",
+    "docs/generators/build_academic_report_docx.py",
+    "docs/generators/build_clean_accessible_report.py",
+    "docs/generators/build_human_scientific_report.py",
+    "docs/generators/build_practical_edge_ai_doc.py",
+    "docs/generators/generate_bulletproof_edge_ai_doc.py",
+    "docs/generators/generate_focused_edge_ai_doc.py",
+    "docs/generators/generate_pil_perfect_figures.py",
+    "docs/reports/2026-11-30-model-improvements.json",
+    "docs/reports/2026-11-30-project-readthrough.json",
+    "docs/reports/2026-11-30-retraining-results.json",
+    "docs/reports/2026-11-30-single-station.json",
+    "docs/reports/2026-11-30-source-remediation.json",
+    "docs/reports/2026-11-30-threshold-push.json",
+    "docs/superpowers/plans/2026-11-06-fix-dl-models-limitations.md",
+    "docs/superpowers/plans/2026-11-08-esp32s3-fw-and-15min-duty-cycle-plan.md",
+    "docs/superpowers/specs/2026-11-04-deep-learning-upgrade-design.md"
+  ],
+  "office_limit": "Existing extracted text only; no claim of Office visual, formula recalculation, image or hidden-content coverage."
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "tag": "pinned-gcc-psram-flag",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-core\\packages\\toolchain-xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-g++.exe",
+      "-std=gnu++17",
+      "-O3",
+      "-DARDUINO_ARCH_ESP32",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\include",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\tests\\support",
+      "-S",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\display_mqtt_hal.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\pinned-gcc-psram-flag.s",
+      "-mfix-esp32-psram-cache-issue"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "pinned-gcc-rtc-assembly",
+    "command": [
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-core\\packages\\toolchain-xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-g++.exe",
+      "-std=gnu++17",
+      "-O3",
+      "-DARDUINO_ARCH_ESP32",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\include",
+      "-IC:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\tests\\support",
+      "-S",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\src\\display_mqtt_hal.cpp",
+      "-o",
+      "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\pinned-gcc-rtc-assembly.s"
+    ],
+    "returncode": 0
+  }
+]

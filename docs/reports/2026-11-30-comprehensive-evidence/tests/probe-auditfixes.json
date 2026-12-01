@@ -1,0 +1,50 @@
+{
+  "probe": "auditfixes",
+  "status": "completed",
+  "result": {
+    "both_original_tests_returned_successfully": true,
+    "engine_behavior": "ignores all channels and always declares Fire/Combustion (class 1)",
+    "calls": [
+      [
+        [
+          50.0,
+          200.0,
+          25.0,
+          75.0,
+          420.0,
+          100.0
+        ]
+      ],
+      [
+        [
+          50.0,
+          67.5,
+          25.0,
+          75.0,
+          420.0,
+          100.0
+        ]
+      ],
+      [
+        [
+          150.0,
+          200.0,
+          25.0,
+          75.0,
+          410.0,
+          90.0
+        ]
+      ],
+      [
+        [
+          150.0,
+          200.0,
+          25.0,
+          75.0,
+          950.0,
+          350.0
+        ]
+      ]
+    ]
+  }
+}

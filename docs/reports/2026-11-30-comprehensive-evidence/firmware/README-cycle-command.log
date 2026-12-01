@@ -1,0 +1,60 @@
+esp/tests/test_firmware_15min_cycle.cpp: In function 'void test_mqtt_json_formatter()':
+esp/tests/test_firmware_15min_cycle.cpp:322:11: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  322 |     memset(&pkt, 0, sizeof(pkt));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In file included from esp/tests/test_firmware_15min_cycle.cpp:10:
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp: In function 'void test_offline_ringbuf()':
+esp/tests/test_firmware_15min_cycle.cpp:374:11: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  374 |     memset(&out_pkt, 0, sizeof(out_pkt));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:380:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  380 |         memset(&pkt, 0, sizeof(pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:406:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  406 |         memset(&pkt, 0, sizeof(pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:414:11: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  414 |     memset(&extra_pkt, 0, sizeof(extra_pkt));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp: In function 'void test_store_and_forward_advanced_outage_resilience()':
+esp/tests/test_firmware_15min_cycle.cpp:930:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  930 |         memset(&pkt, 0, sizeof(pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+esp/tests/test_firmware_15min_cycle.cpp:945:15: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct EdgeTelemetryPacket'; use assignment or value-initialization instead [-Wclass-memaccess]
+  945 |         memset(&extra_pkt, 0, sizeof(extra_pkt));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+esp/include/display_mqtt_hal.h:51:16: note: 'struct EdgeTelemetryPacket' declared here
+   51 | typedef struct {
+      |                ^
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x13c6): undefined reference to `st7789_get_aqi_color_rgb565'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x13da): undefined reference to `st7789_get_aqi_color_rgb565'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x13ee): undefined reference to `st7789_get_aqi_color_rgb565'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x1402): undefined reference to `st7789_get_aqi_color_rgb565'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x1416): undefined reference to `st7789_get_aqi_color_rgb565'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x142a): more undefined references to `st7789_get_aqi_color_rgb565' follow
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x14dd): undefined reference to `st7789_reset_mock_state'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x14e2): undefined reference to `st7789_get_mock_state'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x14f3): undefined reference to `st7789_init'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x1560): undefined reference to `st7789_render_dashboard'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccNjSrqX.o:test_firmware_15min_cycle.cpp:(.text.startup+0x159e): undefined reference to `st7789_enter_sleep'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccXsxk8w.o:power_scheduler.cpp:(.text+0xc61): undefined reference to `st7789_render_dashboard'
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\LEGION\AppData\Local\Temp\ccXsxk8w.o:power_scheduler.cpp:(.text+0xcf6): undefined reference to `st7789_enter_sleep'
+collect2.exe: error: ld returned 1 exit status

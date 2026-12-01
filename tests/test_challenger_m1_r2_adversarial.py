@@ -1,6 +1,6 @@
 """
 tests/test_challenger_m1_r2_adversarial.py
-Adversarial Empirical Challenge Suite - Milestone 1 (Iteration 2)
+Full research physics checks plus deployed Lite EPA quality/parity gates
 Focus: Model 1 Edge AI Köhler-PINN + Smooth Deliquescence Sigmoid Gate
 
 Challenge focus:
@@ -31,6 +31,10 @@ import ctypes
 import pytest
 import numpy as np
 import torch
+from test_artifact_release_contracts import (
+    native_lite_release, lite_release_report, representative_lite_samples,
+)
+from mlops.scripts.artifact_release import firmware_features, header_coefficients, gated_predictions
 
 sys.path.insert(0, os.path.abspath("."))
 
@@ -58,28 +62,6 @@ def scaler_bounds():
     with open("mlops/models/multisensor_scaler.json", "r", encoding="utf-8") as f:
         scaler = json.load(f)
     return np.array(scaler["x_min"], dtype=np.float32), np.array(scaler["x_max"], dtype=np.float32)
-
-
-@pytest.fixture(scope="module")
-def cpp_lib():
-    dll_path = os.path.abspath("esp/tests/tinyml_edge.dll")
-    if not os.path.exists(dll_path):
-        pytest.skip("tinyml_edge.dll not found")
-    lib = ctypes.CDLL(dll_path)
-
-    lib.tinyml_infer_c_factor_multisensor.argtypes = [
-        ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float,
-        ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float
-    ]
-    lib.tinyml_infer_c_factor_multisensor.restype = ctypes.c_float
-
-    lib.tinyml_predict_pm25_multisensor.argtypes = [
-        ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_float,
-        ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.POINTER(ctypes.c_bool)
-    ]
-    lib.tinyml_predict_pm25_multisensor.restype = ctypes.c_float
-
-    return lib
 
 
 class TestAdversarialBoundaryTransitions:
@@ -317,81 +299,32 @@ class TestClosedDryACRooms:
 
 
 class TestEPACollocationEvaluation:
-    """Empirical verification of Model 1 generalization on 3,000 unseen future test samples."""
+    """Evaluate the compiled Lite release on the CSV generator's EPA tail."""
 
-    def test_out_of_time_epa_test_metrics(self, loaded_model, scaler_bounds):
-        x_min, x_max = scaler_bounds
-        X_test, PM_test, Ref_test, RH_test = load_dataset_from_csv("mlops/data/multisensor_test_set.csv")
-
-        # 3,000 samples at the end are EPA AQS Out-of-Time Test Set
-        X_epa = X_test[-3000:]
-        PM_epa = PM_test[-3000:]
-        Ref_epa = Ref_test[-3000:]
-
-        X_norm = np.clip((X_epa - x_min) / np.maximum(x_max - x_min, 1e-6), 0.0, 1.0)
-        with torch.no_grad():
-            c_epa = loaded_model(torch.tensor(X_norm, dtype=torch.float32)).squeeze(-1).numpy()
-
-        pred_epa = PM_epa * c_epa
-        ss_res = float(np.sum((Ref_epa - pred_epa) ** 2))
-        ss_tot = float(np.sum((Ref_epa - np.mean(Ref_epa)) ** 2))
-        r2_epa = 1.0 - ss_res / max(ss_tot, 1e-6)
-        mae_epa = float(np.mean(np.abs(Ref_epa - pred_epa)))
-
-        print(f"\n[EPA AQS Out-of-Time Test (3,000 samples)]: R2 = {r2_epa:.4f}, MAE = {mae_epa:.2f} ug/m3")
+    def test_out_of_time_epa_test_metrics(self, lite_release_report):
+        metrics = lite_release_report["domains"]["epa"]
+        r2_epa, mae_epa = metrics["r2"], metrics["mae"]
+        assert metrics["samples"] == 3000
+        print(f"Lite native EPA: R2={r2_epa:.6f}, MAE={mae_epa:.6f}")
         assert r2_epa >= 0.795, f"EPA Out-of-Time R2 too low: {r2_epa:.4f} < 0.795"
         assert mae_epa <= 3.0, f"EPA Out-of-Time MAE too high: {mae_epa:.2f} > 3.0 ug/m3"
 
 
 class TestFirmwareCppParity:
-    """Empirical verification of INT8 C++ firmware vs PyTorch Float32 model."""
+    """Lite float32 checkpoint vs matching freshly compiled Lite INT8 header."""
 
-    def test_cpp_firmware_parity_and_bounds(self, loaded_model, cpp_lib):
-        rng = np.random.default_rng(2026)
-        n_points = 500
-
-        pms = rng.uniform(10.0, 350.0, size=n_points).astype(np.float32)
-        diffs = rng.uniform(0.0, 6.0, size=n_points).astype(np.float32)
-        r_pms = rng.uniform(0.50, 0.85, size=n_points).astype(np.float32)
-        temps = rng.uniform(10.0, 38.0, size=n_points).astype(np.float32)
-        rhs = rng.uniform(25.0, 95.0, size=n_points).astype(np.float32)
-        co2s = rng.uniform(400.0, 2000.0, size=n_points).astype(np.float32)
-        gases = rng.uniform(30.0, 500.0, size=n_points).astype(np.float32)
-
-        is_anom = ctypes.c_bool(False)
-        c_deltas = []
-        pm_deltas = []
-
-        for i in range(n_points):
-            pm = float(pms[i])
-            diff = float(diffs[i])
-            r_pm = float(r_pms[i])
-            t = float(temps[i])
-            rh = float(rhs[i])
-            co2 = float(co2s[i])
-            g = float(gases[i])
-            dp = float(compute_dew_point(t, rh))
-
-            _, pm_py = predict_calibrated_pm25(
-                loaded_model, pm, diff, r_pm, t, rh, dp, co2, g
-            )
-
-            c_cpp = float(cpp_lib.tinyml_infer_c_factor_multisensor(
-                pm, diff, r_pm, t, rh, dp, co2, g
-            ))
-            pm1 = pm + diff * 0.5
-            pm2 = pm - diff * 0.5
-            pm10 = pm / r_pm
-            pm_cpp = float(cpp_lib.tinyml_predict_pm25_multisensor(
-                pm1, pm2, pm10, t, rh, co2, g, ctypes.byref(is_anom)
-            ))
-
-            pm_deltas.append(abs(pm_py - pm_cpp))
-
-        max_pm_delta = float(np.max(pm_deltas))
+    def test_cpp_firmware_parity_and_bounds(self, native_lite_release):
+        bundle, native = native_lite_release
+        samples = representative_lite_samples()
+        features = firmware_features(samples)
+        c_python = header_coefficients(bundle, features, quantized=False)
+        pm_python = gated_predictions(c_python, features)
+        c_native, pm_native = native.coefficients(features), native.predict(samples)
+        pm_deltas = np.abs(pm_python - pm_native)
         mean_pm_delta = float(np.mean(pm_deltas))
         p95_pm_delta = float(np.percentile(pm_deltas, 95))
-
-        print(f"\n[Firmware INT8 vs PyTorch Float32]: Mean PM delta = {mean_pm_delta:.2f} ug/m3, P95 = {p95_pm_delta:.2f} ug/m3, Max = {max_pm_delta:.2f} ug/m3")
+        print(f"Lite float32 -> INT8: mean PM={mean_pm_delta:.6f}, p95 PM={p95_pm_delta:.6f}")
+        assert np.all((c_native >= 0.25) & (c_native <= 1.05))
+        assert np.all(np.isfinite(pm_native) & (pm_native >= 0))
         assert mean_pm_delta <= 1.0, f"Mean PM delta too high: {mean_pm_delta:.2f} > 1.0 ug/m3"
         assert p95_pm_delta <= 4.0, f"P95 PM delta too high: {p95_pm_delta:.2f} > 4.0 ug/m3"

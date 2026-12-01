@@ -1,0 +1,618 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Saigon",
+  "workspace": "D:\\AQ",
+  "status": "EPA thresholds passed by staged causal models; all-domain release remains blocked",
+  "deployment_mode": "single_station",
+  "configured_station_ids": [
+    "STATION_01"
+  ],
+  "active_model_weights_updated": false,
+  "native_or_board_deployment_performed": false,
+  "new_algorithm_configurations": 22,
+  "full_suite": {
+    "tests": 762,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 759,
+    "seconds": 97.971,
+    "failed_tests": [
+      "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation::test_out_of_time_epa_test_metrics",
+      "tests.test_deep_learning_upgrade_4phases::test_phase2_edge_real_epa_collocation_r2_above_080",
+      "tests.test_deep_learning_upgrade_4phases::test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080"
+    ],
+    "new_contract_tests": 72,
+    "warnings": 3
+  },
+  "active_native_verification": {
+    "schema_version": 1,
+    "architecture": "StandardMLPLite(8,32,16,1)",
+    "correction_version": 1,
+    "quantization": "INT8 weights; float32 activations and biases",
+    "parameters": 833,
+    "memory_bytes": {
+      "weights": 784,
+      "biases": 196,
+      "normalization": 64,
+      "scales": 12,
+      "model_constants": 1056
+    },
+    "artifacts": {
+      "checkpoint": {
+        "path": "mlops/models/standard_mlp_lite.pt",
+        "sha256": "ffdd1b6af559599aa5f79b93d138724c2bb5c8ba6fda401f92fef47bfb8d54c8"
+      },
+      "metadata": {
+        "path": "mlops/models/standard_mlp_lite_params.json",
+        "sha256": "7cb2a88d789e31c0dcb6eb87fa1a9da5ed5579e791aca23a5a1d2e186474abbb"
+      },
+      "dataset": {
+        "path": "mlops/data/multisensor_test_set.csv",
+        "sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7"
+      },
+      "verifier": {
+        "path": "mlops/scripts/artifact_release.py",
+        "sha256": "1101786ebfe8cbbc1b88f5d7f1cc885ee0cd60dd5536272116f8a6f03654553f"
+      },
+      "header": {
+        "path": "esp/include/model_data.h",
+        "sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b"
+      },
+      "engine": {
+        "path": "esp/src/tinyml_edge_engine.cpp",
+        "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c"
+      },
+      "interface": {
+        "path": "esp/include/tinyml_edge_engine.h",
+        "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd"
+      }
+    },
+    "evaluation": {
+      "raw_rows": 8688,
+      "domain_rule": "last 3000 CSV rows are EPA; earlier rows simulation (generator convention, not independent provenance verification)",
+      "path": "raw dual-PM/PM10 reconstruction -> firmware preprocessing -> native header -> 2D gate",
+      "compiler": "C:\\msys64\\ucrt64\\bin\\g++.EXE"
+    },
+    "domains": {
+      "overall": {
+        "samples": 8674,
+        "r2": 0.7388366460800171,
+        "mae": 7.090071678161621,
+        "rmse": 13.45308780670166
+      },
+      "simulation": {
+        "samples": 5674,
+        "r2": 0.6382690668106079,
+        "mae": 8.789481163024902,
+        "rmse": 16.06423568725586
+      },
+      "epa": {
+        "samples": 3000,
+        "r2": 0.07873088121414185,
+        "mae": 3.875922918319702,
+        "rmse": 5.934022426605225
+      },
+      "wet_season": {
+        "samples": 2558,
+        "r2": 0.5248355865478516,
+        "mae": 10.627245903015137,
+        "rmse": 19.523115158081055
+      }
+    },
+    "gate_capacity_bound": {
+      "uses_test_targets": true,
+      "interpretation": "Optimistic gate capacity bound; not model quality or a deployable predictor",
+      "coefficient_range": [
+        0.25,
+        1.05
+      ],
+      "domains": {
+        "overall": {
+          "samples": 8674,
+          "r2": 0.7795658111572266,
+          "mae": 5.024265289306641,
+          "rmse": 12.359625816345215
+        },
+        "simulation": {
+          "samples": 5674,
+          "r2": 0.6974074840545654,
+          "mae": 5.844621658325195,
+          "rmse": 14.692523002624512
+        },
+        "epa": {
+          "samples": 3000,
+          "r2": 0.12619280815124512,
+          "mae": 3.472698450088501,
+          "rmse": 5.779146671295166
+        },
+        "wet_season": {
+          "samples": 2558,
+          "r2": 0.60357666015625,
+          "mae": 6.1730546951293945,
+          "rmse": 17.832275390625
+        }
+      }
+    },
+    "parity": {
+      "max_coefficient_error": 7.152557373046875e-07,
+      "max_pm_error": 2.288818359375e-05,
+      "coefficient_atol": 2e-05,
+      "pm_atol": 0.0005,
+      "passed": true
+    },
+    "float_to_int8": {
+      "mean_coefficient_error": 0.006559675559401512,
+      "p95_coefficient_error": 0.039348579943180084,
+      "mean_pm_error": 0.03292147070169449,
+      "p95_pm_error": 0.18129627406597137,
+      "passed": true
+    },
+    "metadata_drift": {
+      "absolute_errors": {
+        "overall": {
+          "r2": 3.3539199829624167e-06,
+          "mae": 1.6781616212213635e-06,
+          "rmse": 7.80670166022901e-06
+        },
+        "simulation": {
+          "r2": 9.331893920938583e-07,
+          "mae": 1.1630249030503137e-06,
+          "rmse": 5.687255860920004e-06
+        },
+        "epa": {
+          "r2": 8.81214141851272e-07,
+          "mae": 2.9183197023385787e-06,
+          "rmse": 2.426605224314926e-06
+        }
+      },
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    "quality": {
+      "passed": false,
+      "checks": {
+        "overall_r2_ge_0.80": false,
+        "epa_r2_ge_0.795": false,
+        "epa_mae_le_3": false,
+        "wet_season_r2_ge_0.80": false
+      }
+    }
+  },
+  "epa_selected_candidate": {
+    "schema_version": 1,
+    "manifest_sha256": "73a59b2d25dbfcf24cc59a0ccabe671ede45fae94e03ede5a821e34b3b2204ec",
+    "source_sha256": "2558e212594177ea85b81d2aa5329889275310ddbd2e1ade6137dab8b670917a",
+    "historical_test_sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7",
+    "selection_metrics": {
+      "r2": 0.7283625724785867,
+      "mae": 1.4803890341465427,
+      "rmse": 2.206649736817513
+    },
+    "domains": {
+      "overall": {
+        "samples": 8674,
+        "r2": 0.3541821483430736,
+        "mae": 13.996647647510239,
+        "rmse": 21.155381594943947
+      },
+      "epa": {
+        "samples": 3000,
+        "r2": 0.8193228394066656,
+        "mae": 1.77509538540936,
+        "rmse": 2.6278921257298062
+      },
+      "wet": {
+        "samples": 2558,
+        "r2": -0.10464766092239719,
+        "mae": 25.318970971368486,
+        "rmse": 29.76727225962544
+      },
+      "simulation": {
+        "samples": 5674,
+        "r2": 0.046077048341792715,
+        "mae": 20.458518776573094,
+        "rmse": 26.08698853079133
+      }
+    },
+    "quality_checks": {
+      "overall_r2_ge_0_80": false,
+      "epa_r2_ge_0_795": true,
+      "epa_mae_le_3": true,
+      "wet_r2_ge_0_80": false
+    },
+    "quality_passed": false,
+    "published": false,
+    "active_model_weights_updated": false,
+    "native_verified": false,
+    "scope": "Python/Pi experiment; not an ESP release",
+    "history_policy": "Causal measured raw history for EPA; cold start for every simulation row",
+    "duplicate_temperature_tolerance": 0.001,
+    "tolerated_temperature_duplicates": 2,
+    "historical_test_opened": true,
+    "target_history_used": false,
+    "site_or_sensor_features_used": false,
+    "matched_epa_test_rows": 3000,
+    "test_scope": "Repeatedly inspected historical periods; not independent field acceptance"
+  },
+  "joint_selected_candidate": {
+    "manifest_sha256": "c970eacc68b9078c5e5dcff3e3bfeb9b090f748e4a4cc0e5001e2a253fbdbd96",
+    "historical_test_sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7",
+    "domains": {
+      "epa": {
+        "samples": 3000,
+        "r2": 0.8125627014401677,
+        "mae": 1.8385341088228755,
+        "rmse": 2.6766027100008327
+      },
+      "simulation": {
+        "samples": 5674,
+        "r2": 0.3684847899224525,
+        "mae": 13.348349181002414,
+        "rmse": 21.225562370333027
+      },
+      "wet": {
+        "samples": 2558,
+        "r2": -0.0016421554790571058,
+        "mae": 20.11991821846878,
+        "rmse": 28.345456006480113
+      },
+      "overall": {
+        "samples": 8674,
+        "r2": 0.5711624250836425,
+        "mae": 9.367550793114635,
+        "rmse": 17.23900740963331
+      }
+    },
+    "quality_checks": {
+      "overall_r2_ge_0_80": false,
+      "epa_r2_ge_0_795": true,
+      "epa_mae_le_3": true,
+      "wet_r2_ge_0_80": false
+    },
+    "quality_passed": false,
+    "published": false,
+    "native_verified": false,
+    "historical_test_opened": true,
+    "target_history_used": false,
+    "site_or_sensor_features_used": false,
+    "no_gas_or_pm_ratio_features": true,
+    "exact_simulation_test_rows": 5688,
+    "matched_epa_test_rows": 3000,
+    "history_policy": "Causal raw sensor history for all streams; reset gaps >24h; no gap filling",
+    "duplicate_temperature_tolerance": 0.001,
+    "tolerated_temperature_duplicates": 2,
+    "test_scope": "Previously inspected historical periods; not independent field acceptance"
+  },
+  "domain_diagnostics": {
+    "epa_selected_ensemble": {
+      "epa_wet": {
+        "samples": 350,
+        "r2": 0.8198895065178544,
+        "mae": 1.6161746045328242,
+        "rmse": 2.093359414118303
+      },
+      "epa_dry": {
+        "samples": 2650,
+        "r2": 0.8172361389767182,
+        "mae": 1.7960849225062614,
+        "rmse": 2.6905633344753292
+      },
+      "simulation_wet": {
+        "samples": 2208,
+        "r2": -0.6042044426600892,
+        "mae": 29.07620771429986,
+        "rmse": 32.028956409895265
+      },
+      "simulation_dry": {
+        "samples": 3466,
+        "r2": 0.20066511414478605,
+        "mae": 14.96865807994854,
+        "rmse": 21.460298881060694
+      }
+    },
+    "joint_selected_catboost": {
+      "epa_wet": {
+        "samples": 350,
+        "r2": 0.6674464359403607,
+        "mae": 2.0347386403057524,
+        "rmse": 2.844494478544246
+      },
+      "epa_dry": {
+        "samples": 2650,
+        "r2": 0.8222187163001276,
+        "mae": 1.8126203027779675,
+        "rmse": 2.6536343258119244
+      },
+      "simulation_wet": {
+        "samples": 2208,
+        "r2": -0.45359589442983017,
+        "mae": 22.986681285659476,
+        "rmse": 30.488409915244784
+      },
+      "simulation_dry": {
+        "samples": 3466,
+        "r2": 0.7476952571478659,
+        "mae": 7.20829226032071,
+        "rmse": 12.056856434523597
+      }
+    }
+  },
+  "validation": {
+    "epa_selected": {
+      "r2": 0.7283625724785867,
+      "mae": 1.4803890341465427,
+      "rmse": 2.206649736817513
+    },
+    "joint_selected": {
+      "exponent": 0.5,
+      "iterations": 2200,
+      "metrics": {
+        "epa": {
+          "r2": 0.7250453812562925,
+          "mae": 1.4644947064881007,
+          "rmse": 2.2200824720166614
+        },
+        "simulation": {
+          "r2": 0.7064181808802663,
+          "mae": 10.881315039546438,
+          "rmse": 16.18476428171456
+        },
+        "wet": {
+          "r2": 0.7188776957032299,
+          "mae": 9.83953048670423,
+          "rmse": 15.624821106247127
+        },
+        "overall": {
+          "r2": 0.8293025403283398,
+          "mae": 5.493770037817979,
+          "rmse": 10.71922223032977
+        }
+      },
+      "score": -0.08112230429677014
+    }
+  },
+  "protected": {
+    "mlops/models/robust_resmlp_19k.pt": true,
+    "mlops/models/robust_resmlp_19k_params.json": true,
+    "mlops/models/multisensor_resmlp.pt": true,
+    "mlops/models/multisensor_resmlp_params.json": true,
+    "mlops/models/multisensor_scaler.json": true,
+    "mlops/models/standard_mlp_lite.pt": true,
+    "mlops/models/central_forecaster.onnx": true,
+    "mlops/models/central_forecaster.pt": true,
+    "mlops/models/central_forecaster_params.json": true,
+    "mlops/models/central_unified_ai.onnx": true,
+    "mlops/models/central_unified_ai.pt": true,
+    "mlops/models/central_unified_ai_metrics.json": true,
+    "mlops/models/central_unified_ai_params.json": true,
+    "mlops/models/standard_mlp_lite_params.json": true,
+    "mlops/models/central_forecaster_interval_calibration.json": true,
+    "mlops/models/central_unified_ai_interval_calibration.json": true,
+    "mlops/models/central_autoencoder.pt": true,
+    "mlops/models/central_autoencoder.onnx": true,
+    "mlops/models/central_autoencoder_params.json": true,
+    "mlops/models/central_autoencoder_retraining_receipt.json": true,
+    "esp/include/model_data.h": true,
+    "mlops/data/multisensor_training_set.csv": true,
+    "mlops/data/multisensor_test_set.csv": true,
+    "mlops/data/hanoi_thanhxuan_multistation_real.csv": true
+  },
+  "loaded_artifact_probe": {
+    "kind": "Python frozen joblib producer/consumer probe; not native ESP",
+    "samples": 5,
+    "prediction_dtype": "float64",
+    "maximum_partition_or_order_error": 1.7763568394002505e-15,
+    "threshold": 1e-06,
+    "passed": true
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1",
+    "torch": "2.15.0+cpu"
+  },
+  "limitations": [
+    "Historical periods have been inspected repeatedly; no independent field acceptance",
+    "EPA gains use additional causal raw history, not an interchangeable static ESP checkpoint",
+    "Both new candidates still fail overall and mixed wet-domain release gates",
+    "The EPA-selected ensemble cold-starts simulation; the joint model restores simulation history",
+    "No gas, synthesized PM-ratio, site, sensor identity or absolute-date regression features",
+    "Large Python/Pi research artifacts; no native ESP export, timing or board measurements"
+  ],
+  "evidence": [
+    {
+      "path": "docs/reports/2026-11-30-threshold-push.md",
+      "sha256": "28c121fc52ce192202d4d9a0848cde6f30b235b03799b0aeb0612758bab3af8b",
+      "storage_bytes": 9833
+    },
+    {
+      "path": "mlops/requirements-experiments.txt",
+      "sha256": "8e913e346781680554e8c7c385d82a197053c0a35a803d332ce9339f22973cfb",
+      "storage_bytes": 172
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/verified-physical-source/selected.joblib",
+      "sha256": "dececad137bf036d129fce5fe93dc3f96b77dc7aa3a8299cdf41cd997e23919c",
+      "storage_bytes": 162305601
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/active-native-verification.json",
+      "sha256": "cfc32c24617e45a1b42117f424bcad0d1aa26299eecb6e715f3d888d45eec853",
+      "storage_bytes": 4539
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/catboost_residual_d5.joblib",
+      "sha256": "12f69f9b226e365acdb4f702d549c4c4d4ca07d30474559d639bdf5ca79bee66",
+      "storage_bytes": 972573
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/domain-diagnostics.json",
+      "sha256": "5fecc530ffbb043815c2b431a160ef54a827e2763f3105c55048b790a61f4910",
+      "storage_bytes": 1309
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+      "sha256": "6b890a6799a63e7aee073b4fa61ad61a84ec78bed77766770552ad7fef0016c3",
+      "storage_bytes": 6923
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/frozen-ensemble-v2.json",
+      "sha256": "73a59b2d25dbfcf24cc59a0ccabe671ede45fae94e03ede5a821e34b3b2204ec",
+      "storage_bytes": 3183
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/frozen-ensemble.json",
+      "sha256": "9c75b0657630b138a520416b1dafcea50aea071a4c39cc362cec113a5353447d",
+      "storage_bytes": 2690
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/full-pytest.log",
+      "sha256": "b3c563c1415c05b04f04fe5bfeca590ad1ee139d7de21a234e3c7ee9c26f03dc",
+      "storage_bytes": 5789
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/full-pytest.xml",
+      "sha256": "11e1ecf3e4ce59d6102a0f4b6f73c43770b6601f5026e675c26c1378cccb6cac",
+      "storage_bytes": 113828
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/evaluation.json",
+      "sha256": "87eb8414625ba4cd46bda4e895023b0e58fbff595fd0b0817f728bb97071c40a",
+      "storage_bytes": 1799
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/predictions.npz",
+      "sha256": "6f13684551ee63e9d45ac1ac2d8acc7ca3dc3bbbbbbdda5ef67900e909d7b929",
+      "storage_bytes": 92355
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/evaluation.json",
+      "sha256": "4c271930c3f9390d8703baf8e3fe6792a64db03b87059df5cfca3b45b1e51916",
+      "storage_bytes": 1545
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/frozen-joint.json",
+      "sha256": "c970eacc68b9078c5e5dcff3e3bfeb9b090f748e4a4cc0e5001e2a253fbdbd96",
+      "storage_bytes": 1836
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/predictions.npz",
+      "sha256": "b8f744f0f0ddeca4f1ebb8eedcac3d56aeb2356dc6cc7f879bdae9dfdcb930a9",
+      "storage_bytes": 92298
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/joint-exponent-0.5.joblib",
+      "sha256": "a6cda45610253aa0a4b98841c6678dbfaf6a82768d453b0591bd46dbfef79467",
+      "storage_bytes": 9244482
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/selection.json",
+      "sha256": "b46b7ac879abe164ea6c602917c12481547cd79f65996bcc47dc273ffc6e70e4",
+      "storage_bytes": 3378
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint/selection.json",
+      "sha256": "f3293b51d4f44b01bb30ff47e4521506bfc83cfae256a58ef302571e39ad5d62",
+      "storage_bytes": 3120
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint_study.py",
+      "sha256": "0642d26c2f2e4aa489916de06b4cf73044472090ef5a30c3f6a7437315dffbc8",
+      "storage_bytes": 3583
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+      "sha256": "d0690a72ccfc3b8c8f5ca49a2905f4595e0b21db17c60140e57a0acf3733d7bb",
+      "storage_bytes": 7419
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/loaded-artifact-probe.json",
+      "sha256": "2c040d1bafd3ac328aa62948c93c643516d32205b94e33c1abb4f37cb678fcd9",
+      "storage_bytes": 236
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/local-selection.json",
+      "sha256": "3dde30862841f4f29c1b64969a2262433d4fd5a4b268a5652efe0dbfe1b28c5f",
+      "storage_bytes": 2338
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/local_study.py",
+      "sha256": "ddb79a96b2c9d375a7e607d3e625c5bbaaa1f63db2c11df6e0a44aadbfa5147c",
+      "storage_bytes": 3471
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/protected-artifacts.json",
+      "sha256": "484d01be71b28c6d07c232fc5612bdf091da9604dea811621beec62ab919e04b",
+      "storage_bytes": 1453
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/pytest-execution.json",
+      "sha256": "a3ab6e455f38d6a53ba3797c2afadd04d8cdfac7ff1cc11ca845a662813c2f85",
+      "storage_bytes": 274
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+      "sha256": "4303dace63bde596e70a894df17e74de06e28b79f7938a139132d008f9f1b8c8",
+      "storage_bytes": 6786
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/residual_study.py",
+      "sha256": "450130ac3b7da06dbecb2e2ee518ddea15aa9480e721f8906e0762e64519ee1f",
+      "storage_bytes": 3703
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/selection.json",
+      "sha256": "cd63060845657c82f7abb09cb4c6600d3087025a62826b1b42f3b4f20956cb57",
+      "storage_bytes": 2224
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/temporal/causal_catboost_d5.joblib",
+      "sha256": "369ae04c369e34ea8024d2e4c0bc4f291657209e0165d19f32afe95bedb7edc0",
+      "storage_bytes": 557506
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/temporal/causal_catboost_d7.joblib",
+      "sha256": "52cf419b609b3f792493ed49e6b5f8591b683741dba42c77e1d6fb5fc42e3645",
+      "storage_bytes": 1223634
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/temporal/causal_catboost_d9.joblib",
+      "sha256": "1f7632b4a6fc9d522e3bc2ca2975fc65bc51f9df46868cdf88047068d60d920d",
+      "storage_bytes": 4955634
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/temporal/selection.json",
+      "sha256": "a89a640b23b2548b958319174cb218c30df38878c5bf78bc8634c7ab25330475",
+      "storage_bytes": 1618
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+      "sha256": "9e43051e729d42a7bfaf4dab232e459d1c0f06b4feb12a5b3ca712138e45df2c",
+      "storage_bytes": 4275
+    },
+    {
+      "path": "mlops/scripts/causal_calibration.py",
+      "sha256": "2c30c72e13c09f3600eb568fed0c5b2287b493de059d7818b0cbb97eaebe2919",
+      "storage_bytes": 9975
+    },
+    {
+      "path": "mlops/scripts/evaluate_causal_calibrator.py",
+      "sha256": "6399501ea3a6b39d7a3b05009ca2f852378069403c2a3fbaed1af91c16fe599a",
+      "storage_bytes": 9548
+    },
+    {
+      "path": "tests/test_causal_calibration.py",
+      "sha256": "579da47f64236a86ccb3884051881a061acdf0cbf5e021f44e499283a5ee20bd",
+      "storage_bytes": 8685
+    },
+    {
+      "path": "tests/test_causal_calibrator_evaluation.py",
+      "sha256": "92d87c2ec634682f1f918efe619394d374b0cb1ea767754849a1adc5bc8b91ec",
+      "storage_bytes": 5579
+    }
+  ]
+}

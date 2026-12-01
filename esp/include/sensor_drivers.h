@@ -86,6 +86,19 @@ uint8_t sht40_compute_crc8(const uint8_t *data, size_t len);
 bool sht40_parse_response(const uint8_t *buf, size_t len, float *out_temp_c, float *out_rh_percent);
 size_t sht40_build_measure_cmd(uint8_t *out_cmd, size_t max_len);
 
+// ============================================================================
+// Sensirion SGP41 VOC / NOx MOx Gas Sensor Driver (I2C, 0x59)
+// ============================================================================
+
+#define SGP41_I2C_ADDR                  0x59
+#define SGP41_CMD_SIZE                  8
+#define SGP41_CONDITIONING_RESPONSE_LEN 3
+#define SGP41_RESPONSE_SIZE             6
+
+size_t sgp41_build_conditioning_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent);
+size_t sgp41_build_measure_raw_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent);
+bool sgp41_parse_raw_response(const uint8_t *buf, size_t len, uint16_t *out_sraw_voc, uint16_t *out_sraw_nox);
+
 #ifdef __cplusplus
 }
 #endif

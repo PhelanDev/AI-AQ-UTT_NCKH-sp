@@ -13,7 +13,7 @@ Thư mục này chứa toàn bộ mã nguồn C/C++ triển khai firmware hoàn 
 > [!CAUTION]
 > Module ESP32-S3-WROOM-1 bản **N16R8** sử dụng bus **Octal PSRAM (OPI)** tốc độ cao. Các chân **`GPIO33`, `GPIO34`, `GPIO35`, `GPIO36`, `GPIO37`** được nối cứng nội bộ với chip nhớ PSRAM 8MB.
 > **TUYỆT ĐỐI KHÔNG ĐƯỢC KẾT NỐI BẤT KỲ CẢM BIẾN HOẶC NGOẠI VI NÀO VÀO CỤM GPIO33..37**. Việc gán chân này sẽ gây xung đột bus bộ nhớ, dẫn đến hiện tượng crash phần cứng và vòng lặp khởi động lại liên tục (bootloop).
-> Trong tệp [`board_pins.h`](file:///e:/AQ/esp/include/board_pins.h), toàn bộ các chân được kiểm tra bằng các macro `static_assert(!IS_OCTAL_PSRAM_PIN(...))` ngay trong thời gian biên dịch (compile-time).
+> Trong tệp [`board_pins.h`](include/board_pins.h), toàn bộ các chân được kiểm tra bằng các macro `static_assert(!IS_OCTAL_PSRAM_PIN(...))` ngay trong thời gian biên dịch (compile-time).
 
 ### Bảng Phân Bổ Chân (Hardware Pinout Mapping - BOM Locked)
 
@@ -117,7 +117,7 @@ esp/
 │   ├── sensor_drivers.cpp       # Giải mã khung truyền cảm biến, thuật toán Checksum & CRC16
 │   ├── display_mqtt_hal.cpp     # Xử lý render LCD, tính toán bảng VN-AQI & quản lý bộ đệm 0-Heap
 │   ├── power_scheduler.cpp      # Logic chuyển trạng thái FSM, kiểm tra thời gian warm-up, cấu hình RTC
-│   ├── main_firmware.cpp        # Điểm nhập setup() và loop() cho ESP32-S3 Arduino / ESP-IDF
+│   ├── main_firmware.cpp        # Điểm nhập setup() và loop() cho ESP32-S3 Arduino
 │   └── tinyml_edge_engine.cpp   # Mạng nơ-ron suy luận bù ẩm, quản lý trạng thái RTC_DATA_ATTR
 ├── tests/                       # Bộ kiểm thử đơn vị & xác thực chu kỳ
 │   ├── test_firmware_15min_cycle.cpp # Test suite 100 chu kỳ thức/ngủ, kiểm tra FSM, parser cảm biến & RTC
@@ -131,23 +131,22 @@ esp/
 
 ## 🚀 4. Hướng Dẫn Biên Dịch & Chạy Kiểm Thử
 
-### 1. Biên dịch và Chạy Kiểm thử Chu kỳ 15 Phút (Host C++ Test):
-```bash
-cd esp
-g++ -O3 -Wall -Iinclude tests/test_firmware_15min_cycle.cpp src/sensor_drivers.cpp src/display_mqtt_hal.cpp src/power_scheduler.cpp src/tinyml_edge_engine.cpp -o tests/test_firmware_15min_cycle.exe
-.\tests\test_firmware_15min_cycle.exe
+### 1. Host C++ cycle tests
+```powershell
+Set-Location esp
+g++ -std=c++17 -O3 -Wall -Iinclude tests/test_firmware_15min_cycle.cpp src/sensor_drivers.cpp src/display_mqtt_hal.cpp src/power_scheduler.cpp src/st7789_lcd_driver.cpp src/tinyml_edge_engine.cpp -o "$env:TEMP\aq-firmware-15min.exe"
+& "$env:TEMP\aq-firmware-15min.exe"
 ```
 
-### 2. Biên dịch và Chạy Kiểm thử Động cơ TinyML (10.000 Mẫu):
-```bash
-g++ -O3 -Wall -Iinclude tests/test_main.cpp src/tinyml_edge_engine.cpp -o tests/test_main.exe
-.\tests\test_main.exe
+### 2. Host TinyML inference tests
+```powershell
+g++ -std=c++17 -O3 -Wall -Iinclude tests/test_main.cpp src/tinyml_edge_engine.cpp -o "$env:TEMP\aq-tinyml-main.exe"
+& "$env:TEMP\aq-tinyml-main.exe"
 ```
 
-### 3. Biên dịch Nạp Lên ESP32-S3 (ESP-IDF / PlatformIO / Arduino IDE):
-- Khai báo file phân vùng `partitions_16MB.csv`.
-- Chọn board: `ESP32S3 Dev Module`, Flash Size: `16MB (Quad SPI)`, PSRAM: `OPI PSRAM (8MB)`.
-- Điểm nhập chính nằm tại [`src/main_firmware.cpp`](file:///e:/AQ/esp/src/main_firmware.cpp).
+### 3. Supported ESP32-S3 runtime (PlatformIO Arduino)
+- The firmware uses the Arduino ESP32 sensor HAL; standalone ESP-IDF builds are unsupported.
+- Entry point: [`src/main_firmware.cpp`](src/main_firmware.cpp).
 
 ---
 

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "plans/261106-0950-fix-dl-models-limitations/plan.md",
+    "line": 44,
+    "text": "  - `smooth_deliquescence_gate(c_pred: float, rh: float, co2: float) -> float` (liên tục khả vi $C^\\infty$, mở cổng mượt theo phương trình hợp chuẩn Spec: $w_{\\text{del}} = \\sigma(\\frac{\\text{RH}-58}{3}) + (1 - \\sigma(\\frac{\\text{RH}-58}{3})) \\cdot \\sigma(\\frac{\\text{CO}_2-760}{25})$, kết hợp bảo toàn hệ số hiệu chuẩn của mạng trên toàn miền)."
+  },
+  {
+    "path": "plans/261106-0950-fix-dl-models-limitations/plan.md",
+    "line": 80,
+    "text": "       $$w_{\\text{del}}(\\text{RH}, \\text{CO}_2) = \\sigma\\left(\\frac{\\text{RH} - 58.0}{3.0}\\right) + \\left(1.0 - \\sigma\\left(\\frac{\\text{RH} - 58.0}{3.0}\\right)\\right) \\cdot \\sigma\\left(\\frac{\\text{CO}_2 - 720.0}{15.0}\\right)$$"
+  },
+  {
+    "path": "docs/superpowers/plans/2026-11-06-fix-dl-models-limitations.md",
+    "line": 44,
+    "text": "  - `smooth_deliquescence_gate(c_pred: float, rh: float, co2: float) -> float` (liên tục khả vi $C^\\infty$, mở cổng mượt theo phương trình hợp chuẩn Spec: $w_{\\text{del}} = \\sigma(\\frac{\\text{RH}-58}{3}) + (1 - \\sigma(\\frac{\\text{RH}-58}{3})) \\cdot \\sigma(\\frac{\\text{CO}_2-720}{15})$, kết hợp bảo toàn hệ số hiệu chuẩn của mạng trên toàn miền)."
+  },
+  {
+    "path": "docs/superpowers/plans/2026-11-06-fix-dl-models-limitations.md",
+    "line": 80,
+    "text": "       $$w_{\\text{del}}(\\text{RH}, \\text{CO}_2) = \\sigma\\left(\\frac{\\text{RH} - 58.0}{3.0}\\right) + \\left(1.0 - \\sigma\\left(\\frac{\\text{RH} - 58.0}{3.0}\\right)\\right) \\cdot \\sigma\\left(\\frac{\\text{CO}_2 - 720.0}{15.0}\\right)$$"
+  }
+]

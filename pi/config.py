@@ -223,6 +223,11 @@ STATION_IDS: List[str] = [s.id for s in STATIONS]
 STATION_NAMES: List[str] = [s.name for s in STATIONS]
 STATION_MAP: Dict[str, StationInfo] = {s.id: s for s in STATIONS}
 
+# Exhibition deployment. STATIONS remains the historical research catalogue;
+# entries 02..08 are not enabled devices and are never gateway measurements.
+DEPLOYMENT_MODE: str = 'single_station'
+ACTIVE_STATIONS: List[StationInfo] = [STATION_MAP[PROTOTYPE_STATION_ID]]
+
 STATION_COORDS_WGS84: np.ndarray = np.array(
     [[s.lat, s.lon] for s in STATIONS], dtype=np.float64
 )

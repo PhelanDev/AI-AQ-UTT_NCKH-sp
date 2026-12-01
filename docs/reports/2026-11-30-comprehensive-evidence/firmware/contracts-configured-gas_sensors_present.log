@@ -1,0 +1,9 @@
+
+============================================================
+   ESP32-S3 AIR QUALITY MONITOR - 15-MIN DUTY CYCLE FIRMWARE 
+============================================================
+[BOOT] Cold Boot / Power-On Reset. Initializing RTC drift state...
+[FSM] Status: AnomalyCode=0, PM2.5_Cal=84.05 ug/m3, VN-AQI=153
+[FSM] Actions: LCD=UPDATED, Telemetry=SENT, PMS_SET=LOW
+PAYLOAD {"station_id":"STATION_01","timestamp":1731063645,"pm1_raw":120.00,"pm2_raw":120.00,"pm25_calibrated":84.05,"pm10_raw":166.00,"temp_c":22.00,"rh_percent":95.00,"co2_ppm":520.00,"gas_proxy":28500.00,"aqi":153,"sensor_valid":true,"sensor_faults":0,"correction_mode":"tinyml","anomaly_code":0,"flags":1,"is_backfill":false}
+PASS gas_sensors_present

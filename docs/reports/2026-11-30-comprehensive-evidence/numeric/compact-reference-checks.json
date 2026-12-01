@@ -1,0 +1,920 @@
+[
+  {
+    "path": "docs/reports/2026-11-30-retraining-results.json",
+    "field": "/models/m3/candidate_test",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.retraining_evaluation.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-retraining-results.json",
+    "field": "/models/m3/baseline_test",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.retraining_evaluation.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-single-station.json",
+    "field": "/full_suite/failed_tests",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.historical_full_suite.results.failed_tests",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-source-remediation.json",
+    "field": "/protected/checks",
+    "reference": "docs/reports/2026-11-30-single-station.json.protected",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-threshold-push.json",
+    "field": "/full_suite/failed_tests",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.historical_full_suite.results.failed_tests",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-threshold-push.json",
+    "field": "/active_native_verification/evaluation",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.evaluation",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-threshold-push.json",
+    "field": "/active_native_verification/domains",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.domains",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-threshold-push.json",
+    "field": "/active_native_verification/gate_capacity_bound",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.gate_capacity_bound",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-threshold-push.json",
+    "field": "/active_native_verification/float_to_int8",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.float_to_int8",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-threshold-push.json",
+    "field": "/active_native_verification/metadata_drift",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.metadata_drift",
+    "exact": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-threshold-push.json",
+    "field": "/protected",
+    "reference": "docs/reports/2026-11-30-single-station.json.protected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M1_Edge_TinyML_ESP32S3/evaluation",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.evaluation",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M1_Edge_TinyML_ESP32S3/domains",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.domains",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M1_Edge_TinyML_ESP32S3/gate_capacity_bound",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.gate_capacity_bound",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M1_Edge_TinyML_ESP32S3/float_to_int8",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.float_to_int8",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M1_Edge_TinyML_ESP32S3/metadata_drift",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M1_Edge_TinyML_ESP32S3.metadata_drift",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M2_Forecaster_Pi5",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M2_Forecaster_Pi5",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M3_Autoencoder_Pi5/artifacts",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M3_Autoencoder_Pi5.artifacts",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M3_Autoencoder_Pi5/checkpoint_onnx_parity",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.M3_Autoencoder_Pi5.checkpoint_onnx_parity",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/M3_Autoencoder_Pi5/retraining_receipt",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[1].metadata",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/models/training_summary_report.json",
+    "field": "/models/V5_Hierarchical_Central_AI",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[11].metadata.models.V5_Hierarchical_Central_AI",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/complete-source-station-audit.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-model-improvements.json.m3.complete_source_audit",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/evaluation.json",
+    "field": "/data_provenance/dataset_quality",
+    "reference": "docs/reports/2026-11-30-model-improvements.json.m3.fit_quality",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/summary-m3.json",
+    "field": "/m3",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json",
+    "field": "/domains",
+    "reference": "docs/reports/2026-11-30-model-improvements.json.m1.candidate_domains",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/selected-checkpoint-round-trip.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-model-improvements.json.m1.selected_checkpoint_round_trip",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/artifacts/checkpoint",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.artifacts.checkpoint",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/artifacts/metadata",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.artifacts.metadata",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/artifacts/dataset",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.artifacts.dataset",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/artifacts/header",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.artifacts.header",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/evaluation",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.evaluation",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/domains",
+    "reference": "docs/reports/2026-11-30-model-improvements.json.m1.candidate_domains",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/gate_capacity_bound",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.gate_capacity_bound",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/float_to_int8",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.float_to_int8",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/metadata_drift",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.metadata_drift",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/candidate_artifacts/0",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.artifacts.checkpoint",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/candidate_artifacts/1",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.artifacts.metadata",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "field": "/candidate_artifacts/2",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.artifacts.header",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/evaluation.json",
+    "field": "/data_provenance",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/evaluation.json.data_provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/summary-m1.json",
+    "field": "/m1",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/summary-m3.json",
+    "field": "/m3",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json",
+    "field": "/v5/provenance/source_files",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[4].metadata.interval_calibration.provenance.source_files",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json",
+    "field": "/v5/persistence_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.persistence_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json",
+    "field": "/v5/checks",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.checks",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_interval_calibration.json",
+    "field": "/interval_calibration/provenance",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/feat_min",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[6].metadata.feat_min",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/interval_calibration",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_interval_calibration.json.interval_calibration",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/provenance",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/candidate_test",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/baseline_test",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/persistence_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.persistence_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/interval_test_coverage_by_horizon",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.interval_test_coverage_by_horizon",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/checks",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.checks",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/evaluation.json",
+    "field": "",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json",
+    "field": "/v5/provenance",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json",
+    "field": "/v5/candidate_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json",
+    "field": "/v5/baseline_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json",
+    "field": "/v5/persistence_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.persistence_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json",
+    "field": "/v5/checks",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.checks",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_interval_calibration.json",
+    "field": "/interval_calibration/calibration_coverage_by_horizon",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_interval_calibration.json.interval_calibration.calibration_coverage_by_horizon",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_interval_calibration.json",
+    "field": "/interval_calibration/provenance",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/feat_min",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[6].metadata.feat_min",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/feat_max",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/central_unified_ai_params.json.feat_max",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/interval_calibration",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_interval_calibration.json.interval_calibration",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/provenance",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-fixed/summary-v5.json.v5.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/candidate_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/baseline_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/persistence_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.persistence_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/interval_test_coverage_by_horizon",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json.v5.interval_test_coverage_by_horizon",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/central_unified_ai_params.json",
+    "field": "/retraining_evaluation/checks",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.v5.checks",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/evaluation.json",
+    "field": "",
+    "reference": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/summary-v5.json.v5",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/evaluation.json",
+    "field": "/evaluation",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.evaluation",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/evaluation.json",
+    "field": "/domains",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m1.domains",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/evaluation.json",
+    "field": "/gate_capacity_bound",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.gate_capacity_bound",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/evaluation.json",
+    "field": "/candidate_artifacts/0",
+    "reference": "mlops/runs/2026-11-30-retraining/m1/evaluation.json.artifacts.checkpoint",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/evaluation.json",
+    "field": "/candidate_artifacts/1",
+    "reference": "mlops/runs/2026-11-30-retraining/m1/evaluation.json.artifacts.metadata",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json",
+    "field": "/interval_calibration",
+    "reference": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_interval_calibration.json.interval_calibration",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json",
+    "field": "/retraining_evaluation/provenance",
+    "reference": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_interval_calibration.json.interval_calibration.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json",
+    "field": "/retraining_evaluation/candidate_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json",
+    "field": "/retraining_evaluation/baseline_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json",
+    "field": "/retraining_evaluation/persistence_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.persistence_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json",
+    "field": "/retraining_evaluation/checks",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.checks",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+    "field": "/provenance",
+    "reference": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_interval_calibration.json.interval_calibration.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+    "field": "/candidate_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+    "field": "/baseline_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+    "field": "/persistence_test",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.persistence_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+    "field": "/interval_test_coverage_by_horizon",
+    "reference": "mlops/runs/2026-11-30-retraining/m2/central_forecaster_params.json.retraining_evaluation.interval_test_coverage_by_horizon",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+    "field": "/checks",
+    "reference": "docs/reports/2026-11-30-retraining-results.json.models.m2.checks",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/central_autoencoder_params.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/evaluation.json",
+    "field": "/data_provenance",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.data_provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/evaluation.json",
+    "field": "/baseline_test",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.retraining_evaluation.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/evaluation.json",
+    "field": "/candidate_test",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.retraining_evaluation.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m3/evaluation.json",
+    "field": "/published_artifacts",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[1].metadata.published_artifacts",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/summary-m1.json",
+    "field": "/m1",
+    "reference": "mlops/runs/2026-11-30-retraining/m1/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json",
+    "field": "/m3/data_provenance",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.data_provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json",
+    "field": "/m3/baseline_test",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.retraining_evaluation.baseline_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json",
+    "field": "/m3/candidate_test",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[0].metadata.retraining_evaluation.candidate_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json",
+    "field": "/m3/candidate_artifacts",
+    "reference": "mlops/runs/2026-11-30-retraining/m3/evaluation.json.candidate_artifacts",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json",
+    "field": "/m3/published_artifacts",
+    "reference": "docs/reports/2026-11-30-project-readthrough.json.model_structure_checks[1].metadata.published_artifacts",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json",
+    "field": "/m2",
+    "reference": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/v5/evaluation.json",
+    "field": "",
+    "reference": "mlops/runs/2026-11-30-retraining/summary-m3-m2-v5.json.v5",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/boosted-selection.json",
+    "field": "/split",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.data_provenance.split",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/boosted-selection.json",
+    "field": "/experiments/2",
+    "reference": "mlops/runs/2026-11-30-single-station/boosted-selection.json.selected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/browser-smoke.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-single-station.json.browser",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/eight-feature-study/selection.json",
+    "field": "/experiments/1",
+    "reference": "mlops/runs/2026-11-30-single-station/eight-feature-study/selection.json.selected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/eight-feature-study/selection.json",
+    "field": "/split",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.data_provenance.split",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/normalized-weight-study/boosted-selection.json",
+    "field": "/split",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.data_provenance.split",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/normalized-weight-study/boosted-selection.json",
+    "field": "/experiments/3",
+    "reference": "mlops/runs/2026-11-30-single-station/normalized-weight-study/boosted-selection.json.selected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/physical-source-study/frozen-test-evaluation.json",
+    "field": "/test",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.historical_test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/physical-source-study/selection.json",
+    "field": "/experiments",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.experiments",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/protected-artifacts.json",
+    "field": "/checks",
+    "reference": "docs/reports/2026-11-30-single-station.json.protected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/verified-physical-source/evaluation.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/verified-physical-source/selection.json",
+    "field": "/provenance",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/verified-physical-source/selection.json",
+    "field": "/experiments",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.experiments",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic.json",
+    "field": "/selection",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1_expanded_fit_diagnostic.selection",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic.json",
+    "field": "/records/4",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1_expanded_fit_diagnostic.selection",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/expanded-fit-diagnostic.json",
+    "field": "/test",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1_expanded_fit_diagnostic.test",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/evaluation.json",
+    "field": "/data_provenance/dataset_quality",
+    "reference": "docs/reports/2026-11-30-model-improvements.json.m3.fit_quality",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/summary-m3.json",
+    "field": "/m3",
+    "reference": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json",
+    "field": "/evaluation",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.evaluation",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json",
+    "field": "/domains",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.candidate_domains",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json",
+    "field": "/gate_capacity_bound",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.gate_capacity_bound",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/protected-artifacts.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.protected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/artifacts",
+    "reference": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json.artifacts",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/evaluation",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.evaluation",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/domains",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.candidate_domains",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/gate_capacity_bound",
+    "reference": "mlops/runs/2026-11-30-m1-m3-improvement/m1-current-verification.json.gate_capacity_bound",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/float_to_int8",
+    "reference": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json.float_to_int8",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/metadata_drift",
+    "reference": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json.metadata_drift",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/data_provenance",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.data_provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/candidate_artifacts/0",
+    "reference": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json.artifacts.checkpoint",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/candidate_artifacts/1",
+    "reference": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json.artifacts.metadata",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "field": "/candidate_artifacts/2",
+    "reference": "mlops/runs/2026-11-30-source-remediation/m1-final-verification.json.artifacts.header",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/models/epa_training_lineage.json",
+    "field": "/provenance",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.data_provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/models/standard_mlp_lite_params.json",
+    "field": "/data_provenance",
+    "reference": "docs/reports/2026-11-30-source-remediation.json.m1.data_provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/evaluation.json",
+    "field": "/data_provenance",
+    "reference": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/evaluation.json.data_provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/summary-m1-m3.json",
+    "field": "/m1",
+    "reference": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/summary-m1-m3.json",
+    "field": "/m3",
+    "reference": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/evaluation.json",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/active-native-verification.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.active_native_verification",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/domain-diagnostics.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.domain_diagnostics",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/frozen-ensemble-v2.json",
+    "field": "/provenance",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/frozen-ensemble.json",
+    "field": "/components",
+    "reference": "mlops/runs/2026-11-30-threshold-push/frozen-ensemble-v2.json.components",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/frozen-ensemble.json",
+    "field": "/provenance",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/historical-evaluation-v2/evaluation.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.epa_selected_candidate",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/evaluation.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.joint_selected_candidate",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-historical-evaluation/frozen-joint.json",
+    "field": "/selected",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.validation.joint_selected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/selection.json",
+    "field": "/experiments/1",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.validation.joint_selected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint-temporal-eligible/selection.json",
+    "field": "/selected",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.validation.joint_selected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint/selection.json",
+    "field": "/selected",
+    "reference": "mlops/runs/2026-11-30-threshold-push/joint/selection.json.experiments[2]",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/loaded-artifact-probe.json",
+    "field": "",
+    "reference": "docs/reports/2026-11-30-threshold-push.json.loaded_artifact_probe",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/protected-artifacts.json",
+    "field": "/checks",
+    "reference": "docs/reports/2026-11-30-single-station.json.protected",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/selection.json",
+    "field": "/provenance",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.provenance",
+    "exact": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/temporal/selection.json",
+    "field": "/provenance",
+    "reference": "docs/reports/2026-11-30-single-station.json.physical_calibrator_candidate.provenance",
+    "exact": true
+  }
+]

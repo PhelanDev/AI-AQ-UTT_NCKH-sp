@@ -1,0 +1,103 @@
+[
+  {
+    "id": "FW-01",
+    "severity": "HIGH",
+    "path": "esp/include/display_mqtt_hal.h",
+    "line": 62,
+    "related": [
+      "esp/src/display_mqtt_hal.cpp:194"
+    ],
+    "title": "Startup constructors mutate the RTC-retained telemetry queue",
+    "trigger": "Queue any record, enter deep sleep, then restart normal C++ startup before the next setup().",
+    "consequence": "Default member initializers run for all 128 retained records: PM10 and gas become NaN, sensor_faults becomes zero, correction_mode becomes TINYML and schema_version becomes 1. Timestamp, PM2.5 and queue indices survive, so backfill silently sends partially corrupted records and falsely claims calibrated/healthy quality.",
+    "proof": [
+      "probe-rtc-run.log: replaying the emitted startup constructor changes PM10 166 and gas 28500 to null, faults 16 to 0, and raw_degraded to tinyml while count stays 1.",
+      "target-display-object-disassembly.txt / target-display-object-ctors.txt: the actual PlatformIO target object emits the 128-record loop writing offsets 32..43 and registers it in .ctors. target-linked-rtc-constructor.txt / target-linked-init-array.txt: the final firmware.elf contains that constructor at 0x42002dac, referencing s_ringbuf at 0x50000210; __init_array_start at 0x3c053750 contains its address. This confirms the constructor survives the real configured target link.",
+      "probes/pinned-gcc-rtc-assembly.s: GCC 14.2 from the pinned platform emits _GLOBAL__sub_I_tinyml_compute_vn_aqi, registered in .ctors, with stores to offsets 32..43 for every 44-byte record.",
+      "idf5-startup.c:206-207 calls do_global_ctors() before application startup."
+    ],
+    "why_tests_miss": "Native tests call setup() or the scheduler repeatedly inside one process. They retain ordinary globals but never repeat the C++ startup constructor.",
+    "remediation": "Make retained records trivially default-initialized PODs with no default member initializers. Initialize nullable fields explicitly when constructing new packets, and initialize the RTC queue only on cold/reset initialization. Add a startup/retention test that repeats global initialization rather than only setup()."
+  },
+  {
+    "id": "FW-02",
+    "severity": "HIGH",
+    "path": "esp/src/main_firmware.cpp",
+    "line": 230,
+    "related": [
+      "esp/include/model_data.h:22",
+      "esp/src/tinyml_edge_engine.cpp:92",
+      "esp/src/power_scheduler.cpp:103"
+    ],
+    "title": "Raw SGP41 ticks saturate the exported model gas feature",
+    "trigger": "All channels are attached and SGP41 supplies a raw VOC word greater than 1089, including the existing hardware fixture value 28500.",
+    "consequence": "Raw ADC ticks are passed directly as gas_proxy, but the exported feature range is 0..1089 and inference clips it at 1. Distinct hardware values 1089, 2000, 28500 and 50000 become indistinguishable. Firmware still labels the output tinyml with zero sensor faults.",
+    "proof": [
+      "probe-gas-run.log: physical acquisition path returns gas=28500, normalized feature=1.000000. Predictions for all four saturated values are exactly 84.054253; gas=100 yields 52.791233 under the same other inputs.",
+      "contracts-configured-gas_sensors_present.log: integrated setup emits gas_proxy=28500.00, correction_mode=tinyml and sensor_faults=0."
+    ],
+    "why_tests_miss": "The gas-present contract explicitly accepts raw 28500 and only checks that TinyML runs; inference quality sweeps use proxy values around 0..1200 and never verify the hardware/model feature contract.",
+    "remediation": "Specify gas feature units and implement the same preprocessing used in model training, or export a model and normalizer trained for raw SGP41 signals. Until that contract exists, report a degraded correction mode instead of treating clipped raw ticks as an in-distribution model input."
+  },
+  {
+    "id": "FW-03",
+    "severity": "MEDIUM",
+    "path": "esp/src/main_firmware.cpp",
+    "line": 325,
+    "related": [
+      "esp/src/main_firmware.cpp:289",
+      "esp/src/main_firmware.cpp:311",
+      "esp/src/main_firmware.cpp:354",
+      "esp/src/main_firmware.cpp:379",
+      "esp/README.md:120"
+    ],
+    "title": "The advertised standalone ESP-IDF branch cannot compile",
+    "trigger": "Compile with ESP_PLATFORM defined and ARDUINO undefined, as the supplied app_main() and README advertise.",
+    "consequence": "setup() references fan_started_ms, cycle_started_ms, hardware_drain_pms and hardware_read_sensor_sample, all excluded by Arduino-only declarations. A bare ESP-IDF application cannot build. The configured Arduino PlatformIO environment is a separate branch.",
+    "proof": [
+      "probe-idf-build.log: compilation fails on undeclared fan_started_ms at 325/340, hardware_drain_pms at 326/339, hardware_read_sensor_sample at 354, and cycle_started_ms at 379.",
+      "The shim grants extra Arduino helpers for this probe; even with those helpers available the inconsistent source guards fail. FreeRTOS-only helper errors are not needed to establish the defect."
+    ],
+    "why_tests_miss": "The hardware-path contracts define ESP_PLATFORM, ARDUINO_ARCH_ESP32 and ARDUINO together; native suites define none. Neither compiles ESP_PLATFORM alone.",
+    "remediation": "Implement the missing ESP-IDF sensor/timing HAL and coherent guards, or remove the unsupported entry point/compatibility claim and fail explicitly for that configuration."
+  },
+  {
+    "id": "FW-04",
+    "severity": "LOW",
+    "path": "esp/tests/test_challenger_m1_2_firmware.cpp",
+    "line": 54,
+    "related": [
+      "esp/tests/test_adversarial_physical_bounds_m4_2.cpp:43",
+      "esp/tests/test_stack_depth_empirical.cpp:19"
+    ],
+    "title": "Stack watermark tests cannot measure callee stack consumption",
+    "trigger": "Run the tests claiming to enforce a 1024-byte stack budget, including a callee using more than that budget.",
+    "consequence": "The canary is a live local array in the caller frame. Normal callee stack growth does not overwrite it, so even a large callee frame reports zero and passes. test_stack_depth_empirical also never calls its sample_callee_sp helper or computes a stack delta.",
+    "proof": [
+      "test_challenger_m1_2_firmware-run.log and test_adversarial_physical_bounds_m4_2-run.log report 0-byte watermark.",
+      "probe-stack-run.log: an explicit volatile 8192-byte callee frame reports watermark=0.",
+      "probes/stack_canary.su: GCC records deliberately_large_stack() as 8208 bytes and the measuring caller as 4144 bytes."
+    ],
+    "why_tests_miss": "The assertion consumes the ineffective zero watermark and there is no positive control with deliberately excessive stack use.",
+    "remediation": "Use target task high-water marks or compiler stack-usage data plus the real call graph. Add a positive control that deliberately exceeds the budget. Do not use these tests as evidence for the README whole-firmware <1KB claim."
+  },
+  {
+    "id": "FW-05",
+    "severity": "LOW",
+    "path": "esp/README.md",
+    "line": 137,
+    "related": [
+      "esp/tests/test_firmware_15min_cycle.cpp:837",
+      "esp/src/power_scheduler.cpp:132"
+    ],
+    "title": "The documented cycle-test command fails to link",
+    "trigger": "Run the README host cycle-test command exactly, with the output redirected into TEMP.",
+    "consequence": "The documented command omits st7789_lcd_driver.cpp, so the documented verification path fails with undefined st7789_* references.",
+    "proof": [
+      "README-cycle-command.log: linker errors include st7789_get_aqi_color_rgb565, st7789_render_dashboard, st7789_enter_sleep and lifecycle helpers.",
+      "test_firmware_15min_cycle-build.log / -run.log: adding the actual required source succeeds and all 18 test groups pass."
+    ],
+    "why_tests_miss": "Repository test runners compile with a complete source list; the README command is not exercised.",
+    "remediation": "Include src/st7789_lcd_driver.cpp in the documented host link command and direct generated executables into a build/TEMP directory."
+  }
+]

@@ -1,0 +1,106 @@
+ M .gitignore
+ M README.md
+ M esp/include/display_mqtt_hal.h
+ M esp/include/power_scheduler.h
+ M esp/include/sensor_drivers.h
+ M esp/platformio.ini
+ M esp/src/display_mqtt_hal.cpp
+ M esp/src/main_firmware.cpp
+ M esp/src/power_scheduler.cpp
+ M esp/src/sensor_drivers.cpp
+ M esp/src/st7789_lcd_driver.cpp
+ M esp/src/tinyml_edge_engine.cpp
+ M esp/tests/test_firmware_15min_cycle.cpp
+ M mlops/README.md
+ M mlops/models/central_autoencoder.onnx
+ M mlops/models/central_autoencoder.pt
+ M mlops/models/central_autoencoder_params.json
+ M mlops/models/training_summary_report.json
+ M mlops/scripts/fetch_real_hanoi_multistation.py
+ M mlops/scripts/fetch_real_hanoi_multistation_extended.py
+ M mlops/scripts/quantize_multisensor_int8.py
+ M mlops/scripts/quantize_tinyml_int8.py
+ M mlops/scripts/run_training.bat
+ M mlops/scripts/train_all.py
+ M mlops/scripts/train_all_lite.py
+ M mlops/scripts/train_and_quantize_standard_mlp_lite.py
+ M mlops/scripts/train_central_autoencoder.py
+ M mlops/scripts/train_central_forecaster.py
+ M mlops/scripts/train_multisensor_resmlp.py
+ M mlops/scripts/train_unified_central_ai.py
+ M pi/benchmark_pi5.py
+ M pi/central_engine.py
+ M pi/config.py
+ M pi/data_pipeline.py
+ M pi/spatial_temporal_engine.py
+ M pi/web/index.html
+ M pi/web_server.py
+ M tests/test_adversarial_m3_2_sensitivity.py
+ M tests/test_audit_fixes.py
+ M tests/test_challenger_m1_deeplearning.py
+ M tests/test_challenger_m1_r2_adversarial.py
+ M tests/test_challenger_m3_phase4_adversarial.py
+ M tests/test_deep_learning_upgrade_4phases.py
+ M tests/test_standard_mlp_lite_training_contract.py
+ M tests/test_store_and_forward_sync.py
+ M tests/test_web_server.py
+?? docs/model-data-recovery.md
+?? docs/reports/2026-11-30-comprehensive-audit.md
+?? docs/reports/2026-11-30-comprehensive-evidence/
+?? docs/reports/2026-11-30-fix-verification.md
+?? docs/reports/2026-11-30-model-improvements.json
+?? docs/reports/2026-11-30-model-improvements.md
+?? docs/reports/2026-11-30-model-retraining.md
+?? docs/reports/2026-11-30-project-audit.md
+?? docs/reports/2026-11-30-project-readthrough.json
+?? docs/reports/2026-11-30-project-readthrough.md
+?? docs/reports/2026-11-30-retraining-results.json
+?? docs/reports/2026-11-30-single-station.json
+?? docs/reports/2026-11-30-single-station.md
+?? docs/reports/2026-11-30-source-remediation.json
+?? docs/reports/2026-11-30-source-remediation.md
+?? docs/reports/2026-11-30-threshold-push.json
+?? docs/reports/2026-11-30-threshold-push.md
+?? esp/include/firmware_config.h
+?? esp/include/telemetry_transport.h
+?? esp/src/telemetry_transport.cpp
+?? esp/tests/support/
+?? esp/tests/test_firmware_audit_contracts.cpp
+?? mlops/models/central_autoencoder_retraining_receipt.json
+?? mlops/models/central_forecaster_interval_calibration.json
+?? mlops/models/central_unified_ai_interval_calibration.json
+?? mlops/models/single_station_forecaster.onnx
+?? mlops/models/single_station_forecaster.pt
+?? mlops/models/single_station_forecaster_interval_calibration.json
+?? mlops/models/single_station_forecaster_params.json
+?? mlops/requirements-experiments.txt
+?? mlops/runs/
+?? mlops/scripts/artifact_release.py
+?? mlops/scripts/calibrate_prediction_intervals.py
+?? mlops/scripts/causal_calibration.py
+?? mlops/scripts/collocation_lineage.py
+?? mlops/scripts/compare_physical_calibrators.py
+?? mlops/scripts/evaluate_causal_calibrator.py
+?? mlops/scripts/retrain_verified_models.py
+?? mlops/scripts/station_sources.py
+?? mlops/scripts/train_single_station_forecaster.py
+?? pi/benchmarks/README.md
+?? pi/single_station_engine.py
+?? pi/single_station_model.py
+?? pi/telemetry_store.py
+?? tests/dashboard_browser_smoke.py
+?? tests/test_artifact_release_contracts.py
+?? tests/test_benchmark_memory_contracts.py
+?? tests/test_causal_calibration.py
+?? tests/test_causal_calibrator_evaluation.py
+?? tests/test_central_runtime_contracts.py
+?? tests/test_firmware_audit_contracts.py
+?? tests/test_gateway_event_contracts.py
+?? tests/test_model_improvement_contracts.py
+?? tests/test_physical_calibrator_experiments.py
+?? tests/test_retraining_contracts.py
+?? tests/test_single_station_exhibition.py
+?? tests/test_single_station_neural_forecaster.py
+?? tests/test_source_remediation_contracts.py
+?? tests/test_training_data_contracts.py
+?? tests/test_vn_aqi_consistency.py

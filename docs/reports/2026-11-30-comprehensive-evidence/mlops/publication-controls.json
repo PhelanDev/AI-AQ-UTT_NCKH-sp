@@ -1,0 +1,35 @@
+{
+  "probe": "m2_accepts_synthetic_parity_violation",
+  "injected_max_abs_difference": 1.0,
+  "documented_tolerance": 0.0001,
+  "returned_successfully": true,
+  "recorded_parity_diff": 1.0,
+  "intercepted_metadata_writes": [
+    {
+      "path": "in-memory-candidate-metadata.json",
+      "mode": "w"
+    }
+  ],
+  "metadata_json_parsed": true,
+  "parity_ast_references": [
+    {
+      "path": "mlops/scripts/train_central_forecaster.py",
+      "references": [
+        331,
+        346,
+        332
+      ],
+      "conditional_uses": []
+    },
+    {
+      "path": "mlops/scripts/train_single_station_forecaster.py",
+      "references": [
+        295,
+        345,
+        374
+      ],
+      "conditional_uses": []
+    }
+  ],
+  "no_training_export_or_artifact_writes": true
+}

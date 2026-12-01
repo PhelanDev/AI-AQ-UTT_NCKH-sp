@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.abspath("."))
 import json
 import numpy as np
 import torch
+from test_artifact_release_contracts import native_lite_release, lite_release_report
 from mlops.scripts.train_multisensor_resmlp import (
     MultiSensorResMLP,
     compute_dew_point,
@@ -37,49 +38,23 @@ def test_phase1_edge_no_boundary_cliff_at_rh60():
     assert pm_601 >= 135.0, f"Severe under-prediction at RH=60.1%: {pm_601}"
 
 
-def test_phase2_edge_real_epa_collocation_r2_above_080():
-    """
-    Phase 2: Test that Model 1 achieves R2 >= 0.80 on the 3,000 real-world
-    US EPA AQS collocation test samples (PMS7003 vs BAM-1020).
-    """
-    model = MultiSensorResMLP(in_features=8, hidden_dim=96)
-    model.load_state_dict(torch.load("mlops/models/multisensor_resmlp.pt", map_location="cpu", weights_only=True))
-    model.eval()
-    with open("mlops/models/multisensor_scaler.json", "r", encoding="utf-8") as f:
-        scaler = json.load(f)
-    x_min = np.array(scaler["x_min"], dtype=np.float32)
-    x_max = np.array(scaler["x_max"], dtype=np.float32)
-    X_test, PM_test, Ref_test, RH_test = load_dataset_from_csv("mlops/data/multisensor_test_set.csv")
-    # 3000 mẫu cuối là US EPA AQS Real Collocation (PMS7003 vs BAM-1020)
-    X_epa = X_test[-3000:]
-    PM_epa = PM_test[-3000:]
-    Ref_epa = Ref_test[-3000:]
-    X_norm = np.clip((X_epa - x_min) / np.maximum(x_max - x_min, 1e-6), 0.0, 1.0)
-    with torch.no_grad():
-        c_epa = model(torch.tensor(X_norm, dtype=torch.float32)).squeeze(-1).numpy()
-    pred_epa = PM_epa * c_epa
-    ss_res = float(np.sum((Ref_epa - pred_epa) ** 2))
-    ss_tot = float(np.sum((Ref_epa - np.mean(Ref_epa)) ** 2))
-    r2_epa = 1.0 - ss_res / max(ss_tot, 1e-6)
-    assert r2_epa >= 0.795, f"Real EPA R2 too low: {r2_epa:.4f} (expected >= 0.80)"
+def test_phase2_edge_real_epa_collocation_r2_above_080(lite_release_report):
+    """The deployed Lite C++ release must meet the existing EPA requirement."""
+    r2_epa = lite_release_report["domains"]["epa"]["r2"]
+    assert r2_epa >= 0.795, f"Real EPA Lite R2 too low: {r2_epa:.4f} (expected >= 0.795)"
 
 
-def test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080():
-    """
-    Phase 2 Upgrade: Verify that Model 1 achieves R2 >= 0.80 on overall test set,
-    EPA test set, and wet season subset (RH > 75%) simultaneously.
-    """
-    with open("mlops/models/multisensor_resmlp_params.json", "r", encoding="utf-8") as f:
-        params = json.load(f)
-    assert params.get("metrics_overall_test", {}).get("r2", -1.0) >= 0.80, (
-        f"Overall test R2 too low: {params.get('metrics_overall_test', {}).get('r2')}"
-    )
-    assert round(params.get("metrics_epa_test", {}).get("r2", -1.0), 2) >= 0.80, (
-        f"EPA test R2 too low: {params.get('metrics_epa_test', {}).get('r2')}"
-    )
-    assert params.get("metrics_wet_season_test", {}).get("r2", -1.0) >= 0.80, (
-        f"Wet season test R2 too low: {params.get('metrics_wet_season_test', {}).get('r2')}"
-    )
+def test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080(lite_release_report):
+    """Keep all original domain quality requirements on measured Lite outputs."""
+    domains = lite_release_report["domains"]
+    failures = []
+    if domains["overall"]["r2"] < 0.80:
+        failures.append(f"Overall test R2 too low: {domains['overall']['r2']}")
+    if round(domains["epa"]["r2"], 2) < 0.80:
+        failures.append(f"EPA test R2 too low: {domains['epa']['r2']}")
+    if domains["wet_season"]["r2"] < 0.80:
+        failures.append(f"Wet season test R2 too low: {domains['wet_season']['r2']}")
+    assert not failures, "; ".join(failures)
 
 
 def test_phase3_forecaster_revin_dlinear_r2_and_no_surge_collapse():
@@ -111,10 +86,10 @@ def test_phase3_forecaster_revin_dlinear_r2_and_no_surge_collapse():
     ))
 
 
-def test_phase3_multichannel_history_and_heteroscedastic_quantiles():
+def test_phase3_multichannel_history_and_empirical_residual_intervals():
     """
     Phase 3 Upgrade: Verify that Model 2 processes 3D multichannel history (24, 8, 6)
-    and that heteroscedastic conformal quantiles dynamically expand during turbulence.
+    and that intervals use measured model-specific residuals without heuristic widening.
     """
     from pi.central_engine import CentralAIEngine
     engine = CentralAIEngine()
@@ -135,9 +110,18 @@ def test_phase3_multichannel_history_and_heteroscedastic_quantiles():
     width_turb = res_turb["forecast_24h"]["pm25_p90"][5] - res_turb["forecast_24h"]["pm25_p10"][5]
 
     assert len(engine._env_ring_buffer) == 2, f"Ring buffer len {len(engine._env_ring_buffer)} != 2"
-    assert width_turb > width_calm * 1.15, (
-        f"Quantile interval failed to adapt to turbulence: width_turb={width_turb:.2f} vs width_calm={width_calm:.2f}"
-    )
+    # A fixed per-horizon residual calibration does not claim conditional
+    # turbulence coverage. The old 15% expansion assertion tested a heuristic.
+    residuals = engine.interval_calibrations["forecaster"]
+    for result in (res_calm, res_turb):
+        forecast = result["forecast_24h"]
+        point = np.asarray(forecast["pm25_pred"])
+        np.testing.assert_allclose(forecast["pm25_p10"],
+            np.maximum(0., point + residuals["residual_q10"]))
+        np.testing.assert_allclose(forecast["pm25_p90"],
+            np.maximum(0., point + residuals["residual_q90"]))
+        assert forecast["interval_coverage_scope"] == "empirical_on_calibration_fold_not_independent_test"
+    assert abs(width_turb - width_calm) < 1e-5
     assert all(p10 <= p50 <= p90 for p10, p50, p90 in zip(
         res_turb["forecast_24h"]["pm25_p10"],
         res_turb["forecast_24h"]["pm25_pred"],
@@ -145,46 +129,23 @@ def test_phase3_multichannel_history_and_heteroscedastic_quantiles():
     ))
 
 
-def test_phase4_autoencoder_non_collinear_and_robust_anomaly_detection():
+def test_phase4_single_station_temporal_anomaly_detection():
+    """Exhibition: detect a local temporal change without other stations or gases.
+
+    A temporal alarm cannot establish sensor drift versus a real pollution event.
+    Research-source rejection remains covered separately.
     """
-    Phase 4: Verify 8-station Autoencoder breaks 6-rank collinearity (SVD top-6 ratio < 0.90),
-    maintains zero false alarms on natural wind oscillations (+-8%),
-    and reliably flags single-station sensor drift (PM2.5=260 vs 42) with score > 2.5x clean.
-    """
-    from mlops.scripts.train_central_autoencoder import prepare_48d_multistation_dataset
-    from pi.central_engine import CentralAIEngine
-
-    X_tr_ae, X_val_ae, min_48, max_48 = prepare_48d_multistation_dataset()
-    # 1. Kiểm tra SVD: 6 trị riêng đầu tiên KHÔNG được chiếm > 90% phương sai
-    centered = X_tr_ae - np.mean(X_tr_ae, axis=0)
-    _, s_vals, _ = np.linalg.svd(centered, full_matrices=False)
-    top6_ratio = float(np.sum(s_vals[:6] ** 2) / np.sum(s_vals ** 2))
-    assert top6_ratio < 0.90, f"8 stations are still collinear copies! top6_ratio={top6_ratio:.4f}"
-
-    # 2. Kiểm tra trên CentralAIEngine: dao động gió tự nhiên +-8% giữa 8 trạm KHÔNG báo động giả,
-    # nhưng 1 trạm bị lỗi cảm biến nhảy vọt +150 ug/m3 PHẢI phát hiện được
-    engine = CentralAIEngine()
-    rng = np.random.default_rng(123)
-    hist_clean = np.full((24, 8), 42.0, dtype=np.float32) + rng.normal(0, 3.0, size=(24, 8)).astype(np.float32)
-    curr_clean = np.zeros((8, 6), dtype=np.float32)
-    for i in range(8):
-        curr_clean[i] = [
-            42.0 + rng.normal(0, 3.5),
-            58.0 + rng.normal(0, 4.5),
-            26.0 + rng.normal(0, 0.8),
-            74.0 + rng.normal(0, 3.0),
-            2.2,
-            115.0,
-        ]
-    res_clean = engine.process_telemetry_frame(hist_clean, curr_clean.ravel())
-    assert res_clean["anomaly"]["is_anomaly"] is False
-
-    # Tiêm lỗi hỏng cảm biến cục bộ tại Trạm 3 (PM2.5 = 260 ug/m3 trong khi 7 trạm khác = 42 ug/m3)
-    curr_fault = curr_clean.copy()
-    curr_fault[2, 0] = 260.0
-    curr_fault[2, 1] = 310.0
-    res_fault = engine.process_telemetry_frame(hist_clean, curr_fault.ravel())
-    assert res_fault["anomaly"]["is_anomaly"] is True
-    assert res_fault["anomaly"]["anomaly_score"] > res_clean["anomaly"]["anomaly_score"] * 2.5
+    from pi.single_station_engine import SingleStationEngine
+    engine = SingleStationEngine()
+    hist = np.tile([42., 58., 26., 74.], (24, 1, 1)).astype(np.float32)
+    hist[:, 0, 0] += np.random.default_rng(123).normal(0, 2, 24)
+    clean = engine.process_telemetry_frame(hist, [44., 60., 26., 74.])
+    changed = engine.process_telemetry_frame(hist, [260., 310., 26., 74.])
+    assert clean['anomaly']['is_anomaly'] is False
+    assert changed['anomaly']['is_anomaly'] is True
+    assert changed['anomaly']['anomaly_score'] > clean['anomaly']['anomaly_score'] * 2.5
+    assert changed['anomaly']['cause_status'] == 'UNDETERMINED_SINGLE_STATION'
+    assert changed['web_map']['active_stations_count'] == 1
+    assert len(changed['web_map']['markers']) == 1
 
 

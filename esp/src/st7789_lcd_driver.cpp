@@ -2,6 +2,7 @@
 #include "board_pins.h"
 #include <stdio.h>
 #include <string.h>
+#include <math.h>
 
 // ============================================================================
 // Host PC Mock State Implementation
@@ -29,6 +30,7 @@ void st7789_reset_mock_state(void) {
 // VN-AQI Dynamic Color Palette Mapping
 // ============================================================================
 uint16_t st7789_get_aqi_color_rgb565(int aqi) {
+    if (aqi < 0) return RGB565_DARKGREY;
     if (aqi <= 50) {
         return RGB565_AQI_GOOD;           // 0..50: Green
     } else if (aqi <= 100) {
@@ -293,34 +295,43 @@ void st7789_render_dashboard(const EdgeDisplayPayload *display_data) {
     uint16_t aqi_color = st7789_get_aqi_color_rgb565(display_data->aqi);
     st7789_fill_rect(10, 45, ST7789_LCD_WIDTH - 20, 70, aqi_color);
     char aqi_str[32];
-    snprintf(aqi_str, sizeof(aqi_str), "VN-AQI: %d", display_data->aqi);
+    if (display_data->aqi < 0) snprintf(aqi_str, sizeof(aqi_str), "AQI: N/A");
+    else snprintf(aqi_str, sizeof(aqi_str), "VN-AQI: %d", display_data->aqi);
     st7789_draw_string(25, 68, aqi_str, RGB565_BLACK, aqi_color, 3);
 
     // 4. Data Grid Cards (PM2.5, SHT40 T/RH, SenseAir CO2)
     // Left Column: PM2.5 Calibrated & Raw
     st7789_fill_rect(10, 125, 105, 50, RGB565_DARKGREY);
     char pm_str[32];
-    snprintf(pm_str, sizeof(pm_str), "PM:%.1f", display_data->pm25_calibrated);
+    if (!isfinite(display_data->pm25_calibrated)) snprintf(pm_str, sizeof(pm_str), "PM: N/A");
+    else snprintf(pm_str, sizeof(pm_str), "PM:%.1f", display_data->pm25_calibrated);
     st7789_draw_string(15, 140, pm_str, RGB565_WHITE, RGB565_DARKGREY, 2);
 
     // Right Column: SHT40 Temperature & Humidity
     st7789_fill_rect(125, 125, 105, 50, RGB565_DARKGREY);
     char env_str[32];
-    snprintf(env_str, sizeof(env_str), "%.0fC/%.0f%%", display_data->temp_c, display_data->rh_percent);
+    if (!isfinite(display_data->temp_c) || !isfinite(display_data->rh_percent)) snprintf(env_str, sizeof(env_str), "T/RH N/A");
+    else snprintf(env_str, sizeof(env_str), "%.0fC/%.0f%%", display_data->temp_c, display_data->rh_percent);
     st7789_draw_string(130, 140, env_str, RGB565_CYAN, RGB565_DARKGREY, 2);
 
     // Bottom Row: CO2 & Gas Index
     st7789_fill_rect(10, 185, 105, 45, RGB565_DARKGREY);
     char co2_str[32];
-    snprintf(co2_str, sizeof(co2_str), "CO2:%.0f", display_data->co2_ppm);
+    if (!isfinite(display_data->co2_ppm)) snprintf(co2_str, sizeof(co2_str), "CO2:N/A");
+    else snprintf(co2_str, sizeof(co2_str), "CO2:%.0f", display_data->co2_ppm);
     st7789_draw_string(15, 198, co2_str, RGB565_WHITE, RGB565_DARKGREY, 2);
 
     st7789_fill_rect(125, 185, 105, 45, RGB565_DARKGREY);
-    st7789_draw_string(135, 198, "GAS:OK", RGB565_WHITE, RGB565_DARKGREY, 2);
+    char gas_str[32];
+    if (!isfinite(display_data->gas_proxy)) snprintf(gas_str, sizeof(gas_str), "GAS:N/A");
+    else snprintf(gas_str, sizeof(gas_str), "GAS:%.0f", display_data->gas_proxy);
+    st7789_draw_string(135, 198, gas_str, RGB565_WHITE, RGB565_DARKGREY, 2);
 
     // 5. System Health Status Bar (Height = 30px)
     st7789_fill_rect(0, ST7789_LCD_HEIGHT - 30, ST7789_LCD_WIDTH, 30, RGB565_NAVY);
-    st7789_draw_string(20, ST7789_LCD_HEIGHT - 22, "STATUS: HEALTHY", RGB565_WHITE, RGB565_NAVY, 1);
+    char status_str[48];
+    snprintf(status_str, sizeof(status_str), "STATUS: %s", display_data->status_msg ? display_data->status_msg : "UNKNOWN");
+    st7789_draw_string(20, ST7789_LCD_HEIGHT - 22, status_str, RGB565_WHITE, RGB565_NAVY, 1);
 }
 
 void st7789_enter_sleep(void) {

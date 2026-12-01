@@ -1,0 +1,10 @@
+{
+  "probe": "intervals",
+  "status": "completed",
+  "result": {
+    "original_test_returned_successfully": true,
+    "advertised_horizons_checked": 240000,
+    "production_interval_calls": 0,
+    "production_interval_injection": "raises AssertionError if called"
+  }
+}

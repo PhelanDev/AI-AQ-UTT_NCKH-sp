@@ -1,0 +1,258 @@
+--- mlops/scripts/train_and_quantize_standard_mlp_lite.py
+
++++ mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+
+@@ -15,26 +15,24 @@
+
+ import torch
+ import torch.nn as nn
+ from pathlib import Path
+ 
+ # Đảm bảo UTF-8
+ if sys.stdout.encoding != 'utf-8':
+     try:
+         sys.stdout.reconfigure(encoding='utf-8')
+     except Exception:
+         pass
+ 
+ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+-if str(ROOT_DIR) not in sys.path:
+-    sys.path.insert(0, str(ROOT_DIR))
+ os.chdir(ROOT_DIR)
+ 
+ torch.manual_seed(42)
+ np.random.seed(42)
+ 
+ 
+ class StandardMLPLite(nn.Module):
+     """Mạng Nơ-ron Truyền thẳng 2 lớp ẩn (Vanilla FNN / Standard MLP)."""
+     def __init__(self, in_dim: int = 8, h1_dim: int = 32, h2_dim: int = 16):
+         super().__init__()
+         self.fc1 = nn.Linear(in_dim, h1_dim)
+         self.relu1 = nn.ReLU()
+@@ -62,28 +60,27 @@
+
+ 
+ def firmware_sensor_values(pm_avg: float, diff_pm: float, r_pm: float):
+     """Reconstruct the dual-PM filter and PM ratio used by the firmware."""
+     pm_used = pm_avg
+     if diff_pm > 25.0:
+         pm_used = max(0.0, pm_avg - diff_pm * 0.5)
+ 
+     pm10 = pm_avg / max(r_pm, 0.1)
+     r_used = float(np.clip(pm_used / max(pm10, 0.1), 0.1, 1.0))
+     return pm_used, r_used
+ 
+ 
+-def load_dataset(csv_path: str, max_rows: int | None = None, *, domain_tail=0, return_domains=False,
+-                 return_row_indices=False):
++def load_dataset(csv_path: str, max_rows: int | None = None, *, domain_tail=0, return_domains=False):
+     print(f" -> Đang nạp dữ liệu từ {csv_path}...")
+-    X, y_c, y_pm, domains, row_indices = [], [], [], [], []
++    X, y_c, y_pm, domains = [], [], [], []
+     with open(csv_path, "r", encoding="utf-8") as f:
+         rows = list(csv.DictReader(f))
+         for i, r in enumerate(rows):
+             if max_rows is not None and i >= max_rows:
+                 break
+             pm_avg = float(r["pm_avg"])
+             diff_pm = float(r["diff_pm"])
+             r_pm = float(r["r_pm"])
+             ref = float(r["ref_pm25"])
+             if pm_avg <= 0.5:
+                 continue
+             pm_used, r_used = firmware_sensor_values(pm_avg, diff_pm, r_pm)
+@@ -93,33 +90,28 @@
+
+             temp, rh = np.float32(r["temp"]), np.float32(r["rh"])
+             alpha = (np.float32(17.27) * temp / (np.float32(237.7) + temp)
+                      + np.log(np.clip(rh, np.float32(1), np.float32(100)) / np.float32(100)))
+             dew = np.float32(237.7) * alpha / (np.float32(17.27) - alpha)
+             X.append([
+                 pm_used, diff_pm, r_used,
+                 temp, rh, dew,
+                 float(r["co2"]), float(r["gas_proxy"])
+             ])
+             y_c.append([c_target])
+             y_pm.append([ref])
+             domains.append(domain_tail > 0 and i >= len(rows) - domain_tail)
+-            row_indices.append(i)
+     result = (np.array(X, dtype=np.float32), np.array(y_c, dtype=np.float32), np.array(y_pm, dtype=np.float32))
+     if not all(np.isfinite(value).all() for value in result):
+         raise ValueError("Training features and targets must be finite")
+-    if return_domains:
+-        result = (*result, np.array(domains, dtype=bool))
+-    if return_row_indices:
+-        result = (*result, np.array(row_indices, dtype=np.int64))
+-    return result
++    return (*result, np.array(domains, dtype=bool)) if return_domains else result
+ 
+ 
+ def gate_weight_torch(rh: torch.Tensor, co2: torch.Tensor, *, correction_version=1) -> torch.Tensor:
+     if type(correction_version) is not int or correction_version not in (1, 2):
+         raise ValueError("Unsupported correction version")
+     if correction_version == 2:
+         return torch.ones_like(rh)
+     sig_rh = torch.sigmoid((rh - 68.0) / 7.0)
+     sig_co2 = torch.sigmoid((co2 - 800.0) / 240.0)
+     return sig_rh * (1.0 - sig_co2)
+ 
+ 
+@@ -278,55 +270,51 @@
+
+             rh_tensor,
+             co2_tensor,
+             y_tensor,
+             c_target_tensor,
+             optimizer,
+             rng,
+             sample_indices,
+             correction_version=correction_version,
+         )
+ 
+ 
+ def main(*, correction_version=2, max_epochs=60):
+-    from mlops.scripts.collocation_lineage import (
+-        recover_epa_training_lineage, chronological_epa_selection, lineage_provenance,
+-    )
+     training_csv_path = "mlops/data/multisensor_training_set.csv"
+     test_csv = "mlops/data/multisensor_test_set.csv"
+-    epa_source_csv = "mlops/data/real_collocation_hourly.csv"
+-
+-    X_train, y_c_train, y_pm_train, train_epa, source_row_indices = load_dataset(
+-        training_csv_path, domain_tail=15000, return_domains=True, return_row_indices=True)
++
++    X_train, y_c_train, y_pm_train, train_epa = load_dataset(
++        training_csv_path, domain_tail=15000, return_domains=True)
+     if len(X_train) < 2:
+         raise ValueError("Training dataset must contain usable samples")
+ 
+-    # Recover every EPA timestamp/site/device by reproducing sampling and matching
+-    # all numeric rows. Refuse source drift rather than guessing row timestamps.
+-    lineage = recover_epa_training_lineage(training_csv_path, epa_source_csv)
+-    epa_fit_indices, validation_epa_indices, epa_split = chronological_epa_selection(
+-        lineage, source_row_indices, train_epa)
+-    data_provenance = lineage_provenance(training_csv_path, epa_source_csv, lineage, epa_split)
++    # The generator samples the EPA chronological TRAIN period randomly before
++    # appending it. CSV row order is not chronological; timestamps/site IDs were
++    # discarded. This is a domain-stratified selection fold, not a time holdout.
+     epa_train_count = int(train_epa.sum())
+     simulation_train_count = len(X_train) - epa_train_count
+ 
+     split_rng = np.random.default_rng(42)
+     simulation_indices = np.flatnonzero(~train_epa)
++    epa_indices = np.flatnonzero(train_epa)
+     split_rng.shuffle(simulation_indices)
+     simulation_validation_count = max(1, int(round(len(simulation_indices) * 0.10)))
++    epa_validation_count = max(1, int(round(len(epa_indices) * 0.10)))
+     validation_simulation_indices = simulation_indices[:simulation_validation_count]
++    validation_epa_indices = epa_indices[-epa_validation_count:]
+     validation_indices = np.concatenate(
+         [validation_simulation_indices, validation_epa_indices]
+     )
+     fit_indices = np.concatenate(
+-        [simulation_indices[simulation_validation_count:], epa_fit_indices]
++        [simulation_indices[simulation_validation_count:], epa_indices[:-epa_validation_count]]
+     )
+ 
+     validation_min = np.min(X_train[fit_indices], axis=0)
+     validation_max = np.max(X_train[fit_indices], axis=0)
+     validation_denom = np.maximum(validation_max - validation_min, 1e-6)
+     X_fit_norm = np.clip((X_train[fit_indices] - validation_min) / validation_denom, 0.0, 1.0)
+     X_validation_norm = np.clip((X_train[validation_indices] - validation_min) / validation_denom, 0.0, 1.0)
+ 
+     torch.manual_seed(42)
+     model = StandardMLPLite(in_dim=8, h1_dim=32, h2_dim=16)
+     total_params = sum(p.numel() for p in model.parameters())
+     print(f"\n=======================================================")
+@@ -343,39 +331,24 @@
+
+     stale_epochs = 0
+     X_fit_tensor = torch.from_numpy(X_fit_norm)
+     pm_fit_tensor = torch.from_numpy(X_train[fit_indices, 0:1])
+     rh_fit_tensor = torch.from_numpy(X_train[fit_indices, 4:5])
+     co2_fit_tensor = torch.from_numpy(X_train[fit_indices, 6:7])
+     y_fit_tensor = torch.from_numpy(y_pm_train[fit_indices])
+     c_fit_tensor = torch.from_numpy(y_c_train[fit_indices])
+     loss_weights = tuple(torch.from_numpy(array) for array in
+                          domain_loss_weights(y_pm_train[fit_indices], train_epa[fit_indices]))
+     wet_validation = X_train[validation_indices, 4] > 75
+     if not wet_validation.any():
+         raise ValueError("Selection requires samples with RH > 75%")
+-    # A target-dependent capacity diagnostic is explicitly not model quality.
+-    # It helps distinguish an output-range limitation from undertraining.
+-    with torch.no_grad():
+-        bound_gate = gate_weight_torch(torch.from_numpy(X_train[validation_indices, 4]),
+-                                      torch.from_numpy(X_train[validation_indices, 6]),
+-                                      correction_version=correction_version).numpy()
+-    pm_bound = X_train[validation_indices, 0]
+-    oracle = np.clip(y_pm_train[validation_indices, 0], pm_bound*(1-.75*bound_gate),
+-                     pm_bound*(1+.05*bound_gate))
+-    selection_capacity = {
+-        "uses_selection_targets": True,
+-        "scope": "optimistic per-sample output-range bound; not an achievable model prediction",
+-        "epa": regression_metrics(y_pm_train[validation_epa_indices, 0],
+-                                   oracle[len(validation_simulation_indices):]),
+-    }
+     validation_optimizer = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=1e-5)
+     validation_rng = np.random.default_rng(1042)
+     fit_local_indices = np.arange(len(fit_indices), dtype=np.int64)
+     for epoch in range(1, max_epochs + 1):
+         train_epoch(
+             model, X_fit_tensor, pm_fit_tensor, rh_fit_tensor, co2_fit_tensor,
+             y_fit_tensor, c_fit_tensor, validation_optimizer, validation_rng,
+             fit_local_indices,
+             batch_size=512,
+             correction_version=correction_version,
+             loss_weights=loss_weights,
+         )
+@@ -476,47 +449,43 @@
+
+     # Lượng tử hóa sang INT8 và xuất C Header
+     print("\n -> Tiến hành Lượng tử hóa Full INT8 cho ESP32-S3...")
+     model.eval()
+     sd = model.state_dict()
+ 
+     params = quantized_parameters(model)
+     w1_int8, scale1, b1 = params["w1"], params["scale1"], params["b1"]
+     w2_int8, scale2, b2 = params["w2"], params["scale2"], params["b2"]
+     w_out_int8, scale_out, b_out = params["w_out"], params["scale_out"], params["b_out"]
+ 
+     # Lưu model PyTorch & thông số thực tế
+     os.makedirs("mlops/models", exist_ok=True)
+-    with open("mlops/models/epa_training_lineage.json", "w", encoding="utf-8") as f:
+-        json.dump({"provenance": data_provenance, "rows": lineage}, f, indent=2)
+     torch.save(sd, "mlops/models/standard_mlp_lite.pt")
+     weight_flash_bytes = int(w1_int8.size + w2_int8.size + w_out_int8.size)
+     bias_flash_bytes = int((b1.size + b2.size + b_out.size) * np.dtype(np.float32).itemsize)
+     normalization_flash_bytes = int((x_min.size + x_max.size) * np.dtype(np.float32).itemsize)
+     scale_flash_bytes = 3 * np.dtype(np.float32).itemsize
+     model_constants_bytes = (
+         weight_flash_bytes + bias_flash_bytes + normalization_flash_bytes + scale_flash_bytes
+     )
+     with open("mlops/models/standard_mlp_lite_params.json", "w", encoding="utf-8") as f:
+         json.dump({
+             "correction_version": correction_version,
+             "test_independence": "existing test set was previously inspected in project audits; not a new untouched field test",
+             "total_params": total_params,
+             "training_samples": int(len(fit_indices)),
+             "source_training_csv_samples": int(len(X_train)),
+             "validation_samples": int(len(validation_indices)),
+             "simulation_train_samples": int(np.sum(~train_epa[fit_indices])),
+             "epa_train_samples": int(np.sum(train_epa[fit_indices])),
+-            "selection_scope": "EPA source timestamp holdout with elapsed-time gap >48h; simulation random holdout",
+-            "data_provenance": data_provenance,
+-            "selection_capacity_diagnostic": selection_capacity,
++            "selection_scope": "domain-stratified sampled rows from historical train CSV; not chronological; source timestamps/site IDs unavailable",
+             "selected_checkpoint_exported_without_refit": True,
+             "normalizer_scope": "fit fold only; selection and test excluded",
+             "simulation_test_samples": int(simulation_test_count),
+             "epa_test_samples": int(epa_test_count),
+             "best_validation_epoch": int(best_epoch),
+             "best_validation_score": round(float(best_validation_score), 5),
+             "validation_score_metric": "minimum INT8 R2 across simulation, EPA and RH > 75% selection groups",
+             "test_samples": int(len(X_test)),
+             "weight_quantization": "symmetric per-layer INT8; float32 activations and biases",
+             "training_objective": "equal-domain fit-variance-normalized PM MSE + 0.1 equal-domain C MSE; correction version " + str(correction_version),
+             "flash_footprint_bytes": weight_flash_bytes,
+             "weight_flash_bytes": weight_flash_bytes,

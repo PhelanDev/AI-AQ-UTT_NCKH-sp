@@ -1,0 +1,34 @@
+--- mlops/scripts/train_central_autoencoder.py
+
++++ mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py
+
+@@ -179,28 +179,24 @@
+
+             try:
+                 stamp = datetime.fromisoformat(row["time"])
+             except (KeyError, ValueError, TypeError) as exc:
+                 raise ValueError(f"Invalid station timestamp: {row.get('time')}") from exc
+             at_time = records.setdefault(stamp, {})
+             if station in at_time:
+                 raise ValueError(f"Duplicate station/timestamp: {station}, {stamp}")
+             values = [number(row, key) for key in ("pm25", "pm10", "temperature_c", "relative_humidity")]
+             values += [gas(row, "co2_ppm", "co2", "co", 1.2, 420.0),
+                        gas(row, "gas_proxy", "voc", "no2", 3.0, 100.0)]
+             if min(values[0], values[1], values[4], values[5]) < 0 or not 0 <= values[3] <= 100:
+                 raise ValueError(f"Out-of-range measurement: {station}, {stamp}")
+-            if source_manifest is not None:
+-                limits = ((0, 65535), (0, 65535), (-40, 125), (0, 100), (1, 65535), (0, 65535))
+-                if any(not low <= value <= high for value, (low, high) in zip(values, limits)):
+-                    raise ValueError(f"Out-of-range physical sensor measurement: {station}, {stamp}")
+             at_time[station] = values
+     if not records:
+         raise ValueError("No multistation measurements")
+     times = sorted(records)
+     for stamp in times:
+         missing = set(station_keys) - records[stamp].keys()
+         if missing:
+             raise ValueError(f"Incomplete aligned station frame at {stamp}: {sorted(missing)}")
+     arr = np.asarray([[value for station in station_keys for value in records[t][station]]
+                       for t in times], dtype=np.float32)
+     test_start = int((1 - holdout_fraction) * len(arr))
+     all_arr, all_times = arr, times

@@ -1,0 +1,8 @@
+
+============================================================
+   ESP32-S3 AIR QUALITY MONITOR - 15-MIN DUTY CYCLE FIRMWARE 
+============================================================
+[BOOT] Cold Boot / Power-On Reset. Initializing RTC drift state...
+[FSM] Status: AnomalyCode=4, PM2.5_Cal=120.00 ug/m3, VN-AQI=179
+[FSM] Actions: LCD=UPDATED, Telemetry=SENT, PMS_SET=LOW
+PASS sleep_owner

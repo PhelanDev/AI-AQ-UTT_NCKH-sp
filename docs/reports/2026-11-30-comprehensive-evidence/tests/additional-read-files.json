@@ -1,0 +1,14 @@
+[
+  {
+    "path": "D:\\AQ\\.agents\\teamwork\\explorer_m4_r2_3\\test_with_challenger_stress.py",
+    "sha256": "e32cc7a66d6814be084601e7c4f297e81ddeaa67e6d023f5deb9f8fd89f920eb",
+    "bytes": 600,
+    "lines": 18,
+    "ranges": [
+      [
+        1,
+        18
+      ]
+    ]
+  }
+]

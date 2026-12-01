@@ -1,0 +1,32 @@
+--- mlops/scripts/train_and_quantize_standard_mlp_lite.py
+
++++ mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py
+
+@@ -15,26 +15,24 @@
+
+ import torch
+ import torch.nn as nn
+ from pathlib import Path
+ 
+ # Đảm bảo UTF-8
+ if sys.stdout.encoding != 'utf-8':
+     try:
+         sys.stdout.reconfigure(encoding='utf-8')
+     except Exception:
+         pass
+ 
+ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+-if str(ROOT_DIR) not in sys.path:
+-    sys.path.insert(0, str(ROOT_DIR))
+ os.chdir(ROOT_DIR)
+ 
+ torch.manual_seed(42)
+ np.random.seed(42)
+ 
+ 
+ class StandardMLPLite(nn.Module):
+     """Mạng Nơ-ron Truyền thẳng 2 lớp ẩn (Vanilla FNN / Standard MLP)."""
+     def __init__(self, in_dim: int = 8, h1_dim: int = 32, h2_dim: int = 16):
+         super().__init__()
+         self.fc1 = nn.Linear(in_dim, h1_dim)
+         self.relu1 = nn.ReLU()

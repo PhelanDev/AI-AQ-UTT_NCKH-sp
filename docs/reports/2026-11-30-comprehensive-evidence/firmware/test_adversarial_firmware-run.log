@@ -1,0 +1,38 @@
+================================================================================
+ADVERSARIAL STRESS TEST & FIRMWARE MEMORY BOUNDS (50,000 INFERENCES)
+================================================================================
+
+[PHASE 1: Extreme Out-of-Range Sensor Values]
+ -> [Extreme 1] PM=5000, RH=120%, Temp=-30C: Out=1984.88 ug/m3 (isnan=0, isinf=0)
+ -> [Extreme 2 - Fog] RH=95%, CO2=420, Gas=0: C_factor=0.2500 (Target: <= 0.65)
+ -> [Extreme 3 - Smoke] RH=95%, CO2=2000, Gas=800: C_factor=0.9961 (Target: >= 0.85)
+ -> [Extreme 4 - Advanced] PM=5000, RH=120%, Temp=-30C, t=45s: Out=4980.00 ug/m3, Code=3
+
+[PHASE 2: 50,000 Continuous Adversarial Inferences]
+ -> Hoan thanh 50,000 chu ky suy luan lien tuc.
+ -> Tong thoi gian: 0.0920 giay
+ -> Do tre trung binh moi lan suy luan: 1.84 micro-giay (us)
+ -> Toc do xu ly: 543478 inferences/sec
+ -> Tong so loi NaN phat sinh: 0
+ -> Tong so loi Inf phat sinh: 0
+ -> Tong bo nho Heap duoc cap phat dong trong vong lap: 0 bytes (Allocations: 0)
+ -> Dummy checksum sum = 27511869.46
+
+[PHASE 3: Floating Point NaN & Inf Boundary Injection]
+ -> Testing with explicit NaN in temp: Completed without crash (Out=23.52, isnan=0)
+ -> Testing with explicit +Inf in PM: Completed without crash (Out=inf, isinf=1)
+
+[PHASE 4: Deliquescence Boundary Continuity Check (RH=59.9vs 60.1)]
+ -> PM(RH=59.9%) = 131.24 ug/m3 | PM(RH=60.1%) = 130.83 ug/m3
+ -> Chenh lech buoc nhay bien: 0.41 ug/m3 (Yeu cau nghiem thu: < 2.0 ug/m3)
+FAIL: Phat hien dut gay bien hoac du doan qua thap: diff=0.41 (can < 2.0), pm_601=130.83 (can >= 135.0)
+
+================================================================================
+VERDICT EVALUATION:
+1. No Segfaults: PASS (All 50,000 runs survived)
+2. No NaN/Inf in valid domain & out-of-range sweeps: PASS (0 NaNs, 0 Infs)
+3. 0B Dynamic Heap Allocation: PASS (0 bytes)
+4. Latency < 50 us: PASS (Actual: 1.84 us)
+5. Deliquescence Boundary Continuity: FAIL
+================================================================================
+RESULT: ADVERSARIAL FIRMWARE CHECK FAILED!

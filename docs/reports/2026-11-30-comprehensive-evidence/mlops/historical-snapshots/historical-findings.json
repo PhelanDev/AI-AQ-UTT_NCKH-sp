@@ -1,0 +1,41 @@
+[
+  {
+    "id": "MLOPS-H01",
+    "severity": "MEDIUM",
+    "status": "historical_only_fixed_in_current_source",
+    "title": "Baseline M3 accepts copied station series as an eight-station training source",
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "line": 133,
+    "related_anchors": [
+      "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py:230",
+      "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py:210",
+      "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py:251",
+      "mlops/scripts/train_central_autoencoder.py:329",
+      "mlops/scripts/train_central_autoencoder.py:330"
+    ],
+    "reproducer": "Run python -B $env:TEMP/aq-comprehensive-20261130-mlops/historical-snapshots/probe_historical.py from D:/AQ. baseline_m3_duplicate_station_acceptance invokes the exact archived preparation/training functions using a finite in-memory 360-hour CSV with eight identical station IDs. Array-backed fake Torch/data loaders and a forbidden optimizer sentinel stop before any real optimizer construction.",
+    "result": "Historical preparation emits 288 fit and 24 validation frames, calls them actual 8-station frames, and reaches the optimizer sentinel. The current quality function finds one distinct series, duplicate/affine-copy checks false. The current trainer raises ValueError before the optimizer sentinel. All four other archived M3 trainer versions reject the same arrays by default.",
+    "consequence": "The baseline recipe can fit and evaluate redundant inputs while presenting them as eight stations. Its paired retrainer checks parity, reconstruction and synthetic fault AUROC, but does not require station identity/independence. Those scores cannot establish eight independent observation sources. No assertion is made that the guarded current retrainer publishes this data.",
+    "fix": "Preserve the archive as evidence and mark the baseline recipe as lacking the source-independence prerequisite. Route future/replayed production training through the current quality guard, recomputed on actual supplied arrays, and retain hash-bound source provenance. Do not use a low SVD ratio or distinct station IDs as proof of independent sensors.",
+    "evidence": "historical-probes.json#baseline_m3_duplicate_station_acceptance"
+  },
+  {
+    "id": "MLOPS-H02",
+    "severity": "MEDIUM",
+    "status": "historical_only_fixed_in_current_source",
+    "title": "Archived V5 training AQI conversion diverges from the runtime conversion above PM350",
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py",
+    "line": 51,
+    "related_anchors": [
+      "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py:99",
+      "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py:180",
+      "pi/spatial_temporal_engine.py:45",
+      "mlops/scripts/train_unified_central_ai.py:48"
+    ],
+    "reproducer": "Run probe_historical.py; archived_aqi_runtime_parity executes the exact archived scalar function, the current runtime vector function and the current scalar training wrapper on shared inputs, including every breakpoint and nextafter(350,+inf). No trainer module or checkpoint is imported.",
+    "result": "PM400: archived training AQI450 versus runtime433.3333333333333. PM450: archived500 versus runtime466.66666666666663. Current scalar training output equals runtime batch output exactly on every probed value.",
+    "consequence": "The archived recipe feeds a different AQI feature/target scale into V5 in the upper concentration range. A model made with that recipe cannot be assumed preprocessing-equivalent to the current runtime at those concentrations. This audit does not bind the current deployed checkpoint to this historical recipe or claim any displayed AQI error.",
+    "fix": "Keep the source snapshot unchanged, mark its AQI preprocessing revision, and use the shared conversion helper for future training. Bind preprocessing identity to checkpoint metadata and verify feature equality across concentration breakpoints before accepting or replaying an archived model.",
+    "evidence": "historical-probes.json#archived_aqi_runtime_parity"
+  }
+]

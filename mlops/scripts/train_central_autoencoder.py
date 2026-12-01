@@ -2,16 +2,18 @@
 Huấn Luyện Mô Hình Central Deep Autoencoder (Multi-Station 16D Bottleneck Anomaly Engine)
 Học phân phối không gian - thời gian chuẩn của mạng lưới 8 trạm Thanh Xuân (48 kênh)
 Nâng cấp PM2.5-GNN Wind-Advection Delay + Masked Station Denoising Autoencoder (MS-DAE)
-Phá vỡ tính đồng tuyến 98.17% (SVD top 6 ratio < 0.90) và xuất mô hình ONNX Opset 17
+Đọc tám nhóm CSV theo timestamp; chỉ thêm corruption trên tập train.
 """
 
 import sys
 import os
 sys.stdout.reconfigure(encoding="utf-8")
 import csv
+import hashlib
+import io
 import json
-import math
 from datetime import datetime
+from pathlib import Path
 from typing import Tuple, Dict, Any, List
 
 import numpy as np
@@ -21,35 +23,98 @@ import torch.nn.functional as F
 from torch.utils.data import TensorDataset, DataLoader
 
 sys.path.insert(0, os.path.abspath("."))
-from pi.config import STATIONS, STATION_IDS
 from pi.anomaly_engine import MultiStationDeepAutoencoder, AdaptiveAnomalyDetector
 
-STATION_PROFILES = [
-    # S1: traffic_corridor (HUS Nguyễn Trãi)
-    {"scale": 1.05, "coarse_ratio": 1.15, "uhi_amp":  1.2, "drh_amp": -3.5, "rh_bias":  0.0, "co2_scale": 1.10, "voc_scale": 1.15,
-     "rush_m": (8.0, 1.2, 0.35), "rush_e": (18.0, 1.5, 0.40), "weekend_fac": 0.70},
-    # S2: urban_park_highway (CV Nhân Chính)
-    {"scale": 0.82, "coarse_ratio": 1.08, "uhi_amp": -1.8, "drh_amp":  7.0, "rh_bias": -2.0, "co2_scale": 0.90, "voc_scale": 0.85,
-     "rush_m": (9.0, 1.8, 0.10), "rush_e": (19.0, 2.0, 0.15), "weekend_fac": 1.15},
-    # S3: river_residential (Khương Đình / Sông Tô Lịch)
-    {"scale": 0.92, "coarse_ratio": 1.12, "uhi_amp": -1.2, "drh_amp":  8.5, "rh_bias":  3.5, "co2_scale": 0.98, "voc_scale": 1.05,
-     "rush_m": (7.2, 1.5, 0.20), "rush_e": (19.5, 1.6, 0.30), "weekend_fac": 0.90},
-    # S4: urban_canyon (Nguyễn Tuân)
-    {"scale": 1.15, "coarse_ratio": 1.25, "uhi_amp":  1.5, "drh_amp": -4.0, "rh_bias": -0.8, "co2_scale": 1.18, "voc_scale": 1.22,
-     "rush_m": (8.3, 1.3, 0.38), "rush_e": (18.8, 2.2, 0.45), "weekend_fac": 0.75},
-    # S5: residential_suburban (Kim Giang)
-    {"scale": 0.90, "coarse_ratio": 1.10, "uhi_amp": -0.5, "drh_amp":  2.0, "rh_bias": -2.5, "co2_scale": 0.95, "voc_scale": 0.90,
-     "rush_m": (6.8, 1.2, 0.25), "rush_e": (20.0, 1.5, 0.35), "weekend_fac": 0.95},
-    # S6: highway_intersection (Nút giao Trung Hòa / Vành đai 3)
-    {"scale": 1.22, "coarse_ratio": 1.35, "uhi_amp":  2.2, "drh_amp": -5.0, "rh_bias":  4.0, "co2_scale": 1.25, "voc_scale": 1.30,
-     "rush_m": (7.8, 1.2, 0.45), "rush_e": (17.8, 1.5, 0.50), "weekend_fac": 0.70},
-    # S7: high_density_residential (KĐT Thanh Xuân Bắc)
-    {"scale": 0.98, "coarse_ratio": 1.14, "uhi_amp":  0.3, "drh_amp": -1.0, "rh_bias": -1.2, "co2_scale": 1.02, "voc_scale": 1.00,
-     "rush_m": (7.3, 1.2, 0.22), "rush_e": (20.2, 1.5, 0.32), "weekend_fac": 0.95},
-    # S8: central_hub (UBND Quận / Trung tâm Điều hành)
-    {"scale": 1.00, "coarse_ratio": 1.12, "uhi_amp":  0.0, "drh_amp":  0.0, "rh_bias": -1.5, "co2_scale": 1.00, "voc_scale": 1.00,
-     "rush_m": (8.5, 1.4, 0.20), "rush_e": (17.5, 1.5, 0.22), "weekend_fac": 0.65},
-]
+
+def multistation_data_quality(frames):
+    """Check distinct station series without manufacturing spatial variance.
+
+    Shared meteorology and high SVD concentration are not alone proof of copied
+    stations. Exact or channel-wise affine copies of an entire six-channel
+    station group are direct evidence of redundant inputs. Distinct series are
+    necessary, but do not by themselves establish independent sensor provenance.
+    """
+    data = np.asarray(frames, dtype=np.float64)
+    if data.ndim == 2 and data.shape[1] % 6 == 0:
+        data = data.reshape(len(data), data.shape[1] // 6, 6)
+    if data.ndim != 3 or data.shape[2] != 6 or data.shape[0] < 2 or data.shape[1] < 2:
+        raise ValueError("Station frames require finite shape (N>=2,S>=2,6) or (N>=2,6*S)")
+    if not np.isfinite(data).all():
+        raise ValueError("Station frames must be finite")
+    count = data.shape[1]
+    names = [f"STATION_{i+1:02d}" for i in range(count)]
+    exact_pairs, affine_pairs = [], []
+    for left in range(count):
+        for right in range(left + 1, count):
+            x, y = data[:, left], data[:, right]
+            # Compare physical values, not per-station normalized vectors (which
+            # erase offsets/scales and can make genuinely different series equal).
+            if np.array_equal(x, y):
+                exact_pairs.append((left, right))
+            xc, yc = x - x.mean(axis=0), y - y.mean(axis=0)
+            xenergy = np.sum(xc * xc, axis=0)
+            yenergy = np.sum(yc * yc, axis=0)
+            slopes = np.divide(np.sum(xc * yc, axis=0), xenergy,
+                               out=np.zeros(6), where=xenergy > 1e-20)
+            residual = np.sum((yc - xc * slopes)**2, axis=0)
+            copied = np.where(yenergy > 1e-20,
+                              residual <= yenergy * 1e-10, xenergy <= 1e-20)
+            if copied.all():
+                affine_pairs.append((left, right))
+
+    def groups(pairs):
+        neighbours = {i: set() for i in range(count)}
+        for left, right in pairs:
+            neighbours[left].add(right)
+            neighbours[right].add(left)
+        seen, result = set(), []
+        for start in range(count):
+            if start in seen or not neighbours[start]:
+                continue
+            pending, group = [start], set()
+            while pending:
+                item = pending.pop()
+                if item in group:
+                    continue
+                group.add(item)
+                pending.extend(neighbours[item] - group)
+            seen.update(group)
+            result.append([names[i] for i in sorted(group)])
+        return result
+
+    duplicate_groups, affine_groups = groups(exact_pairs), groups(affine_pairs)
+    flat = data.reshape(len(data), -1)
+    normalized = (flat - flat.min(axis=0)) / np.maximum(np.ptp(flat, axis=0), 1e-6)
+    singular = np.linalg.svd(normalized - normalized.mean(axis=0), compute_uv=False)
+    variance = singular**2
+    total = float(variance.sum())
+    ratio = float(variance[:6].sum() / total) if total > 0 else 0.
+    checks = {
+        "distinct_station_series": not duplicate_groups,
+        "no_affine_station_copies": not affine_groups,
+        "every_station_has_pm_variation": bool(np.all(np.std(data[:, :, 0], axis=0) > 1e-6)),
+    }
+    return {
+        "schema_version": 1, "frame_count": len(data), "station_count": count,
+        "distinct_station_series_count": count - sum(len(group)-1 for group in duplicate_groups),
+        "duplicate_station_groups": duplicate_groups, "affine_station_groups": affine_groups,
+        "spectral_diagnostic": {"top6_variance_ratio": ratio, "used_as_independence_gate": False},
+        "checks": checks, "passed": all(checks.values()),
+        "scope": "fit frames only; distinct series do not establish independent sensor provenance",
+    }
+
+
+def require_multistation_quality(report, *, required_stations=8):
+    expected = {"distinct_station_series", "no_affine_station_copies", "every_station_has_pm_variation"}
+    checks = report.get("checks", {})
+    if (type(required_stations) is not int or required_stations < 2
+            or report.get("station_count") != required_stations
+            or set(checks) != expected or not all(value is True for value in checks.values())):
+        raise ValueError("Independent station input requirement failed: "
+                         f"{report.get('distinct_station_series_count')} distinct series / "
+                         f"{required_stations} required; duplicate groups={report.get('duplicate_station_groups')}; "
+                         f"affine groups={report.get('affine_station_groups')}")
+
 
 
 def prepare_48d_multistation_dataset(
@@ -57,205 +122,132 @@ def prepare_48d_multistation_dataset(
     alpha_local: float = 0.62,
     adv_coupling: float = 0.25,
     seed: int = 42,
+    *,
+    allow_gas_proxies: bool = True,
+    return_metadata: bool = False,
+    holdout_fraction: float = 0.0,
 ):
-    print(f" -> Nạp dữ liệu 8 trạm Thanh Xuân từ {csv_path}...")
-    with open(csv_path, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        all_rows = list(reader)
+    """Align measured station/time rows; never fabricate missing stations.
 
-    time_records: Dict[str, Dict[str, Dict[str, str]]] = {}
-    for r in all_rows:
-        t = r["time"]
-        sid = r["station_id"]
-        time_records.setdefault(t, {})[sid] = r
+    Six channels per station are PM2.5, PM10, temperature, RH, CO2 and VOC.
+    For the legacy CSV only, CO/NO2 may be explicit gas proxies. These are
+    disclosed in a warning and exported metadata, not claimed as gas readings.
+    Legacy augmentation arguments are retained for call compatibility only;
+    augmentation belongs in the training corruption path, never validation.
+    """
+    import warnings
+    if not np.isfinite(holdout_fraction) or not 0 <= holdout_fraction <= .25:
+        raise ValueError("holdout_fraction must be finite and between 0 and .25")
+    if holdout_fraction and not return_metadata:
+        raise ValueError("holdout requires return_metadata=True")
 
+    if (alpha_local, adv_coupling) != (0.62, 0.25):
+        raise ValueError("Synthetic station profiles/advection are no longer dataset inputs")
     station_keys = [f"STATION_{i:02d}" for i in range(1, 9)]
-    sorted_times = [t for t in sorted(time_records.keys()) if all(sid in time_records[t] for sid in station_keys)]
-    if not sorted_times:
-        sorted_times = sorted(time_records.keys())
+    records = {}
+    proxy_counts = {"co2_ppm": 0, "gas_proxy": 0}
+    from mlops.scripts.station_sources import read_station_manifest
+    source_bytes = Path(csv_path).read_bytes()
+    source_manifest = read_station_manifest(csv_path, source_bytes)
+    if source_manifest is not None:
+        allow_gas_proxies = False
 
-    N_T = len(sorted_times)
-    N_S = 8
-    rng = np.random.default_rng(seed)
-
-    coords = np.array([[s.utm_x, s.utm_y] for s in STATIONS], dtype=np.float64)
-    d_vec = coords[np.newaxis, :, :] - coords[:, np.newaxis, :]
-    dist_m = np.linalg.norm(d_vec, axis=-1)
-
-    def _get_val(t: str, col: str, default: float) -> float:
-        row = time_records[t].get("STATION_01") or next(iter(time_records[t].values()))
+    def number(row, key):
         try:
-            return float(row.get(col, default))
-        except (ValueError, TypeError):
-            return default
+            value = float(row[key])
+        except (KeyError, ValueError, TypeError) as exc:
+            raise ValueError(f"Missing or invalid {key} for {row.get('station_id')} at {row.get('time')}") from exc
+        if not np.isfinite(value):
+            raise ValueError(f"Nonfinite {key} for {row.get('station_id')} at {row.get('time')}")
+        return value
 
-    pm25_raw = np.array([_get_val(t, "pm25", 35.0) for t in sorted_times], dtype=np.float32)
-    pm10_raw = np.array([_get_val(t, "pm10", 50.0) for t in sorted_times], dtype=np.float32)
-    raw_temperature = np.array([_get_val(t, "temperature_c", 25.0) for t in sorted_times], dtype=np.float32)
-    rh_raw   = np.array([_get_val(t, "relative_humidity", 70.0) for t in sorted_times], dtype=np.float32)
-    co_raw   = np.array([_get_val(t, "co", 500.0) for t in sorted_times], dtype=np.float32)
-    no2_raw  = np.array([_get_val(t, "no2", 20.0) for t in sorted_times], dtype=np.float32)
-    ws_all   = np.array([_get_val(t, "wind_speed_mps", 2.5) for t in sorted_times], dtype=np.float32)
-    wd_all   = np.array([_get_val(t, "wind_direction_deg", 90.0) for t in sorted_times], dtype=np.float32)
+    def gas(row, name, measured_alias, proxy_key, scale, offset):
+        measured = next((key for key in (name, measured_alias) if row.get(key) not in (None, "")), None)
+        if measured:
+            return number(row, measured)
+        if not allow_gas_proxies:
+            raise ValueError(f"Missing measured {name}; explicit gas proxy policy is disabled")
+        value = number(row, proxy_key) * scale + offset
+        proxy_counts[name] += 1
+        return value
 
-    hours = []
-    days = []
-    for t in sorted_times:
-        try:
-            dt = datetime.fromisoformat(t)
-            hours.append(dt.hour)
-            days.append(dt.weekday())
-        except Exception:
-            hours.append(12)
-            days.append(0)
-    hours = np.array(hours, dtype=np.float32)
-    days = np.array(days, dtype=np.int32)
-    is_weekend = (days >= 5).astype(np.float32)
+    with io.StringIO(source_bytes.decode("utf-8-sig"), newline="") as handle:
+        for row in csv.DictReader(handle):
+            station = row.get("station_id")
+            if station not in station_keys:
+                raise ValueError(f"Unknown station_id: {station}")
+            try:
+                stamp = datetime.fromisoformat(row["time"])
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValueError(f"Invalid station timestamp: {row.get('time')}") from exc
+            at_time = records.setdefault(stamp, {})
+            if station in at_time:
+                raise ValueError(f"Duplicate station/timestamp: {station}, {stamp}")
+            values = [number(row, key) for key in ("pm25", "pm10", "temperature_c", "relative_humidity")]
+            values += [gas(row, "co2_ppm", "co2", "co", 1.2, 420.0),
+                       gas(row, "gas_proxy", "voc", "no2", 3.0, 100.0)]
+            if min(values[0], values[1], values[4], values[5]) < 0 or not 0 <= values[3] <= 100:
+                raise ValueError(f"Out-of-range measurement: {station}, {stamp}")
+            if source_manifest is not None:
+                limits = ((0, 65535), (0, 65535), (-40, 125), (0, 100), (1, 65535), (0, 65535))
+                if any(not low <= value <= high for value, (low, high) in zip(values, limits)):
+                    raise ValueError(f"Out-of-range physical sensor measurement: {station}, {stamp}")
+            at_time[station] = values
+    if not records:
+        raise ValueError("No multistation measurements")
+    times = sorted(records)
+    for stamp in times:
+        missing = set(station_keys) - records[stamp].keys()
+        if missing:
+            raise ValueError(f"Incomplete aligned station frame at {stamp}: {sorted(missing)}")
+    arr = np.asarray([[value for station in station_keys for value in records[t][station]]
+                      for t in times], dtype=np.float32)
+    test_start = int((1 - holdout_fraction) * len(arr))
+    all_arr, all_times = arr, times
+    arr, times = arr[:test_start], times[:test_start]
+    split = int(0.8 * len(arr))
+    # The buffer is elapsed time, not a synthetic number of rows.
+    from datetime import timedelta
+    validation_start = times[split - 1] + timedelta(hours=49) if split else times[0]
+    val_indices = [i for i in range(split, len(times)) if times[i] >= validation_start]
+    if not split or not val_indices:
+        raise ValueError("Insufficient aligned data for train/validation plus 48-hour gap")
+    train_raw, val_raw = arr[:split], arr[val_indices]
+    min_48, max_48 = train_raw.min(axis=0), train_raw.max(axis=0)
+    denom = np.maximum(max_48 - min_48, 1e-6)
+    result = ((train_raw - min_48) / denom, (val_raw - min_48) / denom, min_48, max_48)
+    metadata = {
+        "station_order": station_keys,
+        "channel_order": ["pm25", "pm10", "temp_c", "rh_percent", "co2_ppm", "gas_proxy"],
+        "synthetic_stations": False,
+        "station_measurement_provenance": ("supplier-declared physical sensors; hash-bound manifest, not independent field certification"
+                                           if source_manifest else "unverified legacy CSV; station IDs do not prove independent sensors"),
+        "source_manifest": source_manifest,
+        "source_csv_sha256": hashlib.sha256(source_bytes).hexdigest(),
+        "dataset_quality": multistation_data_quality(train_raw),
+        "augmentation": "training_corruption_only",
+        "gas_proxies": {
+            "co2_ppm": {"formula": "1.2 * co + 420.0", "count": proxy_counts["co2_ppm"]},
+            "gas_proxy": {"formula": "3.0 * no2 + 100.0", "count": proxy_counts["gas_proxy"]},
+        },
+        "train_count": len(train_raw), "validation_count": len(val_raw),
+        "train_end": times[split - 1].isoformat(),
+        "validation_start": times[val_indices[0]].isoformat(),
+        "validation_end": times[-1].isoformat(),
+    }
+    if any(proxy_counts.values()):
+        warnings.warn(f"Gas proxy channels used (not measured CO2/VOC): {metadata['gas_proxies']}", UserWarning, stacklevel=2)
+    print(f" -> Aligned {len(arr)} frames of 8 station-ID groups; source independence checked separately.")
+    if holdout_fraction:
+        test_indices = [i for i in range(test_start, len(all_times))
+                        if all_times[i] > times[-1] + timedelta(hours=48)]
+        if not test_indices:
+            raise ValueError("Insufficient held-out multistation test history")
+        metadata.update(test_start=all_times[test_indices[0]].isoformat(),
+                        test_end=all_times[test_indices[-1]].isoformat(), test_count=len(test_indices))
+        return (*result, metadata, (all_arr[test_indices] - min_48) / denom)
+    return (*result, metadata) if return_metadata else result
 
-    # Quá trình ồn tự tương quan AR(1) cho phát thải cục bộ
-    rho = 0.75
-    local_noise = np.zeros((N_T, N_S), dtype=np.float32)
-    state = rng.normal(0, 1.0, size=N_S)
-    for t in range(N_T):
-        state = rho * state + np.sqrt(1.0 - rho**2) * rng.normal(0, 1.0, size=N_S)
-        local_noise[t] = state
-
-    turb_temp = rng.normal(0, 0.4, size=(N_T, N_S))
-    turb_rh   = rng.normal(0, 0.3, size=(N_T, N_S))
-
-    pm25_mat = np.zeros((N_T, N_S), dtype=np.float32)
-    pm10_mat = np.zeros((N_T, N_S), dtype=np.float32)
-    temp_mat = np.zeros((N_T, N_S), dtype=np.float32)
-    rh_mat   = np.zeros((N_T, N_S), dtype=np.float32)
-    co2_mat  = np.zeros((N_T, N_S), dtype=np.float32)
-    voc_mat  = np.zeros((N_T, N_S), dtype=np.float32)
-
-    co2_base = co_raw * 1.2 + 420.0
-    voc_base = no2_raw * 3.0 + 100.0
-
-    solar_diurnal = np.maximum(0.0, np.sin(np.pi * (hours - 6.0) / 12.0))
-    night_inversion = np.maximum(0.0, np.cos(np.pi * hours / 12.0))
-
-    for s, spec in enumerate(STATION_PROFILES):
-        rm_mu, rm_w, rm_a = spec["rush_m"]
-        re_mu, re_w, re_a = spec["rush_e"]
-        w_fac = 1.0 - is_weekend * (1.0 - spec["weekend_fac"])
-        g_morning = rm_a * np.exp(-0.5 * ((hours - rm_mu) / rm_w) ** 2) * w_fac
-        g_evening = re_a * np.exp(-0.5 * ((hours - re_mu) / re_w) ** 2) * w_fac
-        diurnal_factor = 1.0 + g_morning + g_evening
-
-        split_idx = int(0.8 * N_T)
-        train_pm25_mean = float(pm25_raw[:split_idx].mean())
-        local_signal = train_pm25_mean * (0.8 + 0.4 * diurnal_factor + 0.5 * local_noise[:, s])
-        local_signal = np.maximum(5.0, local_signal)
-
-        pm25_mat[:, s] = (1.0 - alpha_local) * (pm25_raw * spec["scale"] * diurnal_factor) + alpha_local * local_signal
-        pm10_mat[:, s] = pm25_mat[:, s] * spec["coarse_ratio"] * (1.0 + 0.15 * local_noise[:, s])
-
-        uhi = spec["uhi_amp"] * (0.6 * solar_diurnal + 0.4 * night_inversion)
-        drh = spec["drh_amp"] * (0.5 * solar_diurnal + 0.5 * night_inversion)
-
-        temp_mat[:, s] = raw_temperature + uhi + turb_temp[:, s]
-        rh_mat[:, s]   = np.maximum(0.0, rh_raw + spec["rh_bias"] + 0.1 * drh + turb_rh[:, s])
-
-        co2_mat[:, s] = co2_base * spec["co2_scale"] * (1.0 + 0.3 * (g_morning + g_evening) + 0.25 * local_noise[:, s])
-        voc_mat[:, s] = voc_base * spec["voc_scale"] * (1.0 + 0.4 * (g_morning + g_evening) + 0.35 * local_noise[:, s])
-
-    # Lan truyền đối lưu gió PM2.5-GNN (Wang et al. SIGSPATIAL 2020)
-    wd_rad = wd_all * (np.pi / 180.0)
-    u_wind = -ws_all * np.sin(wd_rad)
-    v_wind = -ws_all * np.cos(wd_rad)
-
-    sigma_spatial = 1200.0  # mét
-    pm25_emit = pm25_mat.copy()
-    pm10_emit = pm10_mat.copy()
-
-    for t in range(N_T):
-        w_spd = ws_all[t]
-        if w_spd < 0.3:
-            continue
-        e_w = np.array([u_wind[t] / w_spd, v_wind[t] / w_spd])
-
-        for i in range(N_S):
-            adv_flux_pm25 = 0.0
-            adv_flux_pm10 = 0.0
-            w_total = 0.0
-
-            for j in range(N_S):
-                if i == j:
-                    continue
-                disp = d_vec[j, i]
-                d_ij = dist_m[j, i]
-                cos_phi = float(np.dot(e_w, disp) / d_ij)
-                if cos_phi <= 0.0:
-                    continue
-
-                v_eff = w_spd * cos_phi
-                tau_h = (d_ij / max(v_eff, 0.1)) / 3600.0
-
-                if tau_h <= 0.5:
-                    w0, w1, w2 = 0.70, 0.30, 0.00
-                elif tau_h <= 1.5:
-                    w0, w1, w2 = 0.20, 0.60, 0.20
-                else:
-                    w0, w1, w2 = 0.05, 0.35, 0.60
-
-                t0 = t
-                t1 = max(0, t - 1)
-                t2 = max(0, t - 2)
-
-                c_source_25 = w0 * pm25_emit[t0, j] + w1 * pm25_emit[t1, j] + w2 * pm25_emit[t2, j]
-                c_source_10 = w0 * pm10_emit[t0, j] + w1 * pm10_emit[t1, j] + w2 * pm10_emit[t2, j]
-
-                k_geom = np.exp(-0.5 * (d_ij / sigma_spatial) ** 2) * (cos_phi ** 2)
-                w_ij = adv_coupling * k_geom
-
-                adv_flux_pm25 += w_ij * c_source_25
-                adv_flux_pm10 += w_ij * c_source_10
-                w_total += w_ij
-
-            if w_total > 0.0:
-                mix = min(0.35, w_total)
-                pm25_mat[t, i] = (1.0 - mix) * pm25_mat[t, i] + mix * (adv_flux_pm25 / max(w_total, 1e-4))
-                pm10_mat[t, i] = (1.0 - mix) * pm10_mat[t, i] + mix * (adv_flux_pm10 / max(w_total, 1e-4))
-
-    rows_48 = []
-    for t in range(N_T):
-        row = []
-        for s in range(N_S):
-            row.extend([
-                max(0.1, float(pm25_mat[t, s])),
-                max(0.1, float(pm10_mat[t, s])),
-                float(temp_mat[t, s]),
-                max(0.0, float(rh_mat[t, s])),
-                max(400.0, float(co2_mat[t, s])),
-                max(10.0, float(voc_mat[t, s])),
-            ])
-        rows_48.append(row)
-
-    arr_48 = np.array(rows_48, dtype=np.float32)
-    print(f" -> Tạo thành công {len(arr_48)} khung đo 48 chiều đồng thời trên 8 trạm.")
-
-    # Chronological Split TRƯỚC KHI tính Min-Max với BUFFER_HOURS = 48
-    BUFFER_HOURS = 48
-    split = int(0.8 * len(arr_48))
-    train_raw = arr_48[:split]
-    val_raw = arr_48[split + BUFFER_HOURS:]
-
-    # Min-Max Normalization nghiêm ngặt trên tập Train
-    min_48 = train_raw.min(axis=0)
-    max_48 = train_raw.max(axis=0)
-    denom_48 = np.maximum(max_48 - min_48, 1e-6)
-    X_train = (train_raw - min_48) / denom_48
-    X_val = (val_raw - min_48) / denom_48
-
-    # SVD verification
-    centered = X_train - np.mean(X_train, axis=0)
-    _, s_vals, _ = np.linalg.svd(centered, full_matrices=False)
-    top6_ratio = float(np.sum(s_vals[:6] ** 2) / np.sum(s_vals ** 2))
-    print(f" -> SVD 48D check: Top 6 singular values explain {top6_ratio*100:.2f}% of variance (Target < 90%).")
-
-    return X_train, X_val, min_48, max_48
 
 
 def apply_station_masking_and_noise(
@@ -326,8 +318,17 @@ def train_autoencoder(
     save_pt: str = "mlops/models/central_autoencoder.pt",
     save_onnx: str = "mlops/models/central_autoencoder.onnx",
     save_params: str = "mlops/models/central_autoencoder_params.json",
+    prepared_data=None,
 ):
-    X_train, X_val, min_48, max_48 = prepare_48d_multistation_dataset()
+    X_train, X_val, min_48, max_48, data_provenance = (
+        prepare_48d_multistation_dataset(return_metadata=True) if prepared_data is None else prepared_data
+    )
+
+    # Recompute from the actual supplied arrays so forged/stale metadata cannot
+    # bypass the release prerequisite, even through the legacy trainer entrypoint.
+    data_quality = multistation_data_quality(X_train * np.maximum(max_48 - min_48, 1e-6) + min_48)
+    require_multistation_quality(data_quality)
+    data_provenance = {**data_provenance, "dataset_quality": data_quality}
 
     train_ds = TensorDataset(torch.tensor(X_train), torch.tensor(X_train))
     val_ds = TensorDataset(torch.tensor(X_val), torch.tensor(X_val))
@@ -448,6 +449,7 @@ def train_autoencoder(
         "latent_dim": 16,
         "total_params": total_params,
         "best_val_loss": best_val_loss,
+        "data_provenance": data_provenance,
         "parity_diff": parity_diff,
         "min_48": min_48.tolist(),
         "max_48": max_48.tolist(),

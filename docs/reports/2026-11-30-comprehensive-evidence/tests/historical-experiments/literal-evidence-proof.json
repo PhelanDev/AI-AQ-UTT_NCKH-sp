@@ -1,0 +1,23 @@
+{
+  "method": "AST literal inspection only; recorder not executed",
+  "path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+  "browser_assignment_line": 30,
+  "literal_browser_record": {
+    "browser": "158.0.8127.88",
+    "status": "PASS",
+    "page_errors": [],
+    "external_dependencies": "blocked",
+    "mobile_width": 390,
+    "configured_stations": 1,
+    "forecast_method": "damped_holt_single_station",
+    "gas_channels": "absent, never fabricated",
+    "evidence_kind": "recorded stdout from completed tests/dashboard_browser_smoke.py invocation"
+  },
+  "imports": [
+    "hashlib",
+    "json",
+    "pathlib",
+    "xml.etree.ElementTree"
+  ],
+  "observation": "Browser PASS and empty page_errors are literals, not parsed measurements. No browser process is launched by this recorder."
+}

@@ -226,8 +226,10 @@ static void test_senseair_s8_parser(void) {
 static void test_vn_aqi_computation(void) {
     printf("[TEST 4] Testing VN-AQI calculation according to QCVN...\n");
 
-    // Zero & Negative edge cases
-    assert(tinyml_compute_vn_aqi(-10.0f) == 0);
+    // Fault values must not be reported as clean-air AQI zero.
+    assert(tinyml_compute_vn_aqi(-10.0f) == -1);
+    assert(tinyml_compute_vn_aqi(NAN) == -1);
+    assert(tinyml_compute_vn_aqi(INFINITY) == -1);
     assert(tinyml_compute_vn_aqi(0.0f) == 0);
 
     // Range 1: 0 - 25 ug/m3 -> AQI 0 - 50 (Good / Tot)
@@ -253,9 +255,11 @@ static void test_vn_aqi_computation(void) {
     assert(tinyml_compute_vn_aqi(200.0f) == 250);
     assert(tinyml_compute_vn_aqi(250.0f) == 300);
 
-    // Range 6: 250 - 500 ug/m3 -> AQI 300 - 500 (Hazardous / Nguy hai)
-    // 375.0 is midpoint: 300 + (125/250)*200 = 400
-    assert(tinyml_compute_vn_aqi(375.0f) == 400);
+    // Range 6-7 (Decision 1459/QD-TCMT): 250-350 -> 300-400, 350-500 -> 400-500
+    assert(tinyml_compute_vn_aqi(300.0f) == 350);
+    assert(tinyml_compute_vn_aqi(350.0f) == 400);
+    assert(tinyml_compute_vn_aqi(375.0f) == 417);
+    assert(tinyml_compute_vn_aqi(425.0f) == 450);
     assert(tinyml_compute_vn_aqi(500.0f) == 500);
 
     // Above 500 ug/m3 -> Capped at 500
@@ -315,7 +319,8 @@ static void test_mqtt_json_formatter(void) {
     printf("[TEST 6] Testing MQTT JSON telemetry packet formatting...\n");
 
     EdgeTelemetryPacket pkt;
-    memset(&pkt, 0, sizeof(pkt));
+
+    edge_telemetry_packet_init(&pkt);
     pkt.timestamp = 1731063600;
     pkt.pm1_raw = 32.1f;
     pkt.pm2_raw = 33.4f;
@@ -327,10 +332,10 @@ static void test_mqtt_json_formatter(void) {
     pkt.anomaly_code = 0;
     pkt.flags = 1;
 
-    // Verify packet size is exactly 32 bytes for PSRAM storage
-    assert(sizeof(EdgeTelemetryPacket) == 32);
+    // The RTC record includes PM10, gas and explicit validity metadata.
+    assert(sizeof(EdgeTelemetryPacket) == 44);
 
-    char json[256];
+    char json[768];
     memset(json, 0, sizeof(json));
     int len = mqtt_format_telemetry_json(&pkt, json, sizeof(json));
     assert(len > 0);
@@ -367,13 +372,13 @@ static void test_offline_ringbuf(void) {
 
     // Pop on empty returns false
     EdgeTelemetryPacket out_pkt;
-    memset(&out_pkt, 0, sizeof(out_pkt));
+    edge_telemetry_packet_init(&out_pkt);
     assert(offline_ringbuf_pop(&out_pkt) == false);
 
     // Push 10 packets
     for (uint32_t i = 1; i <= 10; ++i) {
         EdgeTelemetryPacket pkt;
-        memset(&pkt, 0, sizeof(pkt));
+        edge_telemetry_packet_init(&pkt);
         pkt.timestamp = 1000 + i;
         pkt.pm25_calibrated = (float)(i * 5);
         pkt.aqi = (uint16_t)(i * 10);
@@ -399,7 +404,7 @@ static void test_offline_ringbuf(void) {
     assert(cap >= 16);
     for (size_t i = 0; i < cap; ++i) {
         EdgeTelemetryPacket pkt;
-        memset(&pkt, 0, sizeof(pkt));
+        edge_telemetry_packet_init(&pkt);
         pkt.timestamp = (uint32_t)(2000 + i);
         assert(offline_ringbuf_push(&pkt) == true);
     }
@@ -407,7 +412,7 @@ static void test_offline_ringbuf(void) {
 
     // One more push when full should fail (no overwriting without pop)
     EdgeTelemetryPacket extra_pkt;
-    memset(&extra_pkt, 0, sizeof(extra_pkt));
+    edge_telemetry_packet_init(&extra_pkt);
     extra_pkt.timestamp = 99999;
     assert(offline_ringbuf_push(&extra_pkt) == false);
 
@@ -499,7 +504,9 @@ static void test_fsm_warmup_incomplete(void) {
 
     // Null safety
     EdgeCycleResult null_res = edge_execute_15min_duty_cycle(NULL, 35.0f, true);
-    assert(null_res.anomaly_code == TINYML_ANOMALY_WARMUP_INCOMPLETE);
+    assert(null_res.anomaly_code == TINYML_ANOMALY_SENSOR_FAULT);
+    assert(!isfinite(null_res.pm25_calibrated));
+    assert(null_res.vn_aqi == -1);
 
     printf("  -> PASS: FSM strictly blocks premature measurement when warmup < 30s.\n");
 }
@@ -512,6 +519,7 @@ static void test_fsm_warmup_complete_nominal_cycle(void) {
 
     tinyml_reset_drift_monitor();
     tinyml_set_boot_cycle_count(0);
+    offline_ringbuf_clear();
 
     RawSensorSample sample;
     sample.timestamp = 1731063600;
@@ -533,10 +541,11 @@ static void test_fsm_warmup_complete_nominal_cycle(void) {
     assert(res.lcd_updated == true);
     assert(res.telemetry_sent == true);
     assert(res.pms_set_pin_level == false); // Fan and laser turned OFF for sleep
-    assert(res.entered_deep_sleep == true);
-    assert(res.deep_sleep_duration_sec == 868);
+    assert(res.entered_deep_sleep == false); // setup() owns the nonreturning sleep call.
+    assert(res.deep_sleep_duration_sec == 0);
+    assert(edge_sleep_duration_us(0, 32000) == 868000000ULL);
     assert(tinyml_get_boot_cycle_count() == 1);
-    assert(power_scheduler_get_state() == EDGE_STATE_DEEP_SLEEP);
+    assert(power_scheduler_get_state() == EDGE_STATE_PREPARE_SLEEP);
 
     printf("  -> PASS: Nominal cycle verified: Calibrated=%.2f ug/m3, VN-AQI=%d, DeepSleep=%us, PMS_SET=LOW.\n",
            res.pm25_calibrated, res.vn_aqi, res.deep_sleep_duration_sec);
@@ -572,9 +581,9 @@ static void test_100_cycles_simulation_and_duty_timing(void) {
         EdgeCycleResult res = edge_execute_15min_duty_cycle(&sample, 30.0f, online);
 
         assert(res.anomaly_code == TINYML_ANOMALY_OK);
-        assert(res.entered_deep_sleep == true);
+        assert(res.entered_deep_sleep == false);
         assert(res.pms_set_pin_level == false);
-        assert(res.deep_sleep_duration_sec == ESP_DEEP_SLEEP_SEC);
+        assert(res.deep_sleep_duration_sec == 0);
         assert(res.lcd_updated == true);
 
         if (!online) {
@@ -593,8 +602,11 @@ static void test_100_cycles_simulation_and_duty_timing(void) {
             assert(res.offline_backfilled_count == 0);
         }
 
-        // Validate exact timing breakdown: 30s + 2s + 868s = 900s
-        uint32_t cycle_seconds = ESP_WARMUP_SEC + ESP_ACTIVE_PROCESS_SEC + res.deep_sleep_duration_sec;
+        // Vary actual awake time; sleep compensates for the measured work.
+        uint32_t awake_ms = 30000 + c * 113;
+        uint64_t total_us = uint64_t(awake_ms) * 1000 + edge_sleep_duration_us(0, awake_ms);
+        assert(total_us == 900000000ULL);
+        uint32_t cycle_seconds = uint32_t(total_us / 1000000ULL);
         assert(cycle_seconds == ESP_CYCLE_TOTAL_SEC);
         simulated_elapsed_seconds += cycle_seconds;
 
@@ -726,9 +738,9 @@ static void test_burst_duty_cycle_integration(void) {
 
     // Warmup >= 30s -> nominal cycle completion
     assert(res.anomaly_code == TINYML_ANOMALY_OK);
-    assert(res.entered_deep_sleep == true);
+    assert(res.entered_deep_sleep == false);
     assert(res.pms_set_pin_level == false);
-    assert(res.deep_sleep_duration_sec == ESP_DEEP_SLEEP_SEC);
+    assert(res.deep_sleep_duration_sec == 0);
     assert(res.lcd_updated == true);
     assert(res.telemetry_sent == true);
 
@@ -739,12 +751,16 @@ static void test_burst_duty_cycle_integration(void) {
 
     // Fallback safety test: NULL accumulator or empty accumulator
     EdgeCycleResult fallback_null = edge_execute_15min_duty_cycle_burst(NULL, 30.5f, true);
-    assert(fallback_null.entered_deep_sleep == true);
+    assert(fallback_null.entered_deep_sleep == false);
+    assert(fallback_null.anomaly_code == TINYML_ANOMALY_SENSOR_FAULT);
+    assert(!isfinite(fallback_null.pm25_calibrated));
 
     SensorBurstAccumulator empty_acc;
     burst_accumulator_init(&empty_acc);
     EdgeCycleResult fallback_empty = edge_execute_15min_duty_cycle_burst(&empty_acc, 30.5f, true);
-    assert(fallback_empty.entered_deep_sleep == true);
+    assert(fallback_empty.entered_deep_sleep == false);
+    assert(fallback_empty.anomaly_code == TINYML_ANOMALY_SENSOR_FAULT);
+    assert(!isfinite(fallback_empty.pm25_calibrated));
 
     printf("  -> PASS: Burst FSM cycle complete (Calibrated: %.2f ug/m3, VN-AQI: %d, Sleep: %u s).\n",
            res.pm25_calibrated, res.vn_aqi, res.deep_sleep_duration_sec);
@@ -912,7 +928,7 @@ static void test_store_and_forward_advanced_outage_resilience(void) {
     size_t cap = offline_ringbuf_capacity();
     for (size_t i = 0; i < cap; ++i) {
         EdgeTelemetryPacket pkt;
-        memset(&pkt, 0, sizeof(pkt));
+        edge_telemetry_packet_init(&pkt);
         pkt.timestamp = (uint32_t)(1700000000 + i * 900);
         pkt.pm25_calibrated = (float)(10.0f + (i % 50));
         pkt.aqi = 25;
@@ -927,7 +943,7 @@ static void test_store_and_forward_advanced_outage_resilience(void) {
     // 2. Push 10 additional packets when full -> Must drop oldest 10 packets (FIFO)
     for (size_t i = 0; i < 10; ++i) {
         EdgeTelemetryPacket extra_pkt;
-        memset(&extra_pkt, 0, sizeof(extra_pkt));
+        edge_telemetry_packet_init(&extra_pkt);
         extra_pkt.timestamp = (uint32_t)(1700000000 + (cap + i) * 900);
         extra_pkt.pm25_calibrated = 99.0f;
         extra_pkt.aqi = 150;
@@ -940,6 +956,7 @@ static void test_store_and_forward_advanced_outage_resilience(void) {
 
     // 3. Pop first packet -> Must be packet #10 (timestamps 0..9 were dropped)
     EdgeTelemetryPacket popped;
+    edge_telemetry_packet_init(&popped);
     bool pop_ok = offline_ringbuf_pop(&popped);
     assert(pop_ok == true);
     assert(popped.timestamp == (uint32_t)(1700000000 + 10 * 900));
@@ -959,7 +976,10 @@ static void test_store_and_forward_advanced_outage_resilience(void) {
     printf("  -> PASS: Store-and-Forward overwrite FIFO and JSON backfill flag verified.\n");
 }
 
+static bool acknowledge_test_packet(const char *, const char *, size_t) { return true; }
+
 int main(void) {
+    mqtt_set_transport_sender(acknowledge_test_packet);
     printf("====================================================================\n");
     printf("   ESP32-S3 FIRMWARE & 15-MIN DUTY CYCLE TEST SUITE (TASKS 1 & 2)  \n");
     printf("====================================================================\n");

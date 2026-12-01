@@ -1,0 +1,62 @@
+[
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/boosted_diagnostic.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/source_diagnostic.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint_study.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/local_study.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/residual_study.py",
+    "owner": "tests agent: other run/experiment sources"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+    "owner": "tests agent: other run/experiment sources"
+  }
+]

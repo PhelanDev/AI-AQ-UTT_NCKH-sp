@@ -1,0 +1,1246 @@
+
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\.pio\build\esp32s3_n16r8\src\display_mqtt_hal.cpp.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal.tinyml_compute_vn_aqi:
+
+00000000 <.literal.tinyml_compute_vn_aqi>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rodata._ZL16QCVN_BREAKPOINTS
+   4:	43fa0000 	
+   8:	7f7fffff 	
+	...
+			c: R_XTENSA_32	__divsf3
+			10: R_XTENSA_32	roundf
+
+Disassembly of section .literal.tinyml_get_aqi_category:
+
+00000000 <.literal.tinyml_get_aqi_category>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rodata.tinyml_get_aqi_category.str1.1
+   4:	0000000c 	
+			4: R_XTENSA_32	.rodata.tinyml_get_aqi_category.str1.1
+   8:	00000011 	
+			8: R_XTENSA_32	.rodata.tinyml_get_aqi_category.str1.1
+   c:	0000001a 	
+			c: R_XTENSA_32	.rodata.tinyml_get_aqi_category.str1.1
+  10:	00000032 	
+			10: R_XTENSA_32	.rodata.tinyml_get_aqi_category.str1.1
+  14:	0000003c 	
+			14: R_XTENSA_32	.rodata.tinyml_get_aqi_category.str1.1
+  18:	00000046 	
+			18: R_XTENSA_32	.rodata.tinyml_get_aqi_category.str1.1
+
+Disassembly of section .literal.lcd_format_screen_buffer:
+
+00000000 <.literal.lcd_format_screen_buffer>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rodata.lcd_format_screen_buffer.str1.1
+   4:	00000007 	
+			4: R_XTENSA_32	.rodata.lcd_format_screen_buffer.str1.1
+   8:	00000018 	
+			8: R_XTENSA_32	.rodata.lcd_format_screen_buffer.str1.1
+	...
+			c: R_XTENSA_32	snprintf
+			10: R_XTENSA_32	tinyml_get_aqi_category
+			14: R_XTENSA_32	__extendsfdf2
+			18: R_XTENSA_32	__extendsfdf2
+			1c: R_XTENSA_32	__extendsfdf2
+			20: R_XTENSA_32	__extendsfdf2
+			24: R_XTENSA_32	__extendsfdf2
+			28: R_XTENSA_32	__extendsfdf2
+			2c: R_XTENSA_32	snprintf
+
+Disassembly of section .literal.mqtt_format_telemetry_json:
+
+00000000 <.literal.mqtt_format_telemetry_json>:
+	...
+			0: R_XTENSA_32	__stack_chk_guard
+			4: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+   8:	0000000d 	
+			8: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+   c:	00000019 	
+			c: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+  10:	00000020 	
+			10: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+  14:	00000025 	
+			14: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+  18:	00000000 	
+			18: R_XTENSA_32	.rodata
+  1c:	00000020 	
+			1c: R_XTENSA_32	.rodata
+  20:	0000002b 	
+			20: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+  24:	00000030 	
+			24: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+  28:	00000035 	
+			28: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+  2c:	00000038 	
+			2c: R_XTENSA_32	.rodata.mqtt_format_telemetry_json.str1.1
+  30:	7f7fffff 	
+  34:	477fff00 	
+	...
+			38: R_XTENSA_32	__stack_chk_fail
+			3c: R_XTENSA_32	memcpy
+			40: R_XTENSA_32	memcpy
+			44: R_XTENSA_32	__extendsfdf2
+			48: R_XTENSA_32	snprintf
+			4c: R_XTENSA_32	snprintf
+			50: R_XTENSA_32	strcpy
+			54: R_XTENSA_32	strcpy
+			58: R_XTENSA_32	strcpy
+			5c: R_XTENSA_32	snprintf
+
+Disassembly of section .literal.mqtt_set_transport_sender:
+
+00000000 <.literal.mqtt_set_transport_sender>:
+   0:	00000000 	
+			0: R_XTENSA_32	.bss._ZL18s_transport_sender
+
+Disassembly of section .literal.mqtt_send_telemetry_packet:
+
+00000000 <.literal.mqtt_send_telemetry_packet>:
+	...
+			0: R_XTENSA_32	__stack_chk_guard
+			4: R_XTENSA_32	.bss._ZL18s_transport_sender
+   8:	6553f0ff 	
+	...
+			c: R_XTENSA_32	__stack_chk_fail
+			10: R_XTENSA_32	mqtt_format_telemetry_json
+
+Disassembly of section .literal.offline_ringbuf_push:
+
+00000000 <.literal.offline_ringbuf_push>:
+	...
+			0: R_XTENSA_32	.rtc.data.3
+			4: R_XTENSA_32	.rtc.data.1
+			8: R_XTENSA_32	.rtc.data.0
+			c: R_XTENSA_32	memcpy
+
+Disassembly of section .literal.offline_ringbuf_push_overwrite:
+
+00000000 <.literal.offline_ringbuf_push_overwrite>:
+	...
+			0: R_XTENSA_32	.rtc.data.3
+			4: R_XTENSA_32	.rtc.data.4
+			8: R_XTENSA_32	.rtc.data.2
+			c: R_XTENSA_32	.rtc.data.1
+			10: R_XTENSA_32	.rtc.data.0
+			14: R_XTENSA_32	memcpy
+
+Disassembly of section .literal.offline_ringbuf_pop:
+
+00000000 <.literal.offline_ringbuf_pop>:
+	...
+			0: R_XTENSA_32	.rtc.data.3
+			4: R_XTENSA_32	.rtc.data.2
+			8: R_XTENSA_32	.rtc.data.0
+			c: R_XTENSA_32	memcpy
+
+Disassembly of section .literal.offline_ringbuf_peek:
+
+00000000 <.literal.offline_ringbuf_peek>:
+	...
+			0: R_XTENSA_32	.rtc.data.3
+			4: R_XTENSA_32	.rtc.data.0
+			8: R_XTENSA_32	.rtc.data.2
+			c: R_XTENSA_32	memcpy
+
+Disassembly of section .literal.offline_ringbuf_sync_clock:
+
+00000000 <.literal.offline_ringbuf_sync_clock>:
+   0:	6553f0ff 	
+	...
+			4: R_XTENSA_32	.rtc.data.3
+			8: R_XTENSA_32	.rtc.data.2
+			c: R_XTENSA_32	.rtc.data.0
+  10:	9aac0eff 	
+  14:	9aac0f00 	
+
+Disassembly of section .literal.offline_ringbuf_count:
+
+00000000 <.literal.offline_ringbuf_count>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rtc.data.3
+
+Disassembly of section .literal.offline_ringbuf_is_empty:
+
+00000000 <.literal.offline_ringbuf_is_empty>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rtc.data.3
+
+Disassembly of section .literal.offline_ringbuf_is_full:
+
+00000000 <.literal.offline_ringbuf_is_full>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rtc.data.3
+
+Disassembly of section .literal.offline_ringbuf_clear:
+
+00000000 <.literal.offline_ringbuf_clear>:
+	...
+			0: R_XTENSA_32	.rtc.data.1
+			4: R_XTENSA_32	.rtc.data.2
+			8: R_XTENSA_32	.rtc.data.3
+			c: R_XTENSA_32	.rtc.data.4
+
+Disassembly of section .literal.offline_ringbuf_dropped_count:
+
+00000000 <.literal.offline_ringbuf_dropped_count>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rtc.data.4
+
+Disassembly of section .literal.offline_ringbuf_reset_dropped:
+
+00000000 <.literal.offline_ringbuf_reset_dropped>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rtc.data.4
+
+Disassembly of section .literal.startup._GLOBAL__sub_I_tinyml_compute_vn_aqi:
+
+00000000 <.literal.startup._GLOBAL__sub_I_tinyml_compute_vn_aqi>:
+   0:	00000000 	
+			0: R_XTENSA_32	.rtc.data.0
+
+Disassembly of section .text.tinyml_compute_vn_aqi:
+
+00000000 <tinyml_compute_vn_aqi>:
+   0:	006136        	entry	a1, 48
+   3:	000081        	l32r	a8, fffc0004 <tinyml_compute_vn_aqi+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.tinyml_compute_vn_aqi+0x8
+   6:	fa0250        	wfr	f0, a2
+   9:	fa1010        	abs.s	f1, f0
+   c:	fa2850        	wfr	f2, a8
+   f:	5b0210        	ult.s	b0, f2, f1
+  12:	f27c      	movi.n	a2, -1
+  14:	020076        	bf	b0, 1a <tinyml_compute_vn_aqi+0x1a>
+			14: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0x1a
+  17:	002546        	j	b0 <tinyml_compute_vn_aqi+0xb0>
+			17: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0xb0
+  1a:	080c      	movi.n	a8, 0
+  1c:	fa1850        	wfr	f1, a8
+  1f:	4b0010        	olt.s	b0, f0, f1
+  22:	020076        	bf	b0, 28 <tinyml_compute_vn_aqi+0x28>
+			22: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0x28
+  25:	0021c6        	j	b0 <tinyml_compute_vn_aqi+0xb0>
+			25: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0xb0
+  28:	6b0010        	ole.s	b0, f0, f1
+  2b:	020c      	movi.n	a2, 0
+  2d:	7f1076        	bt	b0, b0 <tinyml_compute_vn_aqi+0xb0>
+			2d: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0xb0
+  30:	000081        	l32r	a8, fffc0030 <tinyml_compute_vn_aqi+0xfffc0030>
+			30: R_XTENSA_SLOT0_OP	.literal.tinyml_compute_vn_aqi+0x4
+  33:	f4a122        	movi	a2, 0x1f4
+  36:	fa1850        	wfr	f1, a8
+  39:	6b0100        	ole.s	b0, f1, f0
+  3c:	701076        	bt	b0, b0 <tinyml_compute_vn_aqi+0xb0>
+			3c: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0xb0
+  3f:	0000a1        	l32r	a10, fffc0040 <tinyml_compute_vn_aqi+0xfffc0040>
+			3f: R_XTENSA_SLOT0_OP	.literal.tinyml_compute_vn_aqi
+  42:	080c      	movi.n	a8, 0
+  44:	209aa0        	or	a9, a10, a10
+  47:	07a0b2        	movi	a11, 7
+  4a:	6c8b76        	loop	a11, ba <tinyml_compute_vn_aqi+0xba>
+			4a: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0xba
+  4d:	010a33        	lsi	f3, a10, 4
+  50:	6b0030        	ole.s	b0, f0, f3
+  53:	5e0076        	bf	b0, b5 <tinyml_compute_vn_aqi+0xb5>
+			53: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0xb5
+  56:	1188c0        	slli	a8, a8, 4
+  59:	808980        	add	a8, a9, a8
+  5c:	000823        	lsi	f2, a8, 0
+  5f:	034103        	ssi	f0, a1, 12
+  62:	1a0320        	sub.s	f0, f3, f2
+  65:	020813        	lsi	f1, a8, 8
+  68:	fab040        	rfr	a11, f0
+  6b:	030843        	lsi	f4, a8, 12
+  6e:	1a0410        	sub.s	f0, f4, f1
+  71:	024123        	ssi	f2, a1, 8
+  74:	faa040        	rfr	a10, f0
+  77:	014113        	ssi	f1, a1, 4
+  7a:	000081        	l32r	a8, fffc007c <tinyml_compute_vn_aqi+0xfffc007c>
+			7a: R_XTENSA_SLOT0_OP	.literal.tinyml_compute_vn_aqi+0xc
+			7a: R_XTENSA_ASM_EXPAND	__divsf3
+  7d:	0008e0        	callx8	a8
+  80:	020123        	lsi	f2, a1, 8
+  83:	030103        	lsi	f0, a1, 12
+  86:	1a0020        	sub.s	f0, f0, f2
+  89:	fa2a50        	wfr	f2, a10
+  8c:	010113        	lsi	f1, a1, 4
+  8f:	4a1200        	madd.s	f1, f2, f0
+  92:	01a9      	s32i.n	a10, a1, 0
+  94:	faa140        	rfr	a10, f1
+  97:	000081        	l32r	a8, fffc0098 <tinyml_compute_vn_aqi+0xfffc0098>
+			97: R_XTENSA_SLOT0_OP	.literal.tinyml_compute_vn_aqi+0x10
+			97: R_XTENSA_ASM_EXPAND	roundf
+  9a:	0008e0        	callx8	a8
+  9d:	fa0a50        	wfr	f0, a10
+  a0:	9a2000        	trunc.s	a2, f0, 0
+  a3:	f4a182        	movi	a8, 0x1f4
+  a6:	432280        	min	a2, a2, a8
+  a9:	080c      	movi.n	a8, 0
+  ab:	01a9      	s32i.n	a10, a1, 0
+  ad:	532280        	max	a2, a2, a8
+  b0:	0020c0        	memw
+  b3:	f01d      	retw.n
+  b5:	881b      	addi.n	a8, a8, 1
+  b7:	10caa2        	addi	a10, a10, 16
+  ba:	f4a122        	movi	a2, 0x1f4
+  bd:	fffbc6        	j	b0 <tinyml_compute_vn_aqi+0xb0>
+			bd: R_XTENSA_SLOT0_OP	.text.tinyml_compute_vn_aqi+0xb0
+
+Disassembly of section .text.tinyml_get_aqi_category:
+
+00000000 <tinyml_get_aqi_category>:
+   0:	004136        	entry	a1, 32
+   3:	028d      	mov.n	a8, a2
+   5:	000021        	l32r	a2, fffc0008 <tinyml_get_aqi_category+0xfffc0008>
+			5: R_XTENSA_SLOT0_OP	.literal.tinyml_get_aqi_category
+   8:	02e896        	bltz	a8, 3a <tinyml_get_aqi_category+0x3a>
+			8: R_XTENSA_SLOT0_OP	.text.tinyml_get_aqi_category+0x3a
+   b:	293c      	movi.n	a9, 50
+   d:	000021        	l32r	a2, fffc0010 <tinyml_get_aqi_category+0xfffc0010>
+			d: R_XTENSA_SLOT0_OP	.literal.tinyml_get_aqi_category+0x4
+  10:	26a987        	bge	a9, a8, 3a <tinyml_get_aqi_category+0x3a>
+			10: R_XTENSA_SLOT0_OP	.text.tinyml_get_aqi_category+0x3a
+  13:	64a092        	movi	a9, 100
+  16:	000021        	l32r	a2, fffc0018 <tinyml_get_aqi_category+0xfffc0018>
+			16: R_XTENSA_SLOT0_OP	.literal.tinyml_get_aqi_category+0x8
+  19:	1da987        	bge	a9, a8, 3a <tinyml_get_aqi_category+0x3a>
+			19: R_XTENSA_SLOT0_OP	.text.tinyml_get_aqi_category+0x3a
+  1c:	96a092        	movi	a9, 150
+  1f:	000021        	l32r	a2, fffc0020 <tinyml_get_aqi_category+0xfffc0020>
+			1f: R_XTENSA_SLOT0_OP	.literal.tinyml_get_aqi_category+0xc
+  22:	14a987        	bge	a9, a8, 3a <tinyml_get_aqi_category+0x3a>
+			22: R_XTENSA_SLOT0_OP	.text.tinyml_get_aqi_category+0x3a
+  25:	c8a092        	movi	a9, 200
+  28:	000021        	l32r	a2, fffc0028 <tinyml_get_aqi_category+0xfffc0028>
+			28: R_XTENSA_SLOT0_OP	.literal.tinyml_get_aqi_category+0x14
+  2b:	0ba987        	bge	a9, a8, 3a <tinyml_get_aqi_category+0x3a>
+			2b: R_XTENSA_SLOT0_OP	.text.tinyml_get_aqi_category+0x3a
+  2e:	2ca192        	movi	a9, 0x12c
+  31:	000021        	l32r	a2, fffc0034 <tinyml_get_aqi_category+0xfffc0034>
+			31: R_XTENSA_SLOT0_OP	.literal.tinyml_get_aqi_category+0x18
+  34:	02a987        	bge	a9, a8, 3a <tinyml_get_aqi_category+0x3a>
+			34: R_XTENSA_SLOT0_OP	.text.tinyml_get_aqi_category+0x3a
+  37:	000021        	l32r	a2, fffc0038 <tinyml_get_aqi_category+0xfffc0038>
+			37: R_XTENSA_SLOT0_OP	.literal.tinyml_get_aqi_category+0x10
+  3a:	f01d      	retw.n
+
+Disassembly of section .text.lcd_format_screen_buffer:
+
+00000000 <lcd_format_screen_buffer>:
+   0:	00c136        	entry	a1, 96
+   3:	40f390        	nsau	a9, a3
+   6:	419590        	srli	a9, a9, 5
+   9:	439c      	beqz.n	a3, 21 <lcd_format_screen_buffer+0x21>
+			9: R_XTENSA_SLOT0_OP	.text.lcd_format_screen_buffer+0x21
+   b:	180c      	movi.n	a8, 1
+   d:	938940        	movnez	a8, a9, a4
+  10:	d8cc      	bnez.n	a8, 21 <lcd_format_screen_buffer+0x21>
+			10: R_XTENSA_SLOT0_OP	.text.lcd_format_screen_buffer+0x21
+  12:	e2cc      	bnez.n	a2, 24 <lcd_format_screen_buffer+0x24>
+			12: R_XTENSA_SLOT0_OP	.text.lcd_format_screen_buffer+0x24
+  14:	0000c1        	l32r	a12, fffc0014 <lcd_format_screen_buffer+0xfffc0014>
+			14: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x4
+  17:	04bd      	mov.n	a11, a4
+  19:	03ad      	mov.n	a10, a3
+  1b:	000081        	l32r	a8, fffc001c <lcd_format_screen_buffer+0xfffc001c>
+			1b: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0xc
+			1b: R_XTENSA_ASM_EXPAND	snprintf
+  1e:	0008e0        	callx8	a8
+  21:	f01d      	retw.n
+  23:	00          	.byte	00
+  24:	2258      	l32i.n	a5, a2, 8
+  26:	05ad      	mov.n	a10, a5
+  28:	000081        	l32r	a8, fffc0028 <lcd_format_screen_buffer+0xfffc0028>
+			28: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x10
+			28: R_XTENSA_ASM_EXPAND	tinyml_get_aqi_category
+  2b:	0008e0        	callx8	a8
+  2e:	0a6d      	mov.n	a6, a10
+  30:	8278      	l32i.n	a7, a2, 32
+  32:	378c      	beqz.n	a7, 39 <lcd_format_screen_buffer+0x39>
+			32: R_XTENSA_SLOT0_OP	.text.lcd_format_screen_buffer+0x39
+  34:	000782        	l8ui	a8, a7, 0
+  37:	18cc      	bnez.n	a8, 3c <lcd_format_screen_buffer+0x3c>
+			37: R_XTENSA_SLOT0_OP	.text.lcd_format_screen_buffer+0x3c
+  39:	000071        	l32r	a7, fffc003c <lcd_format_screen_buffer+0xfffc003c>
+			39: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer
+  3c:	62a8      	l32i.n	a10, a2, 24
+  3e:	000081        	l32r	a8, fffc0040 <lcd_format_screen_buffer+0xfffc0040>
+			3e: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x14
+			3e: R_XTENSA_ASM_EXPAND	__extendsfdf2
+  41:	0008e0        	callx8	a8
+  44:	c1a9      	s32i.n	a10, a1, 48
+  46:	d1b9      	s32i.n	a11, a1, 52
+  48:	52a8      	l32i.n	a10, a2, 20
+  4a:	000081        	l32r	a8, fffc004c <lcd_format_screen_buffer+0xfffc004c>
+			4a: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x18
+			4a: R_XTENSA_ASM_EXPAND	__extendsfdf2
+  4d:	0008e0        	callx8	a8
+  50:	a1a9      	s32i.n	a10, a1, 40
+  52:	b1b9      	s32i.n	a11, a1, 44
+  54:	42a8      	l32i.n	a10, a2, 16
+  56:	000081        	l32r	a8, fffc0058 <lcd_format_screen_buffer+0xfffc0058>
+			56: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x1c
+			56: R_XTENSA_ASM_EXPAND	__extendsfdf2
+  59:	0008e0        	callx8	a8
+  5c:	81a9      	s32i.n	a10, a1, 32
+  5e:	91b9      	s32i.n	a11, a1, 36
+  60:	32a8      	l32i.n	a10, a2, 12
+  62:	000081        	l32r	a8, fffc0064 <lcd_format_screen_buffer+0xfffc0064>
+			62: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x20
+			62: R_XTENSA_ASM_EXPAND	__extendsfdf2
+  65:	0008e0        	callx8	a8
+  68:	61a9      	s32i.n	a10, a1, 24
+  6a:	71b9      	s32i.n	a11, a1, 28
+  6c:	5169      	s32i.n	a6, a1, 20
+  6e:	4159      	s32i.n	a5, a1, 16
+  70:	12a8      	l32i.n	a10, a2, 4
+  72:	000081        	l32r	a8, fffc0074 <lcd_format_screen_buffer+0xfffc0074>
+			72: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x24
+			72: R_XTENSA_ASM_EXPAND	__extendsfdf2
+  75:	0008e0        	callx8	a8
+  78:	21a9      	s32i.n	a10, a1, 8
+  7a:	31b9      	s32i.n	a11, a1, 12
+  7c:	02a8      	l32i.n	a10, a2, 0
+  7e:	000081        	l32r	a8, fffc0080 <lcd_format_screen_buffer+0xfffc0080>
+			7e: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x28
+			7e: R_XTENSA_ASM_EXPAND	__extendsfdf2
+  81:	0008e0        	callx8	a8
+  84:	07ed      	mov.n	a14, a7
+  86:	01a9      	s32i.n	a10, a1, 0
+  88:	03ad      	mov.n	a10, a3
+  8a:	11b9      	s32i.n	a11, a1, 4
+  8c:	04bd      	mov.n	a11, a4
+  8e:	72d8      	l32i.n	a13, a2, 28
+  90:	0000c1        	l32r	a12, fffc0090 <lcd_format_screen_buffer+0xfffc0090>
+			90: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x8
+  93:	000081        	l32r	a8, fffc0094 <lcd_format_screen_buffer+0xfffc0094>
+			93: R_XTENSA_SLOT0_OP	.literal.lcd_format_screen_buffer+0x2c
+			93: R_XTENSA_ASM_EXPAND	snprintf
+  96:	0008e0        	callx8	a8
+  99:	ffe106        	j	21 <lcd_format_screen_buffer+0x21>
+			99: R_XTENSA_SLOT0_OP	.text.lcd_format_screen_buffer+0x21
+
+Disassembly of section .text.mqtt_format_telemetry_json:
+
+00000000 <mqtt_format_telemetry_json>:
+   0:	070136        	entry	a1, 0x380
+   3:	000081        	l32r	a8, fffc0004 <mqtt_format_telemetry_json+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json
+   6:	070c      	movi.n	a7, 0
+   8:	1a0c      	movi.n	a10, 1
+   a:	079d      	mov.n	a9, a7
+   c:	839a40        	moveqz	a9, a10, a4
+   f:	0020c0        	memw
+  12:	0888      	l32i.n	a8, a8, 0
+  14:	0020c0        	memw
+  17:	d76182        	s32i	a8, a1, 0x35c
+  1a:	078d      	mov.n	a8, a7
+  1c:	838a30        	moveqz	a8, a10, a3
+  1f:	208890        	or	a8, a8, a9
+  22:	837a20        	moveqz	a7, a10, a2
+  25:	116132        	s32i	a3, a1, 68
+  28:	207780        	or	a7, a7, a8
+  2b:	01b716        	beqz	a7, 4a <mqtt_format_telemetry_json+0x4a>
+			2b: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x4a
+  2e:	f27c      	movi.n	a2, -1
+  30:	000081        	l32r	a8, fffc0030 <mqtt_format_telemetry_json+0xfffc0030>
+			30: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json
+  33:	0020c0        	memw
+  36:	d72192        	l32i	a9, a1, 0x35c
+  39:	0020c0        	memw
+  3c:	0888      	l32i.n	a8, a8, 0
+  3e:	029987        	bne	a9, a8, 44 <mqtt_format_telemetry_json+0x44>
+			3e: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x44
+  41:	00c0c6        	j	348 <mqtt_format_telemetry_json+0x348>
+			41: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x348
+  44:	000081        	l32r	a8, fffc0044 <mqtt_format_telemetry_json+0xfffc0044>
+			44: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x38
+			44: R_XTENSA_ASM_EXPAND	__stack_chk_fail
+  47:	0008e0        	callx8	a8
+  4a:	1f0292        	l8ui	a9, a2, 31
+  4d:	280c      	movi.n	a8, 2
+  4f:	108980        	and	a8, a9, a8
+  52:	136182        	s32i	a8, a1, 76
+  55:	0d0292        	l8ui	a9, a2, 13
+  58:	119980        	slli	a9, a9, 8
+  5b:	0c0282        	l8ui	a8, a2, 12
+  5e:	209980        	or	a9, a9, a8
+  61:	0e0282        	l8ui	a8, a2, 14
+  64:	118800        	slli	a8, a8, 16
+  67:	208890        	or	a8, a8, a9
+  6a:	0f0292        	l8ui	a9, a2, 15
+  6d:	019980        	slli	a9, a9, 24
+  70:	208980        	or	a8, a9, a8
+  73:	126182        	s32i	a8, a1, 72
+  76:	120113        	lsi	f1, a1, 72
+  79:	fa0110        	abs.s	f0, f1
+  7c:	000081        	l32r	a8, fffc007c <mqtt_format_telemetry_json+0xfffc007c>
+			7c: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x30
+  7f:	fa2850        	wfr	f2, a8
+  82:	5b0200        	ult.s	b0, f2, f0
+  85:	1f1076        	bt	b0, a8 <mqtt_format_telemetry_json+0xa8>
+			85: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0xa8
+  88:	080c      	movi.n	a8, 0
+  8a:	fa0850        	wfr	f0, a8
+  8d:	6b0010        	ole.s	b0, f0, f1
+  90:	140076        	bf	b0, a8 <mqtt_format_telemetry_json+0xa8>
+			90: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0xa8
+  93:	000081        	l32r	a8, fffc0094 <mqtt_format_telemetry_json+0xfffc0094>
+			93: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x34
+  96:	fa0850        	wfr	f0, a8
+  99:	6b0100        	ole.s	b0, f1, f0
+  9c:	080076        	bf	b0, a8 <mqtt_format_telemetry_json+0xa8>
+			9c: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0xa8
+  9f:	2a0282        	l8ui	a8, a2, 42
+  a2:	fec882        	addi	a8, a8, -2
+  a5:	937a80        	movnez	a7, a10, a8
+  a8:	58c132        	addi	a3, a1, 88
+  ab:	050292        	l8ui	a9, a2, 5
+  ae:	0c2c      	movi.n	a12, 32
+  b0:	119980        	slli	a9, a9, 8
+  b3:	60c162        	addi	a6, a1, 96
+  b6:	050c      	movi.n	a5, 0
+  b8:	0402a2        	l8ui	a10, a2, 4
+  bb:	2099a0        	or	a9, a9, a10
+  be:	0602a2        	l8ui	a10, a2, 6
+  c1:	11aa00        	slli	a10, a10, 16
+  c4:	20aa90        	or	a10, a10, a9
+  c7:	070292        	l8ui	a9, a2, 7
+  ca:	019980        	slli	a9, a9, 24
+  cd:	2099a0        	or	a9, a9, a10
+  d0:	0399      	s32i.n	a9, a3, 0
+  d2:	090292        	l8ui	a9, a2, 9
+  d5:	119980        	slli	a9, a9, 8
+  d8:	0802a2        	l8ui	a10, a2, 8
+  db:	2099a0        	or	a9, a9, a10
+  de:	0a02a2        	l8ui	a10, a2, 10
+  e1:	11aa00        	slli	a10, a10, 16
+  e4:	20aa90        	or	a10, a10, a9
+  e7:	0b0292        	l8ui	a9, a2, 11
+  ea:	019980        	slli	a9, a9, 24
+  ed:	2099a0        	or	a9, a9, a10
+  f0:	024313        	ssi	f1, a3, 8
+  f3:	1399      	s32i.n	a9, a3, 4
+  f5:	210292        	l8ui	a9, a2, 33
+  f8:	119980        	slli	a9, a9, 8
+  fb:	2002a2        	l8ui	a10, a2, 32
+  fe:	2099a0        	or	a9, a9, a10
+ 101:	2202a2        	l8ui	a10, a2, 34
+ 104:	11aa00        	slli	a10, a10, 16
+ 107:	20aa90        	or	a10, a10, a9
+ 10a:	230292        	l8ui	a9, a2, 35
+ 10d:	019980        	slli	a9, a9, 24
+ 110:	2099a0        	or	a9, a9, a10
+ 113:	3399      	s32i.n	a9, a3, 12
+ 115:	110292        	l8ui	a9, a2, 17
+ 118:	119980        	slli	a9, a9, 8
+ 11b:	1002a2        	l8ui	a10, a2, 16
+ 11e:	2099a0        	or	a9, a9, a10
+ 121:	1202a2        	l8ui	a10, a2, 18
+ 124:	11aa00        	slli	a10, a10, 16
+ 127:	20aa90        	or	a10, a10, a9
+ 12a:	130292        	l8ui	a9, a2, 19
+ 12d:	019980        	slli	a9, a9, 24
+ 130:	2099a0        	or	a9, a9, a10
+ 133:	4399      	s32i.n	a9, a3, 16
+ 135:	150292        	l8ui	a9, a2, 21
+ 138:	119980        	slli	a9, a9, 8
+ 13b:	1402a2        	l8ui	a10, a2, 20
+ 13e:	2099a0        	or	a9, a9, a10
+ 141:	1602a2        	l8ui	a10, a2, 22
+ 144:	11aa00        	slli	a10, a10, 16
+ 147:	20aa90        	or	a10, a10, a9
+ 14a:	170292        	l8ui	a9, a2, 23
+ 14d:	019980        	slli	a9, a9, 24
+ 150:	2099a0        	or	a9, a9, a10
+ 153:	5399      	s32i.n	a9, a3, 20
+ 155:	190292        	l8ui	a9, a2, 25
+ 158:	119980        	slli	a9, a9, 8
+ 15b:	1802a2        	l8ui	a10, a2, 24
+ 15e:	2099a0        	or	a9, a9, a10
+ 161:	1a02a2        	l8ui	a10, a2, 26
+ 164:	11aa00        	slli	a10, a10, 16
+ 167:	20aa90        	or	a10, a10, a9
+ 16a:	1b0292        	l8ui	a9, a2, 27
+ 16d:	019980        	slli	a9, a9, 24
+ 170:	2099a0        	or	a9, a9, a10
+ 173:	6399      	s32i.n	a9, a3, 24
+ 175:	2402a2        	l8ui	a10, a2, 36
+ 178:	250292        	l8ui	a9, a2, 37
+ 17b:	119980        	slli	a9, a9, 8
+ 17e:	2099a0        	or	a9, a9, a10
+ 181:	2602a2        	l8ui	a10, a2, 38
+ 184:	11aa00        	slli	a10, a10, 16
+ 187:	20aa90        	or	a10, a10, a9
+ 18a:	270292        	l8ui	a9, a2, 39
+ 18d:	019980        	slli	a9, a9, 24
+ 190:	2099a0        	or	a9, a9, a10
+ 193:	78c1a2        	addi	a10, a1, 120
+ 196:	0000b1        	l32r	a11, fffc0198 <mqtt_format_telemetry_json+0xfffc0198>
+			196: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x18
+ 199:	7399      	s32i.n	a9, a3, 28
+ 19b:	000081        	l32r	a8, fffc019c <mqtt_format_telemetry_json+0xfffc019c>
+			19b: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x3c
+			19b: R_XTENSA_ASM_EXPAND	memcpy
+ 19e:	0008e0        	callx8	a8
+ 1a1:	38c6a2        	addi	a10, a6, 56
+ 1a4:	20a0c2        	movi	a12, 32
+ 1a7:	0000b1        	l32r	a11, fffc01a8 <mqtt_format_telemetry_json+0xfffc01a8>
+			1a7: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x1c
+ 1aa:	000081        	l32r	a8, fffc01ac <mqtt_format_telemetry_json+0xfffc01ac>
+			1aa: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x40
+			1aa: R_XTENSA_ASM_EXPAND	memcpy
+ 1ad:	0008e0        	callx8	a8
+ 1b0:	aba082        	movi	a8, 171
+ 1b3:	10c882        	addi	a8, a8, 16
+ 1b6:	681a      	add.n	a6, a8, a1
+ 1b8:	a35a      	add.n	a10, a3, a5
+ 1ba:	000a03        	lsi	f0, a10, 0
+ 1bd:	fa1010        	abs.s	f1, f0
+ 1c0:	000081        	l32r	a8, fffc01c0 <mqtt_format_telemetry_json+0xfffc01c0>
+			1c0: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x30
+ 1c3:	fa2850        	wfr	f2, a8
+ 1c6:	5b0210        	ult.s	b0, f2, f1
+ 1c9:	7c1076        	bt	b0, 249 <mqtt_format_telemetry_json+0x249>
+			1c9: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x249
+ 1cc:	78c1a2        	addi	a10, a1, 120
+ 1cf:	80aa50        	add	a10, a10, a5
+ 1d2:	000a13        	lsi	f1, a10, 0
+ 1d5:	4b0010        	olt.s	b0, f0, f1
+ 1d8:	6d1076        	bt	b0, 249 <mqtt_format_telemetry_json+0x249>
+			1d8: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x249
+ 1db:	88a082        	movi	a8, 136
+ 1de:	10c882        	addi	a8, a8, 16
+ 1e1:	a81a      	add.n	a10, a8, a1
+ 1e3:	80aa50        	add	a10, a10, a5
+ 1e6:	000a13        	lsi	f1, a10, 0
+ 1e9:	4b0100        	olt.s	b0, f1, f0
+ 1ec:	591076        	bt	b0, 249 <mqtt_format_telemetry_json+0x249>
+			1ec: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x249
+ 1ef:	faa040        	rfr	a10, f0
+ 1f2:	000081        	l32r	a8, fffc01f4 <mqtt_format_telemetry_json+0xfffc01f4>
+			1f2: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x44
+			1f2: R_XTENSA_ASM_EXPAND	__extendsfdf2
+ 1f5:	0008e0        	callx8	a8
+ 1f8:	0000c1        	l32r	a12, fffc01f8 <mqtt_format_telemetry_json+0xfffc01f8>
+			1f8: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x20
+ 1fb:	0aed      	mov.n	a14, a10
+ 1fd:	0bfd      	mov.n	a15, a11
+ 1ff:	06ad      	mov.n	a10, a6
+ 201:	0b2c      	movi.n	a11, 32
+ 203:	000081        	l32r	a8, fffc0204 <mqtt_format_telemetry_json+0xfffc0204>
+			203: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x48
+			203: R_XTENSA_ASM_EXPAND	snprintf
+ 206:	0008e0        	callx8	a8
+ 209:	554b      	addi.n	a5, a5, 4
+ 20b:	20c662        	addi	a6, a6, 32
+ 20e:	a6c566        	bnei	a5, 32, 1b8 <mqtt_format_telemetry_json+0x1b8>
+			20e: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x1b8
+ 211:	043716        	beqz	a7, 258 <mqtt_format_telemetry_json+0x258>
+			211: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x258
+ 214:	1d02d2        	l8ui	a13, a2, 29
+ 217:	11dd80        	slli	a13, a13, 8
+ 21a:	1c0282        	l8ui	a8, a2, 28
+ 21d:	20dd80        	or	a13, a13, a8
+ 220:	f4a182        	movi	a8, 0x1f4
+ 223:	4238d7        	bltu	a8, a13, 269 <mqtt_format_telemetry_json+0x269>
+			223: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x269
+ 226:	aba182        	movi	a8, 0x1ab
+ 229:	10c882        	addi	a8, a8, 16
+ 22c:	0000c1        	l32r	a12, fffc022c <mqtt_format_telemetry_json+0xfffc022c>
+			22c: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x28
+ 22f:	0b2c      	movi.n	a11, 32
+ 231:	a81a      	add.n	a10, a8, a1
+ 233:	000081        	l32r	a8, fffc0234 <mqtt_format_telemetry_json+0xfffc0234>
+			233: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x4c
+			233: R_XTENSA_ASM_EXPAND	snprintf
+ 236:	0008e0        	callx8	a8
+ 239:	2a0282        	l8ui	a8, a2, 42
+ 23c:	000091        	l32r	a9, fffc023c <mqtt_format_telemetry_json+0xfffc023c>
+			23c: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x4
+ 23f:	d8fc      	bnez.n	a8, 280 <mqtt_format_telemetry_json+0x280>
+			23f: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x280
+ 241:	000091        	l32r	a9, fffc0244 <mqtt_format_telemetry_json+0xfffc0244>
+			241: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0xc
+ 244:	000e06        	j	280 <mqtt_format_telemetry_json+0x280>
+			244: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x280
+ 247:	00          	.byte	00
+ 248:	00          	.byte	00
+ 249:	0000b1        	l32r	a11, fffc024c <mqtt_format_telemetry_json+0xfffc024c>
+			249: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x24
+ 24c:	06ad      	mov.n	a10, a6
+ 24e:	000081        	l32r	a8, fffc0250 <mqtt_format_telemetry_json+0xfffc0250>
+			24e: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x50
+			24e: R_XTENSA_ASM_EXPAND	strcpy
+ 251:	0008e0        	callx8	a8
+ 254:	ffec46        	j	209 <mqtt_format_telemetry_json+0x209>
+			254: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x209
+ 257:	00          	.byte	00
+ 258:	eba082        	movi	a8, 235
+ 25b:	10c882        	addi	a8, a8, 16
+ 25e:	0000b1        	l32r	a11, fffc0260 <mqtt_format_telemetry_json+0xfffc0260>
+			25e: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x24
+ 261:	a81a      	add.n	a10, a8, a1
+ 263:	000081        	l32r	a8, fffc0264 <mqtt_format_telemetry_json+0xfffc0264>
+			263: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x54
+			263: R_XTENSA_ASM_EXPAND	strcpy
+ 266:	0008e0        	callx8	a8
+ 269:	aba182        	movi	a8, 0x1ab
+ 26c:	10c882        	addi	a8, a8, 16
+ 26f:	0000b1        	l32r	a11, fffc0270 <mqtt_format_telemetry_json+0xfffc0270>
+			26f: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x24
+ 272:	a81a      	add.n	a10, a8, a1
+ 274:	000081        	l32r	a8, fffc0274 <mqtt_format_telemetry_json+0xfffc0274>
+			274: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x58
+			274: R_XTENSA_ASM_EXPAND	strcpy
+ 277:	0008e0        	callx8	a8
+ 27a:	000091        	l32r	a9, fffc027c <mqtt_format_telemetry_json+0xfffc027c>
+			27a: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x8
+ 27d:	fb8756        	bnez	a7, 239 <mqtt_format_telemetry_json+0x239>
+			27d: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x239
+ 280:	50a182        	movi	a8, 0x150
+ 283:	10c882        	addi	a8, a8, 16
+ 286:	808810        	add	a8, a8, a1
+ 289:	0a0c      	movi.n	a10, 0
+ 28b:	7b48a2        	s8i	a10, a8, 123
+ 28e:	0020c0        	memw
+ 291:	0102a2        	l8ui	a10, a2, 1
+ 294:	11aa80        	slli	a10, a10, 8
+ 297:	000282        	l8ui	a8, a2, 0
+ 29a:	20aa80        	or	a10, a10, a8
+ 29d:	020282        	l8ui	a8, a2, 2
+ 2a0:	118800        	slli	a8, a8, 16
+ 2a3:	2088a0        	or	a8, a8, a10
+ 2a6:	0302e2        	l8ui	a14, a2, 3
+ 2a9:	01ee80        	slli	a14, a14, 24
+ 2ac:	20ee80        	or	a14, a14, a8
+ 2af:	0000a1        	l32r	a10, fffc02b0 <mqtt_format_telemetry_json+0xfffc02b0>
+			2af: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x14
+ 2b2:	002716        	beqz	a7, 2b8 <mqtt_format_telemetry_json+0x2b8>
+			2b2: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x2b8
+ 2b5:	0000a1        	l32r	a10, fffc02b8 <mqtt_format_telemetry_json+0xfffc02b8>
+			2b5: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x10
+ 2b8:	290282        	l8ui	a8, a2, 41
+ 2bb:	118880        	slli	a8, a8, 8
+ 2be:	2802b2        	l8ui	a11, a2, 40
+ 2c1:	2088b0        	or	a8, a8, a11
+ 2c4:	1321f2        	l32i	a15, a1, 76
+ 2c7:	1e02c2        	l8ui	a12, a2, 30
+ 2ca:	1f02d2        	l8ui	a13, a2, 31
+ 2cd:	0000b1        	l32r	a11, fffc02d0 <mqtt_format_telemetry_json+0xfffc02d0>
+			2cd: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x14
+ 2d0:	1f8c      	beqz.n	a15, 2d5 <mqtt_format_telemetry_json+0x2d5>
+			2d0: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x2d5
+ 2d2:	0000b1        	l32r	a11, fffc02d4 <mqtt_format_telemetry_json+0xfffc02d4>
+			2d2: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x10
+ 2d5:	aba0f2        	movi	a15, 171
+ 2d8:	10cff2        	addi	a15, a15, 16
+ 2db:	ff1a      	add.n	a15, a15, a1
+ 2dd:	9189      	s32i.n	a8, a1, 36
+ 2df:	01df82        	addmi	a8, a15, 0x100
+ 2e2:	7189      	s32i.n	a8, a1, 28
+ 2e4:	e0a082        	movi	a8, 224
+ 2e7:	8f8a      	add.n	a8, a15, a8
+ 2e9:	6189      	s32i.n	a8, a1, 24
+ 2eb:	c0a082        	movi	a8, 192
+ 2ee:	8f8a      	add.n	a8, a15, a8
+ 2f0:	5189      	s32i.n	a8, a1, 20
+ 2f2:	a0a082        	movi	a8, 160
+ 2f5:	8f8a      	add.n	a8, a15, a8
+ 2f7:	4189      	s32i.n	a8, a1, 16
+ 2f9:	80a082        	movi	a8, 128
+ 2fc:	8f8a      	add.n	a8, a15, a8
+ 2fe:	3189      	s32i.n	a8, a1, 12
+ 300:	60cf82        	addi	a8, a15, 96
+ 303:	2189      	s32i.n	a8, a1, 8
+ 305:	40cf82        	addi	a8, a15, 64
+ 308:	1189      	s32i.n	a8, a1, 4
+ 30a:	20cf82        	addi	a8, a15, 32
+ 30d:	0189      	s32i.n	a8, a1, 0
+ 30f:	cba182        	movi	a8, 0x1cb
+ 312:	10c882        	addi	a8, a8, 16
+ 315:	b1c9      	s32i.n	a12, a1, 44
+ 317:	81a9      	s32i.n	a10, a1, 32
+ 319:	0000c1        	l32r	a12, fffc031c <mqtt_format_telemetry_json+0xfffc031c>
+			319: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x2c
+ 31c:	1121a2        	l32i	a10, a1, 68
+ 31f:	d1b9      	s32i.n	a11, a1, 52
+ 321:	04bd      	mov.n	a11, a4
+ 323:	c1d9      	s32i.n	a13, a1, 48
+ 325:	d81a      	add.n	a13, a8, a1
+ 327:	0a6192        	s32i	a9, a1, 40
+ 32a:	000081        	l32r	a8, fffc032c <mqtt_format_telemetry_json+0xfffc032c>
+			32a: R_XTENSA_SLOT0_OP	.literal.mqtt_format_telemetry_json+0x5c
+			32a: R_XTENSA_ASM_EXPAND	snprintf
+ 32d:	0008e0        	callx8	a8
+ 330:	0a2d      	mov.n	a2, a10
+ 332:	cf8a96        	bltz	a10, 2e <mqtt_format_telemetry_json+0x2e>
+			332: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x2e
+ 335:	624a40        	saltu	a4, a10, a4
+ 338:	440b      	addi.n	a4, a4, -1
+ 33a:	604040        	neg	a4, a4
+ 33d:	744040        	extui	a4, a4, 0, 8
+ 340:	cec416        	beqz	a4, 30 <mqtt_format_telemetry_json+0x30>
+			340: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x30
+ 343:	ff39c6        	j	2e <mqtt_format_telemetry_json+0x2e>
+			343: R_XTENSA_SLOT0_OP	.text.mqtt_format_telemetry_json+0x2e
+ 346:	00          	.byte	00
+ 347:	00          	.byte	00
+ 348:	0020c0        	memw
+ 34b:	f01d      	retw.n
+
+Disassembly of section .text.mqtt_set_transport_sender:
+
+00000000 <mqtt_set_transport_sender>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <mqtt_set_transport_sender+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.mqtt_set_transport_sender
+   6:	0829      	s32i.n	a2, a8, 0
+   8:	0020c0        	memw
+   b:	f01d      	retw.n
+
+Disassembly of section .text.mqtt_send_telemetry_packet:
+
+00000000 <mqtt_send_telemetry_packet>:
+   0:	066136        	entry	a1, 0x330
+   3:	000071        	l32r	a7, fffc0004 <mqtt_send_telemetry_packet+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.mqtt_send_telemetry_packet
+   6:	0ca382        	movi	a8, 0x30c
+   9:	618a      	add.n	a6, a1, a8
+   b:	40f290        	nsau	a9, a2
+   e:	02ad      	mov.n	a10, a2
+  10:	0020c0        	memw
+  13:	0788      	l32i.n	a8, a7, 0
+  15:	419590        	srli	a9, a9, 5
+  18:	0020c0        	memw
+  1b:	0689      	s32i.n	a8, a6, 0
+  1d:	528c      	beqz.n	a2, 26 <mqtt_send_telemetry_packet+0x26>
+			1d: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x26
+  1f:	180c      	movi.n	a8, 1
+  21:	938930        	movnez	a8, a9, a3
+  24:	489c      	beqz.n	a8, 3c <mqtt_send_telemetry_packet+0x3c>
+			24: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x3c
+  26:	020c      	movi.n	a2, 0
+  28:	0020c0        	memw
+  2b:	002692        	l32i	a9, a6, 0
+  2e:	0020c0        	memw
+  31:	0788      	l32i.n	a8, a7, 0
+  33:	5a1987        	beq	a9, a8, 91 <mqtt_send_telemetry_packet+0x91>
+			33: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x91
+  36:	000081        	l32r	a8, fffc0038 <mqtt_send_telemetry_packet+0xfffc0038>
+			36: R_XTENSA_SLOT0_OP	.literal.mqtt_send_telemetry_packet+0xc
+			36: R_XTENSA_ASM_EXPAND	__stack_chk_fail
+  39:	0008e0        	callx8	a8
+  3c:	000051        	l32r	a5, fffc003c <mqtt_send_telemetry_packet+0xfffc003c>
+			3c: R_XTENSA_SLOT0_OP	.literal.mqtt_send_telemetry_packet+0x4
+  3f:	0588      	l32i.n	a8, a5, 0
+  41:	fe1816        	beqz	a8, 26 <mqtt_send_telemetry_packet+0x26>
+			41: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x26
+  44:	010282        	l8ui	a8, a2, 1
+  47:	118880        	slli	a8, a8, 8
+  4a:	000292        	l8ui	a9, a2, 0
+  4d:	208890        	or	a8, a8, a9
+  50:	020292        	l8ui	a9, a2, 2
+  53:	119900        	slli	a9, a9, 16
+  56:	209980        	or	a9, a9, a8
+  59:	030282        	l8ui	a8, a2, 3
+  5c:	018880        	slli	a8, a8, 24
+  5f:	208890        	or	a8, a8, a9
+  62:	000091        	l32r	a9, fffc0064 <mqtt_send_telemetry_packet+0xfffc0064>
+			62: R_XTENSA_SLOT0_OP	.literal.mqtt_send_telemetry_packet+0x8
+  65:	bdb987        	bgeu	a9, a8, 26 <mqtt_send_telemetry_packet+0x26>
+			65: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x26
+  68:	280282        	l8ui	a8, a2, 40
+  6b:	418780        	srli	a8, a8, 7
+  6e:	fb4856        	bnez	a8, 26 <mqtt_send_telemetry_packet+0x26>
+			6e: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x26
+  71:	21cb      	addi.n	a2, a1, 12
+  73:	00a3c2        	movi	a12, 0x300
+  76:	02bd      	mov.n	a11, a2
+  78:	000081        	l32r	a8, fffc0078 <mqtt_send_telemetry_packet+0xfffc0078>
+			78: R_XTENSA_SLOT0_OP	.literal.mqtt_send_telemetry_packet+0x10
+			78: R_XTENSA_ASM_EXPAND	mqtt_format_telemetry_json
+  7b:	0008e0        	callx8	a8
+  7e:	0acd      	mov.n	a12, a10
+  80:	a21aa6        	blti	a10, 1, 26 <mqtt_send_telemetry_packet+0x26>
+			80: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x26
+  83:	0588      	l32i.n	a8, a5, 0
+  85:	02bd      	mov.n	a11, a2
+  87:	03ad      	mov.n	a10, a3
+  89:	0008e0        	callx8	a8
+  8c:	0a2d      	mov.n	a2, a10
+  8e:	ffe586        	j	28 <mqtt_send_telemetry_packet+0x28>
+			8e: R_XTENSA_SLOT0_OP	.text.mqtt_send_telemetry_packet+0x28
+  91:	0020c0        	memw
+  94:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_push:
+
+00000000 <offline_ringbuf_push>:
+   0:	004136        	entry	a1, 32
+   3:	02bd      	mov.n	a11, a2
+   5:	020c      	movi.n	a2, 0
+   7:	1bbc      	beqz.n	a11, 3c <offline_ringbuf_push+0x3c>
+			7: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_push+0x3c
+   9:	000051        	l32r	a5, fffc000c <offline_ringbuf_push+0xfffc000c>
+			9: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push
+   c:	7fa082        	movi	a8, 127
+   f:	0568      	l32i.n	a6, a5, 0
+  11:	273867        	bltu	a8, a6, 3c <offline_ringbuf_push+0x3c>
+			11: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_push+0x3c
+  14:	cc2c      	movi.n	a12, 44
+  16:	661b      	addi.n	a6, a6, 1
+  18:	000041        	l32r	a4, fffc0018 <offline_ringbuf_push+0xfffc0018>
+			18: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push+0x4
+  1b:	120c      	movi.n	a2, 1
+  1d:	002472        	l32i	a7, a4, 0
+  20:	a08770        	addx4	a8, a7, a7
+  23:	908870        	addx2	a8, a8, a7
+  26:	01c772        	addi	a7, a7, 1
+  29:	0000a1        	l32r	a10, fffc002c <offline_ringbuf_push+0xfffc002c>
+			29: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push+0x8
+  2c:	647070        	extui	a7, a7, 0, 7
+  2f:	a0a8a0        	addx4	a10, a8, a10
+  32:	000081        	l32r	a8, fffc0034 <offline_ringbuf_push+0xfffc0034>
+			32: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push+0xc
+			32: R_XTENSA_ASM_EXPAND	memcpy
+  35:	0008e0        	callx8	a8
+  38:	0479      	s32i.n	a7, a4, 0
+  3a:	0569      	s32i.n	a6, a5, 0
+  3c:	0020c0        	memw
+  3f:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_push_overwrite:
+
+00000000 <offline_ringbuf_push_overwrite>:
+   0:	004136        	entry	a1, 32
+   3:	02bd      	mov.n	a11, a2
+   5:	020c      	movi.n	a2, 0
+   7:	05db16        	beqz	a11, 68 <offline_ringbuf_push_overwrite+0x68>
+			7: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_push_overwrite+0x68
+   a:	000061        	l32r	a6, fffc000c <offline_ringbuf_push_overwrite+0xfffc000c>
+			a: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push_overwrite
+   d:	7fa082        	movi	a8, 127
+  10:	0648      	l32i.n	a4, a6, 0
+  12:	000031        	l32r	a3, fffc0014 <offline_ringbuf_push_overwrite+0xfffc0014>
+			12: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push_overwrite+0x4
+  15:	13b847        	bgeu	a8, a4, 2c <offline_ringbuf_push_overwrite+0x2c>
+			15: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_push_overwrite+0x2c
+  18:	440b      	addi.n	a4, a4, -1
+  1a:	0000a1        	l32r	a10, fffc001c <offline_ringbuf_push_overwrite+0xfffc001c>
+			1a: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push_overwrite+0x8
+  1d:	0a88      	l32i.n	a8, a10, 0
+  1f:	881b      	addi.n	a8, a8, 1
+  21:	648080        	extui	a8, a8, 0, 7
+  24:	0398      	l32i.n	a9, a3, 0
+  26:	0a89      	s32i.n	a8, a10, 0
+  28:	891b      	addi.n	a8, a9, 1
+  2a:	0389      	s32i.n	a8, a3, 0
+  2c:	cc2c      	movi.n	a12, 44
+  2e:	000051        	l32r	a5, fffc0030 <offline_ringbuf_push_overwrite+0xfffc0030>
+			2e: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push_overwrite+0xc
+  31:	0578      	l32i.n	a7, a5, 0
+  33:	a08770        	addx4	a8, a7, a7
+  36:	908870        	addx2	a8, a8, a7
+  39:	000091        	l32r	a9, fffc003c <offline_ringbuf_push_overwrite+0xfffc003c>
+			39: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push_overwrite+0x10
+  3c:	a0a890        	addx4	a10, a8, a9
+  3f:	000081        	l32r	a8, fffc0040 <offline_ringbuf_push_overwrite+0xfffc0040>
+			3f: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_push_overwrite+0x14
+			3f: R_XTENSA_ASM_EXPAND	memcpy
+  42:	0008e0        	callx8	a8
+  45:	0a8d      	mov.n	a8, a10
+  47:	0398      	l32i.n	a9, a3, 0
+  49:	c98c      	beqz.n	a9, 59 <offline_ringbuf_push_overwrite+0x59>
+			49: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_push_overwrite+0x59
+  4b:	1f0a92        	l8ui	a9, a10, 31
+  4e:	4a0c      	movi.n	a10, 4
+  50:	2099a0        	or	a9, a9, a10
+  53:	1f4892        	s8i	a9, a8, 31
+  56:	0020c0        	memw
+  59:	771b      	addi.n	a7, a7, 1
+  5b:	647070        	extui	a7, a7, 0, 7
+  5e:	441b      	addi.n	a4, a4, 1
+  60:	120c      	movi.n	a2, 1
+  62:	006572        	s32i	a7, a5, 0
+  65:	006642        	s32i	a4, a6, 0
+  68:	0020c0        	memw
+  6b:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_pop:
+
+00000000 <offline_ringbuf_pop>:
+   0:	004136        	entry	a1, 32
+   3:	02ad      	mov.n	a10, a2
+   5:	020c      	movi.n	a2, 0
+   7:	daac      	beqz.n	a10, 38 <offline_ringbuf_pop+0x38>
+			7: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_pop+0x38
+   9:	000051        	l32r	a5, fffc000c <offline_ringbuf_pop+0xfffc000c>
+			9: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_pop
+   c:	0568      	l32i.n	a6, a5, 0
+   e:	66ac      	beqz.n	a6, 38 <offline_ringbuf_pop+0x38>
+			e: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_pop+0x38
+  10:	cc2c      	movi.n	a12, 44
+  12:	660b      	addi.n	a6, a6, -1
+  14:	000041        	l32r	a4, fffc0014 <offline_ringbuf_pop+0xfffc0014>
+			14: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_pop+0x4
+  17:	120c      	movi.n	a2, 1
+  19:	002472        	l32i	a7, a4, 0
+  1c:	a08770        	addx4	a8, a7, a7
+  1f:	908870        	addx2	a8, a8, a7
+  22:	01c772        	addi	a7, a7, 1
+  25:	0000b1        	l32r	a11, fffc0028 <offline_ringbuf_pop+0xfffc0028>
+			25: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_pop+0x8
+  28:	647070        	extui	a7, a7, 0, 7
+  2b:	a0b8b0        	addx4	a11, a8, a11
+  2e:	000081        	l32r	a8, fffc0030 <offline_ringbuf_pop+0xfffc0030>
+			2e: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_pop+0xc
+			2e: R_XTENSA_ASM_EXPAND	memcpy
+  31:	0008e0        	callx8	a8
+  34:	0479      	s32i.n	a7, a4, 0
+  36:	0569      	s32i.n	a6, a5, 0
+  38:	0020c0        	memw
+  3b:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_peek:
+
+00000000 <offline_ringbuf_peek>:
+   0:	004136        	entry	a1, 32
+   3:	02ad      	mov.n	a10, a2
+   5:	020c      	movi.n	a2, 0
+   7:	1aac      	beqz.n	a10, 2c <offline_ringbuf_peek+0x2c>
+			7: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_peek+0x2c
+   9:	000081        	l32r	a8, fffc000c <offline_ringbuf_peek+0xfffc000c>
+			9: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_peek
+   c:	0888      	l32i.n	a8, a8, 0
+   e:	a89c      	beqz.n	a8, 2c <offline_ringbuf_peek+0x2c>
+			e: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_peek+0x2c
+  10:	cc2c      	movi.n	a12, 44
+  12:	120c      	movi.n	a2, 1
+  14:	000081        	l32r	a8, fffc0014 <offline_ringbuf_peek+0xfffc0014>
+			14: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_peek+0x8
+  17:	002892        	l32i	a9, a8, 0
+  1a:	a08990        	addx4	a8, a9, a9
+  1d:	908890        	addx2	a8, a8, a9
+  20:	0000b1        	l32r	a11, fffc0020 <offline_ringbuf_peek+0xfffc0020>
+			20: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_peek+0x4
+  23:	a0b8b0        	addx4	a11, a8, a11
+  26:	000081        	l32r	a8, fffc0028 <offline_ringbuf_peek+0xfffc0028>
+			26: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_peek+0xc
+			26: R_XTENSA_ASM_EXPAND	memcpy
+  29:	0008e0        	callx8	a8
+  2c:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_sync_clock:
+
+00000000 <offline_ringbuf_sync_clock>:
+   0:	006136        	entry	a1, 48
+   3:	000081        	l32r	a8, fffc0004 <offline_ringbuf_sync_clock+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_sync_clock
+   6:	086d      	mov.n	a6, a8
+   8:	383827        	bltu	a8, a2, 44 <offline_ringbuf_sync_clock+0x44>
+			8: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0x44
+   b:	628830        	saltu	a8, a8, a3
+   e:	880b      	addi.n	a8, a8, -1
+  10:	608080        	neg	a8, a8
+  13:	748080        	extui	a8, a8, 0, 8
+  16:	a8ec      	bnez.n	a8, 44 <offline_ringbuf_sync_clock+0x44>
+			16: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0x44
+  18:	0c0c      	movi.n	a12, 0
+  1a:	02b327        	bgeu	a3, a2, 20 <offline_ringbuf_sync_clock+0x20>
+			1a: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0x20
+  1d:	ffafc2        	movi	a12, -1
+  20:	000081        	l32r	a8, fffc0020 <offline_ringbuf_sync_clock+0xfffc0020>
+			20: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_sync_clock+0x4
+  23:	c03320        	sub	a3, a3, a2
+  26:	0b0c      	movi.n	a11, 0
+  28:	7faf42        	movi	a4, -129
+  2b:	2c1b      	addi.n	a2, a12, 1
+  2d:	0888      	l32i.n	a8, a8, 0
+  2f:	3189      	s32i.n	a8, a1, 12
+  31:	000081        	l32r	a8, fffc0034 <offline_ringbuf_sync_clock+0xfffc0034>
+			31: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_sync_clock+0x8
+  34:	0888      	l32i.n	a8, a8, 0
+  36:	0000e1        	l32r	a14, fffc0038 <offline_ringbuf_sync_clock+0xfffc0038>
+			36: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_sync_clock+0x14
+  39:	000051        	l32r	a5, fffc003c <offline_ringbuf_sync_clock+0xfffc003c>
+			39: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_sync_clock+0x10
+  3c:	2189      	s32i.n	a8, a1, 8
+  3e:	032182        	l32i	a8, a1, 12
+  41:	0498b7        	bne	a8, a11, 49 <offline_ringbuf_sync_clock+0x49>
+			41: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0x49
+  44:	0020c0        	memw
+  47:	f01d      	retw.n
+  49:	2188      	l32i.n	a8, a1, 8
+  4b:	a8ba      	add.n	a10, a8, a11
+  4d:	64a0a0        	extui	a10, a10, 0, 7
+  50:	118ae0        	slli	a8, a10, 2
+  53:	0000d1        	l32r	a13, fffc0054 <offline_ringbuf_sync_clock+0xfffc0054>
+			53: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_sync_clock+0xc
+  56:	98aa      	add.n	a9, a8, a10
+  58:	9099a0        	addx2	a9, a9, a10
+  5b:	a099d0        	addx4	a9, a9, a13
+  5e:	0109f2        	l8ui	a15, a9, 1
+  61:	11ff80        	slli	a15, a15, 8
+  64:	0009d2        	l8ui	a13, a9, 0
+  67:	20ffd0        	or	a15, a15, a13
+  6a:	0209d2        	l8ui	a13, a9, 2
+  6d:	11dd00        	slli	a13, a13, 16
+  70:	20ddf0        	or	a13, a13, a15
+  73:	0309f2        	l8ui	a15, a9, 3
+  76:	01ff80        	slli	a15, a15, 24
+  79:	20ffd0        	or	a15, a15, a13
+  7c:	5836f7        	bltu	a6, a15, d8 <offline_ringbuf_sync_clock+0xd8>
+			7c: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0xd8
+  7f:	9f3a      	add.n	a9, a15, a3
+  81:	0cdd      	mov.n	a13, a12
+  83:	01b9f7        	bgeu	a9, a15, 88 <offline_ringbuf_sync_clock+0x88>
+			83: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0x88
+  86:	02dd      	mov.n	a13, a2
+  88:	f9ea      	add.n	a15, a9, a14
+  8a:	7d0b      	addi.n	a7, a13, -1
+  8c:	01bfe7        	bgeu	a15, a14, 91 <offline_ringbuf_sync_clock+0x91>
+			8c: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0x91
+  8f:	0d7d      	mov.n	a7, a13
+  91:	043756        	bnez	a7, d8 <offline_ringbuf_sync_clock+0xd8>
+			91: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0xd8
+  94:	4035f7        	bltu	a5, a15, d8 <offline_ringbuf_sync_clock+0xd8>
+			94: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0xd8
+  97:	88aa      	add.n	a8, a8, a10
+  99:	9088a0        	addx2	a8, a8, a10
+  9c:	0000a1        	l32r	a10, fffc009c <offline_ringbuf_sync_clock+0xfffc009c>
+			9c: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_sync_clock+0xc
+  9f:	a088a0        	addx4	a8, a8, a10
+  a2:	74a890        	extui	a10, a9, 8, 8
+  a5:	004892        	s8i	a9, a8, 0
+  a8:	0148a2        	s8i	a10, a8, 1
+  ab:	75a090        	extui	a10, a9, 16, 8
+  ae:	759890        	extui	a9, a9, 24, 8
+  b1:	034892        	s8i	a9, a8, 3
+  b4:	20c892        	addi	a9, a8, 32
+  b7:	0248a2        	s8i	a10, a8, 2
+  ba:	0020c0        	memw
+  bd:	2808a2        	l8ui	a10, a8, 40
+  c0:	290882        	l8ui	a8, a8, 41
+  c3:	118880        	slli	a8, a8, 8
+  c6:	2088a0        	or	a8, a8, a10
+  c9:	108840        	and	a8, a8, a4
+  cc:	084982        	s8i	a8, a9, 8
+  cf:	418880        	srli	a8, a8, 8
+  d2:	094982        	s8i	a8, a9, 9
+  d5:	0020c0        	memw
+  d8:	bb1b      	addi.n	a11, a11, 1
+  da:	ffd806        	j	3e <offline_ringbuf_sync_clock+0x3e>
+			da: R_XTENSA_SLOT0_OP	.text.offline_ringbuf_sync_clock+0x3e
+
+Disassembly of section .text.offline_ringbuf_count:
+
+00000000 <offline_ringbuf_count>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <offline_ringbuf_count+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_count
+   6:	0828      	l32i.n	a2, a8, 0
+   8:	0020c0        	memw
+   b:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_capacity:
+
+00000000 <offline_ringbuf_capacity>:
+   0:	004136        	entry	a1, 32
+   3:	80a022        	movi	a2, 128
+   6:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_is_empty:
+
+00000000 <offline_ringbuf_is_empty>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <offline_ringbuf_is_empty+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_is_empty
+   6:	0828      	l32i.n	a2, a8, 0
+   8:	40f220        	nsau	a2, a2
+   b:	412520        	srli	a2, a2, 5
+   e:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_is_full:
+
+00000000 <offline_ringbuf_is_full>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <offline_ringbuf_is_full+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_is_full
+   6:	7fa022        	movi	a2, 127
+   9:	0888      	l32i.n	a8, a8, 0
+   b:	622280        	saltu	a2, a2, a8
+   e:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_clear:
+
+00000000 <offline_ringbuf_clear>:
+   0:	004136        	entry	a1, 32
+   3:	000091        	l32r	a9, fffc0004 <offline_ringbuf_clear+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_clear
+   6:	080c      	movi.n	a8, 0
+   8:	0989      	s32i.n	a8, a9, 0
+   a:	000091        	l32r	a9, fffc000c <offline_ringbuf_clear+0xfffc000c>
+			a: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_clear+0x4
+   d:	0989      	s32i.n	a8, a9, 0
+   f:	000091        	l32r	a9, fffc0010 <offline_ringbuf_clear+0xfffc0010>
+			f: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_clear+0x8
+  12:	0989      	s32i.n	a8, a9, 0
+  14:	000091        	l32r	a9, fffc0014 <offline_ringbuf_clear+0xfffc0014>
+			14: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_clear+0xc
+  17:	0989      	s32i.n	a8, a9, 0
+  19:	0020c0        	memw
+  1c:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_dropped_count:
+
+00000000 <offline_ringbuf_dropped_count>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <offline_ringbuf_dropped_count+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_dropped_count
+   6:	0828      	l32i.n	a2, a8, 0
+   8:	f01d      	retw.n
+
+Disassembly of section .text.offline_ringbuf_reset_dropped:
+
+00000000 <offline_ringbuf_reset_dropped>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <offline_ringbuf_reset_dropped+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.offline_ringbuf_reset_dropped
+   6:	090c      	movi.n	a9, 0
+   8:	0899      	s32i.n	a9, a8, 0
+   a:	0020c0        	memw
+   d:	f01d      	retw.n
+
+Disassembly of section .text.startup._GLOBAL__sub_I_tinyml_compute_vn_aqi:
+
+00000000 <_GLOBAL__sub_I_tinyml_compute_vn_aqi>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <_GLOBAL__sub_I_tinyml_compute_vn_aqi+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.startup._GLOBAL__sub_I_tinyml_compute_vn_aqi
+   6:	00a092        	movi	a9, 0
+   9:	c0afc2        	movi	a12, -64
+   c:	7fa0b2        	movi	a11, 127
+   f:	01a0d2        	movi	a13, 1
+  12:	80a0a2        	movi	a10, 128
+  15:	298a76        	loop	a10, 42 <_GLOBAL__sub_I_tinyml_compute_vn_aqi+0x42>
+			15: R_XTENSA_SLOT0_OP	.text.startup._GLOBAL__sub_I_tinyml_compute_vn_aqi+0x42
+  18:	204892        	s8i	a9, a8, 32
+  1b:	214892        	s8i	a9, a8, 33
+  1e:	2248c2        	s8i	a12, a8, 34
+  21:	2348b2        	s8i	a11, a8, 35
+  24:	244892        	s8i	a9, a8, 36
+  27:	254892        	s8i	a9, a8, 37
+  2a:	2648c2        	s8i	a12, a8, 38
+  2d:	2748b2        	s8i	a11, a8, 39
+  30:	284892        	s8i	a9, a8, 40
+  33:	294892        	s8i	a9, a8, 41
+  36:	2a4892        	s8i	a9, a8, 42
+  39:	2b48d2        	s8i	a13, a8, 43
+  3c:	0020c0        	memw
+  3f:	2cc882        	addi	a8, a8, 44
+  42:	0020c0        	memw
+  45:	f01d      	retw.n

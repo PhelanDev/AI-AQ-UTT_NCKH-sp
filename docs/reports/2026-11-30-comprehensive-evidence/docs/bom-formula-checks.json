@@ -1,0 +1,209 @@
+[
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J8",
+    "formula": "H8*I8",
+    "cached": "180000",
+    "computed": 180000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J9",
+    "formula": "H9*I9",
+    "cached": "1000000",
+    "computed": 1000000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J10",
+    "formula": "H10*I10",
+    "cached": "350000",
+    "computed": 350000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J11",
+    "formula": "H11*I11",
+    "cached": "500000",
+    "computed": 500000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J12",
+    "formula": "H12*I12",
+    "cached": "500000",
+    "computed": 500000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J13",
+    "formula": "H13*I13",
+    "cached": "150000",
+    "computed": 150000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J14",
+    "formula": "H14*I14",
+    "cached": "500000",
+    "computed": 500000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J15",
+    "formula": "H15*I15",
+    "cached": "0",
+    "computed": 0.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J16",
+    "formula": "H16*I16",
+    "cached": "200000",
+    "computed": 200000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J18",
+    "formula": "H18*I18",
+    "cached": "450000",
+    "computed": 450000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J19",
+    "formula": "H19*I19",
+    "cached": "50000",
+    "computed": 50000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J20",
+    "formula": "H20*I20",
+    "cached": "300000",
+    "computed": 300000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J22",
+    "formula": "H22*I22",
+    "cached": "250000",
+    "computed": 250000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J23",
+    "formula": "H23*I23",
+    "cached": "30000",
+    "computed": 30000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J24",
+    "formula": "H24*I24",
+    "cached": "100000",
+    "computed": 100000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J25",
+    "formula": "H25*I25",
+    "cached": "800000",
+    "computed": 800000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J26",
+    "formula": "H26*I26",
+    "cached": "400000",
+    "computed": 400000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J27",
+    "formula": "H27*I27",
+    "cached": "100000",
+    "computed": 100000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J28",
+    "formula": "H28*I28",
+    "cached": "130000",
+    "computed": 130000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J30",
+    "formula": "H30*I30",
+    "cached": "160000",
+    "computed": 160000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J31",
+    "formula": "H31*I31",
+    "cached": "295000",
+    "computed": 295000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J32",
+    "formula": "H32*I32",
+    "cached": "300000",
+    "computed": 300000.0,
+    "matches": true
+  },
+  {
+    "file": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheet": "xl/worksheets/sheet1.xml",
+    "cell": "J34",
+    "formula": "SUM(J8:J32)",
+    "cached": "6745000",
+    "computed": 6745000.0,
+    "matches": true
+  }
+]

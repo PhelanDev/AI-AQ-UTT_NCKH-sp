@@ -1,0 +1,33 @@
+================================================================================
+CHALLENGER 1 (M1-R2) INDEPENDENT FIRMWARE ADVERSARIAL STRESS TEST
+================================================================================
+
+[SECTION 1: RH Boundary Transitions (59.9% -> 60.1%, PM=150 ug/m3)]
+ -> CO2=400 ppm: PM(59.9%)=127.37, PM(60.1%)=126.87, Delta=0.4956 ug/m3 (Target <= 2.0)
+ -> CO2=800 ppm: PM(59.9%)=136.55, PM(60.1%)=136.25, Delta=0.2946 ug/m3 (Target <= 2.0)
+ -> CO2=1500 ppm: PM(59.9%)=148.62, PM(60.1%)=148.59, Delta=0.0302 ug/m3 (Target <= 2.0)
+
+[SECTION 2: CO2 Boundary Transitions (795 -> 805 ppm, PM=150 ug/m3)]
+ -> RH=30%: PM(795)=149.75, PM(805)=149.76, Delta=0.0051 ug/m3 (Target <= 2.0)
+ -> RH=35%: PM(795)=149.49, PM(805)=149.51, Delta=0.0104 ug/m3 (Target <= 2.0)
+ -> RH=55%: PM(795)=142.33, PM(805)=142.48, Delta=0.1582 ug/m3 (Target <= 2.0)
+ -> RH=85%: PM(795)=97.77, PM(805)=98.85, Delta=1.0769 ug/m3 (Target <= 2.0)
+
+[SECTION 3: Extreme Air Conditions]
+ -> Dry Dust Storm (RH=20%, PM=250): Out=249.84 ug/m3, c_eff=0.9993 (Target: [0.95, 1.05])
+ -> Dense Fog (RH=95%, CO2=420, Gas=0): raw_c=0.2500, c_eff=0.3906 (Target: <= 0.65)
+ -> High-CO2 Smoke (RH=95%, CO2=2000, Gas=800): raw_c=0.9938, c_eff=0.9999 (Target: >= 0.85)
+
+[SECTION 4: Closed Dry AC Room (RH=35%, CO2=850 ppm, PM=50 ug/m3)]
+ -> Dry AC Room (RH=35%, CO2=850 ppm): Out=49.93 ug/m3, c_eff=0.9987 (Target: >= 0.98)
+
+[SECTION 5: 50,000 Continuous Inferences Stress Test]
+ -> Completed 50,000 inferences in 0.0390 s
+ -> Average latency: 0.78 us (Target < 50 us)
+ -> Total heap allocated: 0 bytes (Target: 0B)
+ -> Total NaNs: 0, Infs: 0 (Target: 0)
+ -> Checksum: 9364671.77
+
+================================================================================
+CHALLENGER 1 FIRMWARE VERDICT: APPROVE (All checks PASSED!)
+================================================================================

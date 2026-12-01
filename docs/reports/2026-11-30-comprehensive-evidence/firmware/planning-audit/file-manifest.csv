@@ -1,0 +1,61 @@
+path,lines,bytes,sha256,coverage
+plans/261101-1905-tinyml-edge-sensor-box/plan.md,142,13300,dc6152047e904ab1559a1361ae068b5591a537907f407163622833604ffd93d6,full semantic read
+plans/261102-1044-multisensor-ai-training/plan.md,121,13475,413161c6fe10b74581ace92772f7ecb7c878a4e56076711d5de6962df2b03126,full semantic read
+plans/261104-1125-fix-ai-models-bugs/plan.md,240,24751,4a070006c64a0000bf1360e996af5da6d00c6a372ed6a45f5b383a6d65de1345,full semantic read
+plans/261104-2044-deep-learning-upgrade-4-phases/plan.md,287,24335,14a755ce924ce75a60600f54042c419e75aa7430c5be8e93095b2a2ff1f8e096,full semantic read
+plans/261106-0950-fix-dl-models-limitations/plan.md,176,16487,43ba65de3524375dddd03627cabc69a56f1e9bfe175d64144f544dda2400afe1,full semantic read
+plans/261106-1239-fix-train-all-central-ai/plan.md,53,6221,4a0687dd30dac6d1c4372544cc6498c0f51e0d480ef39ef53362b46ec0d642ab,full semantic read
+plans/261108-1740-esp32s3-fw-15min-duty-cycle/plan.md,14,2124,c1604096b2862fe202d14040b5a1634ab1484e74c29a44ce7d2da5e1a02c7166,full semantic read
+plans/261108-1805-v5-prototype-forecast-heatmap/plan.md,147,16293,2f82ee892909b2fb1e40442c90b00820ce15d922af15b0a1d7762e67677fc38d,full semantic read
+plans/261108-2245-esp32-burst-sampling-denoise/plan.md,61,5128,fa270381bfaf0c13ac4486c9268f1685522dd27f314c2c91920e79971be08e1d,full semantic read
+plans/261108-2325-web-dashboard-map-v5/plan.md,92,7591,675095f5e5c21b77cfc41904fdd48bd419b3307fa54fbbe6c78e7b6c166e0aac,full semantic read
+plans/261109-0030-esp32s3-platformio-sht40-hw-integration/plan.md,53,4278,4255bc63a60ea7ed91c72a163f1534639a468bec1d1450762daa3ee9b2f7a39e,full semantic read
+plans/261109-0040-esp32-st7789-lcd-spi-driver/plan.md,53,4446,a64d3a7173e2022fe35f0dfce5ddec4b73e831f8c9774da8c9ee13dc0faca4b7,full semantic read
+plans/261110-1840-create-aq-lite-project/plan.md,66,5425,5443910c9bcc2ad40b3e4ab582dae7b0b724084c8f5f282ebc48b08779475de1,full semantic read
+plans/261110-1848-student-model-cutdown/plan.md,394,18828,8de10263b57b09254939717ae875e43bfdc66e3475d974884600433b7cb33467,full semantic read
+plans/261110-1909-student-edition-sweet-spot/plan.md,401,18978,152c41fcc53ada25053ad5a8bc069c0c4ccfc3ff1f701e360d1d0eb6a8d75a27,full semantic read
+plans/261113-2250-dashboard-redesign-dark-monochrome/plan.md,238,14238,196f11d300d8fd7d8f783c24063fed6db4f3ea647c04f57a31b772f1af1b9352,full semantic read
+plans/261114-1435-mobile-responsive-theme-toggle/plan.md,438,20140,64091c991e8894a0f9525e1fb98860941946d5fa358753a51aa2dc58a58faa92,full semantic read
+plans/261114-1645-mobile-map-chart-optimization/plan.md,316,16201,79f4603a66a587f86e2bcfce72864dcde88c5a15d8b0b77fdb7d387b17f3321e,full semantic read
+plans/261117-2125-fix-audit-findings/plan.md,72,8640,5203eae9cdf4148e21b5c3396078fdcba20d35f119a6a4ba6a468dcd27e3c053,full semantic read
+plans/reports/cook-261109-0055-software-progress-report-v5.md,28,2047,6e9939fd3903b8897440206b799fa378033b8c6760b9af8038fe32836ba6455b,full semantic read
+docs/superpowers/plans/2026-11-06-fix-dl-models-limitations.md,176,16487,a3d45a4fd66b19410346bd5710ed160390d9a5f008e4c178bde472db9f0454e8,full semantic read
+docs/superpowers/plans/2026-11-08-esp32s3-fw-and-15min-duty-cycle-plan.md,188,13801,832269416b76a797103422c312623382a6d8098d9774197673ab575cf684d213,full semantic read
+docs/superpowers/specs/2026-11-04-deep-learning-upgrade-design.md,70,8486,d632de23ac810da8b0063d754bbf7912f21ad1fe4eb49e01d5edd3554f436b8b,full semantic read
+.superpowers/sdd/.gitignore,2,14,240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d,machine inventory only; not read semantically
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/final-review-package.diff,3395,350236,82e99642ccecbd803b905be5d9716201ba01d481a3236fbf5983fb77dae573b1,machine inventory only; not read semantically
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/progress.md,33,3343,e873a8559f462c08b27b0b52c64fbfc3a4527606df2ccf14a4ecc3d6a6d2196c,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-1-brief.md,41,3601,dd0a56cfa6ccc04993cb571d42886d0b2bda934a858f5c4684579660d020326b,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-1-report.md,94,7949,396a7602f4004546c7e1f7c06065fb3430db620d389f4ea944e9359ff3accc4d,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-1-review-package.diff,1130,84746,65bc2c2edafb21b07d5d31fb57f43d14dcb0072d0a4b45c14a065bfc4a7fb9bc,machine inventory only; not read semantically
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-2-brief.md,61,4671,a4fda87097aac4ebe07cc0dc216fcab357cf0f6fb0ad290b2ffaf5d853622cde,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-2-report.md,113,8717,037cf41b757736f4ca7cd287b8b07be52f6eb46d84f73f053edec59c6f055230,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-2-review-package.diff,760,64384,06de8fea07a2198431b35f400ffd5197cd39328812245190aa2b11f858386f17,machine inventory only; not read semantically
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-3-brief.md,62,4355,cc9237e40e3584b218d30a84b102d0f4cf59eddac166572674b9bcd5d0351b49,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-3-report.md,132,10500,696064b85f9a9b50d00a20ee19d0c14430f07d5c3c167b27ca0338f268a91f37,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-3-review-package.diff,900,78980,b6bbd7d00724dd461553f52e6424d48d0d97f448f701c462b354ef243366904b,machine inventory only; not read semantically
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-brief.md,28,2734,c912749c9bcc4e372f5eaa0369c2d14a519600d4ecb8fa745bc69472dbab103f,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md,103,10243,688feecb804705b65d83974f91ec965c104a49de0e171361bfa441abc4b4fa61,full semantic read
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-review-package-utf8.diff,636,79315,f16488c6e624ade9c800cbf7eed65cf428650f68436cd86c84a9a738488583ee,machine inventory only; not read semantically
+.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-review-package.diff,636,124846,40a688ce2c3a5d5af2ef1feaa6be0c9122e8c002706f962552c34dfd87787de2,machine inventory only; not read semantically
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/progress.md,30,4978,5d1d733ebddd0e9e7b205fe4a098a567d0b347d80aeec0790d1c634df0498cf5,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-1-brief.md,70,7068,012ad8a07c7a1a34d5c4606d640cd3b794bcbd16afc411ca3e8d439d3333dfb7,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-1-diff.txt,413,20114,f3062bb2728b51aad129550959e096e87249150bb8ee0d6e730b2dcaf2b11845,machine inventory only; not read semantically
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-1-report.md,44,4553,fb3d7ee48e58c7dcdc942aa6fba6bafb4caf231e7b2eec93be206f81f9d703b6,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-2-brief.md,52,5398,5c8a2718b04885b717cf2bb3310a59692cc81986dfc9ef3ed120054797825e03,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-2-diff.txt,1082,51193,76da1bd53a0334b2e19e8c3a75eb25b3a81cd2d2f2a55fde8db7c410af3ec016,machine inventory only; not read semantically
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-2-report.md,46,3665,30f70eb701d8ea33d0ef7d1c46a8e3b27c9b0d389272c1b440bdc27caa019943,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-brief.md,53,4132,5bc65d89060167241384ba5ee90488f4128e67c7fbf4db5d45019c370a257352,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-diff.txt,419,21356,e3b245208fca471e6f9033123da01c937ed1d803a03df02680d2974e943a4896,machine inventory only; not read semantically
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-report.md,50,4275,4cf983c83f67d8bc0ef321694af5486c17c518a572a63b379471609350b4cf0d,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-4-brief.md,40,4524,4de6b85d86d60badb6ff40242deb290ec149ed5310448437c5fa71429f4b1bea,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-4-diff.txt,1264,51214,385f9ae5fc4b2a4c1d629fc715477223b4fa0750ea23ca9bb131e452e0ffbee6,machine inventory only; not read semantically
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-4-report.md,99,6790,f7334761b6fd11e5d3bf1acd1f984c95494781095994622f1a6a3468f078c207,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-5-brief.md,40,3610,1f2ea9d70a20b8395758573226df675d73fea44650abea0f4b33393047a2c99a,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-5-diff.txt,349,14660,3539969848b750d2ec6b951d866be1c17b5b79ebfa92b731750b0e93f46ac777,machine inventory only; not read semantically
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-5-report.md,110,6806,258cdd0dd8b39cc427887c84936df5bbe89596989be10a59a98473d44fc17b1a,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-6-brief.md,21,1558,2ece505e91a02b0ed0f5657792e965aae8a50cc14030ac18e7147965cc68aa34,full semantic read
+.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-6-report.md,131,9678,f1a94bc9cfacd3e2374a2f9c2d6110494b855a2b276563fa608efe61e2d3825f,full semantic read
+.superpowers/sdd/261108-1805-v5-prototype-forecast-heatmap/progress.md,10,697,ed8ea05a992bccb49bc675320887b4c2ecaab514871eec51d99bcb6cf2c3e7aa,full semantic read
+.superpowers/sdd/dashboard-redesign/brief-task-1.md,37,2342,95c1956613d52130b5279f19b4a4fdc18c6c5af7a8428c7ff4baa258819e9e96,full semantic read
+.superpowers/sdd/dashboard-redesign/progress.md,14,1105,66ec8cc0265b3eacde79018b08463645ed0af62235e8c2013e36daa3d430162b,full semantic read

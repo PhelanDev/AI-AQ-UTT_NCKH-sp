@@ -1,0 +1,4199 @@
+[
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_footer.docx",
+    "paragraphs_by_part": {
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1866,
+        "sha256": "98da1c3b53db2295e8bf7570d35f0c59f98f650930a9b61be218fb8b9a04a101",
+        "elements": 16
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 1597,
+        "sha256": "d8fac257e3af9530717ec94f57395b0d95962744a56355a84fada4d008c4927d",
+        "elements": 8
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1355,
+        "sha256": "125a941674a26403972a869dd60fcdb82da089ff35ac3b297be07240db44afd2",
+        "elements": 10
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1713,
+        "sha256": "6f13e7837ad194e0e6279612bb6c8221fc2bf6aeaec6f12d6de6c45ad21fd726",
+        "elements": 19
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_footer_tab.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 1,
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1866,
+        "sha256": "98da1c3b53db2295e8bf7570d35f0c59f98f650930a9b61be218fb8b9a04a101",
+        "elements": 16
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 1665,
+        "sha256": "7c5fec9deb18a13338b8027d4023e4e7da2735b598773dd1fb36529c5416380d",
+        "elements": 11
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1355,
+        "sha256": "125a941674a26403972a869dd60fcdb82da089ff35ac3b297be07240db44afd2",
+        "elements": 10
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1967,
+        "sha256": "2cc4951179be2c03d8742277e56c8fd97f2efe3452a49e8a0e9369ec58225614",
+        "elements": 28
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_formatted.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1738,
+        "sha256": "66c84fb7a6aa3c4ead49f895e4a7044df1fb57de1ed76d09b2686e91f5bed5b4",
+        "elements": 15
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 2730,
+        "sha256": "62aea9ce3ac4e6f17f15b0d9d0d59ac00f29ca3fd54d2227a61112d2d155b539",
+        "elements": 52
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1227,
+        "sha256": "1e7f0eb144a98e199249314f61ff32a8de2a27e56d8e9ee6b524e1c6b235d377",
+        "elements": 9
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_formula.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1738,
+        "sha256": "66c84fb7a6aa3c4ead49f895e4a7044df1fb57de1ed76d09b2686e91f5bed5b4",
+        "elements": 15
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 1981,
+        "sha256": "27b41b697c823f0a2eb2b6597dd87ae000c8400bf8a5038c1dfab94e6b3123d6",
+        "elements": 22
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1227,
+        "sha256": "1e7f0eb144a98e199249314f61ff32a8de2a27e56d8e9ee6b524e1c6b235d377",
+        "elements": 9
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_img.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1788,
+        "sha256": "1a1b7bf7aeab6ab754ba491b21600be5de0b06b910a5e1034eed09dfba6f5f1e",
+        "elements": 16
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 2781,
+        "sha256": "bd500c6e0b036399195e29dd49f9330f970e4ff0988c98e09da29f54be14687b",
+        "elements": 46
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1359,
+        "sha256": "dc5eaed833ad9f3e84a8a809036e4d4cd217373c559111f2460655c102596c4d",
+        "elements": 10
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      }
+    ],
+    "media": [
+      {
+        "part": "word/media/image1.png",
+        "bytes": 1020445,
+        "sha256": "6bbb030a8f5339eb19b8f63c61cb78f746fc4b7a457556482579db72d64aafbf"
+      }
+    ]
+  },
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_output.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 7
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1738,
+        "sha256": "66c84fb7a6aa3c4ead49f895e4a7044df1fb57de1ed76d09b2686e91f5bed5b4",
+        "elements": 15
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 3657,
+        "sha256": "34a4ff463c08cfd1daf303bb2c7b7bae83c721792f169f2688a596815f9ef721",
+        "elements": 100
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1227,
+        "sha256": "1e7f0eb144a98e199249314f61ff32a8de2a27e56d8e9ee6b524e1c6b235d377",
+        "elements": 9
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_sec.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 2,
+      "word/header1.xml": 1,
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1994,
+        "sha256": "479ad1a2258771db93540fbde6ad43e861d8d39dd2559e3f6db17286b11cc6ab",
+        "elements": 17
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 2039,
+        "sha256": "fa8cf4f6a5b9a3088fe89285b925cbc193a3b8a74d72aef216b5aba177336de3",
+        "elements": 22
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1484,
+        "sha256": "157ed86827865b095c9c6b39e7c3451315a4b0d6127daa8636026684d8b9df89",
+        "elements": 11
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/header1.xml",
+        "bytes": 1529,
+        "sha256": "b1b5d1d8538bd0da88227e08cf523e23646c8526a18ca51ec6571d948faa3960",
+        "elements": 12
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1513,
+        "sha256": "a642d8f871cd9265495c8bc416e1947d8d5f509e8db38d448900cebf80a4485f",
+        "elements": 12
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": ".agents/teamwork/worker_m4_docx/test_tbl.docx",
+    "paragraphs_by_part": {},
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1738,
+        "sha256": "66c84fb7a6aa3c4ead49f895e4a7044df1fb57de1ed76d09b2686e91f5bed5b4",
+        "elements": 15
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 4450,
+        "sha256": "7c6c85f18727bd4b318c543127cf5f6b8c8e1c9923c84ecd100438cda75a5d7f",
+        "elements": 123
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1227,
+        "sha256": "1e7f0eb144a98e199249314f61ff32a8de2a27e56d8e9ee6b524e1c6b235d377",
+        "elements": 9
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": "docs/hardware/AirGradient_OpenAir_Final_CustomBOM.xlsx",
+    "sheets": [
+      {
+        "name": "Final_Custom_BOM",
+        "sheetId": "1",
+        "state": "visible",
+        "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId2"
+      }
+    ],
+    "worksheets": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "rows": [
+          {
+            "row": "2",
+            "cells": [
+              {
+                "cell": "B2",
+                "type": "s",
+                "value": "BẢNG KÊ THIẾT BỊ & MODULE CHÍNH - TRẠM AIRGRADIENT OPEN AIR",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "3",
+            "cells": [
+              {
+                "cell": "B3",
+                "type": "s",
+                "value": "Cấu hình: Trạm ngoài trời độc lập dùng Module SIMCOM A7677S GNSS + ESP32-S3 + Màn hình 2.8\" + Pin LiFePO4 & Sạc NLMT",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "4",
+            "cells": [
+              {
+                "cell": "B4",
+                "type": "s",
+                "value": "Bo mạch chính tự vẽ tích hợp | Đồng bộ tên mã linh kiện & giá kê khai thực tế | Đơn vị: VNĐ",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "6",
+            "cells": [
+              {
+                "cell": "B6",
+                "type": "s",
+                "value": "STT",
+                "formula": null
+              },
+              {
+                "cell": "C6",
+                "type": "s",
+                "value": "Phân nhóm thiết bị",
+                "formula": null
+              },
+              {
+                "cell": "D6",
+                "type": "s",
+                "value": "Mã hiệu / Model",
+                "formula": null
+              },
+              {
+                "cell": "E6",
+                "type": "s",
+                "value": "Tên thiết bị / Module",
+                "formula": null
+              },
+              {
+                "cell": "F6",
+                "type": "s",
+                "value": "Thông số kỹ thuật & Mô tả chi tiết",
+                "formula": null
+              },
+              {
+                "cell": "G6",
+                "type": "s",
+                "value": "ĐVT",
+                "formula": null
+              },
+              {
+                "cell": "H6",
+                "type": "s",
+                "value": "Số lượng",
+                "formula": null
+              },
+              {
+                "cell": "I6",
+                "type": "s",
+                "value": "Đơn giá (VNĐ)",
+                "formula": null
+              },
+              {
+                "cell": "J6",
+                "type": "s",
+                "value": "Thành tiền (VNĐ)",
+                "formula": null
+              },
+              {
+                "cell": "K6",
+                "type": "s",
+                "value": "Hãng sản xuất / Xuất xứ",
+                "formula": null
+              },
+              {
+                "cell": "L6",
+                "type": "s",
+                "value": "Mục đích sử dụng trong hệ thống",
+                "formula": null
+              },
+              {
+                "cell": "M6",
+                "type": "s",
+                "value": "Ghi chú bổ sung",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "7",
+            "cells": [
+              {
+                "cell": "B7",
+                "type": "s",
+                "value": "I. KHỐI TRẠM ĐO AIR QUALITY (THIẾT BỊ & CẢM BIẾN CHÍNH)",
+                "formula": null
+              },
+              {
+                "cell": "C7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "D7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "E7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "F7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "G7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "H7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "I7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "J7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "K7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "L7",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "M7",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "8",
+            "cells": [
+              {
+                "cell": "B8",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "C8",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D8",
+                "type": "s",
+                "value": "ESP32-S3 (WROOM-1 / DevKit)",
+                "formula": null
+              },
+              {
+                "cell": "E8",
+                "type": "s",
+                "value": "Module Vi điều khiển trung tâm",
+                "formula": null
+              },
+              {
+                "cell": "F8",
+                "type": "s",
+                "value": "32-bit Dual-Core Xtensa LX7 240MHz, 8MB/16MB Flash, 45 GPIO, 3 UART phần cứng độc lập, Wi-Fi 2.4GHz + BLE 5.0",
+                "formula": null
+              },
+              {
+                "cell": "G8",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H8",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I8",
+                "type": "n",
+                "value": "180000",
+                "formula": null
+              },
+              {
+                "cell": "J8",
+                "type": "n",
+                "value": "180000",
+                "formula": "H8*I8"
+              },
+              {
+                "cell": "K8",
+                "type": "s",
+                "value": "Espressif Systems",
+                "formula": null
+              },
+              {
+                "cell": "L8",
+                "type": "s",
+                "value": "Bo xử lý trung tâm nhiều chân UART, gánh cùng lúc Dual PM + CO2 + A7677S",
+                "formula": null
+              },
+              {
+                "cell": "M8",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "9",
+            "cells": [
+              {
+                "cell": "B9",
+                "type": "n",
+                "value": "2",
+                "formula": null
+              },
+              {
+                "cell": "C9",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D9",
+                "type": "s",
+                "value": "SenseAir S8 (LP/0053)",
+                "formula": null
+              },
+              {
+                "cell": "E9",
+                "type": "s",
+                "value": "Cảm biến khí Carbon Dioxide (CO₂)",
+                "formula": null
+              },
+              {
+                "cell": "F9",
+                "type": "s",
+                "value": "Công nghệ quang học hồng ngoại NDIR, dải đo 400-2000 ppm (mở rộng 10.000 ppm), độ bền 15 năm",
+                "formula": null
+              },
+              {
+                "cell": "G9",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H9",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I9",
+                "type": "n",
+                "value": "1000000",
+                "formula": null
+              },
+              {
+                "cell": "J9",
+                "type": "n",
+                "value": "1000000",
+                "formula": "H9*I9"
+              },
+              {
+                "cell": "K9",
+                "type": "s",
+                "value": "SenseAir (Thụy Điển)",
+                "formula": null
+              },
+              {
+                "cell": "L9",
+                "type": "s",
+                "value": "Đo nồng độ CO2 khí quyển ngoài trời chuẩn NDIR",
+                "formula": null
+              },
+              {
+                "cell": "M9",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "10",
+            "cells": [
+              {
+                "cell": "B10",
+                "type": "n",
+                "value": "3",
+                "formula": null
+              },
+              {
+                "cell": "C10",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D10",
+                "type": "s",
+                "value": "Sensirion SGP41",
+                "formula": null
+              },
+              {
+                "cell": "E10",
+                "type": "s",
+                "value": "Module Cảm biến khí TVOC & NOx",
+                "formula": null
+              },
+              {
+                "cell": "F10",
+                "type": "s",
+                "value": "Cảm biến MOX đa kênh tích hợp Gas Index Algorithm xuất chỉ số TVOC Index và NOx Index (1-500)",
+                "formula": null
+              },
+              {
+                "cell": "G10",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H10",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I10",
+                "type": "n",
+                "value": "350000",
+                "formula": null
+              },
+              {
+                "cell": "J10",
+                "type": "n",
+                "value": "350000",
+                "formula": "H10*I10"
+              },
+              {
+                "cell": "K10",
+                "type": "s",
+                "value": "Sensirion (Thụy Sĩ)",
+                "formula": null
+              },
+              {
+                "cell": "L10",
+                "type": "s",
+                "value": "Đo khí thải giao thông và hợp chất hữu cơ bay hơi",
+                "formula": null
+              },
+              {
+                "cell": "M10",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "11",
+            "cells": [
+              {
+                "cell": "B11",
+                "type": "n",
+                "value": "4",
+                "formula": null
+              },
+              {
+                "cell": "C11",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D11",
+                "type": "s",
+                "value": "Plantower PMS7003 (PM1)",
+                "formula": null
+              },
+              {
+                "cell": "E11",
+                "type": "s",
+                "value": "Cảm biến Bụi mịn Laser chính",
+                "formula": null
+              },
+              {
+                "cell": "F11",
+                "type": "s",
+                "value": "Cảm biến laser thế hệ mới siêu mỏng, đo nồng độ hạt PM0.3 count, PM1.0, PM2.5, PM10 (0-1000 µg/m³)",
+                "formula": null
+              },
+              {
+                "cell": "G11",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H11",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I11",
+                "type": "n",
+                "value": "500000",
+                "formula": null
+              },
+              {
+                "cell": "J11",
+                "type": "n",
+                "value": "500000",
+                "formula": "H11*I11"
+              },
+              {
+                "cell": "K11",
+                "type": "s",
+                "value": "Plantower",
+                "formula": null
+              },
+              {
+                "cell": "L11",
+                "type": "s",
+                "value": "Cảm biến đo nồng độ bụi laser chính",
+                "formula": null
+              },
+              {
+                "cell": "M11",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "12",
+            "cells": [
+              {
+                "cell": "B12",
+                "type": "n",
+                "value": "5",
+                "formula": null
+              },
+              {
+                "cell": "C12",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D12",
+                "type": "s",
+                "value": "Plantower PMS7003 (PM2)",
+                "formula": null
+              },
+              {
+                "cell": "E12",
+                "type": "s",
+                "value": "Cảm biến Bụi mịn Laser phụ (Dual PM)",
+                "formula": null
+              },
+              {
+                "cell": "F12",
+                "type": "s",
+                "value": "Cảm biến bụi laser thứ 2 chạy song song cấu hình Dual PM để đối chiếu sai số chéo và dự phòng ngoài trời",
+                "formula": null
+              },
+              {
+                "cell": "G12",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H12",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I12",
+                "type": "n",
+                "value": "500000",
+                "formula": null
+              },
+              {
+                "cell": "J12",
+                "type": "n",
+                "value": "500000",
+                "formula": "H12*I12"
+              },
+              {
+                "cell": "K12",
+                "type": "s",
+                "value": "Plantower",
+                "formula": null
+              },
+              {
+                "cell": "L12",
+                "type": "s",
+                "value": "Đối chiếu sai số chéo, phát hiện kẹt bẩn ngoài trời",
+                "formula": null
+              },
+              {
+                "cell": "M12",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "13",
+            "cells": [
+              {
+                "cell": "B13",
+                "type": "n",
+                "value": "6",
+                "formula": null
+              },
+              {
+                "cell": "C13",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D13",
+                "type": "s",
+                "value": "Sensirion SHT40",
+                "formula": null
+              },
+              {
+                "cell": "E13",
+                "type": "s",
+                "value": "Cảm biến Nhiệt độ & Độ ẩm phụ trợ",
+                "formula": null
+              },
+              {
+                "cell": "F13",
+                "type": "s",
+                "value": "Độ chính xác cao (±0.2°C, ±1.8% RH), giao tiếp I2C, dùng bù nhiệt nội suy cho bo mạch",
+                "formula": null
+              },
+              {
+                "cell": "G13",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H13",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I13",
+                "type": "n",
+                "value": "150000",
+                "formula": null
+              },
+              {
+                "cell": "J13",
+                "type": "n",
+                "value": "150000",
+                "formula": "H13*I13"
+              },
+              {
+                "cell": "K13",
+                "type": "s",
+                "value": "Sensirion (Thụy Sĩ)",
+                "formula": null
+              },
+              {
+                "cell": "L13",
+                "type": "s",
+                "value": "Giám sát vi khí hậu và bù ẩm cho buồng laser",
+                "formula": null
+              },
+              {
+                "cell": "M13",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "14",
+            "cells": [
+              {
+                "cell": "B14",
+                "type": "n",
+                "value": "7",
+                "formula": null
+              },
+              {
+                "cell": "C14",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D14",
+                "type": "s",
+                "value": "Mạch kết nối (Main Board Custom)",
+                "formula": null
+              },
+              {
+                "cell": "E14",
+                "type": "s",
+                "value": "Bo mạch in chính trạm đo (Tự thiết kế)",
+                "formula": null
+              },
+              {
+                "cell": "F14",
+                "type": "s",
+                "value": "Bo mạch 2 lớp tự vẽ, tích hợp sẵn ESP32-S3, chân cắm sensor và khe cắm Module SIMCOM A7677S GNSS",
+                "formula": null
+              },
+              {
+                "cell": "G14",
+                "type": "s",
+                "value": "Tấm",
+                "formula": null
+              },
+              {
+                "cell": "H14",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I14",
+                "type": "n",
+                "value": "500000",
+                "formula": null
+              },
+              {
+                "cell": "J14",
+                "type": "n",
+                "value": "500000",
+                "formula": "H14*I14"
+              },
+              {
+                "cell": "K14",
+                "type": "s",
+                "value": "JLCPCB / PCBWay",
+                "formula": null
+              },
+              {
+                "cell": "L14",
+                "type": "s",
+                "value": "Mạch nền tích hợp toàn bộ hệ thống không cần card mở rộng",
+                "formula": null
+              },
+              {
+                "cell": "M14",
+                "type": "s",
+                "value": "Dự tính cập nhật sau khi hoàn thiện mạch, giá hiện tại là ước tính tạm thời",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "15",
+            "cells": [
+              {
+                "cell": "B15",
+                "type": "n",
+                "value": "8",
+                "formula": null
+              },
+              {
+                "cell": "C15",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D15",
+                "type": "s",
+                "value": "OpenAir ASA Enclosure",
+                "formula": null
+              },
+              {
+                "cell": "E15",
+                "type": "s",
+                "value": "Vỏ hộp ngoài trời in 3D chống thời tiết",
+                "formula": null
+              },
+              {
+                "cell": "F15",
+                "type": "s",
+                "value": "In 3D bằng nhựa kỹ thuật ASA (hoặc PETG) chống tia cực tím (UV), thiết kế khí động học che mưa hắt",
+                "formula": null
+              },
+              {
+                "cell": "G15",
+                "type": "s",
+                "value": "Bộ",
+                "formula": null
+              },
+              {
+                "cell": "H15",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I15",
+                "type": "n",
+                "value": "0",
+                "formula": null
+              },
+              {
+                "cell": "J15",
+                "type": "n",
+                "value": "0",
+                "formula": "H15*I15"
+              },
+              {
+                "cell": "K15",
+                "type": "s",
+                "value": "In 3D chuyên dụng",
+                "formula": null
+              },
+              {
+                "cell": "L15",
+                "type": "s",
+                "value": "Bảo vệ linh kiện trạm đo trước nắng mưa",
+                "formula": null
+              },
+              {
+                "cell": "M15",
+                "type": "s",
+                "value": "Giá cuộn nhựa 1kg chưa tính công in",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "16",
+            "cells": [
+              {
+                "cell": "B16",
+                "type": "n",
+                "value": "9",
+                "formula": null
+              },
+              {
+                "cell": "C16",
+                "type": "s",
+                "value": "KHỐI TRẠM ĐO AIR QUALITY",
+                "formula": null
+              },
+              {
+                "cell": "D16",
+                "type": "s",
+                "value": "Bộ ốc vít inox SUS304 & Phụ kiện",
+                "formula": null
+              },
+              {
+                "cell": "E16",
+                "type": "s",
+                "value": "Bộ ốc vít inox & Gioăng chống nước",
+                "formula": null
+              },
+              {
+                "cell": "F16",
+                "type": "s",
+                "value": "Ốc vít SUS304 M3 không rỉ, gioăng cao su silicon làm kín, đai ốc ren cấy nhiệt đồng thau",
+                "formula": null
+              },
+              {
+                "cell": "G16",
+                "type": "s",
+                "value": "Bộ",
+                "formula": null
+              },
+              {
+                "cell": "H16",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I16",
+                "type": "n",
+                "value": "200000",
+                "formula": null
+              },
+              {
+                "cell": "J16",
+                "type": "n",
+                "value": "200000",
+                "formula": "H16*I16"
+              },
+              {
+                "cell": "K16",
+                "type": "s",
+                "value": "Inox 304",
+                "formula": null
+              },
+              {
+                "cell": "L16",
+                "type": "s",
+                "value": "Cố định cơ khí và làm kín vỏ hộp",
+                "formula": null
+              },
+              {
+                "cell": "M16",
+                "type": "s",
+                "value": "Đã gồm ren cấy nhiệt & gioăng",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "17",
+            "cells": [
+              {
+                "cell": "B17",
+                "type": "s",
+                "value": "II. KHỐI TRUYỀN THÔNG DI ĐỘNG 4G LTE & ĐỊNH VỊ (SIMCOM A7677S GNSS)",
+                "formula": null
+              },
+              {
+                "cell": "C17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "D17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "E17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "F17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "G17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "H17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "I17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "J17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "K17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "L17",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "M17",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "18",
+            "cells": [
+              {
+                "cell": "B18",
+                "type": "n",
+                "value": "10",
+                "formula": null
+              },
+              {
+                "cell": "C18",
+                "type": "s",
+                "value": "KHỐI TRUYỀN THÔNG DI ĐỘNG 4G LTE & ĐỊNH VỊ",
+                "formula": null
+              },
+              {
+                "cell": "D18",
+                "type": "s",
+                "value": "MODULE SIMCOM A7677S GNSS MINI",
+                "formula": null
+              },
+              {
+                "cell": "E18",
+                "type": "s",
+                "value": "Module truyền thông 4G LTE + GPS/GNSS",
+                "formula": null
+              },
+              {
+                "cell": "F18",
+                "type": "s",
+                "value": "LTE Cat-1 tối ưu IoT, tích hợp định vị vệ tinh GNSS (GPS/GLONASS/BDS), giao tiếp UART AT Commands",
+                "formula": null
+              },
+              {
+                "cell": "G18",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H18",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I18",
+                "type": "n",
+                "value": "450000",
+                "formula": null
+              },
+              {
+                "cell": "J18",
+                "type": "n",
+                "value": "450000",
+                "formula": "H18*I18"
+              },
+              {
+                "cell": "K18",
+                "type": "s",
+                "value": "SIMCom Wireless",
+                "formula": null
+              },
+              {
+                "cell": "L18",
+                "type": "s",
+                "value": "Bắn dữ liệu lên server qua 4G và định vị tọa độ trạm đo",
+                "formula": null
+              },
+              {
+                "cell": "M18",
+                "type": "s",
+                "value": "Chuẩn SIMCom tối ưu cho IoT",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "19",
+            "cells": [
+              {
+                "cell": "B19",
+                "type": "n",
+                "value": "11",
+                "formula": null
+              },
+              {
+                "cell": "C19",
+                "type": "s",
+                "value": "KHỐI TRUYỀN THÔNG DI ĐỘNG 4G LTE & ĐỊNH VỊ",
+                "formula": null
+              },
+              {
+                "cell": "D19",
+                "type": "s",
+                "value": "Ăng-ten 4G SMA IP67 + Dây Pigtail",
+                "formula": null
+              },
+              {
+                "cell": "E19",
+                "type": "s",
+                "value": "Bộ Ăng-ten 4G ngoài trời chống nước",
+                "formula": null
+              },
+              {
+                "cell": "F19",
+                "type": "s",
+                "value": "Ăng-ten ngoài trời ren xoáy SMA đực IP67, độ lợi 3-5 dBi, kèm dây cáp chuyển IPEX nối vào bo mạch",
+                "formula": null
+              },
+              {
+                "cell": "G19",
+                "type": "s",
+                "value": "Bộ",
+                "formula": null
+              },
+              {
+                "cell": "H19",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I19",
+                "type": "n",
+                "value": "50000",
+                "formula": null
+              },
+              {
+                "cell": "J19",
+                "type": "n",
+                "value": "50000",
+                "formula": "H19*I19"
+              },
+              {
+                "cell": "K19",
+                "type": "s",
+                "value": "SIMCom / Quectel / Linx",
+                "formula": null
+              },
+              {
+                "cell": "L19",
+                "type": "s",
+                "value": "Thu phát sóng di động ngoài trời ổn định",
+                "formula": null
+              },
+              {
+                "cell": "M19",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "20",
+            "cells": [
+              {
+                "cell": "B20",
+                "type": "n",
+                "value": "12",
+                "formula": null
+              },
+              {
+                "cell": "C20",
+                "type": "s",
+                "value": "KHỐI TRUYỀN THÔNG DI ĐỘNG 4G LTE & ĐỊNH VỊ",
+                "formula": null
+              },
+              {
+                "cell": "D20",
+                "type": "s",
+                "value": "SIM Data 4G IoT (Gói cước 1 năm)",
+                "formula": null
+              },
+              {
+                "cell": "E20",
+                "type": "s",
+                "value": "Thẻ SIM Data 4G chuyên dụng thiết bị",
+                "formula": null
+              },
+              {
+                "cell": "F20",
+                "type": "s",
+                "value": "SIM Data gói cước 12 tháng (Viettel / Vinaphone / Mobifone) dung lượng 1-2GB/tháng",
+                "formula": null
+              },
+              {
+                "cell": "G20",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H20",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I20",
+                "type": "n",
+                "value": "300000",
+                "formula": null
+              },
+              {
+                "cell": "J20",
+                "type": "n",
+                "value": "300000",
+                "formula": "H20*I20"
+              },
+              {
+                "cell": "K20",
+                "type": "s",
+                "value": "Viettel / Vinaphone",
+                "formula": null
+              },
+              {
+                "cell": "L20",
+                "type": "s",
+                "value": "Duy trì kết nối mạng di động liên tục 24/7",
+                "formula": null
+              },
+              {
+                "cell": "M20",
+                "type": "s",
+                "value": "Gói 12 tháng không lo nạp tiền",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "21",
+            "cells": [
+              {
+                "cell": "B21",
+                "type": "s",
+                "value": "III. KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ (24/7)",
+                "formula": null
+              },
+              {
+                "cell": "C21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "D21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "E21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "F21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "G21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "H21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "I21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "J21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "K21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "L21",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "M21",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "22",
+            "cells": [
+              {
+                "cell": "B22",
+                "type": "n",
+                "value": "13",
+                "formula": null
+              },
+              {
+                "cell": "C22",
+                "type": "s",
+                "value": "KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ",
+                "formula": null
+              },
+              {
+                "cell": "D22",
+                "type": "s",
+                "value": "Solar Panel Mono 25W - 30W (18V)",
+                "formula": null
+              },
+              {
+                "cell": "E22",
+                "type": "s",
+                "value": "Tấm pin Năng lượng mặt trời 25W-30W",
+                "formula": null
+              },
+              {
+                "cell": "F22",
+                "type": "s",
+                "value": "Tấm pin Monocrystalline hiệu suất cao, điện áp 18V, khung nhôm, kính cường lực IP67",
+                "formula": null
+              },
+              {
+                "cell": "G22",
+                "type": "s",
+                "value": "Tấm",
+                "formula": null
+              },
+              {
+                "cell": "H22",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I22",
+                "type": "n",
+                "value": "250000",
+                "formula": null
+              },
+              {
+                "cell": "J22",
+                "type": "n",
+                "value": "250000",
+                "formula": "H22*I22"
+              },
+              {
+                "cell": "K22",
+                "type": "s",
+                "value": "Canadian / Vsun",
+                "formula": null
+              },
+              {
+                "cell": "L22",
+                "type": "s",
+                "value": "Tạo nguồn sạc pin ban ngày",
+                "formula": null
+              },
+              {
+                "cell": "M22",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "23",
+            "cells": [
+              {
+                "cell": "B23",
+                "type": "n",
+                "value": "14",
+                "formula": null
+              },
+              {
+                "cell": "C23",
+                "type": "s",
+                "value": "KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ",
+                "formula": null
+              },
+              {
+                "cell": "D23",
+                "type": "s",
+                "value": "Khung giá đỡ tấm pin kim loại",
+                "formula": null
+              },
+              {
+                "cell": "E23",
+                "type": "s",
+                "value": "Khung thép giá đỡ tấm pin mặt trời",
+                "formula": null
+              },
+              {
+                "cell": "F23",
+                "type": "s",
+                "value": "Khung thép mạ kẽm/nhôm định hình gắn cột hoặc tường, tùy chỉnh góc nghiêng 15-45°",
+                "formula": null
+              },
+              {
+                "cell": "G23",
+                "type": "s",
+                "value": "Bộ",
+                "formula": null
+              },
+              {
+                "cell": "H23",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I23",
+                "type": "n",
+                "value": "30000",
+                "formula": null
+              },
+              {
+                "cell": "J23",
+                "type": "n",
+                "value": "30000",
+                "formula": "H23*I23"
+              },
+              {
+                "cell": "K23",
+                "type": "s",
+                "value": "Cơ khí chuyên dụng",
+                "formula": null
+              },
+              {
+                "cell": "L23",
+                "type": "s",
+                "value": "Cố định tấm pin đón hướng nắng tối ưu",
+                "formula": null
+              },
+              {
+                "cell": "M23",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "24",
+            "cells": [
+              {
+                "cell": "B24",
+                "type": "n",
+                "value": "15",
+                "formula": null
+              },
+              {
+                "cell": "C24",
+                "type": "s",
+                "value": "KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ",
+                "formula": null
+              },
+              {
+                "cell": "D24",
+                "type": "s",
+                "value": "Mạch sạc MPPT Solar (12V)",
+                "formula": null
+              },
+              {
+                "cell": "E24",
+                "type": "s",
+                "value": "Module sạc Năng lượng mặt trời MPPT",
+                "formula": null
+              },
+              {
+                "cell": "F24",
+                "type": "s",
+                "value": "Mạch sạc thuật toán MPPT chuyên dụng cho pin Lithium/LiFePO4, tối ưu dòng nạp khi trời râm",
+                "formula": null
+              },
+              {
+                "cell": "G24",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H24",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I24",
+                "type": "n",
+                "value": "100000",
+                "formula": null
+              },
+              {
+                "cell": "J24",
+                "type": "n",
+                "value": "100000",
+                "formula": "H24*I24"
+              },
+              {
+                "cell": "K24",
+                "type": "s",
+                "value": "Custom / TI",
+                "formula": null
+              },
+              {
+                "cell": "L24",
+                "type": "s",
+                "value": "Quản lý sạc an toàn cho pack pin",
+                "formula": null
+              },
+              {
+                "cell": "M24",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "25",
+            "cells": [
+              {
+                "cell": "B25",
+                "type": "n",
+                "value": "16",
+                "formula": null
+              },
+              {
+                "cell": "C25",
+                "type": "s",
+                "value": "KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ",
+                "formula": null
+              },
+              {
+                "cell": "D25",
+                "type": "s",
+                "value": "Pack Pin LiFePO4 12.8V 6Ah - 10Ah",
+                "formula": null
+              },
+              {
+                "cell": "E25",
+                "type": "s",
+                "value": "Khối pin lưu trữ LiFePO4 chịu nhiệt",
+                "formula": null
+              },
+              {
+                "cell": "F25",
+                "type": "s",
+                "value": "Pin Lithium Sắt Photphat chịu nhiệt tốt ngoài trời (tới 60°C), tích hợp mạch BMS bảo vệ",
+                "formula": null
+              },
+              {
+                "cell": "G25",
+                "type": "s",
+                "value": "Khối",
+                "formula": null
+              },
+              {
+                "cell": "H25",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I25",
+                "type": "n",
+                "value": "800000",
+                "formula": null
+              },
+              {
+                "cell": "J25",
+                "type": "n",
+                "value": "800000",
+                "formula": "H25*I25"
+              },
+              {
+                "cell": "K25",
+                "type": "s",
+                "value": "EVE / Ganfeng",
+                "formula": null
+              },
+              {
+                "cell": "L25",
+                "type": "s",
+                "value": "Duy trì hoạt động liên tục 48h-72h khi mưa bão",
+                "formula": null
+              },
+              {
+                "cell": "M25",
+                "type": "s",
+                "value": "Pin an toàn không cháy nổ",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "26",
+            "cells": [
+              {
+                "cell": "B26",
+                "type": "n",
+                "value": "17",
+                "formula": null
+              },
+              {
+                "cell": "C26",
+                "type": "s",
+                "value": "KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ",
+                "formula": null
+              },
+              {
+                "cell": "D26",
+                "type": "s",
+                "value": "Mạch hạ áp Buck DC-DC 12V -> 5V 3A (Tụ đệm)",
+                "formula": null
+              },
+              {
+                "cell": "E26",
+                "type": "s",
+                "value": "Module hạ áp nguồn DC-DC 5V 3A",
+                "formula": null
+              },
+              {
+                "cell": "F26",
+                "type": "s",
+                "value": "Hạ áp từ 12V xuống 5V 3A hiệu suất >92%, bổ sung tụ đệm Low ESR gánh xung dòng phát xạ 4G",
+                "formula": null
+              },
+              {
+                "cell": "G26",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H26",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I26",
+                "type": "n",
+                "value": "400000",
+                "formula": null
+              },
+              {
+                "cell": "J26",
+                "type": "n",
+                "value": "400000",
+                "formula": "H26*I26"
+              },
+              {
+                "cell": "K26",
+                "type": "s",
+                "value": "MPS / TI",
+                "formula": null
+              },
+              {
+                "cell": "L26",
+                "type": "s",
+                "value": "Cấp nguồn 5V sạch chống sụt áp cho SIM và ESP32-S3",
+                "formula": null
+              },
+              {
+                "cell": "M26",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "27",
+            "cells": [
+              {
+                "cell": "B27",
+                "type": "n",
+                "value": "18",
+                "formula": null
+              },
+              {
+                "cell": "C27",
+                "type": "s",
+                "value": "KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ",
+                "formula": null
+              },
+              {
+                "cell": "D27",
+                "type": "s",
+                "value": "Tủ điện kỹ thuật ngoài trời IP66",
+                "formula": null
+              },
+              {
+                "cell": "E27",
+                "type": "s",
+                "value": "Tủ kỹ thuật chống nước bảo vệ nguồn",
+                "formula": null
+              },
+              {
+                "cell": "F27",
+                "type": "s",
+                "value": "Hộp kỹ thuật nhựa ABS/PC (~200x150x100mm), gioăng cao su chống nước mưa, chống đọng sương",
+                "formula": null
+              },
+              {
+                "cell": "G27",
+                "type": "s",
+                "value": "Cái",
+                "formula": null
+              },
+              {
+                "cell": "H27",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I27",
+                "type": "n",
+                "value": "100000",
+                "formula": null
+              },
+              {
+                "cell": "J27",
+                "type": "n",
+                "value": "100000",
+                "formula": "H27*I27"
+              },
+              {
+                "cell": "K27",
+                "type": "s",
+                "value": "Hensel / Sino",
+                "formula": null
+              },
+              {
+                "cell": "L27",
+                "type": "s",
+                "value": "Chứa pin và mạch sạc khô ráo ngoài trời",
+                "formula": null
+              },
+              {
+                "cell": "M27",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "28",
+            "cells": [
+              {
+                "cell": "B28",
+                "type": "n",
+                "value": "19",
+                "formula": null
+              },
+              {
+                "cell": "C28",
+                "type": "s",
+                "value": "KHỐI NGUỒN NĂNG LƯỢNG MẶT TRỜI & PIN LƯU TRỮ",
+                "formula": null
+              },
+              {
+                "cell": "D28",
+                "type": "s",
+                "value": "Ốc xiết cáp PG7/PG9 & Cáp điện DC",
+                "formula": null
+              },
+              {
+                "cell": "E28",
+                "type": "s",
+                "value": "Bộ vật tư đầu nối & Dây cáp chịu nắng mưa",
+                "formula": null
+              },
+              {
+                "cell": "F28",
+                "type": "s",
+                "value": "Ốc xiết cáp chống nước PG7, PG9, dây cáp DC đôi 2x1.5mm² chuyên dụng chống tia UV, jack MC4",
+                "formula": null
+              },
+              {
+                "cell": "G28",
+                "type": "s",
+                "value": "Bộ",
+                "formula": null
+              },
+              {
+                "cell": "H28",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I28",
+                "type": "n",
+                "value": "130000",
+                "formula": null
+              },
+              {
+                "cell": "J28",
+                "type": "n",
+                "value": "130000",
+                "formula": "H28*I28"
+              },
+              {
+                "cell": "K28",
+                "type": "s",
+                "value": "KBE / Lappkabel",
+                "formula": null
+              },
+              {
+                "cell": "L28",
+                "type": "s",
+                "value": "Dẫn nguồn an toàn ngoài trời",
+                "formula": null
+              },
+              {
+                "cell": "M28",
+                "type": "s",
+                "value": "Kèm jack MC4 và cầu chì DC",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "29",
+            "cells": [
+              {
+                "cell": "B29",
+                "type": "s",
+                "value": "IV. MÀN HÌNH HIỂN THỊ TRỰC TIẾP & PHỤ KIỆN LẮP ĐẶT THI CÔNG",
+                "formula": null
+              },
+              {
+                "cell": "C29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "D29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "E29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "F29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "G29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "H29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "I29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "J29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "K29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "L29",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "M29",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "30",
+            "cells": [
+              {
+                "cell": "B30",
+                "type": "n",
+                "value": "20",
+                "formula": null
+              },
+              {
+                "cell": "C30",
+                "type": "s",
+                "value": "MÀN HÌNH HIỂN THỊ TRỰC TIẾP & PHỤ KIỆN LẮP ĐẶT THI CÔNG",
+                "formula": null
+              },
+              {
+                "cell": "D30",
+                "type": "s",
+                "value": "Màn hình LCD 2.8 inch SPI",
+                "formula": null
+              },
+              {
+                "cell": "E30",
+                "type": "s",
+                "value": "Màn hình hiển thị thông số 2.8 inch",
+                "formula": null
+              },
+              {
+                "cell": "F30",
+                "type": "s",
+                "value": "Màn hình màu LCD/TFT 2.8 inch giao tiếp SPI, độ phân giải 240x320 pixel, hiện số đo trực tiếp tại trạm",
+                "formula": null
+              },
+              {
+                "cell": "G30",
+                "type": "s",
+                "value": "Bộ",
+                "formula": null
+              },
+              {
+                "cell": "H30",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I30",
+                "type": "n",
+                "value": "160000",
+                "formula": null
+              },
+              {
+                "cell": "J30",
+                "type": "n",
+                "value": "160000",
+                "formula": "H30*I30"
+              },
+              {
+                "cell": "K30",
+                "type": "s",
+                "value": "Waveshare / TFT SPI",
+                "formula": null
+              },
+              {
+                "cell": "L30",
+                "type": "s",
+                "value": "Hiển thị trực tiếp các thông số AQI, bụi, CO2 lên trạm",
+                "formula": null
+              },
+              {
+                "cell": "M30",
+                "type": "s",
+                "value": "Giao tiếp SPI với ESP32-S3",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "31",
+            "cells": [
+              {
+                "cell": "B31",
+                "type": "n",
+                "value": "21",
+                "formula": null
+              },
+              {
+                "cell": "C31",
+                "type": "s",
+                "value": "MÀN HÌNH HIỂN THỊ TRỰC TIẾP & PHỤ KIỆN LẮP ĐẶT THI CÔNG",
+                "formula": null
+              },
+              {
+                "cell": "D31",
+                "type": "s",
+                "value": "Vật tư phụ thi công, làm kín & Lưới côn trùng",
+                "formula": null
+              },
+              {
+                "cell": "E31",
+                "type": "s",
+                "value": "Gói vật tư làm kín, cố định & Lưới inox",
+                "formula": null
+              },
+              {
+                "cell": "F31",
+                "type": "s",
+                "value": "Keo silicon trung tính Apollo A500 chống thấm, đai thít đen UV-resistant, lưới inox 304 cản côn trùng",
+                "formula": null
+              },
+              {
+                "cell": "G31",
+                "type": "s",
+                "value": "Gói",
+                "formula": null
+              },
+              {
+                "cell": "H31",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I31",
+                "type": "n",
+                "value": "295000",
+                "formula": null
+              },
+              {
+                "cell": "J31",
+                "type": "n",
+                "value": "295000",
+                "formula": "H31*I31"
+              },
+              {
+                "cell": "K31",
+                "type": "s",
+                "value": "3M / Apollo / Inox 304",
+                "formula": null
+              },
+              {
+                "cell": "L31",
+                "type": "s",
+                "value": "Làm kín khe hở vỏ hộp, cản côn trùng và bó cáp",
+                "formula": null
+              },
+              {
+                "cell": "M31",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "32",
+            "cells": [
+              {
+                "cell": "B32",
+                "type": "n",
+                "value": "22",
+                "formula": null
+              },
+              {
+                "cell": "C32",
+                "type": "s",
+                "value": "MÀN HÌNH HIỂN THỊ TRỰC TIẾP & PHỤ KIỆN LẮP ĐẶT THI CÔNG",
+                "formula": null
+              },
+              {
+                "cell": "D32",
+                "type": "s",
+                "value": "Vật tư linh kiện phát sinh hoàn thiện",
+                "formula": null
+              },
+              {
+                "cell": "E32",
+                "type": "s",
+                "value": "Vật tư phát sinh khi làm mạch custom",
+                "formula": null
+              },
+              {
+                "cell": "F32",
+                "type": "s",
+                "value": "Dây câu, giắc cắm, cọc đồng, tụ trở dự phòng phát sinh trong quá trình hàn hoàn thiện mạch",
+                "formula": null
+              },
+              {
+                "cell": "G32",
+                "type": "s",
+                "value": "Gói",
+                "formula": null
+              },
+              {
+                "cell": "H32",
+                "type": "n",
+                "value": "1",
+                "formula": null
+              },
+              {
+                "cell": "I32",
+                "type": "n",
+                "value": "300000",
+                "formula": null
+              },
+              {
+                "cell": "J32",
+                "type": "n",
+                "value": "300000",
+                "formula": "H32*I32"
+              },
+              {
+                "cell": "K32",
+                "type": "s",
+                "value": "Linh kiện điện tử",
+                "formula": null
+              },
+              {
+                "cell": "L32",
+                "type": "s",
+                "value": "Dự phòng linh kiện hoàn thiện bo mạch tự vẽ",
+                "formula": null
+              },
+              {
+                "cell": "M32",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "34",
+            "cells": [
+              {
+                "cell": "B34",
+                "type": "s",
+                "value": "1. TỔNG CỘNG GIÁ GỐC THIẾT BỊ (CHƯA VAT):",
+                "formula": null
+              },
+              {
+                "cell": "C34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "D34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "E34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "F34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "G34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "H34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "I34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "J34",
+                "type": "n",
+                "value": "6745000",
+                "formula": "SUM(J8:J32)"
+              },
+              {
+                "cell": "K34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "L34",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "M34",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "35",
+            "cells": [
+              {
+                "cell": "B35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "C35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "D35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "E35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "F35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "G35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "H35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "I35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "J35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "K35",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "L35",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "36",
+            "cells": [
+              {
+                "cell": "B36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "C36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "D36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "E36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "F36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "G36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "H36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "I36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "J36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "K36",
+                "type": null,
+                "value": "",
+                "formula": null
+              },
+              {
+                "cell": "L36",
+                "type": null,
+                "value": "",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "38",
+            "cells": [
+              {
+                "cell": "B38",
+                "type": "s",
+                "value": "* Ghi chú cấu hình đã chuẩn hóa theo kê khai của bạn:",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "39",
+            "cells": [
+              {
+                "cell": "B39",
+                "type": "s",
+                "value": "- Đã cập nhật đúng Module: MODULE SIMCOM A7677S GNSS MINI (4G LTE Cat-1 + Định vị vệ tinh GNSS/GPS) của hãng SIMCom Wireless.",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "40",
+            "cells": [
+              {
+                "cell": "B40",
+                "type": "s",
+                "value": "- Đã cập nhật cảm biến bụi: 02 x Plantower PMS7003 (bản siêu mỏng) chạy song song cấu hình Dual PM ngoài trời.",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "41",
+            "cells": [
+              {
+                "cell": "B41",
+                "type": "s",
+                "value": "- Đã bổ sung mục 20: Màn hình LCD 2.8 inch SPI hiển thị trực tiếp thông số tại trạm đo.",
+                "formula": null
+              }
+            ]
+          },
+          {
+            "row": "42",
+            "cells": [
+              {
+                "cell": "B42",
+                "type": "s",
+                "value": "- Đã chuẩn hóa mục 21 (Vật tư phụ & Lưới côn trùng) và mục 22 (Vật tư hoàn thiện mạch custom).",
+                "formula": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "xml_parts": [
+      {
+        "part": "_rels/.rels",
+        "bytes": 718,
+        "sha256": "944c8be478bd8a0f7bc1d1aecdeccad5699b195a23479cd1536bec5397d89f20",
+        "elements": 5
+      },
+      {
+        "part": "xl/workbook.xml",
+        "bytes": 890,
+        "sha256": "70c666b4ea940fd0d8fea1654c5cfedd640e20ec194ae1e660ec06a845e403ec",
+        "elements": 12
+      },
+      {
+        "part": "xl/styles.xml",
+        "bytes": 18708,
+        "sha256": "c2b7f4111aa6ad6a2b8583a551d924db8dc6feb87ff8a6bef7db33fbe397d72f",
+        "elements": 346
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "bytes": 20473,
+        "sha256": "5e426fa831ce3a0ae2c60f145f2fd71850d56d810332635c44173cd6af68bdfd",
+        "elements": 740
+      },
+      {
+        "part": "xl/sharedStrings.xml",
+        "bytes": 13707,
+        "sha256": "1737b0c6250c7f11f510fd3d3c96a7f36a029a73ee05117aaadf2f37a07d7a14",
+        "elements": 301
+      },
+      {
+        "part": "xl/_rels/workbook.xml.rels",
+        "bytes": 549,
+        "sha256": "aec33864f07c2ab8768583ae5e7878d48921497827f58edfc1626661b91ad8dd",
+        "elements": 4
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 739,
+        "sha256": "c8e0bc5bff89dd699a8dc9823a7ed635f9b2966841fc7180c37fc1c80629db5d",
+        "elements": 10
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 405,
+        "sha256": "e3873e1cad02157da64a344abc8f2849f61ada729c7bd4b6d8d50cc67d1b6618",
+        "elements": 5
+      },
+      {
+        "part": "docProps/custom.xml",
+        "bytes": 241,
+        "sha256": "9b1afafd2d4a7132c3f88bb8c1a6976f0e722be9949d6e72eb441608283c4d01",
+        "elements": 1
+      },
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1492,
+        "sha256": "d4d44c6bf970933d8439e94d2d64ece5627a866354125fbb87c6cbf4fa3852fd",
+        "elements": 14
+      }
+    ]
+  },
+  {
+    "path": "docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 145,
+      "word/header1.xml": 1,
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 2044,
+        "sha256": "ecbe3f7dfd70530319fed457805e79a3df0cc177119a7d97bacbb25f516c7adb",
+        "elements": 18
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 99307,
+        "sha256": "2350da438aefc024fc7d6ddf745fcf3d19a904facb91c7d5949f83889323f1d4",
+        "elements": 2958
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 2016,
+        "sha256": "e9cc554c4d0778fbe2818bf95da7b26ee8a42328a3b355b9925b0a1d1e5fcbfa",
+        "elements": 15
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349683,
+        "sha256": "c882b9b3582460cbe1bd54a648ce3cf847cb3b8e50ed058dd165138baf1f5abb",
+        "elements": 9066
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/header1.xml",
+        "bytes": 1538,
+        "sha256": "a16c2974df73f7f57173b4c6f38c32145de417f71cb935bac1baa5d525b749b6",
+        "elements": 11
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1713,
+        "sha256": "38a967c886dac5aaf921f97cad9127e1cbcc90c86b8d46ea643d9cf67eb0b695",
+        "elements": 19
+      }
+    ],
+    "media": [
+      {
+        "part": "word/media/image1.png",
+        "bytes": 1020445,
+        "sha256": "6bbb030a8f5339eb19b8f63c61cb78f746fc4b7a457556482579db72d64aafbf"
+      },
+      {
+        "part": "word/media/image2.png",
+        "bytes": 618003,
+        "sha256": "96570e47a84496d1c4f54d2957d9b82443810396fff5a343347c609e5e3ca3e0"
+      },
+      {
+        "part": "word/media/image3.png",
+        "bytes": 478375,
+        "sha256": "48cc13ac406382b817ff027ea2c91b70c5ad35d56b3e3ea51f29fa6f2390f890"
+      },
+      {
+        "part": "word/media/image4.png",
+        "bytes": 569917,
+        "sha256": "04588cac43ac74ecd81ab452236a25267e37f504f99d15d378a02ca84c4934b4"
+      }
+    ]
+  },
+  {
+    "path": "docs/reports/Bao_Cao_Huong_Di_Quy_Trinh_Edge_AI.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 108,
+      "word/header1.xml": 1,
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1994,
+        "sha256": "479ad1a2258771db93540fbde6ad43e861d8d39dd2559e3f6db17286b11cc6ab",
+        "elements": 17
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 66244,
+        "sha256": "171e59e3e646d2e5a0183ac6e384fb6086f5295af7961c2a2b0babea770fc45d",
+        "elements": 2234
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1484,
+        "sha256": "157ed86827865b095c9c6b39e7c3451315a4b0d6127daa8636026684d8b9df89",
+        "elements": 11
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349667,
+        "sha256": "b1a67b6b70a97056c2db4e30bdf5d70886bb8c93110475cd20993cdbb5e7480b",
+        "elements": 9066
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/header1.xml",
+        "bytes": 1541,
+        "sha256": "dafb629a6733ff6be7d467444fad092fedadcaa1fee18c10888b669e483877a1",
+        "elements": 12
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1682,
+        "sha256": "04c90731512c02e631191875f6b4153e55b9e958e549a202b4ffb6ec624ee32d",
+        "elements": 19
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": "docs/reports/Bao_Cao_Khoi_Dong_NCKH_Edge_AI_Hop_Quan_Trac.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 361,
+      "word/header1.xml": 1,
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1994,
+        "sha256": "479ad1a2258771db93540fbde6ad43e861d8d39dd2559e3f6db17286b11cc6ab",
+        "elements": 17
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 223701,
+        "sha256": "3a80cfceb4a44a16615cc0b1b0c1c32479fbba5a1a2d276736d3a26ac1ef7a77",
+        "elements": 7277
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1484,
+        "sha256": "157ed86827865b095c9c6b39e7c3451315a4b0d6127daa8636026684d8b9df89",
+        "elements": 11
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349683,
+        "sha256": "b08c1b0d54ad640914328d28b851876eb2dacc9a74bf575ef9a4c9948b369d17",
+        "elements": 9066
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/header1.xml",
+        "bytes": 1562,
+        "sha256": "daf29eb7d22b533aaa7f2bea667d56243aba9aa466e9384ab265a8461e5bebe3",
+        "elements": 12
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1714,
+        "sha256": "530eb3c225c770f96246f479de1caa0088d57d32163fe850c514e628ab2c2bcd",
+        "elements": 19
+      }
+    ],
+    "media": []
+  },
+  {
+    "path": "docs/reports/Bao_Cao_Tong_Hop_Du_An_Va_GPIO_AirGradient_OpenAir.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 264
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1788,
+        "sha256": "1a1b7bf7aeab6ab754ba491b21600be5de0b06b910a5e1034eed09dfba6f5f1e",
+        "elements": 16
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 111246,
+        "sha256": "aaa319be6139fe8d00675c73bfb41e90cfc0ec546cb765924a89aaefbab5a12c",
+        "elements": 4403
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1359,
+        "sha256": "dc5eaed833ad9f3e84a8a809036e4d4cd217373c559111f2460655c102596c4d",
+        "elements": 10
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      }
+    ],
+    "media": [
+      {
+        "part": "word/media/image1.png",
+        "bytes": 523304,
+        "sha256": "dc68dac7bdd346f28deb7493c90f8efeb65f9de79002ccc0f92dbc7674da2833"
+      }
+    ]
+  },
+  {
+    "path": "docs/reports/Du_Kien_Xay_Dung_2_Mo_Hinh_AI.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 78,
+      "word/header1.xml": 1,
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 2044,
+        "sha256": "ecbe3f7dfd70530319fed457805e79a3df0cc177119a7d97bacbb25f516c7adb",
+        "elements": 18
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 53408,
+        "sha256": "fabb96436d191704eb8796cf1251a0b41712f5ae0c6a1bfbab461e8e5afd90f4",
+        "elements": 1653
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1883,
+        "sha256": "9abdad61c8ee1b92a1fe204654d0e8853f5402c22aa614eb8dc6781d4d999daf",
+        "elements": 14
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349683,
+        "sha256": "b76a781769813e8752f4c84f21fc530258b9132e431b8bdedc5e2f75b915c1fe",
+        "elements": 9066
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/header1.xml",
+        "bytes": 1511,
+        "sha256": "63f0a91de90b51c13e8d2eb67d0977f946cd458cfac398b07453801119f22fc1",
+        "elements": 11
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1713,
+        "sha256": "38a967c886dac5aaf921f97cad9127e1cbcc90c86b8d46ea643d9cf67eb0b695",
+        "elements": 19
+      }
+    ],
+    "media": [
+      {
+        "part": "word/media/image1.png",
+        "bytes": 155678,
+        "sha256": "6cd327cc5967ad4c56096a1f71acdd637742d7cb4118a7b29c855a2a87ff94a7"
+      },
+      {
+        "part": "word/media/image2.png",
+        "bytes": 135416,
+        "sha256": "4d9e1a303d370f3ea65bc2888cd31121c3abb499ff2bd748a2d4c0c96cc2f047"
+      },
+      {
+        "part": "word/media/image3.png",
+        "bytes": 133489,
+        "sha256": "82525557e6c342255d9c395358c12a83dc8fd6b6a68fc9c8448f36ec19c8c60d"
+      }
+    ]
+  },
+  {
+    "path": "docs/reports/Tai_Lieu_Ky_Thuat_Huong_Di_Quy_Trinh_Edge_AI_Hop_Quan_Trac.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 172,
+      "word/header1.xml": 1,
+      "word/footer1.xml": 1
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 2044,
+        "sha256": "ecbe3f7dfd70530319fed457805e79a3df0cc177119a7d97bacbb25f516c7adb",
+        "elements": 18
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 106822,
+        "sha256": "2db09fd7a3f36aef86e77cffe6c79f5502192ee4fd5d1089bf991a417d03af2d",
+        "elements": 3625
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1617,
+        "sha256": "d1a8528495dfb453a3e80b49117bbe375211d2f3f12f51eede39682dc268ef5c",
+        "elements": 12
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349667,
+        "sha256": "b1a67b6b70a97056c2db4e30bdf5d70886bb8c93110475cd20993cdbb5e7480b",
+        "elements": 9066
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      },
+      {
+        "part": "word/header1.xml",
+        "bytes": 1540,
+        "sha256": "10c77bbeea5268970e1f597d4901e9a987207691a002d34668bdce4aee3ac6ca",
+        "elements": 12
+      },
+      {
+        "part": "word/footer1.xml",
+        "bytes": 1682,
+        "sha256": "04c90731512c02e631191875f6b4153e55b9e958e549a202b4ffb6ec624ee32d",
+        "elements": 19
+      }
+    ],
+    "media": [
+      {
+        "part": "word/media/image1.png",
+        "bytes": 822258,
+        "sha256": "767c0b2818b08bb3323aba35da71fb78fddd91302cfea3aa903d1a49b3180817"
+      }
+    ]
+  },
+  {
+    "path": "docs/reports/Tong_Quan_Du_An_AirGradient_OpenAir_Pi5_AI.docx",
+    "paragraphs_by_part": {
+      "word/document.xml": 90
+    },
+    "xml_parts": [
+      {
+        "part": "[Content_Types].xml",
+        "bytes": 1788,
+        "sha256": "1a1b7bf7aeab6ab754ba491b21600be5de0b06b910a5e1034eed09dfba6f5f1e",
+        "elements": 16
+      },
+      {
+        "part": "_rels/.rels",
+        "bytes": 734,
+        "sha256": "a9ae57efe9186f07d48303bcac5d54c7e359bf3f503939c03ad2954e5c59a5c4",
+        "elements": 5
+      },
+      {
+        "part": "docProps/core.xml",
+        "bytes": 721,
+        "sha256": "d14be8284e406d14dc2a576b19f15e7f637b955f9e27a3d9ed871ec99606f7ba",
+        "elements": 11
+      },
+      {
+        "part": "docProps/app.xml",
+        "bytes": 1132,
+        "sha256": "be664981c3141cddfc59362beb287ebf20d0773660e2dd6faac5968a5930a081",
+        "elements": 28
+      },
+      {
+        "part": "word/document.xml",
+        "bytes": 43305,
+        "sha256": "216c328a715c7c42307b448a1ffabb7318d5e13826a7ed933ed59b355df92d55",
+        "elements": 1239
+      },
+      {
+        "part": "word/_rels/document.xml.rels",
+        "bytes": 1359,
+        "sha256": "dc5eaed833ad9f3e84a8a809036e4d4cd217373c559111f2460655c102596c4d",
+        "elements": 10
+      },
+      {
+        "part": "word/styles.xml",
+        "bytes": 349458,
+        "sha256": "02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384",
+        "elements": 9059
+      },
+      {
+        "part": "word/stylesWithEffects.xml",
+        "bytes": 438131,
+        "sha256": "463ae0928cf0d84775dbf8cf18d6c3029f6707c81bf590f6d6dd8757a5e93f15",
+        "elements": 9023
+      },
+      {
+        "part": "word/settings.xml",
+        "bytes": 2535,
+        "sha256": "51a0d348fe85965c66e4748a03c3c0d055d78455514f03cb121c334af7d73689",
+        "elements": 46
+      },
+      {
+        "part": "word/webSettings.xml",
+        "bytes": 438,
+        "sha256": "349d36de7434d09f86987ff671d8814964a0588c1e630c06e562cda7e75e9f95",
+        "elements": 3
+      },
+      {
+        "part": "word/fontTable.xml",
+        "bytes": 2811,
+        "sha256": "79385fb7f60247507ecaffc292e9ebd52ea0657b8634f629ba6fccc54011d6bb",
+        "elements": 51
+      },
+      {
+        "part": "word/theme/theme1.xml",
+        "bytes": 10939,
+        "sha256": "e3a8ab7db9ca7afca56f5f2820a56e8b660016c647773555b060b0a02ac76941",
+        "elements": 226
+      },
+      {
+        "part": "customXml/item1.xml",
+        "bytes": 262,
+        "sha256": "a86086ffc5d8e83ebd6c71a55d1d2efaa31b137977f5f3a752366e1023612144",
+        "elements": 1
+      },
+      {
+        "part": "customXml/_rels/item1.xml.rels",
+        "bytes": 295,
+        "sha256": "1ca6c9a64edcebe24ee703a54403611b322d96da33371779e742d2d3f7ed7a6c",
+        "elements": 2
+      },
+      {
+        "part": "customXml/itemProps1.xml",
+        "bytes": 354,
+        "sha256": "c542307b13ec29a8b546217bb37936ab4822e044b265d2952985ec3d6afed24e",
+        "elements": 3
+      },
+      {
+        "part": "word/numbering.xml",
+        "bytes": 5513,
+        "sha256": "70976f19cbcd896e51890859fe6ecb3467a5a7ad0c040160fedc5a1993cb09ce",
+        "elements": 150
+      }
+    ],
+    "media": [
+      {
+        "part": "word/media/image1.png",
+        "bytes": 822258,
+        "sha256": "767c0b2818b08bb3323aba35da71fb78fddd91302cfea3aa903d1a49b3180817"
+      }
+    ]
+  }
+]

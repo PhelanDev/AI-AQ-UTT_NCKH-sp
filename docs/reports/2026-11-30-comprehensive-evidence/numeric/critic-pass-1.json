@@ -1,0 +1,1229 @@
+{
+  "schema_version": 1,
+  "critic_pass": 1,
+  "max_overall_passes": 2,
+  "verdict": "approve",
+  "verdict_scope": "Substantive accuracy and bounded evidence support of the audit draft; not approval to deploy the project. No material correction or priority finding reversal identified. Three nonblocking wording refinements are recommended.",
+  "created_at_utc": "2026-11-30T17:00:02.921223+00:00",
+  "project_root": "D:\\AQ",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "reviewed_draft": {
+    "path": "D:\\AQ\\docs\\reports\\2026-11-30-comprehensive-audit.md",
+    "sha256": "353428885cb8b159724be0ac7cc0ae17e238b3eab133fe98bd7765a8d8c4af1d",
+    "lines": 175,
+    "snapshot": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\critic-pass-1-reviewed-draft.md",
+    "earlier_snapshot_hashes_in_same_pass": [
+      "570fa5a5b41631c80a65c44a7ae2e834cb3399daf1aa345711b1b4b719143dc7",
+      "10ee221c8666dec87715fc53c693f8ca4acc34499f141f5603aaaaf78d399246",
+      "83dec44e7f39c291f34ad1c276ee11cb6f354b66689888145145daa420d09467"
+    ],
+    "note": "Same bounded pass continued through targeted A37/A38 additions; the prior snapshot-to-current diff contains only those two findings."
+  },
+  "required_corrections": [],
+  "recommended_corrections": [
+    {
+      "id": "C01",
+      "finding": "A02",
+      "blocking": false,
+      "kind": "evidence precision",
+      "report_line": 47,
+      "observation": "28500 is the audit HAL fixture value, not a newly measured SGP41 reading on a physical board. The draft globally states the hardware limitation, so this is a local wording refinement rather than a finding reversal.",
+      "source_anchors": [
+        "esp/tests/support/audit_hal.h:28",
+        "esp/src/main_firmware.cpp:230",
+        "esp/include/model_data.h:22",
+        "esp/src/tinyml_edge_engine.cpp:89-95",
+        "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/gas_and_malformed.cpp:5-11",
+        "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-gas-run.log:1-15"
+      ],
+      "severity_effect": "None. The source-backed feature-domain mismatch remains; actual field error magnitude is not measured.",
+      "suggested_replacement_english": "The acquisition-branch probe used the fake HAL with sraw_voc=28500; this is not a sensor measurement on a physical board. With all required channels available and sraw_voc above1089, inputs1089/2000/28500/50000 clip to the same feature and yield the same output in the probe."
+    },
+    {
+      "id": "C02",
+      "finding": "A06",
+      "blocking": false,
+      "kind": "configured versus observed blocking",
+      "report_line": 63,
+      "observation": "The finder is configured for eight module names, but the recorded rejected imports are nine attempts at pi.simulator. pi/__init__.py imports that module before the other production modules, so repeated package-initialization failure makes the optional production imports unavailable. The evidence does not show eight independent module-block experiments.",
+      "source_anchors": [
+        "docs/reports/2026-11-30-comprehensive-evidence/tests/focused_probes.py:11-24",
+        "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-e2e.json:5-20",
+        "pi/__init__.py:29-72",
+        "tests/e2e/__init__.py:19-80"
+      ],
+      "severity_effect": "None. The detached-E2E coverage gap and 155/no-skip result stand.",
+      "suggested_replacement_english": "The probe configured a blocklist for eight production modules. The recorded failures are nine blocked pi.simulator imports, which abort pi package initialization and the dependent optional production imports. Under that condition155 cases passed without skips."
+    },
+    {
+      "id": "C03",
+      "finding": "A04",
+      "blocking": false,
+      "kind": "conditional title precision",
+      "report_line": 51,
+      "observation": "The body correctly discloses an extracted AST branch and intercepted writes. A conditional heading would avoid reading the title as an observed historical overwrite of a deployed bundle during this audit.",
+      "source_anchors": [
+        "mlops/scripts/train_unified_central_ai.py:540-555",
+        "mlops/scripts/train_unified_central_ai.py:569-590",
+        "docs/reports/2026-11-30-comprehensive-evidence/mlops/probes.json"
+      ],
+      "severity_effect": "None. The write-before-gate path is current; staging protection for the separate guarded retrainer remains acknowledged.",
+      "suggested_replacement_english": "The direct unified-training entrypoint writes its checkpoint before the quality gate and can leave an inconsistent bundle when a candidate is rejected."
+    }
+  ],
+  "priority_findings_checked": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A32",
+    "A33",
+    "A34"
+  ],
+  "finding_ledger": [
+    {
+      "id": "A01",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "esp/include/display_mqtt_hal.h:44-72",
+        "esp/src/display_mqtt_hal.cpp:194-198"
+      ],
+      "interpretation": "Default member initializers mutate offsets 32-43 of all retained records. Saved native replay and final linked Xtensa constructor/init-array evidence support the mechanism; no physical reboot is claimed."
+    },
+    {
+      "id": "A02",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported_with_precision_note",
+      "source_anchors": [
+        "esp/src/main_firmware.cpp:230",
+        "esp/include/model_data.h:22",
+        "esp/src/tinyml_edge_engine.cpp:89-95"
+      ],
+      "interpretation": "Raw VOC ticks are passed directly into a feature clipped at 1089. Equal predictions and healthy metadata are fixture/probe observations. See C01."
+    },
+    {
+      "id": "A03",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "pi/web_server.py:54-88,106-117"
+      ],
+      "interpretation": "Demo rows persist without row-level demo provenance; current response demo_mode follows the new state. Saved restart probe has 96 rows, LIVE and COMPLETED; constructor/API scope is explicit."
+    },
+    {
+      "id": "A04",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported_with_precision_note",
+      "source_anchors": [
+        "mlops/scripts/train_unified_central_ai.py:540-590"
+      ],
+      "interpretation": "Checkpoint save precedes quality assertion and export. Extracted/intercepted probe establishes ordering, not an actual audit-time overwrite. See C03."
+    },
+    {
+      "id": "A05",
+      "priority": true,
+      "review_type": "source_and_hash_bound_saved_metrics",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/artifact_release.py:177-193,275-335"
+      ],
+      "interpretation": "8674 overall, 3000 EPA, 2558 wet samples and the reported R2/MAE/RMSE match the saved verifier. All 19 artifact identities in the full report match current files. Oracle target clipping yields a valid optimistic capacity bound for the unchanged version-1 coefficient/gate domain, not a deployable predictor."
+    },
+    {
+      "id": "A06",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported_with_precision_note",
+      "source_anchors": [
+        "tests/e2e/__init__.py:19-80",
+        "pi/__init__.py:29-72"
+      ],
+      "interpretation": "155 successful/no-skip cases survive product-import unavailability. The hook targets eight names but logged attempts are only pi.simulator; no claim of eight independent blocking experiments is justified. See C02."
+    },
+    {
+      "id": "A07",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "tests/test_challenger_m2_adversarial.py:223-252",
+        "tests/test_m3_adversarial.py:184-196"
+      ],
+      "interpretation": "NaN comparisons fail to update running maxima. Probe implementation injects exactly 200 batch-16 outputs, 153600 elements; it is correctly not presented as current deployed ONNX failure."
+    },
+    {
+      "id": "A08",
+      "priority": false,
+      "review_type": "source_spotcheck_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "pi/central_engine.py:294-308,320-341"
+      ],
+      "interpretation": "Global ONNX/scaler paths are independent of custom checkpoint selection. Saved synthetic custom-bundle mismatch is a conditional compatibility defect, not default-bundle parity failure."
+    },
+    {
+      "id": "A09",
+      "priority": false,
+      "review_type": "source_spotcheck_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "pi/forecasting_engine.py:113-126"
+      ],
+      "interpretation": "The helper returns 1 for any constant target and clamps negative R2 at -1. The report limits the defect to this helper and does not contaminate separately computed M1 metrics."
+    },
+    {
+      "id": "A10",
+      "priority": false,
+      "review_type": "source_spotcheck_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/artifact_release.py:462-468,576-582",
+        "pi/web_server.py:58"
+      ],
+      "interpretation": "All-model inventory omits the current single-station default while including three central models plus M1. Separate current single-station parity passes do not close the inventory-scope defect."
+    },
+    {
+      "id": "A11",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/train_single_station_forecaster.py:123-143",
+        "pi/single_station_model.py:33-37"
+      ],
+      "interpretation": "Segment-wide delta then window slicing differs from runtime window-first reset. Counts 2200/2254 and max delta 0.15690231323242188 match followup evidence; tiny aggregate MAE effect is disclosed."
+    },
+    {
+      "id": "A12",
+      "priority": true,
+      "review_type": "source_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/train_single_station_forecaster.py:185-210"
+      ],
+      "interpretation": "Per-source splits pooled after division do not implement a common historical cutoff. Saved ranges establish 872 overlapping regional train timestamps per source within ground test time, without proving identical target rows."
+    },
+    {
+      "id": "A13",
+      "priority": true,
+      "review_type": "source_and_prior_lineage_review",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/train_multisensor_resmlp.py:221-245"
+      ],
+      "interpretation": "Row-order tail is not chronological for randomly ordered EPA rows. Saved lineage evidence gives 12000/3000, 1296 shared timestamps; the finding correctly acknowledges that the full trainer is blocked separately by A15."
+    },
+    {
+      "id": "A14",
+      "priority": true,
+      "review_type": "source_and_saved_injection",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/train_central_forecaster.py:327-351",
+        "mlops/scripts/train_single_station_forecaster.py:279-299"
+      ],
+      "interpretation": "Parity is calculated/recorded without a tolerance/finite publication gate. Saved injected diff 1 versus tolerance 1e-4 returns successfully with intercepted metadata write; current models are not accused of bad parity."
+    },
+    {
+      "id": "A15",
+      "priority": false,
+      "review_type": "source_spotcheck_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/train_multisensor_resmlp.py:263-269,314-319"
+      ],
+      "interpretation": "The early logging references unassigned local test arrays. Source ordering supports the saved pre-optimizer UnboundLocalError; it is not evidence of a failed new training run."
+    },
+    {
+      "id": "A16",
+      "priority": false,
+      "review_type": "source_spotcheck_and_saved_probe",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/scripts/train_and_plot_multinoise.py:57-65"
+      ],
+      "interpretation": "Caller unpacks four outputs while the current anchor helper returns five, consistent with the saved entrypoint error. No training repeated."
+    },
+    {
+      "id": "A17",
+      "priority": false,
+      "review_type": "existing_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "mlops/scripts/fetch_external_datasets.py:128"
+      ],
+      "interpretation": "Claim explicitly uses a mock reordered weather response. No live downloader/source-service behavior was independently rerun in this critic pass."
+    },
+    {
+      "id": "A18",
+      "priority": false,
+      "review_type": "existing_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "mlops/scripts/station_sources.py:65"
+      ],
+      "interpretation": "Unit mismatch is scoped to a declared-km/h injected response and separate context files, not a demonstrated bypass of measured-station readiness. No network requests repeated."
+    },
+    {
+      "id": "A19",
+      "priority": false,
+      "review_type": "existing_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "esp/src/main_firmware.cpp:325,354,379"
+      ],
+      "interpretation": "Standalone ESP_PLATFORM failure is explicitly distinguished from successful Arduino PlatformIO build. Compiler/build evidence was not regenerated by the critic."
+    },
+    {
+      "id": "A20",
+      "priority": false,
+      "review_type": "existing_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/simulator.py:354"
+      ],
+      "interpretation": "One-station simulator failure is scoped to research tooling, not live gateway. Existing runtime probe reviewed; no simulator run repeated."
+    },
+    {
+      "id": "A21",
+      "priority": false,
+      "review_type": "source_spotcheck",
+      "assessment": "supported",
+      "source_anchors": [
+        "README.md:7,32",
+        "pi/web_server.py:58",
+        "pi/single_station_engine.py:54-64",
+        "pi/benchmarks/README.md:37-46"
+      ],
+      "interpretation": "Current README Holt/no-checkpoint description conflicts with required neural bundle. Legacy Pi benchmark invalidity is correctly acknowledged rather than rediscovered as a current passing acceptance."
+    },
+    {
+      "id": "A22",
+      "priority": false,
+      "review_type": "source_spotcheck_and_web_evidence",
+      "assessment": "supported",
+      "source_anchors": [
+        "pi/web/index.html:1950-1954,2069-2081"
+      ],
+      "interpretation": "NETWORK_ERROR bypasses LIVE-only aging. Existing browser observations are used; no browser reproduction by this critic."
+    },
+    {
+      "id": "A23",
+      "priority": false,
+      "review_type": "source_spotcheck_and_web_evidence",
+      "assessment": "supported",
+      "source_anchors": [
+        "pi/web/index.html:1899-1918"
+      ],
+      "interpretation": "Asynchronous response writes lack request generation guard. Report correctly confines executed rollback to telemetry and labels map/forecast as analogous patterns."
+    },
+    {
+      "id": "A24",
+      "priority": false,
+      "review_type": "source_spotcheck_and_web_evidence",
+      "assessment": "supported",
+      "source_anchors": [
+        "pi/web/index.html:1631-1636,1764-1776"
+      ],
+      "interpretation": "PM151 maps to hazardous in duplicated PM classifier while API/card AQI201 has a different category. Report explicitly says no GRU forecast above150 was forced; measured current chart point makes the discrepancy relevant."
+    },
+    {
+      "id": "A25",
+      "priority": false,
+      "review_type": "existing_web_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/web/index.html:1962,1991"
+      ],
+      "interpretation": "Saved HTTP503 retention result supports limited panel freshness claim; no browser/API run repeated."
+    },
+    {
+      "id": "A26",
+      "priority": false,
+      "review_type": "existing_web_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/web/index.html:24,2086"
+      ],
+      "interpretation": "Saved pending-Leaflet request probe is a startup-block condition, not a claim that all CDN failures permanently break the page."
+    },
+    {
+      "id": "A27",
+      "priority": false,
+      "review_type": "existing_web_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/web/index.html:1264,2016"
+      ],
+      "interpretation": "Existing accessibility-tree/keyboard/blocked-Chart.js observations support the bounded claim. No formal screen-reader/conformance test is claimed."
+    },
+    {
+      "id": "A28",
+      "priority": false,
+      "review_type": "existing_web_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/web/index.html:416"
+      ],
+      "interpretation": "Saved computed-style and screenshot result supports light-theme unit contrast defect. Critic did not newly inspect/render screenshots."
+    },
+    {
+      "id": "A29",
+      "priority": false,
+      "review_type": "existing_web_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/web/index.html:1980,2095"
+      ],
+      "interpretation": "Report uses LOW for view recentering on poll, a defensible less-severe classification than the lane report MEDIUM."
+    },
+    {
+      "id": "A30",
+      "priority": false,
+      "review_type": "existing_web_evidence_and_label_spotcheck",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/web/index.html:1647,1690"
+      ],
+      "interpretation": "The 53m14s example is tied to a saved real API timestamp; hardcoded indexed +Nh labels are current. It is correctly presented as timeline labeling, not wrong UTC conversion."
+    },
+    {
+      "id": "A31",
+      "priority": false,
+      "review_type": "existing_web_evidence_review_only",
+      "assessment": "no_material_conflict_found_limited_check",
+      "source_anchors": [
+        "pi/web/index.html:2060"
+      ],
+      "interpretation": "Saved old-token-message retention after network failure supports LOW UX severity; no browser rerun."
+    },
+    {
+      "id": "A32",
+      "priority": true,
+      "review_type": "source_and_docx_table_inspection",
+      "assessment": "supported",
+      "source_anchors": [
+        "docs/README.md:10-18",
+        "esp/include/board_pins.h:15-27",
+        "DOCX word/document.xml table index1 rows1-4"
+      ],
+      "interpretation": "Direct XML table extraction confirms 40/39/1,43/44/2,42/41,8/9 versus current 17/18,15/16,shared6,8/9,4/5. Official listing lacks a superseded marker; versioned-history distinction is fair."
+    },
+    {
+      "id": "A33",
+      "priority": true,
+      "review_type": "source_and_arithmetic",
+      "assessment": "supported",
+      "source_anchors": [
+        "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md:5,21,86-90",
+        "esp/src/display_mqtt_hal.cpp:194-228",
+        "esp/include/display_mqtt_hal.h:70-72"
+      ],
+      "interpretation": "Living-document claims conflict with bounded RTC implementation. 128*44=5632 bytes, 128*15min=32h nominal capacity; overwrite explicitly drops oldest. Capacity is not power-loss durability."
+    },
+    {
+      "id": "A34",
+      "priority": true,
+      "review_type": "source_and_hash_bound_provenance",
+      "assessment": "supported",
+      "source_anchors": [
+        "docs/README.md:37-42",
+        "docs/generators/build_clean_accessible_report.py:379-392,466",
+        "mlops/data/data_fusion_megaset.py:102-147,155-200,249-284"
+      ],
+      "interpretation": "Recommended regeneration emits obsolete5-input/19297 and universal paired-BAM112117 claims. Current8-input/833 header and hash-bound109120-row provenance support correction. Wet10000 synthetic, Indonesia10000 formula targets, Hanoi optical simulation are explicit producer code; historical versions are not broadly accused."
+    },
+    {
+      "id": "A35",
+      "priority": false,
+      "review_type": "source_spotcheck",
+      "assessment": "supported",
+      "source_anchors": [
+        "docs/generators/build_academic_report_docx.py:645",
+        "build_human_scientific_report.py:454",
+        "build_practical_edge_ai_doc.py:487",
+        "generate_bulletproof_edge_ai_doc.py:429",
+        "generate_focused_edge_ai_doc.py:422"
+      ],
+      "interpretation": "All five output paths are hardcoded to d:/AQ root. The recommended clean generator is correctly excluded. LOW severity fits reproducibility/tooling scope."
+    },
+    {
+      "id": "A36",
+      "priority": false,
+      "review_type": "source_spotcheck_and_prior_records_review",
+      "assessment": "supported",
+      "source_anchors": [
+        "mlops/runs/2026-11-30-single-station/record_evidence.py:23-34",
+        "mlops/runs/2026-11-30-threshold-push/record_evidence.py:40-55,85-91"
+      ],
+      "interpretation": "Browser PASS/version/page_errors are literals without input parsing. EPA success status is not entailed by published=false/quality_passed=false assertions. Existing85-record review confirms actual EPA successes and unpublished state; report explicitly avoids inferring past failure/fabrication. Historical-tool scope supports inclusion; no current runtime/release bypass is claimed."
+    },
+    {
+      "id": "A37",
+      "priority": false,
+      "review_type": "targeted_historical_document_and_current_header_check",
+      "assessment": "supported",
+      "source_anchors": [
+        "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md:49-61,140",
+        "esp/include/model_data.h:12-33,69-74,94-96",
+        "esp/src/tinyml_edge_engine.cpp:98-126"
+      ],
+      "interpretation": "The historical document points to E:/AQ_Lite and says weights/biases int8 with784-byte Flash. Current D:/AQ declarations instead have784 int8 weight bytes,196 float bias bytes,12 scale bytes and64 normalization bytes:1056 declared payload bytes. Float inference is current. The finding correctly avoids assuming the old E:/ header layout was identical or equating declaration arithmetic with actual linked Flash; LOW version/scope classification is appropriate."
+    },
+    {
+      "id": "A38",
+      "priority": false,
+      "review_type": "targeted_same_document_source_check",
+      "assessment": "supported",
+      "source_anchors": [
+        "docs/reports/ai_training_evaluation_report.md:68-71,224",
+        "docs/SO_SANH_BAN_FULL_VA_LITE.md:56-60",
+        "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md:61"
+      ],
+      "interpretation": "Line71 explicitly labels9.80us as x86_64 and gives0.15-0.35ms as an Xtensa estimate; line224 in that same report calls9.80us actual-chip latency. This same-document evidence-scope contradiction supports MEDIUM. Different-document0.3us and0.28ms figures alone would not prove a contradiction without matching hardware/model; the finding correctly treats them as unbound and makes no claim that historical board measurements never occurred."
+    }
+  ],
+  "current_source_slices": [
+    {
+      "path": "README.md",
+      "sha256": "b660936da2f0247f8afe864be2499136d9ef3ab1fb72b73b51aa504b54cdc490",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          37
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "2d51f8fd5c8326225c42735143b2af145c704dc390082e98e6f39ea48dd85651",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          42
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/README.md",
+      "sha256": "58aa380190a6ead3fd9e59e2c682767bd4e49e1ec021d2dfdbc15c5fa0366b4f",
+      "directly_read_ranges_in_pass1": [
+        [
+          28,
+          39
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/benchmarks/README.md",
+      "sha256": "e8fa99a78824eb9f1500bd5c6c3240c41424213b57f5f85fddc8026c389c6b66",
+      "directly_read_ranges_in_pass1": [
+        [
+          32,
+          48
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/__init__.py",
+      "sha256": "0cf664672c3149c218c99e92a3e179ccb73e6c1e6a9dba89dd9b90b710f6a9a2",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          110
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/web_server.py",
+      "sha256": "b2d48681f5a395cbeef0b33281e6a137907c0ca646cc968a6117315a414b998b",
+      "directly_read_ranges_in_pass1": [
+        [
+          48,
+          117
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/single_station_engine.py",
+      "sha256": "c80a329f67166c2b546cbd37a7150af3237548c585461dea469be9664e27dc45",
+      "directly_read_ranges_in_pass1": [
+        [
+          51,
+          75
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/single_station_model.py",
+      "sha256": "76630e9a0af644598ec613a1970e2543398b5afe266346c870b0e49a8f88e7a4",
+      "directly_read_ranges_in_pass1": [
+        [
+          20,
+          43
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/central_engine.py",
+      "sha256": "d432d6cf9ba6bfc79d8970c71b56e67a1bb4686ab66aea08d19f8bc806e21b53",
+      "directly_read_ranges_in_pass1": [
+        [
+          282,
+          341
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/forecasting_engine.py",
+      "sha256": "105b21dacebfea82651771c90d92cc78c308e6face65dbf3d98b00f2cf3fb492",
+      "directly_read_ranges_in_pass1": [
+        [
+          106,
+          133
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "esp/include/display_mqtt_hal.h",
+      "sha256": "489288d1edc3fef101c8ddd3e5d4ad52776a8a15f1468b45eed1fdecb0673992",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          80
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "esp/src/display_mqtt_hal.cpp",
+      "sha256": "136dfc4e1e7be14db118ee4f46dce20d801d6719f210b61f7625c05c51a3d19f",
+      "directly_read_ranges_in_pass1": [
+        [
+          185,
+          235
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "esp/include/board_pins.h",
+      "sha256": "1f840803899fcdee089966930fe112265cc3b3800b47de0f4219c04911a5015a",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          87
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "esp/include/model_data.h",
+      "sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          27
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification",
+      "additional_declaration_lines_read": [
+        12,
+        13,
+        14,
+        17,
+        21,
+        26,
+        27,
+        33,
+        69,
+        70,
+        74,
+        94,
+        95,
+        96
+      ]
+    },
+    {
+      "path": "esp/src/main_firmware.cpp",
+      "sha256": "23faaeeefdac755be3824f151a4746a9f7fced3d85b5fb25ef68d62ee4f34215",
+      "directly_read_ranges_in_pass1": [
+        [
+          210,
+          231
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "esp/src/tinyml_edge_engine.cpp",
+      "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+      "directly_read_ranges_in_pass1": [
+        [
+          78,
+          130
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "esp/tests/support/audit_hal.h",
+      "sha256": "84c68c1190649ce006e6ef6bb80fd8bd8526a31918e311f832e86aca9ffec8c2",
+      "directly_read_ranges_in_pass1": [
+        [
+          21,
+          32
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/scripts/train_unified_central_ai.py",
+      "sha256": "d7e894ed444ba1f40206f64164f64484401477a83cb261e73dbc0b7b37b000d7",
+      "directly_read_ranges_in_pass1": [
+        [
+          537,
+          594
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/scripts/train_single_station_forecaster.py",
+      "sha256": "65b494e9badeaaaa614893e303e2f72def10a26cc6fed1cd86bee495101e52c3",
+      "directly_read_ranges_in_pass1": [
+        [
+          120,
+          146
+        ],
+        [
+          184,
+          213
+        ],
+        [
+          276,
+          299
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/scripts/train_multisensor_resmlp.py",
+      "sha256": "5488dde95aceb6819a38c3eb9753cfc1f22d4b7ea560e55526f21c4e25f9f3c5",
+      "directly_read_ranges_in_pass1": [
+        [
+          218,
+          247
+        ],
+        [
+          256,
+          273
+        ],
+        [
+          309,
+          327
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/scripts/train_central_forecaster.py",
+      "sha256": "9a8bcc353796a65f9b4fd6b132289c78786203658c12dce3e45862a7744b318d",
+      "directly_read_ranges_in_pass1": [
+        [
+          322,
+          352
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/scripts/artifact_release.py",
+      "sha256": "1101786ebfe8cbbc1b88f5d7f1cc885ee0cd60dd5536272116f8a6f03654553f",
+      "directly_read_ranges_in_pass1": [
+        [
+          177,
+          194
+        ],
+        [
+          267,
+          335
+        ],
+        [
+          452,
+          473
+        ],
+        [
+          573,
+          592
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/scripts/train_and_plot_multinoise.py",
+      "sha256": "2591b830183f282d536cb537d893d6566c3c64402f8aff59df8bfbbe663d2b2c",
+      "directly_read_ranges_in_pass1": [
+        [
+          53,
+          67
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/data/data_fusion_megaset.py",
+      "sha256": "abf2ce81ce993c013e5184b4de242726258149d2c7f61d77626dbd0e66877ecc",
+      "directly_read_ranges_in_pass1": [
+        [
+          84,
+          218
+        ],
+        [
+          246,
+          290
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "tests/e2e/__init__.py",
+      "sha256": "fcc2a089a7dc684b1c8359533bd50afb3f6c5e65a45943d78ff93952bf2a20bd",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          95
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "tests/test_challenger_m2_adversarial.py",
+      "sha256": "9b7aa3d5a7f303fbf441e3dbec372dbecf4e4a79e446b3c9f6abfcc72e85cbe2",
+      "directly_read_ranges_in_pass1": [
+        [
+          218,
+          253
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "tests/test_m3_adversarial.py",
+      "sha256": "e3f83f53bf4c491a29d94d922d0101c680603f0c3258e53271e236bd4452ec76",
+      "directly_read_ranges_in_pass1": [
+        [
+          176,
+          199
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "pi/web/index.html",
+      "sha256": "f6d49048f2c27d7fe7f628c923f3442665c90d87d98ee0b9852776a8e94c34e7",
+      "directly_read_ranges_in_pass1": [
+        [
+          1629,
+          1658
+        ],
+        [
+          1758,
+          1788
+        ],
+        [
+          1899,
+          1918
+        ],
+        [
+          1945,
+          1956
+        ],
+        [
+          2067,
+          2087
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+      "sha256": "0542e52a0a415f97e65166f584a22794ef2970eb18676bd1f7a61d9ab6e0ba90",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          25
+        ],
+        [
+          77,
+          95
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/generators/build_clean_accessible_report.py",
+      "sha256": "0a0abf797f2a9ba2f57a8fcbe398ad20c16d6d1c44b86c75694a0aac39950ed5",
+      "directly_read_ranges_in_pass1": [
+        [
+          368,
+          395
+        ],
+        [
+          457,
+          475
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/generators/build_academic_report_docx.py",
+      "sha256": "e9cf3aa022d4d5e4d33b6dbed20d15536b50937ffc942ae33814644a4550cc54",
+      "directly_read_ranges_in_pass1": [
+        [
+          638,
+          650
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/generators/build_human_scientific_report.py",
+      "sha256": "888eefe2d3fadc309ebd447f10e3e327667b2d8c89fa0512fd96573ecaf0fef8",
+      "directly_read_ranges_in_pass1": [
+        [
+          447,
+          459
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/generators/build_practical_edge_ai_doc.py",
+      "sha256": "d508a2ad4560a7167a98992517eacc7769f200d7d0cb60e3ecc67ebc694c9308",
+      "directly_read_ranges_in_pass1": [
+        [
+          480,
+          492
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/generators/generate_bulletproof_edge_ai_doc.py",
+      "sha256": "6c12f992aec67b7e0e8e58c1b2df5dc1ce09080a68ae80d6bf7807c76556dc91",
+      "directly_read_ranges_in_pass1": [
+        [
+          422,
+          434
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/generators/generate_focused_edge_ai_doc.py",
+      "sha256": "ee8d7b98511ea3445775596631e2889f3c6a5050b3a906eadd07831f48a0fd60",
+      "directly_read_ranges_in_pass1": [
+        [
+          415,
+          427
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+      "sha256": "b768d858389cef87df3299d341b0800dd32481bac8a352148b639d6c72e7dbaf",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          67
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+      "sha256": "4303dace63bde596e70a894df17e74de06e28b79f7938a139132d008f9f1b8c8",
+      "directly_read_ranges_in_pass1": [
+        [
+          35,
+          100
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/reports/ai_training_evaluation_report.md",
+      "sha256": "ff61c830c7ea0aec1d5da9519b1ffd0873ee3720b335099b05e934dec6cb05d8",
+      "directly_read_ranges_in_pass1": [
+        [
+          61,
+          78
+        ],
+        [
+          212,
+          230
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "sha256": "9fb6f5f6b1e74a600e10106ad241323c9da407621131a517e17f16d9a55d0e0e",
+      "directly_read_ranges_in_pass1": [
+        [
+          1,
+          8
+        ],
+        [
+          48,
+          64
+        ],
+        [
+          135,
+          143
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    },
+    {
+      "path": "docs/SO_SANH_BAN_FULL_VA_LITE.md",
+      "sha256": "87e029d8a6cb1920fe31f1432bf369c4984356c232606a72c8a2e53c4bdaa554",
+      "directly_read_ranges_in_pass1": [
+        [
+          56,
+          63
+        ]
+      ],
+      "review_type": "targeted_text_semantic_read_not_whole_file_certification"
+    }
+  ],
+  "artifact_identity_rechecks": [
+    {
+      "model": "M1_Edge_TinyML_ESP32S3",
+      "role": "checkpoint",
+      "path": "mlops/models/standard_mlp_lite.pt",
+      "recorded_sha256": "ffdd1b6af559599aa5f79b93d138724c2bb5c8ba6fda401f92fef47bfb8d54c8",
+      "current_sha256": "ffdd1b6af559599aa5f79b93d138724c2bb5c8ba6fda401f92fef47bfb8d54c8",
+      "matches": true
+    },
+    {
+      "model": "M1_Edge_TinyML_ESP32S3",
+      "role": "metadata",
+      "path": "mlops/models/standard_mlp_lite_params.json",
+      "recorded_sha256": "7cb2a88d789e31c0dcb6eb87fa1a9da5ed5579e791aca23a5a1d2e186474abbb",
+      "current_sha256": "7cb2a88d789e31c0dcb6eb87fa1a9da5ed5579e791aca23a5a1d2e186474abbb",
+      "matches": true
+    },
+    {
+      "model": "M1_Edge_TinyML_ESP32S3",
+      "role": "dataset",
+      "path": "mlops/data/multisensor_test_set.csv",
+      "recorded_sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7",
+      "current_sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7",
+      "matches": true
+    },
+    {
+      "model": "M1_Edge_TinyML_ESP32S3",
+      "role": "verifier",
+      "path": "mlops/scripts/artifact_release.py",
+      "recorded_sha256": "1101786ebfe8cbbc1b88f5d7f1cc885ee0cd60dd5536272116f8a6f03654553f",
+      "current_sha256": "1101786ebfe8cbbc1b88f5d7f1cc885ee0cd60dd5536272116f8a6f03654553f",
+      "matches": true
+    },
+    {
+      "model": "M1_Edge_TinyML_ESP32S3",
+      "role": "header",
+      "path": "esp/include/model_data.h",
+      "recorded_sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+      "current_sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+      "matches": true
+    },
+    {
+      "model": "M1_Edge_TinyML_ESP32S3",
+      "role": "engine",
+      "path": "esp/src/tinyml_edge_engine.cpp",
+      "recorded_sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+      "current_sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+      "matches": true
+    },
+    {
+      "model": "M1_Edge_TinyML_ESP32S3",
+      "role": "interface",
+      "path": "esp/include/tinyml_edge_engine.h",
+      "recorded_sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+      "current_sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+      "matches": true
+    },
+    {
+      "model": "M2_Forecaster_Pi5",
+      "role": "checkpoint",
+      "path": "mlops/models/central_forecaster.pt",
+      "recorded_sha256": "3c5eeb63b1620c4944a920268dcf4e80246f6447d921a3451106671c29fa40c4",
+      "current_sha256": "3c5eeb63b1620c4944a920268dcf4e80246f6447d921a3451106671c29fa40c4",
+      "matches": true
+    },
+    {
+      "model": "M2_Forecaster_Pi5",
+      "role": "onnx",
+      "path": "mlops/models/central_forecaster.onnx",
+      "recorded_sha256": "3a2e1ae4ed2544b54036c3f41341c42ce3ae2a98141bb600dcd1cb87c1b39b4f",
+      "current_sha256": "3a2e1ae4ed2544b54036c3f41341c42ce3ae2a98141bb600dcd1cb87c1b39b4f",
+      "matches": true
+    },
+    {
+      "model": "M2_Forecaster_Pi5",
+      "role": "metadata",
+      "path": "mlops/models/central_forecaster_params.json",
+      "recorded_sha256": "0a8b6f4d3b64cb1053310ebf8a936442d63cd19df7d592320f6afee738c485e4",
+      "current_sha256": "0a8b6f4d3b64cb1053310ebf8a936442d63cd19df7d592320f6afee738c485e4",
+      "matches": true
+    },
+    {
+      "model": "M2_Forecaster_Pi5",
+      "role": "runtime_source",
+      "path": "pi/forecasting_engine.py",
+      "recorded_sha256": "105b21dacebfea82651771c90d92cc78c308e6face65dbf3d98b00f2cf3fb492",
+      "current_sha256": "105b21dacebfea82651771c90d92cc78c308e6face65dbf3d98b00f2cf3fb492",
+      "matches": true
+    },
+    {
+      "model": "M3_Autoencoder_Pi5",
+      "role": "checkpoint",
+      "path": "mlops/models/central_autoencoder.pt",
+      "recorded_sha256": "5c0fe9d67198b234ccd4281917dfe47beb0d76b11cac64665430ad040aef9589",
+      "current_sha256": "5c0fe9d67198b234ccd4281917dfe47beb0d76b11cac64665430ad040aef9589",
+      "matches": true
+    },
+    {
+      "model": "M3_Autoencoder_Pi5",
+      "role": "onnx",
+      "path": "mlops/models/central_autoencoder.onnx",
+      "recorded_sha256": "7f6140d01247f292d507c09a02af67d8e2d7eea33bf7fa133dc26e39f881e585",
+      "current_sha256": "7f6140d01247f292d507c09a02af67d8e2d7eea33bf7fa133dc26e39f881e585",
+      "matches": true
+    },
+    {
+      "model": "M3_Autoencoder_Pi5",
+      "role": "metadata",
+      "path": "mlops/models/central_autoencoder_params.json",
+      "recorded_sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7",
+      "current_sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7",
+      "matches": true
+    },
+    {
+      "model": "M3_Autoencoder_Pi5",
+      "role": "runtime_source",
+      "path": "pi/anomaly_engine.py",
+      "recorded_sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+      "current_sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+      "matches": true
+    },
+    {
+      "model": "V5_Hierarchical_Central_AI",
+      "role": "checkpoint",
+      "path": "mlops/models/central_unified_ai.pt",
+      "recorded_sha256": "58d5f1fb97f838af178552d2417abd53929fe111f37fd3ef5423d8fb22ab96ad",
+      "current_sha256": "58d5f1fb97f838af178552d2417abd53929fe111f37fd3ef5423d8fb22ab96ad",
+      "matches": true
+    },
+    {
+      "model": "V5_Hierarchical_Central_AI",
+      "role": "onnx",
+      "path": "mlops/models/central_unified_ai.onnx",
+      "recorded_sha256": "6bb6f7664c1d99b355a8b02063e1a4e7883e49eaf6b4e54d7906a783768722fb",
+      "current_sha256": "6bb6f7664c1d99b355a8b02063e1a4e7883e49eaf6b4e54d7906a783768722fb",
+      "matches": true
+    },
+    {
+      "model": "V5_Hierarchical_Central_AI",
+      "role": "metadata",
+      "path": "mlops/models/central_unified_ai_params.json",
+      "recorded_sha256": "95b429f1d79b299a34270244c24ed58eefd1167b39f1e7b959d1c18fbc943acc",
+      "current_sha256": "95b429f1d79b299a34270244c24ed58eefd1167b39f1e7b959d1c18fbc943acc",
+      "matches": true
+    },
+    {
+      "model": "V5_Hierarchical_Central_AI",
+      "role": "runtime_source",
+      "path": "pi/unified_model.py",
+      "recorded_sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+      "current_sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+      "matches": true
+    }
+  ],
+  "coverage_ledger_consistency": {
+    "path": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\coverage-draft.json",
+    "sha256": "b72a76fb0452bc2bfcc8b822761bb9c9363fc9dbfe5e0bd8287953d78d5ff097",
+    "initial_files": 477,
+    "initial_bytes": 797954467,
+    "source_subset_files": 208,
+    "source_subset_lines": 56571,
+    "initial_pending": [],
+    "all_pending": [],
+    "interpretation": "Machine consistency inspection of the coordinating ledger, not an independent full reading of208 sources. Direct/diff/equivalence remain distinct;601 .agents histories and12 auxiliary diffs/configs are explicitly nonsemantic."
+  },
+  "numeric_confirmations": {
+    "inventory_files": 477,
+    "inventory_bytes": 797954467,
+    "pytest_saved_xml": {
+      "tests": 806,
+      "passed": 802,
+      "failures": 4,
+      "errors": 0,
+      "skips": 0
+    },
+    "pytest_saved_log_seconds": 716.71,
+    "m1_saved_measured_r2": {
+      "overall": 0.7388366460800171,
+      "epa": 0.07873088121414185,
+      "wet": 0.5248355865478516
+    },
+    "m1_saved_oracle_r2": {
+      "overall": 0.7795658111572266,
+      "epa": 0.12619280815124512,
+      "wet": 0.60357666015625
+    },
+    "m1_oracle_uses_test_targets": true,
+    "megaset_rows_from_hash_bound_temp_evidence": 109120,
+    "megaset_current_sha256": "4f82948248d194e7e35a2ac0f926447c03f0ae6ee55a330570c91e2037b8eb98",
+    "rtc_bytes": 5632,
+    "rtc_nominal_hours_at_15min": 32.0
+  },
+  "historical_record_prior_ledger": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\ledger.json",
+  "limits": [
+    "Pass1 only; no second critic pass performed. All38 finding texts read;14 requested priority findings checked against current source and saved evidence, plus targeted additional source checks including A36-A38.",
+    "The source-range manifest is a conservative list of directly inspected slices. It is not a claim to have independently read the entire repository, all208 source files, all plots or every lane readthrough.",
+    "A17-A20 and A25-A31 received existing-evidence/scoping review rather than independent runtime reproduction; A30 also has a current label-code spot check. Browser probe implementation and every observation were not re-audited individually.",
+    "No training, optimizer steps, joblib deserialization, model inference, broad pytest, firmware build, physical reboot, live network requests or browser session was run by this critic.",
+    "Existing85-record historical ledger from this same agent is reused for historical/active/candidate interpretation. Its6266 passing structural/semantic machine checks are prior work, not new checks in this critic pass. Main owns651 documentation hash checks and32 NPZ metric recalculations; neither is repeated or attributed to this pass.",
+    "The DOCX check extracts the GPIO table from word/document.xml. It does not certify Word pagination, hidden content or every embedded image.",
+    "Coverage was checked for consistency and supporting ledger existence, not independently proved by rereading all lane material. No unsupported full-read claim was found within the checked scope. Pending stable links alone were excluded as defects by instruction; corresponding TEMP provenance and historical/planning reports were available.",
+    "No product source, existing report or existing project evidence was edited. Only new files in the agent TEMP directory are written. Final integrated coverage manifest/link resolution is outside this snapshot verdict.",
+    "Final additions A37/A38 received only the requested targeted source/number/scope check. No new exploratory audit was undertaken; the existing18-document lane was not independently reread in full."
+  ],
+  "completed_at_utc": "2026-11-30T17:02:10.630002+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model_id": "central_autoencoder",
+  "evaluation_report": {
+    "path": "mlops/runs/2026-11-30-retraining/m3/evaluation.json",
+    "sha256": "a8f7ff8cc407ab20cf90a8b773c7afbfcc8cf3e909e57c55aa0cf14f8fdeb404"
+  },
+  "published_artifacts": [
+    {
+      "path": "mlops/models/central_autoencoder.pt",
+      "sha256": "5c0fe9d67198b234ccd4281917dfe47beb0d76b11cac64665430ad040aef9589"
+    },
+    {
+      "path": "mlops/models/central_autoencoder.onnx",
+      "sha256": "7f6140d01247f292d507c09a02af67d8e2d7eea33bf7fa133dc26e39f881e585"
+    },
+    {
+      "path": "mlops/models/central_autoencoder_params.json",
+      "sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7"
+    }
+  ],
+  "test_independence": "Test reserved before this training run and opened after checkpoint freeze. These source CSVs and historical test periods were used by earlier project experiments; this is not a newly collected independent field test."
+}

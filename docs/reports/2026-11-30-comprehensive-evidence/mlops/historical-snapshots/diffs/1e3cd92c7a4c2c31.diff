@@ -1,0 +1,285 @@
+--- mlops/scripts/train_central_autoencoder.py
+
++++ mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py
+
+@@ -1,128 +1,35 @@
+
+ """
+ Huấn Luyện Mô Hình Central Deep Autoencoder (Multi-Station 16D Bottleneck Anomaly Engine)
+ Học phân phối không gian - thời gian chuẩn của mạng lưới 8 trạm Thanh Xuân (48 kênh)
+ Nâng cấp PM2.5-GNN Wind-Advection Delay + Masked Station Denoising Autoencoder (MS-DAE)
+-Đọc tám nhóm CSV theo timestamp; chỉ thêm corruption trên tập train.
++Đọc tám trạm thực theo timestamp; chỉ thêm corruption trên tập train.
+ """
+ 
+ import sys
+ import os
+ sys.stdout.reconfigure(encoding="utf-8")
+ import csv
+-import hashlib
+-import io
+ import json
+ from datetime import datetime
+-from pathlib import Path
+ from typing import Tuple, Dict, Any, List
+ 
+ import numpy as np
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+ from torch.utils.data import TensorDataset, DataLoader
+ 
+ sys.path.insert(0, os.path.abspath("."))
+ from pi.anomaly_engine import MultiStationDeepAutoencoder, AdaptiveAnomalyDetector
+-
+-
+-def multistation_data_quality(frames):
+-    """Check distinct station series without manufacturing spatial variance.
+-
+-    Shared meteorology and high SVD concentration are not alone proof of copied
+-    stations. Exact or channel-wise affine copies of an entire six-channel
+-    station group are direct evidence of redundant inputs. Distinct series are
+-    necessary, but do not by themselves establish independent sensor provenance.
+-    """
+-    data = np.asarray(frames, dtype=np.float64)
+-    if data.ndim == 2 and data.shape[1] % 6 == 0:
+-        data = data.reshape(len(data), data.shape[1] // 6, 6)
+-    if data.ndim != 3 or data.shape[2] != 6 or data.shape[0] < 2 or data.shape[1] < 2:
+-        raise ValueError("Station frames require finite shape (N>=2,S>=2,6) or (N>=2,6*S)")
+-    if not np.isfinite(data).all():
+-        raise ValueError("Station frames must be finite")
+-    count = data.shape[1]
+-    names = [f"STATION_{i+1:02d}" for i in range(count)]
+-    exact_pairs, affine_pairs = [], []
+-    for left in range(count):
+-        for right in range(left + 1, count):
+-            x, y = data[:, left], data[:, right]
+-            # Compare physical values, not per-station normalized vectors (which
+-            # erase offsets/scales and can make genuinely different series equal).
+-            if np.array_equal(x, y):
+-                exact_pairs.append((left, right))
+-            xc, yc = x - x.mean(axis=0), y - y.mean(axis=0)
+-            xenergy = np.sum(xc * xc, axis=0)
+-            yenergy = np.sum(yc * yc, axis=0)
+-            slopes = np.divide(np.sum(xc * yc, axis=0), xenergy,
+-                               out=np.zeros(6), where=xenergy > 1e-20)
+-            residual = np.sum((yc - xc * slopes)**2, axis=0)
+-            copied = np.where(yenergy > 1e-20,
+-                              residual <= yenergy * 1e-10, xenergy <= 1e-20)
+-            if copied.all():
+-                affine_pairs.append((left, right))
+-
+-    def groups(pairs):
+-        neighbours = {i: set() for i in range(count)}
+-        for left, right in pairs:
+-            neighbours[left].add(right)
+-            neighbours[right].add(left)
+-        seen, result = set(), []
+-        for start in range(count):
+-            if start in seen or not neighbours[start]:
+-                continue
+-            pending, group = [start], set()
+-            while pending:
+-                item = pending.pop()
+-                if item in group:
+-                    continue
+-                group.add(item)
+-                pending.extend(neighbours[item] - group)
+-            seen.update(group)
+-            result.append([names[i] for i in sorted(group)])
+-        return result
+-
+-    duplicate_groups, affine_groups = groups(exact_pairs), groups(affine_pairs)
+-    flat = data.reshape(len(data), -1)
+-    normalized = (flat - flat.min(axis=0)) / np.maximum(np.ptp(flat, axis=0), 1e-6)
+-    singular = np.linalg.svd(normalized - normalized.mean(axis=0), compute_uv=False)
+-    variance = singular**2
+-    total = float(variance.sum())
+-    ratio = float(variance[:6].sum() / total) if total > 0 else 0.
+-    checks = {
+-        "distinct_station_series": not duplicate_groups,
+-        "no_affine_station_copies": not affine_groups,
+-        "every_station_has_pm_variation": bool(np.all(np.std(data[:, :, 0], axis=0) > 1e-6)),
+-    }
+-    return {
+-        "schema_version": 1, "frame_count": len(data), "station_count": count,
+-        "distinct_station_series_count": count - sum(len(group)-1 for group in duplicate_groups),
+-        "duplicate_station_groups": duplicate_groups, "affine_station_groups": affine_groups,
+-        "spectral_diagnostic": {"top6_variance_ratio": ratio, "used_as_independence_gate": False},
+-        "checks": checks, "passed": all(checks.values()),
+-        "scope": "fit frames only; distinct series do not establish independent sensor provenance",
+-    }
+-
+-
+-def require_multistation_quality(report, *, required_stations=8):
+-    expected = {"distinct_station_series", "no_affine_station_copies", "every_station_has_pm_variation"}
+-    checks = report.get("checks", {})
+-    if (type(required_stations) is not int or required_stations < 2
+-            or report.get("station_count") != required_stations
+-            or set(checks) != expected or not all(value is True for value in checks.values())):
+-        raise ValueError("Independent station input requirement failed: "
+-                         f"{report.get('distinct_station_series_count')} distinct series / "
+-                         f"{required_stations} required; duplicate groups={report.get('duplicate_station_groups')}; "
+-                         f"affine groups={report.get('affine_station_groups')}")
+ 
+ 
+ 
+ def prepare_48d_multistation_dataset(
+     csv_path: str = "mlops/data/hanoi_thanhxuan_multistation_real.csv",
+     alpha_local: float = 0.62,
+     adv_coupling: float = 0.25,
+     seed: int = 42,
+     *,
+     allow_gas_proxies: bool = True,
+     return_metadata: bool = False,
+     holdout_fraction: float = 0.0,
+@@ -137,70 +44,61 @@
+
+     """
+     import warnings
+     if not np.isfinite(holdout_fraction) or not 0 <= holdout_fraction <= .25:
+         raise ValueError("holdout_fraction must be finite and between 0 and .25")
+     if holdout_fraction and not return_metadata:
+         raise ValueError("holdout requires return_metadata=True")
+ 
+     if (alpha_local, adv_coupling) != (0.62, 0.25):
+         raise ValueError("Synthetic station profiles/advection are no longer dataset inputs")
+     station_keys = [f"STATION_{i:02d}" for i in range(1, 9)]
+     records = {}
+     proxy_counts = {"co2_ppm": 0, "gas_proxy": 0}
+-    from mlops.scripts.station_sources import read_station_manifest
+-    source_bytes = Path(csv_path).read_bytes()
+-    source_manifest = read_station_manifest(csv_path, source_bytes)
+-    if source_manifest is not None:
+-        allow_gas_proxies = False
+ 
+     def number(row, key):
+         try:
+             value = float(row[key])
+         except (KeyError, ValueError, TypeError) as exc:
+             raise ValueError(f"Missing or invalid {key} for {row.get('station_id')} at {row.get('time')}") from exc
+         if not np.isfinite(value):
+             raise ValueError(f"Nonfinite {key} for {row.get('station_id')} at {row.get('time')}")
+         return value
+ 
+     def gas(row, name, measured_alias, proxy_key, scale, offset):
+         measured = next((key for key in (name, measured_alias) if row.get(key) not in (None, "")), None)
+         if measured:
+             return number(row, measured)
+         if not allow_gas_proxies:
+             raise ValueError(f"Missing measured {name}; explicit gas proxy policy is disabled")
+         value = number(row, proxy_key) * scale + offset
+         proxy_counts[name] += 1
+         return value
+ 
+-    with io.StringIO(source_bytes.decode("utf-8-sig"), newline="") as handle:
++    with open(csv_path, "r", encoding="utf-8") as handle:
+         for row in csv.DictReader(handle):
+             station = row.get("station_id")
+             if station not in station_keys:
+                 raise ValueError(f"Unknown station_id: {station}")
+             try:
+                 stamp = datetime.fromisoformat(row["time"])
+             except (KeyError, ValueError, TypeError) as exc:
+                 raise ValueError(f"Invalid station timestamp: {row.get('time')}") from exc
+             at_time = records.setdefault(stamp, {})
+             if station in at_time:
+                 raise ValueError(f"Duplicate station/timestamp: {station}, {stamp}")
+             values = [number(row, key) for key in ("pm25", "pm10", "temperature_c", "relative_humidity")]
+             values += [gas(row, "co2_ppm", "co2", "co", 1.2, 420.0),
+                        gas(row, "gas_proxy", "voc", "no2", 3.0, 100.0)]
+             if min(values[0], values[1], values[4], values[5]) < 0 or not 0 <= values[3] <= 100:
+                 raise ValueError(f"Out-of-range measurement: {station}, {stamp}")
+-            if source_manifest is not None:
+-                limits = ((0, 65535), (0, 65535), (-40, 125), (0, 100), (1, 65535), (0, 65535))
+-                if any(not low <= value <= high for value, (low, high) in zip(values, limits)):
+-                    raise ValueError(f"Out-of-range physical sensor measurement: {station}, {stamp}")
+             at_time[station] = values
+     if not records:
+         raise ValueError("No multistation measurements")
+     times = sorted(records)
+     for stamp in times:
+         missing = set(station_keys) - records[stamp].keys()
+         if missing:
+             raise ValueError(f"Incomplete aligned station frame at {stamp}: {sorted(missing)}")
+     arr = np.asarray([[value for station in station_keys for value in records[t][station]]
+                       for t in times], dtype=np.float32)
+     test_start = int((1 - holdout_fraction) * len(arr))
+     all_arr, all_times = arr, times
+@@ -211,42 +109,37 @@
+
+     validation_start = times[split - 1] + timedelta(hours=49) if split else times[0]
+     val_indices = [i for i in range(split, len(times)) if times[i] >= validation_start]
+     if not split or not val_indices:
+         raise ValueError("Insufficient aligned data for train/validation plus 48-hour gap")
+     train_raw, val_raw = arr[:split], arr[val_indices]
+     min_48, max_48 = train_raw.min(axis=0), train_raw.max(axis=0)
+     denom = np.maximum(max_48 - min_48, 1e-6)
+     result = ((train_raw - min_48) / denom, (val_raw - min_48) / denom, min_48, max_48)
+     metadata = {
+         "station_order": station_keys,
+         "channel_order": ["pm25", "pm10", "temp_c", "rh_percent", "co2_ppm", "gas_proxy"],
+         "synthetic_stations": False,
+-        "station_measurement_provenance": ("supplier-declared physical sensors; hash-bound manifest, not independent field certification"
+-                                           if source_manifest else "unverified legacy CSV; station IDs do not prove independent sensors"),
+-        "source_manifest": source_manifest,
+-        "source_csv_sha256": hashlib.sha256(source_bytes).hexdigest(),
+-        "dataset_quality": multistation_data_quality(train_raw),
+         "augmentation": "training_corruption_only",
+         "gas_proxies": {
+             "co2_ppm": {"formula": "1.2 * co + 420.0", "count": proxy_counts["co2_ppm"]},
+             "gas_proxy": {"formula": "3.0 * no2 + 100.0", "count": proxy_counts["gas_proxy"]},
+         },
+         "train_count": len(train_raw), "validation_count": len(val_raw),
+         "train_end": times[split - 1].isoformat(),
+         "validation_start": times[val_indices[0]].isoformat(),
+         "validation_end": times[-1].isoformat(),
+     }
+     if any(proxy_counts.values()):
+         warnings.warn(f"Gas proxy channels used (not measured CO2/VOC): {metadata['gas_proxies']}", UserWarning, stacklevel=2)
+-    print(f" -> Aligned {len(arr)} frames of 8 station-ID groups; source independence checked separately.")
++    print(f" -> Aligned {len(arr)} actual 8-station frames; no synthetic station fallback.")
+     if holdout_fraction:
+         test_indices = [i for i in range(test_start, len(all_times))
+                         if all_times[i] > times[-1] + timedelta(hours=48)]
+         if not test_indices:
+             raise ValueError("Insufficient held-out multistation test history")
+         metadata.update(test_start=all_times[test_indices[0]].isoformat(),
+                         test_end=all_times[test_indices[-1]].isoformat(), test_count=len(test_indices))
+         return (*result, metadata, (all_arr[test_indices] - min_48) / denom)
+     return (*result, metadata) if return_metadata else result
+ 
+ 
+ 
+@@ -314,30 +207,24 @@
+
+ def train_autoencoder(
+     epochs: int = 35,
+     batch_size: int = 32,
+     lr: float = 3e-3,
+     save_pt: str = "mlops/models/central_autoencoder.pt",
+     save_onnx: str = "mlops/models/central_autoencoder.onnx",
+     save_params: str = "mlops/models/central_autoencoder_params.json",
+     prepared_data=None,
+ ):
+     X_train, X_val, min_48, max_48, data_provenance = (
+         prepare_48d_multistation_dataset(return_metadata=True) if prepared_data is None else prepared_data
+     )
+-
+-    # Recompute from the actual supplied arrays so forged/stale metadata cannot
+-    # bypass the release prerequisite, even through the legacy trainer entrypoint.
+-    data_quality = multistation_data_quality(X_train * np.maximum(max_48 - min_48, 1e-6) + min_48)
+-    require_multistation_quality(data_quality)
+-    data_provenance = {**data_provenance, "dataset_quality": data_quality}
+ 
+     train_ds = TensorDataset(torch.tensor(X_train), torch.tensor(X_train))
+     val_ds = TensorDataset(torch.tensor(X_val), torch.tensor(X_val))
+ 
+     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
+     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False)
+ 
+     model = MultiStationDeepAutoencoder(in_features=48, latent_dim=16)
+     total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+     print(f"\n=== MÔ HÌNH MASKED DENOISING AUTOENCODER ({total_params:,} THAM SỐ) ===")
+ 
+     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)

@@ -1,0 +1,272 @@
+[
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py",
+    "relative_path": "mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py",
+    "bytes": 4200,
+    "lines": 91,
+    "sha256": "71e31a3597159385f8672e72beedf9fbd755b6864ea4c37b633db5581830c2f7",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-m1-m3-improvement\\validation_experiment.py",
+    "ranges": [
+      [
+        1,
+        91
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/boosted_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/boosted_diagnostic.py",
+    "bytes": 4530,
+    "lines": 89,
+    "sha256": "aee7f513a4a930c38320983ea9f7aff5106b4bd6da653193672a4666296b1850",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\boosted_diagnostic.py",
+    "ranges": [
+      [
+        1,
+        89
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py",
+    "bytes": 2525,
+    "lines": 50,
+    "sha256": "5286c171e9ceace750f07e63db86d7870309ab349313f5d8d79e7875d1392df4",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\eight_feature_diagnostic.py",
+    "ranges": [
+      [
+        1,
+        50
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py",
+    "bytes": 1447,
+    "lines": 29,
+    "sha256": "dccd4cdeab706730d593a41a9ea8d5ddb62c2154f2dd03996c1346e7bfa8140d",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\evaluate_frozen_physical.py",
+    "ranges": [
+      [
+        1,
+        29
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+    "bytes": 4195,
+    "lines": 67,
+    "sha256": "b768d858389cef87df3299d341b0800dd32481bac8a352148b639d6c72e7dbaf",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\record_evidence.py",
+    "ranges": [
+      [
+        1,
+        67
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py",
+    "bytes": 3468,
+    "lines": 76,
+    "sha256": "5823ca390581aa4fb80a16beb3498d7af36473c71d5de4b842423a2630ef4a82",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-single-station\\source_boosted_diagnostic.py",
+    "ranges": [
+      [
+        1,
+        76
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+    "bytes": 5405,
+    "lines": 59,
+    "sha256": "ec3234b452594093a155115f374f7ee6d7a044189abfabd7645bad2b83733646",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\expanded_fit_diagnostic.py",
+    "ranges": [
+      [
+        1,
+        59
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/source_diagnostic.py",
+    "relative_path": "mlops/runs/2026-11-30-source-remediation/source_diagnostic.py",
+    "bytes": 3070,
+    "lines": 57,
+    "sha256": "9c46b3b197f92efc93e12acb4b4f2e7b39febdf9a8dfb394f18576723e7da182",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-source-remediation\\source_diagnostic.py",
+    "ranges": [
+      [
+        1,
+        57
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+    "bytes": 6923,
+    "lines": 120,
+    "sha256": "6b890a6799a63e7aee073b4fa61ad61a84ec78bed77766770552ad7fef0016c3",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\evaluate_joint_temporal.py",
+    "ranges": [
+      [
+        1,
+        120
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/joint_study.py",
+    "bytes": 3583,
+    "lines": 73,
+    "sha256": "0642d26c2f2e4aa489916de06b4cf73044472090ef5a30c3f6a7437315dffbc8",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\joint_study.py",
+    "ranges": [
+      [
+        1,
+        73
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+    "bytes": 7419,
+    "lines": 138,
+    "sha256": "d0690a72ccfc3b8c8f5ca49a2905f4595e0b21db17c60140e57a0acf3733d7bb",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\joint_temporal_study.py",
+    "ranges": [
+      [
+        1,
+        138
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/local_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/local_study.py",
+    "bytes": 3471,
+    "lines": 67,
+    "sha256": "ddb79a96b2c9d375a7e607d3e625c5bbaaa1f63db2c11df6e0a44aadbfa5147c",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\local_study.py",
+    "ranges": [
+      [
+        1,
+        67
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+    "bytes": 6786,
+    "lines": 109,
+    "sha256": "4303dace63bde596e70a894df17e74de06e28b79f7938a139132d008f9f1b8c8",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\record_evidence.py",
+    "ranges": [
+      [
+        1,
+        109
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/residual_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/residual_study.py",
+    "bytes": 3703,
+    "lines": 74,
+    "sha256": "450130ac3b7da06dbecb2e2ee518ddea15aa9480e721f8906e0762e64519ee1f",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\residual_study.py",
+    "ranges": [
+      [
+        1,
+        74
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  },
+  {
+    "path": "mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+    "relative_path": "mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+    "bytes": 4275,
+    "lines": 88,
+    "sha256": "9e43051e729d42a7bfaf4dab232e459d1c0f06b4feb12a5b3ca712138e45df2c",
+    "encoding": "utf-8",
+    "absolute_path": "D:\\AQ\\mlops\\runs\\2026-11-30-threshold-push\\temporal_study.py",
+    "ranges": [
+      [
+        1,
+        88
+      ]
+    ],
+    "coverage_mode": "fully_read_original_source_in_numbered_chunks",
+    "fully_read": true,
+    "hash_unchanged": true
+  }
+]

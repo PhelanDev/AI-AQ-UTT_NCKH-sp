@@ -1,0 +1,8 @@
+
+C:\Users\LEGION\AppData\Local\Temp\aq-comprehensive-20261130-firmware\20261130T155825221Z-47091d78\snapshot\esp\.pio\build\esp32s3_n16r8\src\display_mqtt_hal.cpp.o:     file format elf32-xtensa-le
+
+RELOCATION RECORDS FOR [.ctors]:
+OFFSET   TYPE              VALUE
+00000000 R_XTENSA_32       .text.startup._GLOBAL__sub_I_tinyml_compute_vn_aqi
+
+

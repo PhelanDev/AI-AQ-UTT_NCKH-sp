@@ -1,69 +1,377 @@
 {
-  "generated_at": "2026-11-10 20:43:19",
-  "dataset_scope": "Thực địa Hà Nội (Trạm 54 Triều Khúc & 8 Trạm Thanh Xuân + Bắc Kinh & Jakarta)",
+  "schema_version": 2,
+  "generated_at": "2026-11-30T07:03:05.349667+00:00",
+  "report_kind": "artifact verification (not a training run)",
   "models": {
     "M1_Edge_TinyML_ESP32S3": {
-      "name": "Standard Multi-Layer Perceptron (INT8 Edge Calibrator)",
-      "target_hardware": "ESP32-S3 (WROOM-1 / Octal PSRAM)",
-      "architecture": "8D -> 32 -> 16 -> 1 (Standard MLP / FNN)",
+      "schema_version": 1,
+      "architecture": "StandardMLPLite(8,32,16,1)",
+      "correction_version": 1,
+      "quantization": "INT8 weights; float32 activations and biases",
       "parameters": 833,
-      "quantization": "Full INT8 Static Quantization (0 Byte Heap RAM)",
-      "flash_footprint_bytes": 784,
-      "test_r2": 0.81853,
-      "test_rmse_ugm3": 11.23,
-      "test_mae_ugm3": 5.86554,
-      "status": "TRAINED & QUANTIZED (Ready for ESP32 Flash)"
+      "memory_bytes": {
+        "weights": 784,
+        "biases": 196,
+        "normalization": 64,
+        "scales": 12,
+        "model_constants": 1056
+      },
+      "artifacts": {
+        "checkpoint": {
+          "path": "mlops/models/standard_mlp_lite.pt",
+          "sha256": "ffdd1b6af559599aa5f79b93d138724c2bb5c8ba6fda401f92fef47bfb8d54c8"
+        },
+        "metadata": {
+          "path": "mlops/models/standard_mlp_lite_params.json",
+          "sha256": "7cb2a88d789e31c0dcb6eb87fa1a9da5ed5579e791aca23a5a1d2e186474abbb"
+        },
+        "dataset": {
+          "path": "mlops/data/multisensor_test_set.csv",
+          "sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7"
+        },
+        "verifier": {
+          "path": "mlops/scripts/artifact_release.py",
+          "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964"
+        },
+        "header": {
+          "path": "esp/include/model_data.h",
+          "sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b"
+        },
+        "engine": {
+          "path": "esp/src/tinyml_edge_engine.cpp",
+          "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c"
+        },
+        "interface": {
+          "path": "esp/include/tinyml_edge_engine.h",
+          "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd"
+        }
+      },
+      "evaluation": {
+        "raw_rows": 8688,
+        "domain_rule": "last 3000 CSV rows are EPA; earlier rows simulation (generator convention, not independent provenance verification)",
+        "path": "raw dual-PM/PM10 reconstruction -> firmware preprocessing -> native header -> 2D gate",
+        "compiler": "C:\\msys64\\ucrt64\\bin\\g++.EXE"
+      },
+      "domains": {
+        "overall": {
+          "samples": 8674,
+          "r2": 0.7388366460800171,
+          "mae": 7.090071678161621,
+          "rmse": 13.45308780670166
+        },
+        "simulation": {
+          "samples": 5674,
+          "r2": 0.6382690668106079,
+          "mae": 8.789481163024902,
+          "rmse": 16.06423568725586
+        },
+        "epa": {
+          "samples": 3000,
+          "r2": 0.07873088121414185,
+          "mae": 3.875922918319702,
+          "rmse": 5.934022426605225
+        },
+        "wet_season": {
+          "samples": 2558,
+          "r2": 0.5248355865478516,
+          "mae": 10.627245903015137,
+          "rmse": 19.523115158081055
+        }
+      },
+      "gate_capacity_bound": {
+        "uses_test_targets": true,
+        "interpretation": "Optimistic gate capacity bound; not model quality or a deployable predictor",
+        "coefficient_range": [
+          0.25,
+          1.05
+        ],
+        "domains": {
+          "overall": {
+            "samples": 8674,
+            "r2": 0.7795658111572266,
+            "mae": 5.024265289306641,
+            "rmse": 12.359625816345215
+          },
+          "simulation": {
+            "samples": 5674,
+            "r2": 0.6974074840545654,
+            "mae": 5.844621658325195,
+            "rmse": 14.692523002624512
+          },
+          "epa": {
+            "samples": 3000,
+            "r2": 0.12619280815124512,
+            "mae": 3.472698450088501,
+            "rmse": 5.779146671295166
+          },
+          "wet_season": {
+            "samples": 2558,
+            "r2": 0.60357666015625,
+            "mae": 6.1730546951293945,
+            "rmse": 17.832275390625
+          }
+        }
+      },
+      "parity": {
+        "max_coefficient_error": 7.152557373046875e-07,
+        "max_pm_error": 2.288818359375e-05,
+        "coefficient_atol": 2e-05,
+        "pm_atol": 0.0005,
+        "passed": true
+      },
+      "float_to_int8": {
+        "mean_coefficient_error": 0.006559675559401512,
+        "p95_coefficient_error": 0.039348579943180084,
+        "mean_pm_error": 0.03292147070169449,
+        "p95_pm_error": 0.18129627406597137,
+        "passed": true
+      },
+      "metadata_drift": {
+        "absolute_errors": {
+          "overall": {
+            "r2": 3.3539199829624167e-06,
+            "mae": 1.6781616212213635e-06,
+            "rmse": 7.80670166022901e-06
+          },
+          "simulation": {
+            "r2": 9.331893920938583e-07,
+            "mae": 1.1630249030503137e-06,
+            "rmse": 5.687255860920004e-06
+          },
+          "epa": {
+            "r2": 8.81214141851272e-07,
+            "mae": 2.9183197023385787e-06,
+            "rmse": 2.426605224314926e-06
+          }
+        },
+        "tolerance": 5e-05,
+        "passed": true
+      },
+      "quality": {
+        "passed": false,
+        "checks": {
+          "overall_r2_ge_0.80": false,
+          "epa_r2_ge_0.795": false,
+          "epa_mae_le_3": false,
+          "wet_season_r2_ge_0.80": false
+        }
+      }
     },
     "M2_Forecaster_Pi5": {
-      "name": "Vanilla GRU 1-Layer 24h Forecaster",
-      "target_hardware": "Raspberry Pi 5 (8GB RAM)",
-      "architecture": "14D -> GRU(32) -> Linear(24x2)",
-      "parameters": 6192,
-      "r2_1h": 0.6546067595481873,
-      "r2_6h": 0.531233012676239,
-      "mae_ugm3": 24.136640548706055,
-      "rmse_ugm3": 37.777992248535156,
-      "onnx_parity_diff": 1.1920928955078125e-07,
-      "status": "TRAINED ON HANOI 1-YEAR TS & ONNX EXPORTED"
+      "runtime_class": "DilatedTCNBiGRUForecaster",
+      "parameter_count": 6192,
+      "artifacts": {
+        "checkpoint": {
+          "path": "mlops/models/central_forecaster.pt",
+          "sha256": "3c5eeb63b1620c4944a920268dcf4e80246f6447d921a3451106671c29fa40c4"
+        },
+        "onnx": {
+          "path": "mlops/models/central_forecaster.onnx",
+          "sha256": "3a2e1ae4ed2544b54036c3f41341c42ce3ae2a98141bb600dcd1cb87c1b39b4f"
+        },
+        "metadata": {
+          "path": "mlops/models/central_forecaster_params.json",
+          "sha256": "0a8b6f4d3b64cb1053310ebf8a936442d63cd19df7d592320f6afee738c485e4"
+        },
+        "runtime_source": {
+          "path": "pi/forecasting_engine.py",
+          "sha256": "105b21dacebfea82651771c90d92cc78c308e6face65dbf3d98b00f2cf3fb492"
+        }
+      },
+      "checkpoint_onnx_parity": {
+        "passed": true,
+        "batches": [
+          1,
+          3
+        ],
+        "atol": 0.0001,
+        "max_absolute_errors": {
+          "forecast_24h_pm25_aqi": 1.1920928955078125e-07
+        }
+      },
+      "evaluation_status": "metadata reported; dataset quality not re-evaluated",
+      "training_status": "existing checkpoint; historical training not attested",
+      "reported_training_metrics": {
+        "metrics": {
+          "r2": 0.6546067595481873,
+          "r2_24h": 0.38540273904800415,
+          "r2_6h": 0.531233012676239,
+          "r2_1h": 0.6546067595481873,
+          "mae": 24.136640548706055,
+          "rmse": 37.777992248535156
+        }
+      },
+      "metrics_binding": "metadata hash recorded; historical quality metrics not independently reproduced"
     },
     "M3_Autoencoder_Pi5": {
-      "name": "Shallow Symmetric Autoencoder Anomaly Detector",
-      "target_hardware": "Raspberry Pi 5 (8GB RAM)",
-      "architecture": "48D -> 32 -> 16 -> 32 -> 48 (Symmetric Bottleneck)",
-      "parameters": 4224,
-      "baseline_mse_mean": 0.0042289807461202145,
-      "baseline_mse_std": 0.0026609457563608885,
-      "anomaly_detection_rule": "3-Sigma Dynamic Threshold (mu + 3*sigma) + QCVN 05:2023",
-      "onnx_parity_diff": 5.960464477539063e-08,
-      "status": "TRAINED ON 8-STATIONS DATA & ONNX EXPORTED"
+      "runtime_class": "MultiStationDeepAutoencoder",
+      "parameter_count": 4224,
+      "artifacts": {
+        "checkpoint": {
+          "path": "mlops/models/central_autoencoder.pt",
+          "sha256": "5c0fe9d67198b234ccd4281917dfe47beb0d76b11cac64665430ad040aef9589"
+        },
+        "onnx": {
+          "path": "mlops/models/central_autoencoder.onnx",
+          "sha256": "7f6140d01247f292d507c09a02af67d8e2d7eea33bf7fa133dc26e39f881e585"
+        },
+        "metadata": {
+          "path": "mlops/models/central_autoencoder_params.json",
+          "sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7"
+        },
+        "runtime_source": {
+          "path": "pi/anomaly_engine.py",
+          "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3"
+        }
+      },
+      "checkpoint_onnx_parity": {
+        "passed": true,
+        "batches": [
+          1,
+          3
+        ],
+        "atol": 0.0001,
+        "max_absolute_errors": {
+          "reconstructed_features": 2.384185791015625e-07,
+          "latent_representation": 2.384185791015625e-07
+        }
+      },
+      "evaluation_status": "metadata reported; dataset quality not re-evaluated",
+      "training_status": "retrained; artifact-bound execution receipt verified",
+      "reported_training_metrics": {
+        "best_val_loss": 0.00634444256623586,
+        "baseline_mse_mean": 0.0009532922995276749,
+        "baseline_mse_std": 0.0015649296110495925
+      },
+      "metrics_binding": "reserved-fold evaluation and execution report hash-bound; quality not recomputed by this inventory",
+      "retraining_receipt": {
+        "schema_version": 1,
+        "model_id": "central_autoencoder",
+        "evaluation_report": {
+          "path": "mlops/runs/2026-11-30-retraining/m3/evaluation.json",
+          "sha256": "a8f7ff8cc407ab20cf90a8b773c7afbfcc8cf3e909e57c55aa0cf14f8fdeb404"
+        },
+        "published_artifacts": [
+          {
+            "path": "mlops/models/central_autoencoder.pt",
+            "sha256": "5c0fe9d67198b234ccd4281917dfe47beb0d76b11cac64665430ad040aef9589"
+          },
+          {
+            "path": "mlops/models/central_autoencoder.onnx",
+            "sha256": "7f6140d01247f292d507c09a02af67d8e2d7eea33bf7fa133dc26e39f881e585"
+          },
+          {
+            "path": "mlops/models/central_autoencoder_params.json",
+            "sha256": "9ffaa732f38aed465da57e7af63871261977fc8c03b0103f99276e1714154cd7"
+          }
+        ],
+        "test_independence": "Test reserved before this training run and opened after checkpoint freeze. These source CSVs and historical test periods were used by earlier project experiments; this is not a newly collected independent field test."
+      },
+      "current_training_data_check": {
+        "dataset": {
+          "path": "mlops/data/hanoi_thanhxuan_multistation_real.csv",
+          "sha256": "24710513d1ec8449cc41e975d4f90718d246422426e4aa78bc2fe09980beacd5"
+        },
+        "quality": {
+          "schema_version": 1,
+          "frame_count": 1641,
+          "station_count": 8,
+          "distinct_station_series_count": 4,
+          "duplicate_station_groups": [
+            [
+              "STATION_01",
+              "STATION_02",
+              "STATION_03",
+              "STATION_05",
+              "STATION_08"
+            ]
+          ],
+          "affine_station_groups": [
+            [
+              "STATION_01",
+              "STATION_02",
+              "STATION_03",
+              "STATION_05",
+              "STATION_08"
+            ]
+          ],
+          "spectral_diagnostic": {
+            "top6_variance_ratio": 0.9811330064379059,
+            "used_as_independence_gate": false
+          },
+          "checks": {
+            "distinct_station_series": false,
+            "no_affine_station_copies": false,
+            "every_station_has_pm_variation": true
+          },
+          "passed": false,
+          "scope": "fit frames only; distinct series do not establish independent sensor provenance"
+        },
+        "eight_distinct_series_requirement_met": false,
+        "field_measurement_provenance": "not verified; distinct series alone are insufficient",
+        "historical_receipt_scope": "execution/artifact binding remains valid; not an independent-station acceptance"
+      }
     },
     "V5_Hierarchical_Central_AI": {
-      "name": "Hierarchical Unified Multi-Task Central AI",
-      "target_hardware": "Raspberry Pi 5 (8GB RAM)",
-      "architecture": "Shared GRU(16 -> 32) + Dual Heads (Forecast 24x2 & Recon 16)",
-      "parameters": 6912,
-      "val_r2": 0.5134637355804443,
-      "val_mae_ugm3": 20.344585418701172,
-      "horizon_r2": {
-        "+1h": 0.9264316558837891,
-        "+3h": 0.7464385032653809,
-        "+6h": 0.5322113037109375,
-        "+12h": 0.47089850902557373,
-        "+24h": 0.40027761459350586
+      "runtime_class": "HierarchicalCentralAI",
+      "parameter_count": 6912,
+      "artifacts": {
+        "checkpoint": {
+          "path": "mlops/models/central_unified_ai.pt",
+          "sha256": "58d5f1fb97f838af178552d2417abd53929fe111f37fd3ef5423d8fb22ab96ad"
+        },
+        "onnx": {
+          "path": "mlops/models/central_unified_ai.onnx",
+          "sha256": "6bb6f7664c1d99b355a8b02063e1a4e7883e49eaf6b4e54d7906a783768722fb"
+        },
+        "metadata": {
+          "path": "mlops/models/central_unified_ai_params.json",
+          "sha256": "95b429f1d79b299a34270244c24ed58eefd1167b39f1e7b959d1c18fbc943acc"
+        },
+        "runtime_source": {
+          "path": "pi/unified_model.py",
+          "sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf"
+        }
       },
-      "horizon_mae": {
-        "+1h": 7.507256031036377,
-        "+3h": 13.684810638427734,
-        "+6h": 20.7651309967041,
-        "+12h": 22.991958618164062,
-        "+24h": 24.453372955322266
+      "checkpoint_onnx_parity": {
+        "passed": true,
+        "batches": [
+          1,
+          3
+        ],
+        "atol": 0.0001,
+        "max_absolute_errors": {
+          "forecast_24h_pm25_aqi": 1.7881393432617188e-07,
+          "reconstructed_current_state": 2.384185791015625e-07
+        }
       },
-      "recon_error": 0.0010283839656040072,
-      "onnx_parity_diff": {
-        "forecast": 0.0,
-        "recon": 1.1920928955078125e-07
+      "evaluation_status": "metadata reported; dataset quality not re-evaluated",
+      "training_status": "existing checkpoint; historical training not attested",
+      "reported_training_metrics": {
+        "metrics": {
+          "epoch": 17,
+          "train_r2": 0.5716583728790283,
+          "val_r2": 0.5134637355804443,
+          "r2_horizons": {
+            "+1h": 0.9264316558837891,
+            "+3h": 0.7464385032653809,
+            "+6h": 0.5322113037109375,
+            "+12h": 0.47089850902557373,
+            "+24h": 0.40027761459350586
+          },
+          "mae_horizons": {
+            "+1h": 7.507256031036377,
+            "+3h": 13.684810638427734,
+            "+6h": 20.7651309967041,
+            "+12h": 22.991958618164062,
+            "+24h": 24.453372955322266
+          },
+          "mae_pm_overall": 20.344585418701172,
+          "recon_err": 0.0010283839656040072,
+          "val_loss": 0.03091419123761032
+        }
       },
-      "status": "TRAINED ON 12-STATIONS MEGASET & ONNX EXPORTED"
+      "metrics_binding": "metadata hash recorded; historical quality metrics not independently reproduced"
     }
   }
 }

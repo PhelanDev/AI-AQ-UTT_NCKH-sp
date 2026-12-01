@@ -16,6 +16,8 @@ import math
 import os
 import time
 from collections import deque
+from datetime import datetime, timezone, timedelta
+import hashlib
 from typing import Dict, List, Optional, Tuple, Union
 import numpy as np
 import torch
@@ -89,6 +91,7 @@ class CentralAIEngine:
         autoencoder_weights: Optional[str] = None,
         unified_weights: Optional[str] = None,
         use_onnx: bool = False,
+        allow_untrained: bool = False,
     ):
         self.device = torch.device("cpu")
         self.use_onnx = use_onnx
@@ -103,6 +106,11 @@ class CentralAIEngine:
         resolved_fc = _resolve_model_path(forecaster_weights, DEFAULT_FC_WEIGHTS)
         resolved_ae = _resolve_model_path(autoencoder_weights, DEFAULT_AE_WEIGHTS)
         resolved_unified = _resolve_model_path(unified_weights, DEFAULT_UNIFIED_WEIGHTS)
+        missing = [name for name, path in (("forecaster", resolved_fc),
+                   ("autoencoder", resolved_ae), ("unified", resolved_unified)) if path is None]
+        if missing and not allow_untrained:
+            raise FileNotFoundError("Missing required checkpoint(s): " + ", ".join(missing))
+        self.models_ready = not missing
 
         # 1. Forecaster 14D (M3)
         self.forecaster = DilatedTCNBiGRUForecaster(
@@ -143,7 +151,7 @@ class CentralAIEngine:
         self.forecaster_weights = resolved_fc
         self.autoencoder_weights = resolved_ae
         self.unified_weights = resolved_unified
-        self._event_duration_minutes = 10.0
+        self._event_started_at = {}
         self._load_scaler_params()
 
         self.onnx_forecaster_session = None
@@ -166,6 +174,105 @@ class CentralAIEngine:
             self.reset_history_buffer()
         except Exception:
             pass
+
+    def _episode_duration(self, pm, epoch, dt_s, explicit=None):
+        if explicit is not None:
+            if not math.isfinite(explicit) or explicit < 0:
+                raise ValueError("Invalid event duration")
+            return float(explicit)
+        ages = []
+        for i, value in enumerate(pm):
+            key = (len(pm), i)
+            previous = self._event_started_at.get(key)
+            if value <= 65:
+                self._event_started_at.pop(key, None)
+            else:
+                start = (previous[0] if previous and 0 <= epoch - previous[1] <= 2 * dt_s
+                         else epoch)
+                self._event_started_at[key] = (start, epoch)
+                ages.append((epoch - start) / 60.)
+        return max(ages, default=0.)
+
+    def _prediction_intervals(self, prediction, model_name):
+        calibration = getattr(self, "interval_calibrations", {}).get(model_name)
+        point = np.asarray(prediction, dtype=np.float64)
+        if calibration is not None:
+            lower = point + np.asarray(calibration["residual_q10"], dtype=np.float64)
+            upper = point + np.asarray(calibration["residual_q90"], dtype=np.float64)
+            return (np.maximum(0., lower).tolist(), np.maximum(0., upper).tolist(),
+                    "EMPIRICAL_RESIDUAL_CALIBRATION")
+        if model_name == "forecaster":
+            # An RMSE-based diagnostic envelope is not calibrated P10/P90.
+            width = 1.2815515655 * self.horizon_std_pm25
+            return (np.maximum(0., point - width).tolist(),
+                    (point + width).tolist(), "UNCALIBRATED_RMSE_ENVELOPE")
+        # Never borrow residuals from the different 14D model for unified 16D.
+        return [], [], "UNAVAILABLE_CALIBRATION"
+
+    def _interval_metadata(self, prediction, model_name):
+        calibration = self.interval_calibrations.get(model_name)
+        if calibration is None:
+            return {"interval_coverage_scope": "not_calibrated",
+                    "pm25_p50": list(prediction)}
+        return {
+            "interval_coverage_scope": calibration["coverage_scope"],
+            "interval_calibration_coverage": calibration["calibration_coverage"],
+            "interval_calibration_samples": calibration["sample_count"],
+            "interval_method": "fixed_per_horizon_signed_residual_quantiles_clipped_at_zero",
+            "pm25_p50": np.maximum(0., np.asarray(prediction, dtype=np.float64)
+                                    + calibration["residual_q50"]).tolist(),
+        }
+
+    def _load_interval_calibrations(self):
+        self.interval_calibrations = {}
+        self.interval_calibration_errors = {}
+        for key, checkpoint, postprocessing in (
+            ("forecaster", self.forecaster_weights, "forecaster_raw_v1"),
+            ("unified", self.unified_weights, "anchored_smooth_v1"),
+        ):
+            if not checkpoint:
+                continue
+            stem = os.path.splitext(checkpoint)[0]
+            sidecar = stem + "_interval_calibration.json"
+            if not os.path.exists(sidecar):
+                self.interval_calibration_errors[key] = "missing calibration"
+                continue
+            try:
+                with open(sidecar, encoding="utf-8") as handle:
+                    calibration = json.load(handle)["interval_calibration"]
+                with open(checkpoint, "rb") as handle:
+                    digest = hashlib.sha256(handle.read()).hexdigest()
+                if (calibration["schema_version"] != 1
+                        or calibration["units"] != "ug/m3"
+                        or calibration["horizon_hours"] != list(range(1, 25))
+                        or calibration["residual_definition"] != "observed_minus_prediction"
+                        or calibration["coverage_scope"] != "empirical_on_calibration_fold_not_independent_test"
+                        or calibration["model_sha256"] != digest
+                        or calibration["postprocessing"] != postprocessing
+                        or calibration["target"] != "pm25"):
+                    raise ValueError("Calibration artifact identity mismatch")
+                params_hash = calibration["normalizer_sha256"]
+                lo_params, hi_params = ((self.feat_min, self.feat_max) if key == "forecaster"
+                                        else (self.feat_min_16, self.feat_max_16))
+                canonical = json.dumps({"feat_min": np.asarray(lo_params, dtype=np.float32).tolist(),
+                                        "feat_max": np.asarray(hi_params, dtype=np.float32).tolist()},
+                                       sort_keys=True, separators=(",", ":"), allow_nan=False)
+                if hashlib.sha256(canonical.encode("utf-8")).hexdigest() != params_hash:
+                    raise ValueError("Calibration normalizer identity mismatch")
+                lo = np.asarray(calibration["residual_q10"], dtype=np.float64)
+                mid = np.asarray(calibration["residual_q50"], dtype=np.float64)
+                hi = np.asarray(calibration["residual_q90"], dtype=np.float64)
+                if (any(q.shape != (24,) or not np.all(np.isfinite(q)) for q in (lo, mid, hi))
+                        or np.any(lo > mid) or np.any(mid > hi)):
+                    raise ValueError("Invalid calibrated residual quantiles")
+                count = calibration["sample_count"]
+                coverage = calibration["calibration_coverage"]
+                if (type(count) is not int or count < 1 or isinstance(coverage, bool)
+                        or not isinstance(coverage, (int, float)) or not 0 <= coverage <= 1):
+                    raise ValueError("Invalid calibration sample count or coverage")
+                self.interval_calibrations[key] = calibration
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                self.interval_calibration_errors[key] = str(exc)
 
     def process_frame(self, *args, **kwargs):
         """Alias cho process_telemetry_frame."""
@@ -238,10 +345,9 @@ class CentralAIEngine:
                 self.feat_max = np.array(fc_meta["feat_max"], dtype=np.float32)
             if "horizon_std_pm25" in fc_meta:
                 raw_std = np.array(fc_meta["horizon_std_pm25"], dtype=np.float32)
-                if float(np.mean(raw_std)) > 20.0:
-                    self.horizon_std_pm25 = raw_std * 0.15
-                else:
-                    self.horizon_std_pm25 = raw_std
+                if raw_std.shape != (24,) or not np.all(np.isfinite(raw_std)) or np.any(raw_std < 0):
+                    raise ValueError("Invalid forecaster residual RMSE metadata")
+                self.horizon_std_pm25 = raw_std
 
         # 2. Tham số cho Autoencoder 48D (M4)
         self.ae_min_48 = np.tile(np.array([10.7, 10.7, 20.4, 43.0, 654.0, 103.9], dtype=np.float32), 8)
@@ -292,6 +398,7 @@ class CentralAIEngine:
                 self.feat_max_16 = np.array(u_meta["feat_max"], dtype=np.float32)
 
         self.feat_denom_16 = np.maximum(self.feat_max_16 - self.feat_min_16, 1e-6)
+        self._load_interval_calibrations()
 
     def export_models_to_onnx(
         self,
@@ -366,6 +473,8 @@ class CentralAIEngine:
         current_features_48d: np.ndarray,
         dt_s: float = 900.0,
         duration_minutes: Optional[float] = None,
+        history_timestamps: Optional[np.ndarray] = None,
+        sample_timestamp: Optional[float] = None,
     ) -> Dict[str, Union[Dict, List, float, int, str]]:
         """
         Xử lý 1 khung đo tổng hợp thời gian thực gửi từ mạng lưới trạm về Pi 5.
@@ -375,6 +484,20 @@ class CentralAIEngine:
           sử dụng mô hình AI phân tầng thống nhất HierarchicalCentralAI.
         """
         t_frame_start = time.perf_counter()
+        if not self.models_ready:
+            raise RuntimeError("Inference disabled: model checkpoints are not ready")
+        epoch = time.time() if sample_timestamp is None else float(sample_timestamp)
+        if not math.isfinite(epoch):
+            raise ValueError("Invalid sample_timestamp")
+        if history_timestamps is not None:
+            times = np.asarray(history_timestamps, dtype=np.float64)
+            if (times.shape != (24,) or not np.all(np.isfinite(times))
+                    or not np.allclose(np.diff(times), 3600., rtol=0, atol=1e-6)):
+                raise ValueError("Model history must contain 24 hourly timestamps")
+        else:
+            times = epoch - np.arange(23, -1, -1) * 3600.
+        # Training timestamps are Hanoi wall-clock hours, independent of host TZ.
+        calendar = [datetime.fromtimestamp(float(t), timezone(timedelta(hours=7))) for t in times]
         arr_a = np.asarray(sliding_window_history, dtype=np.float32)
         arr_b = np.asarray(current_features_48d, dtype=np.float32)
 
@@ -458,7 +581,7 @@ class CentralAIEngine:
             base_hour = time.localtime().tm_hour
             for t in range(t_steps):
                 idx = 24 - t_steps + t
-                hour = (base_hour + t) % 24
+                hour = calendar[-t_steps + t].hour
                 if is_3d:
                     step_3d = arr_a[-t_steps + t, :, :]
                     pm_t = max(0.0, float(np.mean(step_3d[:, 0])))
@@ -476,7 +599,7 @@ class CentralAIEngine:
                         wu_t, wv_t = wind_u, wind_v
                     co2_t = c4_t if c4_t >= 150.0 else (pm_t * 18.0 + 410.0)
                     voc_t = c5_t if c4_t >= 150.0 else (pm_t * 2.1 + 90.0)
-                    aqi_t = float(calc_vn_aqi_pm25(pm_t))
+                    aqi_t = float(calc_vn_aqi_pm25(pm_t, standard="VN_QCVN"))
 
                     feat_in[0, idx, 0] = pm_t
                     feat_in[0, idx, 1] = pm10_t
@@ -498,7 +621,7 @@ class CentralAIEngine:
                     pm_t = max(0.0, float(mean_pm[t]))
                     co2_t = col4_mean if col4_mean >= 150.0 else (pm_t * 18.0 + 410.0)
                     voc_t = col5_mean if col4_mean >= 150.0 else (pm_t * 2.1 + 90.0)
-                    aqi_t = float(calc_vn_aqi_pm25(pm_t))
+                    aqi_t = float(calc_vn_aqi_pm25(pm_t, standard="VN_QCVN"))
 
                     feat_in[0, idx, 0] = pm_t
                     feat_in[0, idx, 1] = pm_t * pm10_ratio
@@ -570,34 +693,22 @@ class CentralAIEngine:
             pm_per_station = st_mat[:, 0]
             stations_affected = int(np.sum(pm_per_station > 65.0))
             gases = ["pm25"]
-            if np.any(pm_per_station > 120.0):
-                gases.extend(["pm10", "co2", "voc"])
+            if np.any(st_mat[:, 1] > 100.0):
+                gases.append("pm10")
+            if np.any(st_mat[:, 4] > 600.0):
+                gases.append("co2")
+            if np.any(st_mat[:, 5] > 200.0):
+                gases.append("voc")
+            eff_duration = self._episode_duration(st_mat[:, 0], epoch, dt_s, duration_minutes)
 
             cid, cname, probs = self.classifier.classify(
                 stations_affected=stations_affected,
                 gases_elevated=gases,
-                duration_minutes=10.0,
+                duration_minutes=eff_duration,
                 is_anomaly=is_anom,
             )
 
-            # Quantiles P10 / P50 / P90
-            sigma_window = float(np.std(mean_pm)) if len(mean_pm) > 1 else 0.0
-            sigma_spatial = float(np.std(st_mat[:, 0])) if st_mat.shape[0] > 1 else 0.0
-            scale_dynamic = float(np.clip(
-                0.75 + 0.25 * (sigma_window + 0.5 * sigma_spatial) / 15.0,
-                0.65, 2.5
-            ))
-
-            base_std = getattr(self, "horizon_std_pm25", np.array([3.5 + 0.35 * h for h in range(24)], dtype=np.float32))
-            h_std = base_std * scale_dynamic
-            pm25_p10 = []
-            pm25_p90 = []
-            for p, std_h in zip(pm25_phys, h_std):
-                bounded_std = min(float(std_h), max(1.0, 0.35 * float(p)))
-                p10 = max(0.0, min(float(p), float(p - 1.2816 * bounded_std)))
-                p90 = max(float(p), float(p + 1.2816 * bounded_std))
-                pm25_p10.append(p10)
-                pm25_p90.append(p90)
+            pm25_p10, pm25_p90, interval_status = self._prediction_intervals(pm25_phys, "forecaster")
 
             pm25_list = [float(p) for p in pm25_phys]
             aqi_list = [float(a) for a in aqi_phys]
@@ -721,6 +832,8 @@ class CentralAIEngine:
                     "pm25_p50": pm25_list,
                     "pm25_p10": pm25_p10,
                     "pm25_p90": pm25_p90,
+                    "interval_status": interval_status,
+                    **self._interval_metadata(pm25_list, "forecaster"),
                     "aqi_pred": aqi_list,
                     "pm25_6h_12h_24h": pm25_6_12_24,
                     "aqi_6h_12h_24h": aqi_6_12_24,
@@ -734,6 +847,8 @@ class CentralAIEngine:
                     "pm25_p50": pm25_list,
                     "pm25_p10": pm25_p10,
                     "pm25_p90": pm25_p90,
+                    "interval_status": interval_status,
+                    **self._interval_metadata(pm25_list, "forecaster"),
                     "aqi_pred": aqi_list,
                 },
                 "anomaly_diagnostics": {
@@ -744,6 +859,7 @@ class CentralAIEngine:
                     "signature_class_id": cid,
                     "signature_class_name": cname,
                     "class_probabilities": probs,
+                    "confidence_kind": "uncalibrated_rule_score",
                 },
                 "anomaly": {
                     "is_anomaly": bool(is_anom),
@@ -753,28 +869,63 @@ class CentralAIEngine:
                     "signature_class_id": cid,
                     "signature_class_name": cname,
                     "class_probabilities": probs,
+                    "confidence_kind": "uncalibrated_rule_score",
                 },
             }
 
         # ==============================================================================
         # NHÁNH 2: SỐ LƯỢNG TRẠM ĐỘNG N >= 1 (PROTOTYPE 1 TRẠM 54 TRIỀU KHÚC ĐẾN N TRẠM)
         # ==============================================================================
-        if arr_b.ndim == 2:
-            n_active = arr_b.shape[0]
-            if arr_b.shape[1] >= 6:
-                st_mat = np.nan_to_num(arr_b[:, :6], nan=0.0, posinf=500.0, neginf=0.0)
+        has_gas = False
+        if arr_a.ndim == 3:
+            if arr_a.shape[0] < 24 or arr_a.shape[2] not in (4, 6):
+                raise ValueError(f"Expected 3D history (T>=24, N, 4|6), got {arr_a.shape}")
+            if not np.all(np.isfinite(arr_a[-24:])):
+                raise ValueError("Expected finite 24-hour measured history")
+            if not np.all(np.isfinite(arr_b)):
+                raise ValueError("Expected finite current telemetry channels")
+            n_active = arr_a.shape[1]
+            c_in = arr_a.shape[2]
+            if arr_b.ndim == 2 and arr_b.shape == (n_active, c_in):
+                raw_st = arr_b
+            elif arr_b.ndim == 1 and arr_b.size == n_active * c_in:
+                raw_st = arr_b.reshape(n_active, c_in)
             else:
-                st_mat = np.zeros((n_active, 6), dtype=np.float32)
-                st_mat[:, :arr_b.shape[1]] = np.nan_to_num(arr_b, nan=0.0, posinf=500.0, neginf=0.0)
+                raise ValueError(f"Mismatched current shape {arr_b.shape} for history {arr_a.shape}")
+            has_gas = c_in >= 6
+            st_mat = np.zeros((n_active, 6), dtype=np.float32)
+            st_mat[:, :c_in] = raw_st
+            if not has_gas:
+                st_mat[:, 4] = 420.0
+                st_mat[:, 5] = 100.0
+        elif arr_b.ndim == 2:
+            n_active = arr_b.shape[0]
+            cols = arr_b.shape[1]
+            has_gas = cols >= 6
+            st_mat = np.zeros((n_active, 6), dtype=np.float32)
+            copy_cols = min(6, cols)
+            st_mat[:, :copy_cols] = np.nan_to_num(arr_b[:, :copy_cols], nan=0.0, posinf=500.0, neginf=0.0)
+            if cols < 2:
                 st_mat[:, 1] = st_mat[:, 0] * 1.35
+            if cols < 3:
                 st_mat[:, 2] = 25.0
+            if cols < 4:
                 st_mat[:, 3] = 75.0
-                st_mat[:, 4] = st_mat[:, 0] * 18.0 + 410.0
-                st_mat[:, 5] = st_mat[:, 0] * 2.1 + 90.0
+            if cols < 5:
+                st_mat[:, 4] = 420.0
+            if cols < 6:
+                st_mat[:, 5] = 100.0
         elif arr_b.ndim == 1:
             if arr_b.size % 6 == 0 and arr_b.size >= 6:
                 n_active = arr_b.size // 6
+                has_gas = True
                 st_mat = np.nan_to_num(arr_b.reshape(n_active, 6), nan=0.0, posinf=500.0, neginf=0.0)
+            elif arr_b.size == 4 and (arr_a.ndim == 1 or (arr_a.ndim == 2 and arr_a.shape[1] == 1)):
+                n_active = 1
+                st_mat = np.zeros((1, 6), dtype=np.float32)
+                st_mat[0, :4] = np.nan_to_num(arr_b, nan=0.0, posinf=500.0, neginf=0.0)
+                st_mat[0, 4] = 420.0
+                st_mat[0, 5] = 100.0
             else:
                 n_active = max(1, arr_b.size)
                 st_mat = np.zeros((n_active, 6), dtype=np.float32)
@@ -782,8 +933,8 @@ class CentralAIEngine:
                 st_mat[:, 1] = st_mat[:, 0] * 1.35
                 st_mat[:, 2] = 25.0
                 st_mat[:, 3] = 75.0
-                st_mat[:, 4] = st_mat[:, 0] * 18.0 + 410.0
-                st_mat[:, 5] = st_mat[:, 0] * 2.1 + 90.0
+                st_mat[:, 4] = 420.0
+                st_mat[:, 5] = 100.0
         else:
             n_active = 1
             st_mat = np.array([[35.0, 47.25, 25.0, 75.0, 420.0, 100.0]], dtype=np.float32)
@@ -848,7 +999,8 @@ class CentralAIEngine:
         else:
             hist_24xN = hist_pm[-24:, :n_active].copy()
 
-        hist_24xN[-1, :] = st_mat[:, 0]
+        if arr_a.ndim != 3:
+            hist_24xN[-1, :] = st_mat[:, 0]
 
         # Phân tích tương quan gió
         if n_active >= 2:
@@ -912,8 +1064,12 @@ class CentralAIEngine:
 
             co2_val = float(st_mat[i, 4])
             voc_val = float(st_mat[i, 5])
-            feat_16[i, :, 5] = co2_val if co2_val >= 350.0 else (pm_seq * 18.0 + 410.0)
-            feat_16[i, :, 6] = voc_val if voc_val >= 10.0 else (pm_seq * 2.1 + 90.0)
+            if has_gas:
+                feat_16[i, :, 5] = co2_val if co2_val >= 350.0 else 420.0
+                feat_16[i, :, 6] = voc_val if voc_val >= 10.0 else 100.0
+            else:
+                feat_16[i, :, 5] = 420.0
+                feat_16[i, :, 6] = 100.0
 
             feat_16[i, :, 7] = wind_u
             feat_16[i, :, 8] = wind_v
@@ -921,13 +1077,27 @@ class CentralAIEngine:
 
             # Góc pha 24h theo bước 1 giờ khớp chuẩn cửa sổ huấn luyện của HierarchicalCentralAI
             for t in range(24):
-                h_step = (base_hour - (23 - t)) % 24.0
+                h_step = calendar[t].hour
+                base_mon = calendar[t].month
                 feat_16[i, t, 10] = math.sin(2.0 * math.pi * h_step / 24.0)
                 feat_16[i, t, 11] = math.cos(2.0 * math.pi * h_step / 24.0)
                 feat_16[i, t, 12] = math.sin(2.0 * math.pi * (base_mon - 1) / 12.0)
                 feat_16[i, t, 13] = math.cos(2.0 * math.pi * (base_mon - 1) / 12.0)
 
             feat_16[i, :, 14] = float(active_coords_wgs84[i, 0]) / 90.0
+
+        if arr_a.ndim == 3 and arr_a.shape[-1] in (4, 6):
+            c_in = arr_a.shape[-1]
+            measured = arr_a[-24:, :n_active, :c_in]
+            if measured.shape[0] != 24 or not np.all(np.isfinite(measured)):
+                raise ValueError("Expected finite 24-hour measured history")
+            channel_map = ((0, 0), (1, 1), (2, 2), (3, 3), (4, 5), (5, 6)) if c_in == 6 else ((0, 0), (1, 1), (2, 2), (3, 3))
+            for source, target in channel_map:
+                feat_16[:, :, target] = measured[:, :, source].T
+            feat_16[:, 1:, 4] = np.diff(measured[:, :, 0], axis=0).T
+            if c_in == 4:
+                feat_16[:, :, 5] = 420.0
+                feat_16[:, :, 6] = 100.0
 
         feat_16[:, :, 15] = _vectorized_vn_aqi_pm25(feat_16[:, :, 0])
 
@@ -972,12 +1142,12 @@ class CentralAIEngine:
         gases = ["pm25"]
         if st_mat.shape[1] > 1 and np.any(st_mat[:, 1] > 100.0):
             gases.append("pm10")
-        if st_mat.shape[1] > 4 and np.any(st_mat[:, 4] > 600.0):
+        if has_gas and st_mat.shape[1] > 4 and np.any(st_mat[:, 4] > 600.0):
             gases.append("co2")
-        if st_mat.shape[1] > 5 and np.any(st_mat[:, 5] > 200.0):
+        if has_gas and st_mat.shape[1] > 5 and np.any(st_mat[:, 5] > 200.0):
             gases.append("voc")
 
-        eff_duration = duration_minutes if duration_minutes is not None else getattr(self, "_event_duration_minutes", 10.0)
+        eff_duration = self._episode_duration(st_mat[:, 0], epoch, dt_s, duration_minutes)
 
         cid, cname, probs = self.classifier.classify(
             stations_affected=stations_affected,
@@ -988,22 +1158,7 @@ class CentralAIEngine:
 
         pm25_rep = pm25_forecasts[0]
         aqi_rep = aqi_forecasts[0]
-        sigma_hist = float(np.std(feat_16[0, :, 0])) if feat_16.shape[1] > 1 else 0.0
-        scale_dynamic = float(np.clip(
-            0.75 + 0.25 * (sigma_hist / 15.0),
-            0.65, 2.5
-        ))
-        base_std = getattr(self, "horizon_std_pm25", np.array([3.5 + 0.35 * h for h in range(24)], dtype=np.float32))
-        fan_growth = 0.30 + 0.70 * np.sqrt(np.arange(len(base_std), dtype=np.float32) / max(1, len(base_std) - 1))
-        h_std = base_std * scale_dynamic * fan_growth
-        pm25_p10 = []
-        pm25_p90 = []
-        for p, s_h in zip(pm25_rep, h_std):
-            bounded_std = min(float(s_h), max(1.0, 0.35 * float(p)))
-            p10 = max(0.0, min(float(p), float(p - 1.2816 * bounded_std)))
-            p90 = max(float(p), float(p + 1.2816 * bounded_std))
-            pm25_p10.append(p10)
-            pm25_p90.append(p90)
+        pm25_p10, pm25_p90, interval_status = self._prediction_intervals(pm25_rep, "unified")
 
         pm25_list = [float(p) for p in pm25_rep]
         aqi_list = [float(a) for a in aqi_rep]
@@ -1124,6 +1279,8 @@ class CentralAIEngine:
                 "pm25_p50": pm25_list,
                 "pm25_p10": pm25_p10,
                 "pm25_p90": pm25_p90,
+                "interval_status": interval_status,
+                **self._interval_metadata(pm25_list, "unified"),
                 "aqi_pred": aqi_list,
                 "pm25_6h_12h_24h": pm25_6_12_24,
                 "aqi_6h_12h_24h": aqi_6_12_24,
@@ -1137,6 +1294,8 @@ class CentralAIEngine:
                 "pm25_p50": pm25_list,
                 "pm25_p10": pm25_p10,
                 "pm25_p90": pm25_p90,
+                "interval_status": interval_status,
+                **self._interval_metadata(pm25_list, "unified"),
                 "aqi_pred": aqi_list,
             },
             "anomaly_diagnostics": {
@@ -1147,6 +1306,7 @@ class CentralAIEngine:
                 "signature_class_id": cid,
                 "signature_class_name": cname,
                 "class_probabilities": probs,
+                    "confidence_kind": "uncalibrated_rule_score",
             },
             "anomaly": {
                 "is_anomaly": bool(is_anom),
@@ -1156,6 +1316,7 @@ class CentralAIEngine:
                 "signature_class_id": cid,
                 "signature_class_name": cname,
                 "class_probabilities": probs,
+                    "confidence_kind": "uncalibrated_rule_score",
             },
         }
 

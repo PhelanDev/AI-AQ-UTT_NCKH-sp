@@ -1,0 +1,402 @@
+{
+  "date": "2026-11-30",
+  "scope": "Candidate retraining and guarded local publication; no firmware upload or field acceptance",
+  "input_contract": "No fabricated gas readings. Physical gas acquisition remains unimplemented; the existing six-channel model contract remains required.",
+  "field_data_limitation": "Historical CSVs, including CO/NO2 gas proxies, are not newly collected independent field validation.",
+  "run_reports": {
+    "m1": {
+      "path": "mlops/runs/2026-11-30-retraining/m1/evaluation.json",
+      "sha256": "99db8be2b76aa525dcf041a3be6f56981e5ccc07c8573fc4f5d6ca93988a1a17"
+    },
+    "m3": {
+      "path": "mlops/runs/2026-11-30-retraining/m3/evaluation.json",
+      "sha256": "a8f7ff8cc407ab20cf90a8b773c7afbfcc8cf3e909e57c55aa0cf14f8fdeb404"
+    },
+    "m2": {
+      "path": "mlops/runs/2026-11-30-retraining/m2/evaluation.json",
+      "sha256": "8b90d0df373d79b5857660c383c2462bcb84b480911a1f4b20044c96f733627c"
+    },
+    "v5": {
+      "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/evaluation.json",
+      "sha256": "d6311646f801ff5a289d1175b660517e68b928fe25c2ec01fe9378a50fe6e0ac"
+    }
+  },
+  "models": {
+    "m1": {
+      "release_decision": "rejected",
+      "published": false,
+      "reason": "Lite release quality requirements failed: epa_r2_ge_0.795",
+      "quality": {
+        "passed": false,
+        "checks": {
+          "overall_r2_ge_0.80": true,
+          "epa_r2_ge_0.795": false,
+          "epa_mae_le_3": true,
+          "wet_season_r2_ge_0.80": true
+        }
+      },
+      "domains": {
+        "overall": {
+          "samples": 8674,
+          "r2": 0.862855851650238,
+          "mae": 4.895650863647461,
+          "rmse": 9.74887466430664
+        },
+        "simulation": {
+          "samples": 5674,
+          "r2": 0.8079614639282227,
+          "mae": 6.02893590927124,
+          "rmse": 11.704732894897461
+        },
+        "epa": {
+          "samples": 3000,
+          "r2": 0.5897681713104248,
+          "mae": 2.752230405807495,
+          "rmse": 3.959775447845459
+        },
+        "wet_season": {
+          "samples": 2558,
+          "r2": 0.885581910610199,
+          "mae": 6.725503444671631,
+          "rmse": 9.580199241638184
+        }
+      },
+      "elapsed_seconds": 35.148,
+      "completed_at_utc": "2026-11-30T06:13:37.030892+00:00"
+    },
+    "m3": {
+      "release_decision": "published",
+      "published": true,
+      "candidate_test": {
+        "clean": {
+          "normalized_mse": 0.0003828892658930272,
+          "physical_pm25_mae": 2.8501086235046387
+        },
+        "synthetic_pm_fault": {
+          "normalized_mse": 0.004391406662762165,
+          "physical_pm25_mae": 17.92306137084961
+        },
+        "synthetic_fault_auroc": 1.0
+      },
+      "baseline_test": {
+        "clean": {
+          "normalized_mse": 0.007430771365761757,
+          "physical_pm25_mae": 19.682044982910156
+        },
+        "synthetic_pm_fault": {
+          "normalized_mse": 0.010523655451834202,
+          "physical_pm25_mae": 29.097532272338867
+        },
+        "synthetic_fault_auroc": 0.8899691358024692
+      },
+      "checks": {
+        "checkpoint_onnx_parity": true,
+        "clean_test_mse_not_worse": true,
+        "synthetic_fault_auroc_not_worse": true
+      },
+      "fold_counts": {
+        "train": 1641,
+        "selection": 363,
+        "test": 180
+      },
+      "elapsed_seconds": 23.521,
+      "completed_at_utc": "2026-11-30T06:16:24.700022+00:00"
+    },
+    "m2": {
+      "release_decision": "rejected",
+      "published": false,
+      "candidate_test": {
+        "all_24_horizons": {
+          "r2": -0.170523995111574,
+          "mae": 20.071177444743867,
+          "rmse": 29.975858925141058
+        },
+        "+1h": {
+          "r2": 0.13532088749841142,
+          "mae": 11.577089461745048,
+          "rmse": 25.694936353304858
+        },
+        "+6h": {
+          "r2": -0.01322882664688474,
+          "mae": 17.861448132261938,
+          "rmse": 27.811825496304056
+        },
+        "+24h": {
+          "r2": -0.21913437058477725,
+          "mae": 21.6962985043623,
+          "rmse": 30.97207488070726
+        }
+      },
+      "baseline_test": {
+        "all_24_horizons": {
+          "r2": -0.0980095977322133,
+          "mae": 19.41272983469424,
+          "rmse": 29.03250729727868
+        },
+        "+1h": {
+          "r2": 0.18700222051483495,
+          "mae": 10.181940351213727,
+          "rmse": 24.915220894692315
+        },
+        "+6h": {
+          "r2": 0.1281994451682451,
+          "mae": 16.411051022763154,
+          "rmse": 25.797896601204748
+        },
+        "+24h": {
+          "r2": -0.08952242644641095,
+          "mae": 19.9338083729452,
+          "rmse": 29.279428796570386
+        }
+      },
+      "persistence_test": {
+        "all_24_horizons": {
+          "r2": -0.2261228479115771,
+          "mae": 16.00766631423616,
+          "rmse": 30.67951348850618
+        },
+        "+1h": {
+          "r2": 0.10061080009174417,
+          "mae": 10.487028007604637,
+          "rmse": 26.205587242512202
+        },
+        "+6h": {
+          "r2": -0.005397364401277471,
+          "mae": 13.133571400934336,
+          "rmse": 27.704135229438403
+        },
+        "+24h": {
+          "r2": -0.3427263427441152,
+          "mae": 18.48424740956754,
+          "rmse": 32.50410914194687
+        }
+      },
+      "checks": {
+        "checkpoint_onnx_parity": true,
+        "all_horizon_test_rmse_not_worse": false,
+        "24h_test_rmse_not_worse": false,
+        "short_horizon_r2_ge_0_65": false,
+        "all_horizon_r2_positive": false,
+        "beats_persistence_all_horizons": true
+      },
+      "fold_counts": {
+        "train": 5882,
+        "selection": 893,
+        "calibration": 894,
+        "test": 784
+      },
+      "interval_test_coverage": 0.7853422619047619,
+      "elapsed_seconds": 3.771,
+      "completed_at_utc": "2026-11-30T06:16:28.503883+00:00"
+    },
+    "v5": {
+      "release_decision": "rejected",
+      "published": false,
+      "candidate_test": {
+        "all_24_horizons": {
+          "r2": 0.4397221631000944,
+          "mae": 25.96386001526923,
+          "rmse": 39.99881487517114
+        },
+        "+1h": {
+          "r2": 0.9156772700789524,
+          "mae": 7.505165578078775,
+          "rmse": 14.80100701796204
+        },
+        "+6h": {
+          "r2": 0.4175511110672804,
+          "mae": 26.017248462008087,
+          "rmse": 40.462696084394246
+        },
+        "+24h": {
+          "r2": 0.4047834470770546,
+          "mae": 27.58225164231282,
+          "rmse": 41.18122680178792
+        }
+      },
+      "baseline_test": {
+        "all_24_horizons": {
+          "r2": 0.4533313206077175,
+          "mae": 25.426715690390555,
+          "rmse": 39.510042635372024
+        },
+        "+1h": {
+          "r2": 0.915209838067075,
+          "mae": 7.209552324381553,
+          "rmse": 14.841974044747783
+        },
+        "+6h": {
+          "r2": 0.4922194505329449,
+          "mae": 23.598113031965138,
+          "rmse": 37.78017254592841
+        },
+        "+24h": {
+          "r2": 0.395201216946661,
+          "mae": 27.758459857639878,
+          "rmse": 41.51138603132328
+        }
+      },
+      "persistence_test": {
+        "all_24_horizons": {
+          "r2": 0.05952206095840362,
+          "mae": 33.66080127372718,
+          "rmse": 51.82266088705451
+        },
+        "+1h": {
+          "r2": 0.8845771689542151,
+          "mae": 8.951453802832956,
+          "rmse": 17.316686579649847
+        },
+        "+6h": {
+          "r2": 0.09142889950216337,
+          "mae": 31.666232121415963,
+          "rmse": 50.53652386812769
+        },
+        "+24h": {
+          "r2": 0.14906437468172362,
+          "mae": 31.767193475409346,
+          "rmse": 49.239103053625286
+        }
+      },
+      "checks": {
+        "checkpoint_onnx_parity": true,
+        "all_horizon_test_rmse_not_worse": false,
+        "24h_test_rmse_not_worse": true,
+        "short_horizon_r2_ge_0_65": true,
+        "all_horizon_r2_positive": true,
+        "beats_persistence_all_horizons": true
+      },
+      "fold_counts": {
+        "train": 41522,
+        "selection": 4948,
+        "calibration": 4948,
+        "test": 5523
+      },
+      "interval_test_coverage": 0.6547090952984489,
+      "elapsed_seconds": 91.629,
+      "completed_at_utc": "2026-11-30T06:27:08.738960+00:00"
+    }
+  },
+  "diagnostic_runs": [
+    {
+      "path": "mlops/runs/2026-11-30-retraining/v5/evaluation.json",
+      "sha256": "2b50dda005ff64ac5376e55deb2040dde176d37214a1673b9779bf9fcb8de643"
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/evaluation.json",
+      "sha256": "7a8a70f644ba9af9860209f8f334e6ca72ae5c4e9ca3cd2cce2ed96a03ab16a7"
+    }
+  ],
+  "verification": {
+    "full_pytest": {
+      "passed": 592,
+      "failed": 5,
+      "warnings": 2,
+      "seconds": 73.07,
+      "log": {
+        "path": "mlops/runs/2026-11-30-retraining/full-pytest.log",
+        "sha256": "b286ad69261fc5ce55144c8084802e8e774e85fd7907f5659529c952d82aedfb"
+      }
+    },
+    "post_calibration_targeted_pytest": {
+      "passed": 67,
+      "failed": 0,
+      "seconds": 5.3
+    },
+    "runtime_smoke": {
+      "inputs": "synthetic, for integration only",
+      "cases": [
+        {
+          "stations": 1,
+          "forecast_steps": 24,
+          "finite": true,
+          "onnx_sessions_loaded": true
+        },
+        {
+          "stations": 8,
+          "forecast_steps": 24,
+          "finite": true,
+          "onnx_sessions_loaded": true
+        }
+      ]
+    },
+    "xtensa_cross_build": {
+      "passed": true,
+      "seconds": 35.75,
+      "static_ram_bytes": 48444,
+      "flash_bytes": 1012783,
+      "uploaded": false
+    },
+    "unchanged_original_artifacts": [
+      {
+        "path": "esp/include/model_data.h",
+        "sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b"
+      },
+      {
+        "path": "mlops/models/central_forecaster.onnx",
+        "sha256": "3a2e1ae4ed2544b54036c3f41341c42ce3ae2a98141bb600dcd1cb87c1b39b4f"
+      },
+      {
+        "path": "mlops/models/central_forecaster.pt",
+        "sha256": "3c5eeb63b1620c4944a920268dcf4e80246f6447d921a3451106671c29fa40c4"
+      },
+      {
+        "path": "mlops/models/central_forecaster_params.json",
+        "sha256": "0a8b6f4d3b64cb1053310ebf8a936442d63cd19df7d592320f6afee738c485e4"
+      },
+      {
+        "path": "mlops/models/central_unified_ai.onnx",
+        "sha256": "6bb6f7664c1d99b355a8b02063e1a4e7883e49eaf6b4e54d7906a783768722fb"
+      },
+      {
+        "path": "mlops/models/central_unified_ai.pt",
+        "sha256": "58d5f1fb97f838af178552d2417abd53929fe111f37fd3ef5423d8fb22ab96ad"
+      },
+      {
+        "path": "mlops/models/central_unified_ai_metrics.json",
+        "sha256": "7db412a3e8dbe2b660c47f5175e004bf6b191c9b2317d0b21c8f1788b5822d71"
+      },
+      {
+        "path": "mlops/models/central_unified_ai_params.json",
+        "sha256": "95b429f1d79b299a34270244c24ed58eefd1167b39f1e7b959d1c18fbc943acc"
+      },
+      {
+        "path": "mlops/models/multisensor_resmlp.pt",
+        "sha256": "35e9691788ef66a9f821d80369ed191f737d47b28c17fad1cbe89ff8904a276a"
+      },
+      {
+        "path": "mlops/models/multisensor_resmlp_params.json",
+        "sha256": "f27e8100f0eed8950d68d5c5002aedaaecceaf7fd71e24f06deba543baea64f9"
+      },
+      {
+        "path": "mlops/models/multisensor_scaler.json",
+        "sha256": "0675d7d205b9f4718aa239861674ec1290d30baad742d569ec6a5534513ddb76"
+      },
+      {
+        "path": "mlops/models/robust_resmlp_19k.pt",
+        "sha256": "3b5ff424f6866b7fbc8e70d0d551da3786f2a6f7fb25106fe7963ce7b405a049"
+      },
+      {
+        "path": "mlops/models/robust_resmlp_19k_params.json",
+        "sha256": "3c54310f57fde30e005372fc651e35700774e1be21be26b6c075506fa2cca8d6"
+      },
+      {
+        "path": "mlops/models/standard_mlp_lite.pt",
+        "sha256": "ffdd1b6af559599aa5f79b93d138724c2bb5c8ba6fda401f92fef47bfb8d54c8"
+      },
+      {
+        "path": "mlops/models/standard_mlp_lite_params.json",
+        "sha256": "7cb2a88d789e31c0dcb6eb87fa1a9da5ed5579e791aca23a5a1d2e186474abbb"
+      }
+    ]
+  },
+  "existing_unified_interval_recalibration": {
+    "artifact": {
+      "path": "mlops/models/central_unified_ai_interval_calibration.json",
+      "sha256": "9c1cd37ace83837b2ee9135ec6cfcaa793d285f948fd700f84db9173a03989b7"
+    },
+    "reason": "Match zero PM delta at the first runtime window step",
+    "weights_changed": false,
+    "scope": "legacy validation previously used for model selection; not independent test coverage"
+  }
+}

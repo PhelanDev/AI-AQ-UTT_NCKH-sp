@@ -1,0 +1,46 @@
+{
+  "completed_utc": "2026-11-30T16:42:26.592218+00:00",
+  "root": "D:\\AQ",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "dirty_worktree": true,
+  "git_status_entries_at_final_check": 106,
+  "scope": [
+    "plans",
+    "docs/superpowers/plans",
+    "docs/superpowers/specs",
+    ".superpowers"
+  ],
+  "authored_prose_full_semantic_read": 48,
+  "authored_prose_total": 48,
+  "authored_prose_lines": 5340,
+  "scope_breakdown": {
+    "plans": {
+      "files": 20,
+      "lines": 3392
+    },
+    "docs/superpowers": {
+      "files": 3,
+      "lines": 434
+    },
+    ".superpowers": {
+      "files": 25,
+      "lines": 1514
+    }
+  },
+  "bounded_chunks_displayed": 75,
+  "bounded_chunks_explicitly_semantically_confirmed": 75,
+  "auxiliary_inventory_only_files": 12,
+  "auxiliary_inventory_only_lines": 10986,
+  "scoped_files_final_hash_matches": 60,
+  "scope_additions_or_removals": [],
+  "authored_prose_remaining_gaps": [],
+  "internal_agents_excluded": true,
+  "semantics_vs_scanning": "Authored prose is covered by explicit reviewer full-read confirmations and bounded numbered displays. Auxiliary artifacts have only machine inventory/hash coverage. Finalizer consistency checks do not establish semantic reading.",
+  "limits": [
+    "Twelve auxiliary diff/config artifacts inventoried and hashed, not read semantically.",
+    "Internal .agents excluded by instruction.",
+    "Historical task statuses, reported test counts, metrics and target hardware figures not accepted as current validation.",
+    "No fresh repository test suite, firmware build, training or browser execution performed in the planning phase.",
+    "Other docs outside the assigned planning scope remain with the coordinating reviewers."
+  ]
+}

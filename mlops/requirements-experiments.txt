@@ -1,0 +1,6 @@
+# Optional tree-algorithm comparisons; the exhibition runtime does not import these.
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+catboost==1.2.10
+xgboost==3.4.1

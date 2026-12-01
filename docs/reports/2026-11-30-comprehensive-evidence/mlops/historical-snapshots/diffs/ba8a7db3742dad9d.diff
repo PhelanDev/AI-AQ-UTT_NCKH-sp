@@ -1,0 +1,33 @@
+--- mlops/scripts/retrain_verified_models.py
+
++++ mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py
+
+@@ -389,26 +389,25 @@
+
+     if (destination / f"{stem}_metrics.json").exists():
+         paths.append(f"{stem}_metrics.json")
+     report["candidate_artifacts"] = [artifact(destination / path) for path in paths]
+     report["published"] = all(checks.values())
+     report["release_decision"] = "published" if report["published"] else "rejected"
+     if report["published"]:
+         report["published_artifacts"] = publish_group(destination, paths, destination / "previous-deployment", checks=report["checks"])
+     return report
+ 
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--models", nargs="+", choices=["m1", "m3", "m2", "v5"], default=["m1", "m2", "v5"],
+-                        help='Eight-station m3 research is disabled by default; select m3 explicitly to evaluate it')
++    parser.add_argument("--models", nargs="+", choices=["m1", "m3", "m2", "v5"], default=["m1", "m3", "m2", "v5"])
+     parser.add_argument("--output", type=Path, default=ROOT / "mlops/runs" /
+                         (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-verified-retraining"))
+     parser.add_argument("--m1-epochs", type=int, default=60)
+     parser.add_argument("--m3-epochs", type=int, default=60)
+     parser.add_argument("--m3-data", type=Path, help="Accepted measured-station CSV (hash-bound manifest is read if present)")
+     parser.add_argument("--m2-epochs", type=int, default=25)
+     parser.add_argument("--v5-epochs", type=int, default=25)
+     args = parser.parse_args()
+     os.chdir(ROOT)
+     if any(value < 1 for value in (args.m1_epochs, args.m3_epochs, args.m2_epochs, args.v5_epochs)):
+         parser.error("Epoch budgets must be positive")
+     destination = args.output.resolve()

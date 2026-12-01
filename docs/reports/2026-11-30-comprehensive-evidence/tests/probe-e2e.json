@@ -1,0 +1,22 @@
+{
+  "probe": "e2e",
+  "status": "completed",
+  "result": {
+    "tests_run": 155,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "production_imports_blocked": [
+      "pi.simulator",
+      "pi.simulator",
+      "pi.simulator",
+      "pi.simulator",
+      "pi.simulator",
+      "pi.simulator",
+      "pi.simulator",
+      "pi.simulator",
+      "pi.simulator"
+    ],
+    "successful": true
+  }
+}

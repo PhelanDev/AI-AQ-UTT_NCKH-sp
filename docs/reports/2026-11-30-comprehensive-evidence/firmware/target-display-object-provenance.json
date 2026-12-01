@@ -1,0 +1,10 @@
+{
+  "object": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\.pio\\build\\esp32s3_n16r8\\src\\display_mqtt_hal.cpp.o",
+  "sha256": "b05510ab66055f63b75ed5c0292e12504eee8abc49337fffcbc0fcbeeb534378",
+  "command": [
+    "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pio-core\\packages\\toolchain-xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-objdump.exe",
+    "-drC",
+    "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\snapshot\\esp\\.pio\\build\\esp32s3_n16r8\\src\\display_mqtt_hal.cpp.o"
+  ],
+  "returncode": 0
+}

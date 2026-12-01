@@ -13,66 +13,38 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from mlops.scripts.train_central_autoencoder import prepare_48d_multistation_dataset
+from mlops.scripts.train_central_autoencoder import (
+    prepare_48d_multistation_dataset, require_multistation_quality,
+)
 from pi.central_engine import CentralAIEngine
 
 
 class TestM3Phase4EmpiricalAdversarial:
     """Adversarial stress-test suite for Milestone 3 (Phase 4)."""
 
-    def test_svd_rank6_collinearity_breaking_across_diverse_seeds(self):
+    def test_research_rejects_copied_stations_and_preserves_seed_invariant_clean_frames(self):
         """
-        Adversarially challenge SVD variance ratio across diverse random seeds.
-        Assert that top-6 singular value variance ratio on centered X_train is strictly < 0.90
-        across all seeds (target: 75% - 88%), proving complete breaking of the previous 98.17% rank-6 degeneracy.
+        Station IDs must contain distinct non-affine six-channel series.
+        Clean input must never gain artificial spatial variance from a seed.
+        SVD concentration is reported, not used to infer sensor independence.
         """
         test_seeds = [42, 100, 2026, 9999, 0, 777, 12345, 88888, 314159, 2024]
-        ratios_train = []
-        effective_ranks = []
-
-        print("\n--- SVD Variance Ratio Stress on X_train Across 10 Diverse Seeds ---")
+        reference = None
+        print("\n--- Distinct source series and seed-invariant clean station frames ---")
         for seed in test_seeds:
-            X_train, X_val, min_48, max_48 = prepare_48d_multistation_dataset(seed=seed)
-
-            # SVD on centered X_train
-            c_train = X_train - np.mean(X_train, axis=0)
-            _, s_train, _ = np.linalg.svd(c_train, full_matrices=False)
-            var_train = s_train ** 2
-            top6_ratio_tr = float(np.sum(var_train[:6]) / np.sum(var_train))
-            ratios_train.append(top6_ratio_tr)
-
-            # Calculate effective rank (Shannon entropy of singular values)
-            p_tr = var_train / np.sum(var_train)
-            entropy_tr = -np.sum(p_tr * np.log(p_tr + 1e-12))
-            eff_rank_tr = float(np.exp(entropy_tr))
-            effective_ranks.append(eff_rank_tr)
-
-            print(
-                f"Seed {seed:6d} -> X_train Top-6: {top6_ratio_tr*100:.2f}% | "
-                f"Eff-Rank: {eff_rank_tr:.2f} | s[0..5]: {np.round(s_train[:6], 2)}"
-            )
-
-            # Strict assertion per seed (< 0.90 and >= 0.70)
-            assert top6_ratio_tr < 0.90, (
-                f"Seed {seed} failed SVD rank-6 breaking! top6_ratio={top6_ratio_tr:.4f} >= 0.90"
-            )
-            assert top6_ratio_tr >= 0.70, (
-                f"Seed {seed} variance ratio {top6_ratio_tr:.4f} abnormally collapsed below 0.70"
-            )
-
-        mean_tr = float(np.mean(ratios_train))
-        min_tr = float(np.min(ratios_train))
-        max_tr = float(np.max(ratios_train))
-        std_tr = float(np.std(ratios_train))
-
-        print(
-            f"\nSVD Top-6 Ratio Summary Across {len(test_seeds)} Seeds: "
-            f"Mean={mean_tr*100:.2f}%, Min={min_tr*100:.2f}%, Max={max_tr*100:.2f}%, Std={std_tr*100:.2f}%"
-        )
-
-        assert max_tr < 0.90, f"Max train ratio {max_tr:.4f} exceeds 0.90 threshold"
-        assert min_tr >= 0.75, f"Min train ratio {min_tr:.4f} below target range (75%-88%)"
-        assert max_tr <= 0.88, f"Max train ratio {max_tr:.4f} above target range (75%-88%)"
+            data = prepare_48d_multistation_dataset(seed=seed, return_metadata=True)
+            quality = data[4]['dataset_quality']
+            print(f"Seed {seed}: {quality['distinct_station_series_count']}/8 distinct series; "
+                  f"SVD top-6={quality['spectral_diagnostic']['top6_variance_ratio']:.4%}")
+            # Eight-station deployment is out of exhibition scope. Preserve a
+            # regression on its real data defect; never synthesize independence.
+            with pytest.raises(ValueError, match='distinct|affine|quality|independent'):
+                require_multistation_quality(quality, required_stations=8)
+            if reference is not None:
+                for first, actual in zip(reference[:4], data[:4]):
+                    np.testing.assert_array_equal(actual, first)
+                assert data[4]['source_csv_sha256'] == reference[4]['source_csv_sha256']
+            reference = data
 
     def test_natural_wind_oscillations_false_alarm_rate_1000_independent_frames(self):
         """

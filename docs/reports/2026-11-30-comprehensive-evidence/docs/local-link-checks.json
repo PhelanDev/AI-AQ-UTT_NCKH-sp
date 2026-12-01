@@ -1,0 +1,828 @@
+[
+  {
+    "path": ".agents/teamwork/explorer_v3_survey_1/handoff.md",
+    "line": 6,
+    "link": "file:///D:/AQ/.agents/teamwork/ORIGINAL_REQUEST.md",
+    "resolved": "D:\\AQ\\.agents\\teamwork\\ORIGINAL_REQUEST.md",
+    "exists": true
+  },
+  {
+    "path": ".agents/teamwork/orchestrator/handoff.md",
+    "line": 6,
+    "link": "file:///D:/AQ/.agents/teamwork/ORIGINAL_REQUEST.md",
+    "resolved": "D:\\AQ\\.agents\\teamwork\\ORIGINAL_REQUEST.md",
+    "exists": true
+  },
+  {
+    "path": ".agents/teamwork/orchestrator/handoff.md",
+    "line": 6,
+    "link": "file:///D:/AQ/.agents/teamwork/PROJECT.md",
+    "resolved": "D:\\AQ\\.agents\\teamwork\\PROJECT.md",
+    "exists": true
+  },
+  {
+    "path": ".agents/teamwork/orchestrator/handoff.md",
+    "line": 6,
+    "link": "file:///D:/AQ/.agents/teamwork/orchestrator/GATE_STATUS.md",
+    "resolved": "D:\\AQ\\.agents\\teamwork\\orchestrator\\GATE_STATUS.md",
+    "exists": true
+  },
+  {
+    "path": ".superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md",
+    "line": 20,
+    "link": "file:///e:/AQ/esp/README.md",
+    "resolved": "e:\\AQ\\esp\\README.md",
+    "exists": false
+  },
+  {
+    "path": ".superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md",
+    "line": 32,
+    "link": "file:///e:/AQ/pi/README.md",
+    "resolved": "e:\\AQ\\pi\\README.md",
+    "exists": false
+  },
+  {
+    "path": ".superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md",
+    "line": 45,
+    "link": "file:///e:/AQ/docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "e:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": false
+  },
+  {
+    "path": ".superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md",
+    "line": 51,
+    "link": "file:///e:/AQ/docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "e:\\AQ\\docs\\reports\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": false
+  },
+  {
+    "path": ".superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md",
+    "line": 59,
+    "link": "file:///e:/AQ/docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "e:\\AQ\\docs\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": false
+  },
+  {
+    "path": ".superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md",
+    "line": 63,
+    "link": "file:///e:/AQ/docs/README.md",
+    "resolved": "e:\\AQ\\docs\\README.md",
+    "exists": false
+  },
+  {
+    "path": ".superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-report.md",
+    "line": 7,
+    "link": "file:///d:/AQ/mlops/scripts/quantize_19k_int8.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\quantize_19k_int8.py",
+    "exists": true
+  },
+  {
+    "path": ".superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-report.md",
+    "line": 9,
+    "link": "file:///d:/AQ/mlops/scripts/train_robust_resmlp_19k.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_robust_resmlp_19k.py",
+    "exists": true
+  },
+  {
+    "path": ".superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-report.md",
+    "line": 13,
+    "link": "file:///d:/AQ/mlops/scripts/train_central_forecaster.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_central_forecaster.py",
+    "exists": true
+  },
+  {
+    "path": ".superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-report.md",
+    "line": 17,
+    "link": "file:///d:/AQ/mlops/scripts/train_central_autoencoder.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_central_autoencoder.py",
+    "exists": true
+  },
+  {
+    "path": ".superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-report.md",
+    "line": 20,
+    "link": "file:///d:/AQ/tests/test_bugfixes_regression.py",
+    "resolved": "d:\\AQ\\tests\\test_bugfixes_regression.py",
+    "exists": false
+  },
+  {
+    "path": "docs/model-data-recovery.md",
+    "line": 5,
+    "link": "reports/2026-11-30-single-station.md",
+    "resolved": "D:\\AQ\\docs\\reports\\2026-11-30-single-station.md",
+    "exists": true
+  },
+  {
+    "path": "docs/README.md",
+    "line": 16,
+    "link": "./reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": true
+  },
+  {
+    "path": "docs/README.md",
+    "line": 17,
+    "link": "./reports/nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": true
+  },
+  {
+    "path": "docs/README.md",
+    "line": 18,
+    "link": "./reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/2026-11-30-model-retraining.md",
+    "line": 3,
+    "link": "2026-11-30-model-improvements.md",
+    "resolved": "D:\\AQ\\docs\\reports\\2026-11-30-model-improvements.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 69,
+    "link": "file:///d:/AQ/esp/include/model_data.h",
+    "resolved": "d:\\AQ\\esp\\include\\model_data.h",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 104,
+    "link": "file:///d:/AQ/mlops/models/central_unified_ai.onnx",
+    "resolved": "d:\\AQ\\mlops\\models\\central_unified_ai.onnx",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 146,
+    "link": "file:///d:/AQ/mlops/logs/central_ai_training_log.csv",
+    "resolved": "d:\\AQ\\mlops\\logs\\central_ai_training_log.csv",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 147,
+    "link": "file:///d:/AQ/mlops/reports/training_curves.png",
+    "resolved": "d:\\AQ\\mlops\\reports\\training_curves.png",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 186,
+    "link": "file:///d:/AQ/mlops/models/central_unified_ai.pt",
+    "resolved": "d:\\AQ\\mlops\\models\\central_unified_ai.pt",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 187,
+    "link": "file:///d:/AQ/mlops/models/central_unified_ai.onnx",
+    "resolved": "d:\\AQ\\mlops\\models\\central_unified_ai.onnx",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 223,
+    "link": "../figures/fig_multinoise_training_evaluation.png",
+    "resolved": "D:\\AQ\\docs\\reports\\..\\figures\\fig_multinoise_training_evaluation.png",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 245,
+    "link": "../figures/fig_central_ai_training_curves.png",
+    "resolved": "D:\\AQ\\docs\\reports\\..\\figures\\fig_central_ai_training_curves.png",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 246,
+    "link": "file:///d:/AQ/mlops/models/central_unified_ai.onnx",
+    "resolved": "d:\\AQ\\mlops\\models\\central_unified_ai.onnx",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 345,
+    "link": "file:///e:/AQ/pi/spatial_temporal_engine.py",
+    "resolved": "e:\\AQ\\pi\\spatial_temporal_engine.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/ai_training_evaluation_report.md",
+    "line": 382,
+    "link": "file:///e:/AQ/pi/central_engine.py",
+    "resolved": "e:\\AQ\\pi\\central_engine.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+    "line": 24,
+    "link": "file:///E:/AQ_Lite/esp/src/tinyml_edge_engine.cpp",
+    "resolved": "E:\\AQ_Lite\\esp\\src\\tinyml_edge_engine.cpp",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+    "line": 25,
+    "link": "file:///E:/AQ_Lite/pi/forecasting_engine.py",
+    "resolved": "E:\\AQ_Lite\\pi\\forecasting_engine.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+    "line": 26,
+    "link": "file:///E:/AQ_Lite/pi/anomaly_engine.py",
+    "resolved": "E:\\AQ_Lite\\pi\\anomaly_engine.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+    "line": 27,
+    "link": "file:///E:/AQ_Lite/pi/spatial_temporal_engine.py",
+    "resolved": "E:\\AQ_Lite\\pi\\spatial_temporal_engine.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bang_so_sanh_mo_hinh_ban_xin_vs_ban_nop.md",
+    "line": 28,
+    "link": "file:///E:/AQ_Lite/pi/web_server.py",
+    "resolved": "E:\\AQ_Lite\\pi\\web_server.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 15,
+    "link": "file:///E:/AQ_Lite/mlops/scripts/train_all_lite.py",
+    "resolved": "E:\\AQ_Lite\\mlops\\scripts\\train_all_lite.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 49,
+    "link": "file:///E:/AQ_Lite/mlops/data/multisensor_training_set.csv",
+    "resolved": "E:\\AQ_Lite\\mlops\\data\\multisensor_training_set.csv",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 51,
+    "link": "file:///E:/AQ_Lite/esp/include/model_data.h",
+    "resolved": "E:\\AQ_Lite\\esp\\include\\model_data.h",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 51,
+    "link": "file:///E:/AQ_Lite/mlops/models/standard_mlp_lite_params.json",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\standard_mlp_lite_params.json",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 72,
+    "link": "file:///E:/AQ_Lite/mlops/data/hanoi_hourly_aqi_weather.csv",
+    "resolved": "E:\\AQ_Lite\\mlops\\data\\hanoi_hourly_aqi_weather.csv",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 74,
+    "link": "file:///E:/AQ_Lite/mlops/models/central_forecaster.pt",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\central_forecaster.pt",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 74,
+    "link": "file:///E:/AQ_Lite/mlops/models/central_forecaster.onnx",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\central_forecaster.onnx",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 93,
+    "link": "file:///E:/AQ_Lite/mlops/models/central_autoencoder.pt",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\central_autoencoder.pt",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 93,
+    "link": "file:///E:/AQ_Lite/mlops/models/central_autoencoder.onnx",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\central_autoencoder.onnx",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 114,
+    "link": "file:///E:/AQ_Lite/mlops/models/central_unified_ai.pt",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\central_unified_ai.pt",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 114,
+    "link": "file:///E:/AQ_Lite/mlops/models/central_unified_ai.onnx",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\central_unified_ai.onnx",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 114,
+    "link": "file:///E:/AQ_Lite/mlops/models/central_unified_ai_metrics.json",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\central_unified_ai_metrics.json",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 114,
+    "link": "file:///E:/AQ_Lite/docs/figures/fig_central_ai_training_curves.png",
+    "resolved": "E:\\AQ_Lite\\docs\\figures\\fig_central_ai_training_curves.png",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 189,
+    "link": "file:///E:/AQ_Lite/mlops/models/",
+    "resolved": "E:\\AQ_Lite\\mlops\\models",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 190,
+    "link": "file:///E:/AQ_Lite/esp/include/model_data.h",
+    "resolved": "E:\\AQ_Lite\\esp\\include\\model_data.h",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 191,
+    "link": "file:///E:/AQ_Lite/mlops/models/training_summary_report.json",
+    "resolved": "E:\\AQ_Lite\\mlops\\models\\training_summary_report.json",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+    "line": 192,
+    "link": "file:///E:/AQ_Lite/docs/figures/fig_central_ai_training_curves.png",
+    "resolved": "E:\\AQ_Lite\\docs\\figures\\fig_central_ai_training_curves.png",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 261,
+    "link": "file:///d:/AQ/mlops/scripts/quantize_multisensor_int8.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\quantize_multisensor_int8.py",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 262,
+    "link": "file:///d:/AQ/esp/include/model_data.h",
+    "resolved": "d:\\AQ\\esp\\include\\model_data.h",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 270,
+    "link": "file:///d:/AQ/esp/include/tinyml_edge_engine.h",
+    "resolved": "d:\\AQ\\esp\\include\\tinyml_edge_engine.h",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 271,
+    "link": "file:///d:/AQ/esp/src/tinyml_edge_engine.cpp",
+    "resolved": "d:\\AQ\\esp\\src\\tinyml_edge_engine.cpp",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 279,
+    "link": "file:///d:/AQ/esp/tests/test_main.cpp",
+    "resolved": "d:\\AQ\\esp\\tests\\test_main.cpp",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 279,
+    "link": "file:///d:/AQ/esp/tests/test_main.exe",
+    "resolved": "d:\\AQ\\esp\\tests\\test_main.exe",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 336,
+    "link": "file:///d:/AQ/esp/include/model_data.h",
+    "resolved": "d:\\AQ\\esp\\include\\model_data.h",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 337,
+    "link": "file:///d:/AQ/esp/include/tinyml_edge_engine.h",
+    "resolved": "d:\\AQ\\esp\\include\\tinyml_edge_engine.h",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 337,
+    "link": "file:///d:/AQ/esp/src/tinyml_edge_engine.cpp",
+    "resolved": "d:\\AQ\\esp\\src\\tinyml_edge_engine.cpp",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 338,
+    "link": "file:///d:/AQ/esp/tests/test_main.exe",
+    "resolved": "d:\\AQ\\esp\\tests\\test_main.exe",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 347,
+    "link": "file:///d:/AQ/mlops/scripts/data_fusion_multisensor.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\data_fusion_multisensor.py",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 442,
+    "link": "file:///d:/AQ/mlops/models/central_unified_ai.onnx",
+    "resolved": "d:\\AQ\\mlops\\models\\central_unified_ai.onnx",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 455,
+    "link": "file:///d:/AQ/mlops/scripts/multi_noise_simulator.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\multi_noise_simulator.py",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 494,
+    "link": "../figures/fig_multinoise_training_evaluation.png",
+    "resolved": "D:\\AQ\\docs\\reports\\..\\figures\\fig_multinoise_training_evaluation.png",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 499,
+    "link": "file:///d:/AQ/esp/include/model_data.h",
+    "resolved": "d:\\AQ\\esp\\include\\model_data.h",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 501,
+    "link": "file:///d:/AQ/esp/tests/test_main.exe",
+    "resolved": "d:\\AQ\\esp\\tests\\test_main.exe",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 517,
+    "link": "file:///d:/AQ/mlops/models/central_unified_ai.onnx",
+    "resolved": "d:\\AQ\\mlops\\models\\central_unified_ai.onnx",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+    "line": 530,
+    "link": "../figures/fig_central_ai_training_curves.png",
+    "resolved": "D:\\AQ\\docs\\reports\\..\\figures\\fig_central_ai_training_curves.png",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 6,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 7,
+    "link": "./nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 166,
+    "link": "./nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 170,
+    "link": "file:///d:/AQ/ai/data/align_field_co_location.py",
+    "resolved": "d:\\AQ\\ai\\data\\align_field_co_location.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 236,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 242,
+    "link": "file:///d:/AQ/ai/edge/tinyml_edge_engine_78k.cpp",
+    "resolved": "d:\\AQ\\ai\\edge\\tinyml_edge_engine_78k.cpp",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 245,
+    "link": "file:///d:/AQ/ai/data/align_field_co_location.py",
+    "resolved": "d:\\AQ\\ai\\data\\align_field_co_location.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "line": 253,
+    "link": "./nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 7,
+    "link": "./nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 8,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 9,
+    "link": "./ai_training_evaluation_report.md",
+    "resolved": "D:\\AQ\\docs\\reports\\ai_training_evaluation_report.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 131,
+    "link": "file:///e:/AQ/pi/config.py",
+    "resolved": "e:\\AQ\\pi\\config.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 138,
+    "link": "file:///e:/AQ/pi/central_engine.py",
+    "resolved": "e:\\AQ\\pi\\central_engine.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 138,
+    "link": "file:///e:/AQ/pi/spatial_temporal_engine.py",
+    "resolved": "e:\\AQ\\pi\\spatial_temporal_engine.py",
+    "exists": false
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 179,
+    "link": "./nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 179,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\docs\\reports\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 180,
+    "link": "../README.md",
+    "resolved": "D:\\AQ\\docs\\reports\\..\\README.md",
+    "exists": true
+  },
+  {
+    "path": "docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "line": 180,
+    "link": "../../esp/README.md",
+    "resolved": "D:\\AQ\\docs\\reports\\..\\..\\esp\\README.md",
+    "exists": true
+  },
+  {
+    "path": "docs/superpowers/plans/2026-11-08-esp32s3-fw-and-15min-duty-cycle-plan.md",
+    "line": 11,
+    "link": "../../reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "D:\\AQ\\docs\\superpowers\\plans\\..\\..\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": true
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 90,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 91,
+    "link": "./nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 114,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 114,
+    "link": "./nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 127,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 127,
+    "link": "./nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 139,
+    "link": "./nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-air-quality-esp32s3-edge-ai-architecture.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "line": 139,
+    "link": "./nckh-ai-tinyml-architecture-and-training.md",
+    "resolved": "D:\\AQ\\plans\\261101-1905-tinyml-edge-sensor-box\\nckh-ai-tinyml-architecture-and-training.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 6,
+    "link": "file:///d:/AQ/pi/unified_model.py",
+    "resolved": "d:\\AQ\\pi\\unified_model.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 6,
+    "link": "file:///d:/AQ/mlops/scripts/train_unified_central_ai.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_unified_central_ai.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 6,
+    "link": "file:///d:/AQ/mlops/scripts/train_all.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_all.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 24,
+    "link": "file:///d:/AQ/mlops/scripts/data_fusion_multisensor.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\data_fusion_multisensor.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 25,
+    "link": "file:///d:/AQ/mlops/scripts/train_multisensor_resmlp.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_multisensor_resmlp.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 26,
+    "link": "file:///d:/AQ/mlops/scripts/train_all.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_all.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 27,
+    "link": "file:///d:/AQ/pi/unified_model.py#L120",
+    "resolved": "d:\\AQ\\pi\\unified_model.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 34,
+    "link": "file:///d:/AQ/pi/unified_model.py",
+    "resolved": "d:\\AQ\\pi\\unified_model.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 37,
+    "link": "file:///d:/AQ/mlops/scripts/train_unified_central_ai.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_unified_central_ai.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "line": 46,
+    "link": "file:///d:/AQ/mlops/scripts/train_all.py",
+    "resolved": "d:\\AQ\\mlops\\scripts\\train_all.py",
+    "exists": true
+  },
+  {
+    "path": "plans/261108-1740-esp32s3-fw-15min-duty-cycle/plan.md",
+    "line": 11,
+    "link": "../../docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "D:\\AQ\\plans\\261108-1740-esp32s3-fw-15min-duty-cycle\\..\\..\\docs\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": true
+  },
+  {
+    "path": "plans/261108-1740-esp32s3-fw-15min-duty-cycle/plan.md",
+    "line": 13,
+    "link": "../../docs/superpowers/plans/2026-11-08-esp32s3-fw-and-15min-duty-cycle-plan.md",
+    "resolved": "D:\\AQ\\plans\\261108-1740-esp32s3-fw-15min-duty-cycle\\..\\..\\docs\\superpowers\\plans\\2026-11-08-esp32s3-fw-and-15min-duty-cycle-plan.md",
+    "exists": true
+  },
+  {
+    "path": "plans/261108-1740-esp32s3-fw-15min-duty-cycle/plan.md",
+    "line": 14,
+    "link": "../../docs/reports/nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "resolved": "D:\\AQ\\plans\\261108-1740-esp32s3-fw-15min-duty-cycle\\..\\..\\docs\\reports\\nckh-ke-hoach-firmware-esp32s3-va-chu-ky-15p-pi5.md",
+    "exists": true
+  },
+  {
+    "path": "plans/261108-2245-esp32-burst-sampling-denoise/plan.md",
+    "line": 35,
+    "link": "file:///e:/AQ/esp/tests/test_firmware_15min_cycle.cpp",
+    "resolved": "e:\\AQ\\esp\\tests\\test_firmware_15min_cycle.cpp",
+    "exists": false
+  },
+  {
+    "path": "plans/261108-2245-esp32-burst-sampling-denoise/plan.md",
+    "line": 45,
+    "link": "file:///e:/AQ/esp/include/power_scheduler.h",
+    "resolved": "e:\\AQ\\esp\\include\\power_scheduler.h",
+    "exists": false
+  },
+  {
+    "path": "plans/261108-2245-esp32-burst-sampling-denoise/plan.md",
+    "line": 49,
+    "link": "file:///e:/AQ/esp/src/power_scheduler.cpp",
+    "resolved": "e:\\AQ\\esp\\src\\power_scheduler.cpp",
+    "exists": false
+  },
+  {
+    "path": "plans/261108-2245-esp32-burst-sampling-denoise/plan.md",
+    "line": 54,
+    "link": "file:///e:/AQ/esp/src/main_firmware.cpp",
+    "resolved": "e:\\AQ\\esp\\src\\main_firmware.cpp",
+    "exists": false
+  },
+  {
+    "path": "plans/261108-2325-web-dashboard-map-v5/plan.md",
+    "line": 11,
+    "link": "file:///e:/AQ/docs/reports/ai_training_evaluation_report.md#L325-L440",
+    "resolved": "e:\\AQ\\docs\\reports\\ai_training_evaluation_report.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261108-2325-web-dashboard-map-v5/plan.md",
+    "line": 11,
+    "link": "file:///e:/AQ/README.md",
+    "resolved": "e:\\AQ\\README.md",
+    "exists": false
+  },
+  {
+    "path": "plans/261108-2325-web-dashboard-map-v5/plan.md",
+    "line": 91,
+    "link": "file:///e:/AQ/README.md",
+    "resolved": "e:\\AQ\\README.md",
+    "exists": false
+  }
+]

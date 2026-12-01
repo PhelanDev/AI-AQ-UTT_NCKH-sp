@@ -1,0 +1,2918 @@
+[
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/audit_scan.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\audit_scan.py",
+    "sha256": "a28f246ad2e1f8d90fef17c206d0d39d9f082d3d7de33c3ef2392d63c1602a64",
+    "bytes": 13235
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/audit_verify.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\audit_verify.py",
+    "sha256": "51fb84867ddeec09128268b3d0b850128960e46b8f760281c250516f2c34d2d9",
+    "bytes": 6722
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/bom-formula-checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\bom-formula-checks.json",
+    "sha256": "920c0636b5626d2d9b49327f17efc8af36a40881d90ce7c1fcfe3ee906a1ef35",
+    "bytes": 5603
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/coverage.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\coverage.json",
+    "sha256": "6906abed94bd93f161ee5dfeeb944b0205a6eea0d99ea8ad9b07fc3aa96c7a8f",
+    "bytes": 441277
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/csv-semantics.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\csv-semantics.json",
+    "sha256": "033ecef73e2f459d67bf1f043cb289a8c3d456e778e2621f5874d875ff942275",
+    "bytes": 52370
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/docx-tables.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\docx-tables.json",
+    "sha256": "03355a31232e6af3c006d56b730330e73c0b39c5765998d89613c673c1a2a1c6",
+    "bytes": 23259
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/generator-read-ledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\generator-read-ledger.json",
+    "sha256": "9ea600a7c5dd5f7e9781dc65de1dda6d35931fd1add055043d534a2c60bbcad3",
+    "bytes": 39156
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/generator-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\generator-report.md",
+    "sha256": "afd87913bb6a6ef513283cd2f001d9cf5b3d7e6ef801f8ab131b2f6d623332da",
+    "bytes": 7682
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/hash-checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\hash-checks.json",
+    "sha256": "463142da87f4dd589f676818f1eba4a1865344235de8b8b5ab4258ed90e037f7",
+    "bytes": 303907
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/local-link-checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\local-link-checks.json",
+    "sha256": "ae5e5e05a251dd3f27c3d804603dcd366846d91a70bce1b6f37a447b0bf333ad",
+    "bytes": 30532
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/megaset-doc-provenance-check.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\megaset-doc-provenance-check.json",
+    "sha256": "ea570891e55c199097522d94b5968e197bc85346b9b4799e558a3169c8f19117",
+    "bytes": 1289
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/metric-recalculation.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\metric-recalculation.json",
+    "sha256": "ecf956d23522d72de7a9151bcf820b06a437b967f1c9d5a649158d453c2ba21a",
+    "bytes": 7500
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/npz-semantics.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\npz-semantics.json",
+    "sha256": "5063901794dfdf9c7058f2ee31ddba452becde806f8dd1705e6463b8a5b285b8",
+    "bytes": 13163
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/office-semantics.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\office-semantics.json",
+    "sha256": "6c74a11e8fa2d375c7aa2cde12b3d3d9618eaa820a3f12694b898300e038bada",
+    "bytes": 128324
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/original-review-ledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\review-ledger.json",
+    "sha256": "5e2d523ea57635b115dd9ec722c494104c643437add83e741d4b4ea2f0f40e56",
+    "bytes": 527393
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/parse-errors.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\parse-errors.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/docs/scan-summary.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-docs\\20261130T155859Z-cb87fac0\\scan-summary.json",
+    "sha256": "1ce5702e3fb9192d262430ddb25b087548cfc37b4e0844fbe54a5aa981667419",
+    "bytes": 333
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/audit.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\audit.md",
+    "sha256": "64786daeb44f1bbb0970fdf7a90cfeef1e06d01cb60b2b022d51aa55b71d65c3",
+    "bytes": 20759
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/build_hardware.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\build_hardware.py",
+    "sha256": "c1ded37c40d903fc9301df4e1649a6934fcc9a2ffdf495ff2c95327b60518500",
+    "bytes": 1023
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/check_provenance.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\check_provenance.py",
+    "sha256": "0ed37436f20f9f3a7e8fe9124d3e80e1da34447612c9899d939c0d693dfe3f11",
+    "bytes": 1356
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-auth-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-auth-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-auth-http_authorization.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-auth-http_authorization.log",
+    "sha256": "a5d6265ee433603c91e8fa2b498390ae10d47f5d07cbea6dbd6d95444ffcc694",
+    "bytes": 26
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-ack_parser.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-ack_parser.log",
+    "sha256": "382d0d840c171b803a8a501219dc876eacb6c569148f11204ba90413eef5d287",
+    "bytes": 47
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-burst_bounds.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-burst_bounds.log",
+    "sha256": "1c46c432fe2f1f0dc3aeb898a8a8ecbf7d3d7f977e36722ec66b4f2626d4dd39",
+    "bytes": 20
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-burst_invalid_channel.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-burst_invalid_channel.log",
+    "sha256": "5dc72a7e9b2cdcc56d367ea88e88fab9098db9032ab7e01944d3ee6ecbd7b036",
+    "bytes": 29
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-burst_parity.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-burst_parity.log",
+    "sha256": "b6c3f2c8e8177744fe4a659a0956a257554e0635fcdb3faf79e0364f76cd40ce",
+    "bytes": 20
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-clock_recovery.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-clock_recovery.log",
+    "sha256": "d69b213e50fc1ae8c738b339cc2c8996efbc5691bb6780a68b3be6a7df45073c",
+    "bytes": 1461
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-clock_unsynced.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-clock_unsynced.log",
+    "sha256": "f4903ded37a578732f4c1316794a888e9823abca45664deea23b7ac581987fc2",
+    "bytes": 410
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-elapsed_network.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-elapsed_network.log",
+    "sha256": "1e130e79bc521385ed2c3a048722df16114ad745b932f9bedbdaf0fa5686db4b",
+    "bytes": 742
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-empty_burst.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-empty_burst.log",
+    "sha256": "ea7a125bdd268222f4032c3ae50ab1cea23d947af29ea7dce4cc61265f0064d0",
+    "bytes": 19
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-fifo.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-fifo.log",
+    "sha256": "eea15aacb864a918f4f3f537acb01d7f6cb057ba7ddc3af80bf86b551ebb28fc",
+    "bytes": 12
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-fresh_frames.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-fresh_frames.log",
+    "sha256": "5965377aa1ea212ee68520b5acfa7ea310c753f8a0dbef02c7f55a0f6d067dcd",
+    "bytes": 406
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-gas_sensors_present.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-gas_sensors_present.log",
+    "sha256": "db93689997986120ff55416e0a362812fcbc32f3f2607ed4709555c008837cf7",
+    "bytes": 743
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-hardware_fault.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-hardware_fault.log",
+    "sha256": "a5584ea4d64586f69a87672e390cf564dbe778d51a5b1acced185aed94e570a4",
+    "bytes": 739
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-http_errors.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-http_errors.log",
+    "sha256": "784aa05562535f3ccc60784cf317d0cace38b3081fa24ffcb3623c342f9d1202",
+    "bytes": 19
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-http_no_authorization.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-http_no_authorization.log",
+    "sha256": "e0a46ae8fd8337d67e1bfda7d2bdd7ee25c69a9dba50aaa7432691807afe608e",
+    "bytes": 29
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-http_retry.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-http_retry.log",
+    "sha256": "f1cb41df05dd207fdfd7239fff9fcd52448b2f1d2909c4c0a8f77c673aee900a",
+    "bytes": 18
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-missing_gas.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-missing_gas.log",
+    "sha256": "0426eb705272143a73925153eb8b87c70c34cb4ba847b68f879f7d5ffdf80747",
+    "bytes": 19
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-nonfinite.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-nonfinite.log",
+    "sha256": "48c3247f4e7f52af42581b8b8d0f2525c2c03ec0fafdb4864a24b167e8f15bda",
+    "bytes": 17
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-null_sender.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-null_sender.log",
+    "sha256": "3454b60339d6046ca3d836d52d143f820235cf7ecc03fdf8917c185ac954f0e2",
+    "bytes": 19
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-s8_only_fallback.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-s8_only_fallback.log",
+    "sha256": "7334cb6c4e79ef59cf01f9c67fd70e761a9e605386cdfb93be7b6a2c7a719638",
+    "bytes": 745
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-scalar_burst_parity.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-scalar_burst_parity.log",
+    "sha256": "00047b4bb3465c9e29dc9ff5e9a8034752ac4bbefa538b1e6ae302796b904235",
+    "bytes": 27
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sensor_both_pm.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sensor_both_pm.log",
+    "sha256": "97cea7da1d7a61bad621198a8611674100b09616c9a782bbf7e04a49db87a3de",
+    "bytes": 730
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sensor_pms2.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sensor_pms2.log",
+    "sha256": "6b48e2aea83e950280f80549d8c95a8f76b36c80c5eeb5a4c45fc809be7672fb",
+    "bytes": 736
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sensor_sht40.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sensor_sht40.log",
+    "sha256": "81fe93231c9f8746cdce4eef35ad056b2208eb8f142413b5d42b27a0d0cc5ab4",
+    "bytes": 737
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sgp41_crc_fault.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sgp41_crc_fault.log",
+    "sha256": "1a8f43d9a2ae8286d88c715e88fb16a47360c95a8d6950fee15b36fb55b2f094",
+    "bytes": 744
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sgp41_driver_protocol.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sgp41_driver_protocol.log",
+    "sha256": "da7dc9fe512c8ac80f35457c9c6d0759a013d1fb05254de6f0c92cace989f746",
+    "bytes": 29
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-short_burst.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-short_burst.log",
+    "sha256": "12b0b43896fdf0403bcc76f8f785896f305755c04e4e51fc8294e3d2b0e23ed8",
+    "bytes": 19
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sleep_bounds.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sleep_bounds.log",
+    "sha256": "881861f847ba1ad96b4ca0a1b2fdb7a741f9cda6e0d9d7242d5a3819ce8e4ff4",
+    "bytes": 20
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sleep_overrun.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sleep_overrun.log",
+    "sha256": "483324597e3cff5eb09d31f34700282ce33e5e59891aa3c9868d995d5196bf5f",
+    "bytes": 740
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-sleep_owner.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-sleep_owner.log",
+    "sha256": "b5df80bb35ba9170f701bbc71e48f82252fa1a4aba480d5f8adcedc15eced90a",
+    "bytes": 405
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-transport_ack.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-transport_ack.log",
+    "sha256": "216409bd8ab1faaeb2f72f1c2c286667ce340e76106a7a66e0031e4cff34de8f",
+    "bytes": 740
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-transport_reject.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-transport_reject.log",
+    "sha256": "a07d163cb7db83c08c6283c7c6f80597f21e1807a1ad7991523b03c0a36c558d",
+    "bytes": 745
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-warmup_boundary.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-warmup_boundary.log",
+    "sha256": "5bbd6992a6b89abd3497241b3f95e5928d15f12af1b57abb9fa802a277d1ea07",
+    "bytes": 23
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-configured-wifi_failure.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-configured-wifi_failure.log",
+    "sha256": "9a9e9fa84a37fc073bfcb09d67aaee657c017048b6d7012d59cda5a6ebeb51f4",
+    "bytes": 408
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-unset-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-unset-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/contracts-unset-config_unset.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\contracts-unset-config_unset.log",
+    "sha256": "d1452f7c6c5319a0136b3a666b7e5205656d1fc8d2f74a8fc04ba06d3757ad7d",
+    "bytes": 408
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/coverage-ledger-check.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\coverage-ledger-check.json",
+    "sha256": "6dcb67ec9b9ca05f228acda77a4577c939770dc0c5362c831690e24d2220d9c2",
+    "bytes": 403
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/coverage.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\coverage.json",
+    "sha256": "7d08ae2e199cd1c0a593e7447b0b4df0a3850d08e78391a96bfce5760ca34ca3",
+    "bytes": 8969
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/disk-recheck.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\disk-recheck.json",
+    "sha256": "0d175afed7ae8909e68867cee26cf3efb00ffc0e46fff0e380bad976d3d17d86",
+    "bytes": 72
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/fetch_platform.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\fetch_platform.py",
+    "sha256": "62d47645e69a5d63875e2d5df7c24a0a4871d0939bfaa95f05eeb2b78034d216",
+    "bytes": 362
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/fetch_primary.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\fetch_primary.py",
+    "sha256": "2432db9db3505387802e3183b1efe98b1fd72ed24c645734b159adac7a50a1fb",
+    "bytes": 652
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/final-audit-summary.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\final-audit-summary.json",
+    "sha256": "b4533e85f97ae429fe1899544bd72e7935a11455757551b2aeff6e1d4769b333",
+    "bytes": 1357
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/finalize_report.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\finalize_report.py",
+    "sha256": "76dbad9c17eaef2f741a4460acc6640696827ce47f17e6c14192f65550f8b7ae",
+    "bytes": 6870
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/findings.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\findings.json",
+    "sha256": "d447b7bf3946a3068eb38b9abe3bb027ef26590c61deba3c1452440d9bc0751d",
+    "bytes": 8168
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/git-esp-diff.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\git-esp-diff.txt",
+    "sha256": "3e93c380c5ce3f37bb0ccadaba3c10c853343ad1be074ffda83fde052d5dc67e",
+    "bytes": 69041
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/git-esp-staged-diff.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\git-esp-staged-diff.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/git-head-final.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\git-head-final.txt",
+    "sha256": "b6bb9ae6324d6711beeb68a6b86c93663d52c7779fa56c942a15e27b450c0afb",
+    "bytes": 42
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/git-status-final.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\git-status-final.txt",
+    "sha256": "2349a563f27b4d33eef14604a37249cbfa2b15c03f35a5b37dd47239178f4bd1",
+    "bytes": 4269
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/graph-evidence.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\graph-evidence.json",
+    "sha256": "e2f20e57f9dffa7fa7f0fca78799222af941b75c4aa165c3c39a0c2cdcd3a662",
+    "bytes": 1265
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/hardware-build-command.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\hardware-build-command.json",
+    "sha256": "e739238de15d07b447a1aa5baf6fb7b8003a2d0cf77105acd761dc404b5e7d18",
+    "bytes": 966
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/hardware-build-initial-result.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\hardware-build-initial-result.json",
+    "sha256": "c001f6fe42afdf318fd1107c6c48b50c39917487a9f0348af67f7df105535c65",
+    "bytes": 268
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/hardware-build-result.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\hardware-build-result.json",
+    "sha256": "e95482052ea7475430314de329197ea8dc1d819bb647bb1c118edc93f14832fc",
+    "bytes": 862
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/hardware-build-resume-command.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\hardware-build-resume-command.json",
+    "sha256": "0dacda756f4dc1676f2d532181831296a16b1373bd1ab8147448632965a030ea",
+    "bytes": 1266
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/hardware-build-resume.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\hardware-build-resume.log",
+    "sha256": "a6a03100fe825b3345b5a519362e100e6a21916155ae42052e6f05f75cd2fc15",
+    "bytes": 1905
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/hardware-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\hardware-build.log",
+    "sha256": "b157f7badb2dc03e0058aea46a5da57d21046835d1c8f221e917705afd5735da",
+    "bytes": 10230
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/inspect_target_object.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\inspect_target_object.py",
+    "sha256": "1726cb163d4672e6060cbefc6ccdd10a73a754cf9a031f30501b7852da85e5de",
+    "bytes": 1021
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/malformed-probe-results.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\malformed-probe-results.json",
+    "sha256": "1370f372f00c32fa830b0f51ddf6648f3d87e60c10729bc6245d2b58607b1748",
+    "bytes": 1545
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/manifest-initial.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\manifest-initial.json",
+    "sha256": "9d87414fbb565bfe9bc686d3926dc45b51df47b0fdf91c438343adadb5197e68",
+    "bytes": 9234
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/pinned-gcc-psram-flag.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pinned-gcc-psram-flag.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/pinned-gcc-results.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pinned-gcc-results.json",
+    "sha256": "c1d5e1255be77640cbd49e97324028201b1535eef8e30c90c5d14b34041d2214",
+    "bytes": 2009
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/pinned-gcc-rtc-assembly.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\pinned-gcc-rtc-assembly.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/audit.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\audit.md",
+    "sha256": "07b2a09d419593906935e1c441b81d6492c92716f6d5e4929d5bd479a0cfc460",
+    "bytes": 12502
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\checks.json",
+    "sha256": "9daf2c5161644f2992f056a35191ca5f2e75dbf72d6bd697b83888dee913b2a6",
+    "bytes": 1696
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/chunk-plan.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\chunk-plan.json",
+    "sha256": "60236282e6d648d864f07acc7db3bcd9ee41b07e2f5cabfa61b445786fa15d38",
+    "bytes": 16371
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/chunks-displayed.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\chunks-displayed.jsonl",
+    "sha256": "29c26178a164a9e2819d5d9f6529e766fc03786b708accf6007ab4b21921562f",
+    "bytes": 13891
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/coverage.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\coverage.json",
+    "sha256": "6841273539aad8df55602dc1c833aa1ba9c5a71e07dfd921a0ee5ef7dfea32fd",
+    "bytes": 1775
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/file-manifest.csv",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\file-manifest.csv",
+    "sha256": "0745daee0fa1d634a27dad97e1087835aecb4e2aeeb6326d08563f4e72363177",
+    "bytes": 9828
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/finalize_planning.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\finalize_planning.py",
+    "sha256": "b04d485800fe6987dfea78a90ae02921d4ec1b2536ba4a59713a9173bfe253b4",
+    "bytes": 17358
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/findings.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\findings.json",
+    "sha256": "9d2a1c0f2be763d1445cbd8a1b2b11126ade34d68b41e9b97be0dd33dbf2e1ff",
+    "bytes": 1604
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/gate-formula-probe.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\gate-formula-probe.json",
+    "sha256": "9a2bd166a19bb34561d17755b3ee1396a00398e6f2aa81ed810574fcd7c649b3",
+    "bytes": 2166
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/gate-formula-probe.stdout.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\gate-formula-probe.stdout.txt",
+    "sha256": "9a2bd166a19bb34561d17755b3ee1396a00398e6f2aa81ed810574fcd7c649b3",
+    "bytes": 2166
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/gate_formula_probe.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\gate_formula_probe.py",
+    "sha256": "769190d36aee6ea98b34835b85e6bbc01e1e611080bd3d22e73a7f9172ce46b4",
+    "bytes": 1430
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/inventory.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\inventory.json",
+    "sha256": "46b4a41600c553bfb7e5899e4f8616406f33bc8cdf9cf9832c1e4baa2456bb89",
+    "bytes": 18415
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/read-ledger.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\read-ledger.jsonl",
+    "sha256": "3c79831aa3f5e044688816d0d3577521798770ce7ceeacd53828f0467d38851a",
+    "bytes": 52943
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/read_planning.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\read_planning.py",
+    "sha256": "e66edadd2ea7a40ff09b5b8f113c5f14d9ffeb7a13bae2ea5b33713c4d4ded48",
+    "bytes": 3305
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/semantic-read-notes.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\semantic-read-notes.jsonl",
+    "sha256": "75bf7505d9c16a3273a28e55fd43c3de45e1396bcae4bd9883f1340e6888cec9",
+    "bytes": 8320
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/progress.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\progress.md",
+    "sha256": "e873a8559f462c08b27b0b52c64fbfc3a4527606df2ccf14a4ecc3d6a6d2196c",
+    "bytes": 3343
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-1-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-1-brief.md",
+    "sha256": "dd0a56cfa6ccc04993cb571d42886d0b2bda934a858f5c4684579660d020326b",
+    "bytes": 3601
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-1-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-1-report.md",
+    "sha256": "396a7602f4004546c7e1f7c06065fb3430db620d389f4ea944e9359ff3accc4d",
+    "bytes": 7949
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-2-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-2-brief.md",
+    "sha256": "a4fda87097aac4ebe07cc0dc216fcab357cf0f6fb0ad290b2ffaf5d853622cde",
+    "bytes": 4671
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-2-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-2-report.md",
+    "sha256": "037cf41b757736f4ca7cd287b8b07be52f6eb46d84f73f053edec59c6f055230",
+    "bytes": 8717
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-3-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-3-brief.md",
+    "sha256": "cc9237e40e3584b218d30a84b102d0f4cf59eddac166572674b9bcd5d0351b49",
+    "bytes": 4355
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-3-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-3-report.md",
+    "sha256": "696064b85f9a9b50d00a20ee19d0c14430f07d5c3c167b27ca0338f268a91f37",
+    "bytes": 10500
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-4-brief.md",
+    "sha256": "c912749c9bcc4e372f5eaa0369c2d14a519600d4ecb8fa745bc69472dbab103f",
+    "bytes": 2734
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/2026-11-08-esp32s3-fw-and-15min-duty-cycle/task-4-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\2026-11-08-esp32s3-fw-and-15min-duty-cycle\\task-4-report.md",
+    "sha256": "688feecb804705b65d83974f91ec965c104a49de0e171361bfa441abc4b4fa61",
+    "bytes": 10243
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/progress.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\progress.md",
+    "sha256": "5d1d733ebddd0e9e7b205fe4a098a567d0b347d80aeec0790d1c634df0498cf5",
+    "bytes": 4978
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-1-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-1-brief.md",
+    "sha256": "012ad8a07c7a1a34d5c4606d640cd3b794bcbd16afc411ca3e8d439d3333dfb7",
+    "bytes": 7068
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-1-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-1-report.md",
+    "sha256": "fb3d7ee48e58c7dcdc942aa6fba6bafb4caf231e7b2eec93be206f81f9d703b6",
+    "bytes": 4553
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-2-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-2-brief.md",
+    "sha256": "5c8a2718b04885b717cf2bb3310a59692cc81986dfc9ef3ed120054797825e03",
+    "bytes": 5398
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-2-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-2-report.md",
+    "sha256": "30f70eb701d8ea33d0ef7d1c46a8e3b27c9b0d389272c1b440bdc27caa019943",
+    "bytes": 3665
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-3-brief.md",
+    "sha256": "5bc65d89060167241384ba5ee90488f4128e67c7fbf4db5d45019c370a257352",
+    "bytes": 4132
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-3-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-3-report.md",
+    "sha256": "4cf983c83f67d8bc0ef321694af5486c17c518a572a63b379471609350b4cf0d",
+    "bytes": 4275
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-4-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-4-brief.md",
+    "sha256": "4de6b85d86d60badb6ff40242deb290ec149ed5310448437c5fa71429f4b1bea",
+    "bytes": 4524
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-4-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-4-report.md",
+    "sha256": "f7334761b6fd11e5d3bf1acd1f984c95494781095994622f1a6a3468f078c207",
+    "bytes": 6790
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-5-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-5-brief.md",
+    "sha256": "1f2ea9d70a20b8395758573226df675d73fea44650abea0f4b33393047a2c99a",
+    "bytes": 3610
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-5-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-5-report.md",
+    "sha256": "258cdd0dd8b39cc427887c84936df5bbe89596989be10a59a98473d44fc17b1a",
+    "bytes": 6806
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-6-brief.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-6-brief.md",
+    "sha256": "2ece505e91a02b0ed0f5657792e965aae8a50cc14030ac18e7147965cc68aa34",
+    "bytes": 1558
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261104-1125-fix-ai-models-bugs/task-6-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261104-1125-fix-ai-models-bugs\\task-6-report.md",
+    "sha256": "f1a94bc9cfacd3e2374a2f9c2d6110494b855a2b276563fa608efe61e2d3825f",
+    "bytes": 9678
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/261108-1805-v5-prototype-forecast-heatmap/progress.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\261108-1805-v5-prototype-forecast-heatmap\\progress.md",
+    "sha256": "ed8ea05a992bccb49bc675320887b4c2ecaab514871eec51d99bcb6cf2c3e7aa",
+    "bytes": 697
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/dashboard-redesign/brief-task-1.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\dashboard-redesign\\brief-task-1.md",
+    "sha256": "95c1956613d52130b5279f19b4a4fdc18c6c5af7a8428c7ff4baa258819e9e96",
+    "bytes": 2342
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/.superpowers/sdd/dashboard-redesign/progress.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\.superpowers\\sdd\\dashboard-redesign\\progress.md",
+    "sha256": "66ec8cc0265b3eacde79018b08463645ed0af62235e8c2013e36daa3d430162b",
+    "bytes": 1105
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/docs/superpowers/plans/2026-11-06-fix-dl-models-limitations.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\docs\\superpowers\\plans\\2026-11-06-fix-dl-models-limitations.md",
+    "sha256": "a3d45a4fd66b19410346bd5710ed160390d9a5f008e4c178bde472db9f0454e8",
+    "bytes": 16487
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/docs/superpowers/plans/2026-11-08-esp32s3-fw-and-15min-duty-cycle-plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\docs\\superpowers\\plans\\2026-11-08-esp32s3-fw-and-15min-duty-cycle-plan.md",
+    "sha256": "832269416b76a797103422c312623382a6d8098d9774197673ab575cf684d213",
+    "bytes": 13801
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/docs/superpowers/specs/2026-11-04-deep-learning-upgrade-design.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\docs\\superpowers\\specs\\2026-11-04-deep-learning-upgrade-design.md",
+    "sha256": "d632de23ac810da8b0063d754bbf7912f21ad1fe4eb49e01d5edd3554f436b8b",
+    "bytes": 8486
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261101-1905-tinyml-edge-sensor-box/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261101-1905-tinyml-edge-sensor-box\\plan.md",
+    "sha256": "dc6152047e904ab1559a1361ae068b5591a537907f407163622833604ffd93d6",
+    "bytes": 13300
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261102-1044-multisensor-ai-training/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261102-1044-multisensor-ai-training\\plan.md",
+    "sha256": "413161c6fe10b74581ace92772f7ecb7c878a4e56076711d5de6962df2b03126",
+    "bytes": 13475
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261104-1125-fix-ai-models-bugs/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261104-1125-fix-ai-models-bugs\\plan.md",
+    "sha256": "4a070006c64a0000bf1360e996af5da6d00c6a372ed6a45f5b383a6d65de1345",
+    "bytes": 24751
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261104-2044-deep-learning-upgrade-4-phases/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261104-2044-deep-learning-upgrade-4-phases\\plan.md",
+    "sha256": "14a755ce924ce75a60600f54042c419e75aa7430c5be8e93095b2a2ff1f8e096",
+    "bytes": 24335
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261106-0950-fix-dl-models-limitations/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261106-0950-fix-dl-models-limitations\\plan.md",
+    "sha256": "43ba65de3524375dddd03627cabc69a56f1e9bfe175d64144f544dda2400afe1",
+    "bytes": 16487
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261106-1239-fix-train-all-central-ai/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261106-1239-fix-train-all-central-ai\\plan.md",
+    "sha256": "4a0687dd30dac6d1c4372544cc6498c0f51e0d480ef39ef53362b46ec0d642ab",
+    "bytes": 6221
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261108-1740-esp32s3-fw-15min-duty-cycle/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261108-1740-esp32s3-fw-15min-duty-cycle\\plan.md",
+    "sha256": "c1604096b2862fe202d14040b5a1634ab1484e74c29a44ce7d2da5e1a02c7166",
+    "bytes": 2124
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261108-1805-v5-prototype-forecast-heatmap/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261108-1805-v5-prototype-forecast-heatmap\\plan.md",
+    "sha256": "2f82ee892909b2fb1e40442c90b00820ce15d922af15b0a1d7762e67677fc38d",
+    "bytes": 16293
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261108-2245-esp32-burst-sampling-denoise/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261108-2245-esp32-burst-sampling-denoise\\plan.md",
+    "sha256": "fa270381bfaf0c13ac4486c9268f1685522dd27f314c2c91920e79971be08e1d",
+    "bytes": 5128
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261108-2325-web-dashboard-map-v5/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261108-2325-web-dashboard-map-v5\\plan.md",
+    "sha256": "675095f5e5c21b77cfc41904fdd48bd419b3307fa54fbbe6c78e7b6c166e0aac",
+    "bytes": 7591
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261109-0030-esp32s3-platformio-sht40-hw-integration/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261109-0030-esp32s3-platformio-sht40-hw-integration\\plan.md",
+    "sha256": "4255bc63a60ea7ed91c72a163f1534639a468bec1d1450762daa3ee9b2f7a39e",
+    "bytes": 4278
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261109-0040-esp32-st7789-lcd-spi-driver/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261109-0040-esp32-st7789-lcd-spi-driver\\plan.md",
+    "sha256": "a64d3a7173e2022fe35f0dfce5ddec4b73e831f8c9774da8c9ee13dc0faca4b7",
+    "bytes": 4446
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261110-1840-create-aq-lite-project/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261110-1840-create-aq-lite-project\\plan.md",
+    "sha256": "5443910c9bcc2ad40b3e4ab582dae7b0b724084c8f5f282ebc48b08779475de1",
+    "bytes": 5425
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261110-1848-student-model-cutdown/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261110-1848-student-model-cutdown\\plan.md",
+    "sha256": "8de10263b57b09254939717ae875e43bfdc66e3475d974884600433b7cb33467",
+    "bytes": 18828
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261110-1909-student-edition-sweet-spot/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261110-1909-student-edition-sweet-spot\\plan.md",
+    "sha256": "152c41fcc53ada25053ad5a8bc069c0c4ccfc3ff1f701e360d1d0eb6a8d75a27",
+    "bytes": 18978
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261113-2250-dashboard-redesign-dark-monochrome/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261113-2250-dashboard-redesign-dark-monochrome\\plan.md",
+    "sha256": "196f11d300d8fd7d8f783c24063fed6db4f3ea647c04f57a31b772f1af1b9352",
+    "bytes": 14238
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261114-1435-mobile-responsive-theme-toggle/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261114-1435-mobile-responsive-theme-toggle\\plan.md",
+    "sha256": "64091c991e8894a0f9525e1fb98860941946d5fa358753a51aa2dc58a58faa92",
+    "bytes": 20140
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261114-1645-mobile-map-chart-optimization/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261114-1645-mobile-map-chart-optimization\\plan.md",
+    "sha256": "79f4603a66a587f86e2bcfce72864dcde88c5a15d8b0b77fdb7d387b17f3321e",
+    "bytes": 16201
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/261117-2125-fix-audit-findings/plan.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\261117-2125-fix-audit-findings\\plan.md",
+    "sha256": "5203eae9cdf4148e21b5c3396078fdcba20d35f119a6a4ba6a468dcd27e3c053",
+    "bytes": 8640
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/snapshot/plans/reports/cook-261109-0055-software-progress-report-v5.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\snapshot\\plans\\reports\\cook-261109-0055-software-progress-report-v5.md",
+    "sha256": "6e9939fd3903b8897440206b799fa378033b8c6760b9af8038fe32836ba6455b",
+    "bytes": 2047
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/source-readthrough.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\source-readthrough.txt",
+    "sha256": "55809cb77bed7a76cd65d041fd79fa5d2141106f6e859d3c214a370109ffea4a",
+    "bytes": 453068
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/planning-audit/verified-anchors.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\planning-audit\\verified-anchors.json",
+    "sha256": "09f3de547bbc44c6d766be9cf6640911abeccdc802b1b578bdbad3e74cdaaaf6",
+    "bytes": 1767
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/platform-8.0.0.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\platform-8.0.0.json",
+    "sha256": "9c9b3fbaddc00420aaa208c33d6f2a8e6eef0a29d533e94620601d33ccc86e02",
+    "bytes": 4194
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/platform-registry.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\platform-registry.json",
+    "sha256": "d3db7f2153101146db75ce1fe49dbe1a20e377132826adcfc6650c668499de4d",
+    "bytes": 23656
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-gas-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-gas-build.log",
+    "sha256": "d16e7e003b0773a9cf920154fc761b8903789a0892ad2f5372d548609dc4850b",
+    "bytes": 630
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-gas-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-gas-run.log",
+    "sha256": "f2f41bfbf57c7d56ebf3eb59e7e06f91aaf5dbbcf87d96ad3916866719b6df77",
+    "bytes": 524
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-idf-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-idf-build.log",
+    "sha256": "48a169bfb1bebc38a54dbaf4b09ee7cfa3a01ba0d20849fe65b087447e49d171",
+    "bytes": 3154
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-malformed-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-malformed-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-malformed-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-malformed-run.log",
+    "sha256": "b7a998f79048ad8114be49a79a46885661251c30cb67e0a776f423bd01099152",
+    "bytes": 64
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-results.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-results.json",
+    "sha256": "eabb233fa3bfb87e56e18aea60f3eec3ee06cca49db35c32cf7616e82a43d4d9",
+    "bytes": 5807
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-rtc-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-rtc-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-rtc-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-rtc-run.log",
+    "sha256": "f90ad0bc03f3216d27a014436058e8b3683a9162e626f2027fa715a1ae77c374",
+    "bytes": 658
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-rtc-xtensa-assembly.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-rtc-xtensa-assembly.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-stack-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-stack-build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe-stack-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe-stack-run.log",
+    "sha256": "6d1e60dc5043f1d2da57877fa8b37450b1349a957c69ce50448c3dbda9b40a34",
+    "bytes": 79
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe_malformed.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe_malformed.py",
+    "sha256": "b84c8de61f44d7bb427f14ef5b7417c6c04808ea29c6ca1f34000a062eeeaa98",
+    "bytes": 913
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probe_pinned_gcc.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probe_pinned_gcc.py",
+    "sha256": "543a8379e67f62931bc1af71520f0dcc4ca40e776f908b876150856ba7feed32",
+    "bytes": 990
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/display_mqtt_hal-xtensa.s",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\display_mqtt_hal-xtensa.s",
+    "sha256": "1d915a7e64db04a9d36be52197f397d5de1ba569a1d47f0e16a36834ba100018",
+    "bytes": 25122
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/gas_and_malformed.cpp",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\gas_and_malformed.cpp",
+    "sha256": "2f3b99ce98acbaede6934394edaa3dccfbdc624d28699e5a18545a279a4b57d9",
+    "bytes": 1001
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/malformed_scheduler.cpp",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\malformed_scheduler.cpp",
+    "sha256": "74563f64b73ed71b706cd6280dad95ed6c7d4a973a3e6f92d513b286084de356",
+    "bytes": 1861
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/pinned-gcc-psram-flag.s",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\pinned-gcc-psram-flag.s",
+    "sha256": "9b0c7e348f47928b49b7e6142caa315a15fa14ff221597154d9126b5fbe4c079",
+    "bytes": 24567
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/pinned-gcc-rtc-assembly.s",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\pinned-gcc-rtc-assembly.s",
+    "sha256": "0b28e4b3f2936443e8be0b41606125f7af1c3746696f1f287c422e50d1c6128f",
+    "bytes": 24802
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/rtc_constructor.cpp",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\rtc_constructor.cpp",
+    "sha256": "7f22e7fb7226a5061c01dbe5861f07616c9d101ebd67aa28c7a6441397061e27",
+    "bytes": 1169
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/stack_canary.cpp",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\stack_canary.cpp",
+    "sha256": "61c508c9bd50836146ce0c9e01529499eb9ba369ed6ed3f437cd35b6088a0f2c",
+    "bytes": 786
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/probes/stack_canary.su",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\probes\\stack_canary.su",
+    "sha256": "85d058b58278ac795b84116196d6aa6c0ecdd29d2b32631f7cfa5196dd32f7b6",
+    "bytes": 498
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/read-coverage.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\read-coverage.jsonl",
+    "sha256": "2277388951d9bc2676bfc692ca60aec28a6f2703a8e9429399b58cb1d3c6497e",
+    "bytes": 8571
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/read_chunk.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\read_chunk.py",
+    "sha256": "3f399c283d114def24bdb5af0bd2efbb8dfb207ddc39da82b3404b5c64cff55a",
+    "bytes": 843
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/README-cycle-command.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\README-cycle-command.log",
+    "sha256": "72f8bafc4c1e9cfd2505f74fec83ff543dd9c2efcdfb0f9369befe4481e07ea8",
+    "bytes": 6928
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/run_native.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\run_native.py",
+    "sha256": "5f0aef2dde3a2b061d1252504325091cec256ab830002105b473bfb857600e25",
+    "bytes": 3289
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/run_probes.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\run_probes.py",
+    "sha256": "ac75e9be427b1a5e590b34bc62ea608963f0348551e7c7ef1ef772ce83558576",
+    "bytes": 2474
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/stack-probe-results.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\stack-probe-results.json",
+    "sha256": "8088ed46e8c05d6e59e7669fa78e2ed9ce218eabad40e9af2a9db1c562c5061b",
+    "bytes": 847
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/stack_and_coverage.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\stack_and_coverage.py",
+    "sha256": "4a2e58ac4118d62a7d926e5ee78cee8adb7328c63a2e944485cc3f9c69d58cb6",
+    "bytes": 1557
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/target-display-object-ctors.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\target-display-object-ctors.txt",
+    "sha256": "dd84e03b785a8cab539f5923d7e677c565004f43b79a0187b63fe9e84218cf2a",
+    "bytes": 353
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/target-display-object-disassembly.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\target-display-object-disassembly.txt",
+    "sha256": "c49f5c766eb210ae3d3c825c90637189c480c38da7c1de06135d8f8005a3a5c4",
+    "bytes": 53266
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/target-display-object-provenance.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\target-display-object-provenance.json",
+    "sha256": "57edaab8dc260da2182d01b9886e92714d72729d578a03a456d979285f5e7809",
+    "bytes": 715
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/target-linked-evidence.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\target-linked-evidence.json",
+    "sha256": "7746c9a2945fd21541c860a88f1c4cef6f21badf302404bcfbcd23af0124c2b0",
+    "bytes": 1933
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/target-linked-init-array.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\target-linked-init-array.txt",
+    "sha256": "4c0ea5f1eb86e5bddd22e04fca5e5339f74ef6d72cbccf24fa753c4d411fb14f",
+    "bytes": 492
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/target-linked-rtc-constructor.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\target-linked-rtc-constructor.txt",
+    "sha256": "9c980fb479abe2cd0b809f83b022fd207fd1c2ff80c3061def94fdb8a3a25f6f",
+    "bytes": 1468
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/target-linked-symbols.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\target-linked-symbols.txt",
+    "sha256": "82139a2a0e37af99acb7bf6ab79258cd46158c5a1b64cc79d478a1990080ad14",
+    "bytes": 202502
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test-results.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test-results.json",
+    "sha256": "24b23d582d5efbfa80d2c13e08c4b5c75c71707e6f82014bb891662d3ed3d22c",
+    "bytes": 30402
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_adversarial_firmware-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_firmware-build.log",
+    "sha256": "089eefd8d0c7b9621696282ccd766fe4721d35777ebdbd657b170cde31496d96",
+    "bytes": 1094
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_adversarial_firmware-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_firmware-run.log",
+    "sha256": "d4416eeac3d4ea6d75c0aa522d8c0497c4bd5b909ed24eb9d57046ffafa06137",
+    "bytes": 2122
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_adversarial_physical_bounds_m4_2-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_physical_bounds_m4_2-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_adversarial_physical_bounds_m4_2-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_adversarial_physical_bounds_m4_2-run.log",
+    "sha256": "27614a2cd0b968ad9fb4e6bc1b7f9a077ab98f0cc04ad111503977a69711bf2f",
+    "bytes": 2599
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_challenger_m1_2_firmware-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_2_firmware-build.log",
+    "sha256": "a029d105d0fe156b21ff72c07d62c58ce4a92518a0afc89c27f616a767c5cbc1",
+    "bytes": 1003
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_challenger_m1_2_firmware-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_2_firmware-run.log",
+    "sha256": "04fd90b93a35eb05c8936232f26d9e5d9bff4568974cecefdc6f4276febd20db",
+    "bytes": 3439
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_challenger_m1_firmware-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_firmware-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_challenger_m1_firmware-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_firmware-run.log",
+    "sha256": "f41b2abb7fb73047111b2c3c05d6d8dff141113fd6f755b695a048932d850869",
+    "bytes": 2494
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_challenger_m1_r2_firmware-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_r2_firmware-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_challenger_m1_r2_firmware-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_challenger_m1_r2_firmware-run.log",
+    "sha256": "e4e7d2d24f984ed7fda63ce2a1988916524dfb3ce722e6710329d3000c767e28",
+    "bytes": 1952
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_firmware_15min_cycle-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_firmware_15min_cycle-build.log",
+    "sha256": "9e7d5bb18002dae480304bded86063216f6d9c34eebd709e5dc5333e77904987",
+    "bytes": 4043
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_firmware_15min_cycle-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_firmware_15min_cycle-run.log",
+    "sha256": "d86b978cc52d7e2bbbdc1c634536c413a99fad63605b71f63c23c9a4976c3267",
+    "bytes": 2885
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_main-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_main-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_main-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_main-run.log",
+    "sha256": "71a2272d709a0a0a617add4a8b0d09943b99471275ff1a8ea2adbe7d5021fd3f",
+    "bytes": 1661
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_stack_depth_empirical-build.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_stack_depth_empirical-build.log",
+    "sha256": "9b2de2431ab8890cb0fc1412d3e80a77c68edee09ec734b4d8ee16316ae88b61",
+    "bytes": 414
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/test_stack_depth_empirical-run.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\test_stack_depth_empirical-run.log",
+    "sha256": "033edd177264586390e9d9f7f38130a2e0f27adf26b4c14aeac9e20f0af42f2b",
+    "bytes": 43
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/firmware/write_report.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-firmware\\20261130T155825221Z-47091d78\\write_report.py",
+    "sha256": "5fa765fe7cd8844815b0c743750eb9a824aedcc8eefd4df27a2bafb1563283e4",
+    "bytes": 14385
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/all-onnx-integrity.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\all-onnx-integrity.json",
+    "sha256": "036c76ffab4a1b9666cb6ae0f20cc0aa311014bacb8f6247c69efd3d30471af3",
+    "bytes": 1226
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/all-project-png-contact-sheet.png",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\all-project-png-contact-sheet.png",
+    "sha256": "7f78b1d5a552adb54c1c107e419d0ac551217fbc4bbca47a4cbb8b45ee33dbf7",
+    "bytes": 1575907
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/archive-members-review.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\archive-members-review.json",
+    "sha256": "9ce3015ee4995e3c57aa1b326a39a76e9058a3b0589d87701eaf25f768b4fe5d",
+    "bytes": 9391
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/archives.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\archives.json",
+    "sha256": "fe1ae114caf0ba0ea36254e0acb267b02a010f19613089ffdc0f3765891b84a2",
+    "bytes": 533
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/artifact-verification.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\artifact-verification.json",
+    "sha256": "c254060395c096ae742f13fb3b9e703e072e1557b96afe91b0b443b510e96921",
+    "bytes": 13828
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/artifact-verification.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\artifact-verification.log",
+    "sha256": "80e6147bea03998cb2cbfa4e3a2039835b6199f4d00bbc1f71bb1aff5e2b9319",
+    "bytes": 30088
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/build_coverage.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\build_coverage.py",
+    "sha256": "32d8d1d64a41205bfffae4653ad734cd0703132fb19e0d1b20687484cecc9811",
+    "bytes": 10427
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/critic-resolution.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\critic-resolution.diff",
+    "sha256": "1a43eeb55e081c1f848234cae2dea273b6a0b73b3d0a8a90bc137c8bf1fe5c19",
+    "bytes": 11684
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/critic-resolution.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\critic-resolution.json",
+    "sha256": "39fad2626511a9cda2b63df4003b0dc228945dcdd0f7b25aea84bfc2bbd2c1b9",
+    "bytes": 3527
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/datasets.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\datasets.json",
+    "sha256": "0dcb6dc58b4192c2710ec16debee347a095e6d608e08fea0e71353222f75af03",
+    "bytes": 68267
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/epa-data-dictionary.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\epa-data-dictionary.txt",
+    "sha256": "5ddb0fb7c978551069d5d9b7d010e8b9a5b4faaa1c03bb6671fbc20f711477f0",
+    "bytes": 3445
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/finalize_audit.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\finalize_audit.py",
+    "sha256": "e27f73f19a4f8315291bc5d5ddec113d364cdffaa0725ba6e9db36230865d27b",
+    "bytes": 9135
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/git-status-before-report.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\git-status-before-report.txt",
+    "sha256": "2349a563f27b4d33eef14604a37249cbfa2b15c03f35a5b37dd47239178f4bd1",
+    "bytes": 4269
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/gitnexus.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\gitnexus.log",
+    "sha256": "62431465a84603e2bb4283ec31ba2dc16edae32584a43cf971e22352436fa5ad",
+    "bytes": 40524
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/historical-checkpoints.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\historical-checkpoints.json",
+    "sha256": "ecf681c861b93b67db24f9ae3844df5caf843d271b1c9e01ffbfbdd2fbe34d44",
+    "bytes": 11210
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/historical-junit-review.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\historical-junit-review.json",
+    "sha256": "4a651986b2b922c1013ce545484369caea94efecf007ed2744859e4d2217d23f",
+    "bytes": 24509
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/image-integrity.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\image-integrity.json",
+    "sha256": "14f7c8d7d740549a95a56503ec92f3c6fd818e55b3648bde1df7d2b597bf17cd",
+    "bytes": 2410
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/inspect_joblib.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\inspect_joblib.py",
+    "sha256": "519e4dd2f1a8222706b7ebfa1542b4d30f4ebf88499bcef218000d419b8ba51f",
+    "bytes": 1969
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/integrity-all-inputs-preclosure.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\integrity-all-inputs-preclosure.json",
+    "sha256": "28529c44d11860bfadbb7fb86afd78d66b4b74f8846c4b6ca8fdc5f1aa105ae3",
+    "bytes": 158
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/integrity-before-report.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\integrity-before-report.json",
+    "sha256": "fdaeaf080aeaa7261d8e92323d467d211a5add35f7a72e225ff5bcc76466a385",
+    "bytes": 46
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/integrity-final.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\integrity-final.json",
+    "sha256": "5873441c3807a9b6d8070496d1e33c017e73af1a1b66fe3d2062a7650cc4e07d",
+    "bytes": 198
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/inventory.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\inventory.json",
+    "sha256": "26aafcfdbf82cab2c83a12246d7e28e531158da87c2169f466f6e5dcb7d9d655",
+    "bytes": 103665
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/joblib-inspection.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\joblib-inspection.jsonl",
+    "sha256": "700b8e822867b30557f5cf4e7b74df2ac25ee6ac033e0023f9fa8901fc9ec4c7",
+    "bytes": 9707
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/main-read-ledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\main-read-ledger.json",
+    "sha256": "2278fa8f0e8fbc328fe27dd2235a562a17fcc4e6c384d9d3b4874aa0ed7d44e8",
+    "bytes": 34084
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/models.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\models.json",
+    "sha256": "8804cfc929335e5201724b1c1435430ed909bb2cf1dfce3e248d1119b4fbc1a1",
+    "bytes": 72943
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/npz.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\npz.jsonl",
+    "sha256": "34877dc9b1036c08cc6ad23f87543bfee276360ffb1a382c5e3a42c76151dca2",
+    "bytes": 2210
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/pytest.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\pytest.log",
+    "sha256": "fca88c3246eac4e8eea336f886dc3a222c41de7521f9aa0fddae9eda02fd8408",
+    "bytes": 15506
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/pytest.xml",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\pytest.xml",
+    "sha256": "fbe7c2c4d6dbd05030a892c9e55b516084c428e7672d3212bdf541d902e01526",
+    "bytes": 121819
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/runtime-probes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\runtime-probes.json",
+    "sha256": "045b7847e00d809a7a8ef7fb0f95e9bf1e803810516b526dea494c283c0ce32f",
+    "bytes": 839
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/runtime_probes.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\runtime_probes.py",
+    "sha256": "55b5b16316345fd36dfd178acc620ba5402b77cb51ca97c161f1820047ee5c22",
+    "bytes": 2751
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/scan_data.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\scan_data.py",
+    "sha256": "31113f07b424c71791dc4a7ddf9e98f16484bb1c753f501ca3638fbbeb596a72",
+    "bytes": 1729
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/scan_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\scan_models.py",
+    "sha256": "e134dd217edb294fe2379ee99dbacf55fae89a10822e5c12754837eff220e747",
+    "bytes": 1685
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/single-station-verification.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\single-station-verification.json",
+    "sha256": "20c4e90bb7a9f0b9b145efa0bace0262e3feeb29ee5e2a722c16ea6160e19cee",
+    "bytes": 506
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/supplemental-csv.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\supplemental-csv.json",
+    "sha256": "b6466f1f202909a7570b6509655ffebadc7959bb4daa65cb42b896b305a14130",
+    "bytes": 36473
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/sync_evidence.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\sync_evidence.py",
+    "sha256": "48a5354e141af06c63462fecaa79a4cea6224ca7fef12da5b7f1e81ec6bd65c7",
+    "bytes": 3443
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/timing-recheck.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\timing-recheck.log",
+    "sha256": "7cdba663cb9ab411403b408756c1849da314e3ade755f0f09f93196f4386f8ee",
+    "bytes": 202
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/training-logs.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\training-logs.json",
+    "sha256": "8ebcfa7b0b5b5063f9036db12f15f17c9655a4604816e58abc0cc9f7e79e59dd",
+    "bytes": 10337
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/main/verification-final.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\verification-final.json",
+    "sha256": "eeb46b0935be2e6ab9f999df2b5224a9da92dc43d356c33a3fc9031c0ac2eabb",
+    "bytes": 6766
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/audit-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\audit-report.md",
+    "sha256": "109f6c102440917d2ab4524cf0921c1f1e1a83d28a72c479ba94122b1ee105e6",
+    "bytes": 21631
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/coverage-verification.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\coverage-verification.json",
+    "sha256": "935d84a76702996d06cde70b45379c02b26c23b2a9f08242a608b8883876845b",
+    "bytes": 8457
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/findings.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\findings.json",
+    "sha256": "dbce4c927e68b9cf1c2876d1079167b7b8352a5a295e8bc689460f797434dbff",
+    "bytes": 13687
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/followup-probes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\followup-probes.json",
+    "sha256": "db059791ea07ed6f6e6a676abc3abfd7a57d4ffc466bc30c3355ebc4605975f6",
+    "bytes": 5337
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/followup-probes.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\followup-probes.log",
+    "sha256": "0d4cd940c61b8e9cd27cba55fb665da904a88e9e447414dc381b6c7a7af4f5e5",
+    "bytes": 7458
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/git-status-end.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\git-status-end.txt",
+    "sha256": "0ba55349881e266d85676eaaa90e1b9e88c7f23903ff65b619912ca3bdfb7dfc",
+    "bytes": 4372
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/git-status-start.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\git-status-start.txt",
+    "sha256": "35bf28ae790c56d66e9abd079576cb188a0faa5c05975f0bd12def669f238a4b",
+    "bytes": 4272
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/audit-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\audit-report.md",
+    "sha256": "e33c53bede4e7729783bd393bfefb4a3a14cd07805ee425dd010d7cc81e881d5",
+    "bytes": 13247
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/coverage-verification.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\coverage-verification.json",
+    "sha256": "62ee9073513287010835a25c37cacf386b21d012cdb6d18edf40808ad90dbe68",
+    "bytes": 12219
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/008de70596396dde.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\008de70596396dde.diff",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/07d727b3c27d60d3.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\07d727b3c27d60d3.diff",
+    "sha256": "f78661a6a4879ac4516dfdf2a6194e25c28281556cca605ad6d5758b2f935f99",
+    "bytes": 4149
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/0e50fd1bc57ebe01.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\0e50fd1bc57ebe01.diff",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/1e3cd92c7a4c2c31.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\1e3cd92c7a4c2c31.diff",
+    "sha256": "99b462f96999f4e89865a747c6fc952bfa6ca201e78df0840577fd87cd881904",
+    "bytes": 14628
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/23426148bde6676b.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\23426148bde6676b.diff",
+    "sha256": "58177ab787475d32a7de2e56c4d2414d2b0df7463221849f823cacd67a1a77c1",
+    "bytes": 5648
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/27d839128e203b13.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\27d839128e203b13.diff",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/2bd2ef42be873228.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\2bd2ef42be873228.diff",
+    "sha256": "ae8f53d63f7870b0fbb0092ce1c6324151978f8be4a0e32e60ab58e8bd9ce8fd",
+    "bytes": 9922
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/2f32a789ef02061a.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\2f32a789ef02061a.diff",
+    "sha256": "18cd969e51f05fa77df3a7e86d5e0658b0215b02a7f128186aafc56502f48cc3",
+    "bytes": 13328
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/36e81d61cdde3fa5.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\36e81d61cdde3fa5.diff",
+    "sha256": "a3a5cdbdf66bd258a57a32f6b7005f3f11d3024ca405bd4b68c58e9c1354e217",
+    "bytes": 1428
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/3bd215f9438ad620.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\3bd215f9438ad620.diff",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/40540badcbdde8dd.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\40540badcbdde8dd.diff",
+    "sha256": "62b8d0c1b08c58d628d17adf8b4550bb3c9cad8b41c109e7be4774b066487033",
+    "bytes": 1263
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/4a5ecacd6a27b6fb.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\4a5ecacd6a27b6fb.diff",
+    "sha256": "38f59f8455c40c13236e97957da2c2edf37bde471b7d251290c034d9929c1148",
+    "bytes": 956
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/518011d7d20460d6.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\518011d7d20460d6.diff",
+    "sha256": "18578ca9733b7b96741c5b92b92c59e7921e1bdfe1b102a78d2dab78ec9ed206",
+    "bytes": 3462
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/5a0b06ba13fbcf43.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\5a0b06ba13fbcf43.diff",
+    "sha256": "5847a3f9a6a77e3308a113abd681b011dc90d0c7e78a1a837794e114eaa5a733",
+    "bytes": 7017
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/6ad3250f8f3d8f8f.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\6ad3250f8f3d8f8f.diff",
+    "sha256": "ee89901492dcc729b5b93d7c42e0290f7b554c15076a2de4e400273574d48939",
+    "bytes": 1566
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/74cb1be5fb062792.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\74cb1be5fb062792.diff",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/757489edb175f92a.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\757489edb175f92a.diff",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/906db1ac72df6d61.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\906db1ac72df6d61.diff",
+    "sha256": "a2cf5ea82dffeea9ab9edf9c4ed7687cce1df5767df5ee8278dc7f909bcf578c",
+    "bytes": 13752
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/98b8fa05bc69e2b4.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\98b8fa05bc69e2b4.diff",
+    "sha256": "5566f0ce717b7b01981628b0fc7bdfaaab4ef3041e38b086a56a7ba1f94c9914",
+    "bytes": 11436
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/ba8a7db3742dad9d.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\ba8a7db3742dad9d.diff",
+    "sha256": "f08f6023db0cd821b2c213f41a1afceb055ba54182adc9d195621515ac53822a",
+    "bytes": 1973
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/bac500c3c5c4a014.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\bac500c3c5c4a014.diff",
+    "sha256": "d32e3ecbe90cd3f6cadd7e445b3fb765c231c2066f46f67f21ed860583f5a5d8",
+    "bytes": 13755
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/be1527520fd74023.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\be1527520fd74023.diff",
+    "sha256": "7cad8836c0675b0163f4daee7f172a656ce143b4a799e3b2a48a0f48bfafb297",
+    "bytes": 4185
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/c464e31e5d952001.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\c464e31e5d952001.diff",
+    "sha256": "ddc77575b2b429db82982aec98ba8dc17b8a0ea19dd0ef37b3687e5420cb21b3",
+    "bytes": 12850
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/c8f56ea792a5d9f2.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\c8f56ea792a5d9f2.diff",
+    "sha256": "ace93622c06bf7593aba108f1ff8766d0894caa26a1c03bc96c51a5c0bd71dc9",
+    "bytes": 25272
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/d7303ca59ce1d300.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\d7303ca59ce1d300.diff",
+    "sha256": "aaa95f89845e72d572505c3f20fa4ddc19a07ecc07129677b33b7e16ecd316bf",
+    "bytes": 2002
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/e0e792272e654d69.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\e0e792272e654d69.diff",
+    "sha256": "46ed3ddc350ba11dcee7ddf309726a89a28b68ca30c4443823679fe8ebc90cdf",
+    "bytes": 12893
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/f25a0891886aff67.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\f25a0891886aff67.diff",
+    "sha256": "2511acea60bd286b79d96b6996ffad2d49a28d774c2fc7103c04897c82115a9f",
+    "bytes": 13063
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/diffs/f780f123a5100de8.diff",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\diffs\\f780f123a5100de8.diff",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/explicit-reads.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\explicit-reads.jsonl",
+    "sha256": "2c81511c231db27065b622d295ae0af8ae30244db0b213ff0426768e392bd35a",
+    "bytes": 5883
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/git-status-delta.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\git-status-delta.json",
+    "sha256": "5a4830b902e47ad259978457b05114b8e576cc8144197198d0fa41a91f356aed",
+    "bytes": 354
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/git-status-end.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\git-status-end.txt",
+    "sha256": "0ba55349881e266d85676eaaa90e1b9e88c7f23903ff65b619912ca3bdfb7dfc",
+    "bytes": 4372
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/git-status-start.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\git-status-start.txt",
+    "sha256": "0ba55349881e266d85676eaaa90e1b9e88c7f23903ff65b619912ca3bdfb7dfc",
+    "bytes": 4372
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/historical-findings.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\historical-findings.json",
+    "sha256": "9adcf9ee0190d4a19e3c2a5865e8189557b46cda45fe958a2df00058ec8f806d",
+    "bytes": 4498
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/historical-probes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\historical-probes.json",
+    "sha256": "116e384b129718efdde1d865c6c394581c0a88f67ee9be63428ead1265fb4e04",
+    "bytes": 7391
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/historical-probes.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\historical-probes.log",
+    "sha256": "1f04d329a1ef069a0cff372bf6c35c1f32f9ff58abb4d40a91ed5b30c9e718b7",
+    "bytes": 12934
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/historical-readledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\historical-readledger.json",
+    "sha256": "c8661e1d607b7a2d0f2582fceaa76db0df7436da96efb65e9980c848e77c6424",
+    "bytes": 53094
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/historical-readledger.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\historical-readledger.md",
+    "sha256": "b791e5d6873382853c31e13d6b67183af74643a4de63607c493bd41e10e973ab",
+    "bytes": 13615
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/manifest-end.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\manifest-end.json",
+    "sha256": "a04ea36d771885ae97fdf3a7b00cbff3e511a1c7266dbf57aaaf0cbd47976f60",
+    "bytes": 12219
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/manifest-start.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\manifest-start.json",
+    "sha256": "e80d23e1c2197400704313b5ca013556267a8552e7c4f5edb041d07adeff74b8",
+    "bytes": 98893
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/other-run-source-handoff.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\other-run-source-handoff.json",
+    "sha256": "9527b9d7eaf1c46b7572bf753aea64876fc7108330fc05a527c27e7da411f2c0",
+    "bytes": 2181
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/prepare.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\prepare.py",
+    "sha256": "a41ce3c32fecb8fec4c40c92a42ab90942d2e595f026ef7961e4c2554024c085",
+    "bytes": 3811
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/probe_historical.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\probe_historical.py",
+    "sha256": "41db114e3451573ac610f9513a9cb29ba2d2259b168f9e1b098535c6885c82aa",
+    "bytes": 10681
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/read.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\read.py",
+    "sha256": "f11048c5edb7655e651a0b4cf1f4d401d99b20235ab0ea813c74733e42954639",
+    "bytes": 978
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/representative-coverage.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\representative-coverage.json",
+    "sha256": "b4ac08a5252a58d257cf064552033466dc2706ac9ff1a3aafab9936d8a1ab052",
+    "bytes": 150909
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/baseline/esp/src/tinyml_edge_engine.cpp",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\esp\\src\\tinyml_edge_engine.cpp",
+    "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "bytes": 7091
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\artifact_release.py",
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "bytes": 30472
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "bytes": 23626
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "bytes": 23393
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\mlops\\scripts\\train_central_autoencoder.py",
+    "sha256": "1e3cd92c7a4c2c319f06e79bb213c1482f80850a3c3962187fa3ec64bd6910e9",
+    "bytes": 15188
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\tests\\test_challenger_m3_phase4_adversarial.py.snapshot",
+    "sha256": "23426148bde6676b3a338d11586222e93123d1f0089fd357b44abdad3f8aa335",
+    "bytes": 11279
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\baseline\\tests\\test_deep_learning_upgrade_4phases.py.snapshot",
+    "sha256": "07d727b3c27d60d3888fd6c20c5dbfe6bfba7296d0ee40fd75a7bb0e86a5c90b",
+    "bytes": 8742
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\final-guard-verification\\m3\\source-snapshot\\mlops\\scripts\\artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "bytes": 31683
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\final-guard-verification\\m3\\source-snapshot\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "c464e31e5d952001fa3e9d55362f37901140dbf0db38b28a6882a273e88291a0",
+    "bytes": 24406
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\final-guard-verification\\m3\\source-snapshot\\mlops\\scripts\\train_central_autoencoder.py",
+    "sha256": "5a0b06ba13fbcf43e3c4c5e21f9c9e6be91778a2f1c6778ace6aaa49be2d290f",
+    "bytes": 20624
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\final-guard-verification\\m3\\source-snapshot\\pi\\anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "bytes": 9129
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/esp/include/model_data.h",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\esp\\include\\model_data.h",
+    "sha256": "bac500c3c5c4a014c898c6da22d524cedfac8a8a3750e0c490322b58530b86a5",
+    "bytes": 7331
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "bytes": 26500
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\source-snapshot\\esp\\include\\tinyml_edge_engine.h",
+    "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+    "bytes": 2488
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/esp/src/tinyml_edge_engine.cpp",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\source-snapshot\\esp\\src\\tinyml_edge_engine.cpp",
+    "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "bytes": 7091
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\source-snapshot\\mlops\\scripts\\artifact_release.py",
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "bytes": 30472
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\source-snapshot\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "bytes": 23626
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m1\\source-snapshot\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+    "bytes": 26500
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m3\\source-snapshot\\mlops\\scripts\\artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "bytes": 31683
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m3\\source-snapshot\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "c464e31e5d952001fa3e9d55362f37901140dbf0db38b28a6882a273e88291a0",
+    "bytes": 24406
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m3\\source-snapshot\\mlops\\scripts\\train_central_autoencoder.py",
+    "sha256": "98b8fa05bc69e2b41f0cc725a944f61440b652b9734fca7aaf00239e5101bea7",
+    "bytes": 20784
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/pi/anomaly_engine.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-m1-m3-improvement\\verified-run\\m3\\source-snapshot\\pi\\anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "bytes": 9129
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-retraining/m1/esp/include/model_data.h",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-retraining\\m1\\esp\\include\\model_data.h",
+    "sha256": "2f32a789ef02061a77c29b4c5f8b01527238ad92579078b4e9e951e3637bc7fc",
+    "bytes": 7330
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-retraining\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+    "bytes": 23393
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-retraining-v5-runtime-aligned\\v5\\source-snapshot\\mlops\\scripts\\artifact_release.py",
+    "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+    "bytes": 30472
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/calibrate_prediction_intervals.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-retraining-v5-runtime-aligned\\v5\\source-snapshot\\mlops\\scripts\\calibrate_prediction_intervals.py",
+    "sha256": "3bd215f9438ad6202a0bdd913028c3dc38dd44db009251dbe3ba0395daacc016",
+    "bytes": 11238
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-retraining-v5-runtime-aligned\\v5\\source-snapshot\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+    "bytes": 23626
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-retraining-v5-runtime-aligned\\v5\\source-snapshot\\mlops\\scripts\\train_unified_central_ai.py",
+    "sha256": "6ad3250f8f3d8f8f189f7ad17a41d9f637c58c5ef518043bf36ee32c8f0ff391",
+    "bytes": 33139
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/pi/unified_model.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-retraining-v5-runtime-aligned\\v5\\source-snapshot\\pi\\unified_model.py",
+    "sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+    "bytes": 3045
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\final-guard-verification\\m3\\source-snapshot\\mlops\\scripts\\artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "bytes": 31683
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\final-guard-verification\\m3\\source-snapshot\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "ba8a7db3742dad9da428c04f870f0a47d7e8320ae805d1cf2175a2ae45fbfcc0",
+    "bytes": 25418
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\final-guard-verification\\m3\\source-snapshot\\mlops\\scripts\\station_sources.py",
+    "sha256": "0e50fd1bc57ebe0128e41b6e5f72fb52b61e185cb35a27cf9d6e294384f98615",
+    "bytes": 11400
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\final-guard-verification\\m3\\source-snapshot\\mlops\\scripts\\train_central_autoencoder.py",
+    "sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+    "bytes": 21450
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\final-guard-verification\\m3\\source-snapshot\\pi\\anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "bytes": 9129
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/esp/include/model_data.h",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\esp\\include\\model_data.h",
+    "sha256": "906db1ac72df6d617f47d49fab4e2b74b9912b2c625eccd4787cda7b91195a97",
+    "bytes": 7327
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\collocation_lineage.py",
+    "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+    "bytes": 6296
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "bytes": 28178
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/esp/include/tinyml_edge_engine.h",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\source-snapshot\\esp\\include\\tinyml_edge_engine.h",
+    "sha256": "74cb1be5fb0627921d47e5b19cf43466a97b196783d3d2c9cdcc51d30e7791fd",
+    "bytes": 2488
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/esp/src/tinyml_edge_engine.cpp",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\source-snapshot\\esp\\src\\tinyml_edge_engine.cpp",
+    "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+    "bytes": 7091
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\source-snapshot\\mlops\\scripts\\artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "bytes": 31683
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/collocation_lineage.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\source-snapshot\\mlops\\scripts\\collocation_lineage.py",
+    "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+    "bytes": 6296
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\source-snapshot\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "518011d7d20460d6de406015673d792116174374d59064c56507ea5a8c34a6db",
+    "bytes": 25320
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m1\\source-snapshot\\mlops\\scripts\\train_and_quantize_standard_mlp_lite.py",
+    "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+    "bytes": 28178
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m3\\source-snapshot\\mlops\\scripts\\artifact_release.py",
+    "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+    "bytes": 31683
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m3\\source-snapshot\\mlops\\scripts\\retrain_verified_models.py",
+    "sha256": "518011d7d20460d6de406015673d792116174374d59064c56507ea5a8c34a6db",
+    "bytes": 25320
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/station_sources.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m3\\source-snapshot\\mlops\\scripts\\station_sources.py",
+    "sha256": "2bd2ef42be8732280ca3f80f1e7c1a6a39321156f16ea863005ee12c52690674",
+    "bytes": 10267
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m3\\source-snapshot\\mlops\\scripts\\train_central_autoencoder.py",
+    "sha256": "d7303ca59ce1d30052e664c503b96fcbb137e150d2823f6d7a7b66ba3f4ee7b4",
+    "bytes": 21108
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/source-copies/mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/pi/anomaly_engine.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\source-copies\\mlops\\runs\\2026-11-30-source-remediation\\verified-run\\m3\\source-snapshot\\pi\\anomaly_engine.py",
+    "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+    "bytes": 9129
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/unique-comparisons.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\unique-comparisons.json",
+    "sha256": "bf41c0fef72008e3d0c2cd59572d44d24efda9d5842993ddbd33f7433c6547da",
+    "bytes": 84714
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/verify_historical_coverage.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\verify_historical_coverage.py",
+    "sha256": "a77910414ed37209518e840d279a33af965ffab339a1594c20cfe570d2947414",
+    "bytes": 9505
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/historical-snapshots/write_historical_report.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\historical-snapshots\\write_historical_report.py",
+    "sha256": "c683daaada828943f8b08e09ff86fe4a07a89236b1dfde1c2ee9d9edb00538ee",
+    "bytes": 15843
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/manifest-end.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\manifest-end.json",
+    "sha256": "2c2bf0a353efbc7fde23c004867040c079bf0b60b7900651d1ad867db3ac354a",
+    "bytes": 6598
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/manifest-start.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\manifest-start.json",
+    "sha256": "8abe90f4d06424b804b58f7b2f9aa43aaddf5492871d2eb212f7afab07d54b1c",
+    "bytes": 7441
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/probe_followup.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\probe_followup.py",
+    "sha256": "b342fcb8bec176c7ede8195ab086e147a2abc05a20c33b0f56c504282639bbf3",
+    "bytes": 6681
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/probe_owned.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\probe_owned.py",
+    "sha256": "821ef9d5690c0c9b43e00d3d9f1a2c2d11b6f9b8ac4b31390209ec9b6127d802",
+    "bytes": 7903
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/probe_publication_controls.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\probe_publication_controls.py",
+    "sha256": "6ba6f65229b6b03bdde2f956229d3780e68702c282af892c7287a3d400f7c6ce",
+    "bytes": 2496
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/probes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\probes.json",
+    "sha256": "17c1db0703ef5bc0e84a67ba61c77c2e4e0ce15ca07cc01b1b29030e39ef7ec8",
+    "bytes": 1881
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/probes.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\probes.log",
+    "sha256": "d5d28aa6d096bee2121f41c968c7c0b09413ea28616a1b5b34ccb66a65652724",
+    "bytes": 5282
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/publication-controls.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\publication-controls.json",
+    "sha256": "90f85558704571410ff2f5e6de3dc3c8d707b1b8a81351b2151349b81200d5b2",
+    "bytes": 808
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/publication-controls.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\publication-controls.log",
+    "sha256": "74db546e8290f80037629405314ab39900492c336a1c2f2d51e68367fd7173fe",
+    "bytes": 1370
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/read-coverage.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\read-coverage.jsonl",
+    "sha256": "c7065f7b1b90a855900da1f4a3b8ee4f633bac89f908c3fff26d2c46fb8fc145",
+    "bytes": 4326
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/read_owned.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\read_owned.py",
+    "sha256": "9bb00ad7986f1eb7603e9f200417f8304cee97ea3fcb848181648c47a611df21",
+    "bytes": 950
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/verify_coverage.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\verify_coverage.py",
+    "sha256": "562457613cef03a76abb0dc47e6d085cc4ef98f8b7d99e7b0a6e6af1bbcbe7e8",
+    "bytes": 2699
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/mlops/write_report.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-mlops\\write_report.py",
+    "sha256": "7efd2b0e4827fcdacb1e9d51acf03eaeaad051cba65f1afcdb8fcb27f9b0a554",
+    "bytes": 18847
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/audit-results.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\audit-results.json",
+    "sha256": "cf1596d53dc325191e168ce1317cd18642d14860c360e3e6a044af2777b27c57",
+    "bytes": 2451
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\checks.json",
+    "sha256": "9f46bff422cd5b6ad92e4356997cbb1dfdb9cf69da0110016e8466e483a4025a",
+    "bytes": 1384400
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/compact-reference-checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\compact-reference-checks.json",
+    "sha256": "ffe1750113dcf51cd5a19b890a13e48f1619a0207e5bb8109577bfea06fd291f",
+    "bytes": 39518
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/critic-pass-1-reviewed-draft.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\critic-pass-1-reviewed-draft.md",
+    "sha256": "353428885cb8b159724be0ac7cc0ae17e238b3eab133fe98bd7765a8d8c4af1d",
+    "bytes": 43556
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/critic-pass-1.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\critic-pass-1.json",
+    "sha256": "76265c4e4359df17aa441dc49b6b0a0419ad84a6e1a915ab5c46c33217690283",
+    "bytes": 49456
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/critic-pass-1.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\critic-pass-1.md",
+    "sha256": "9e7f9c9e8a2f2b192604020242d1f6afdb820d133c8a27bb7e235133030440d4",
+    "bytes": 19214
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/findings.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\findings.json",
+    "sha256": "e2e84c5549d422f9ecd5b221bde915ea99fe2986577c8cbd2a5f5362d4ae7939",
+    "bytes": 2889
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/findings.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\findings.md",
+    "sha256": "72e31a19bb130b9b2cf11e52e701803ab53fbd16a9152ac391f0ee8e17bcbaf2",
+    "bytes": 6373
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/ledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\ledger.json",
+    "sha256": "e33cdb0a0ea3827d155193aecc250371990d26f1518e0be3f23bae6fcd7b27b3",
+    "bytes": 91086
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/ledger.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\ledger.md",
+    "sha256": "1630a6ddbe1ca723fbc02a17ff4f5c545b412e527a9a7c234f327b27fde231bd",
+    "bytes": 37955
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/record-interpretations.tsv",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\record-interpretations.tsv",
+    "sha256": "9bc269e834c8ab1a3e91f41136d01614d19d6f11fb05bb3c738f22cd3becfa37",
+    "bytes": 20435
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/numeric/validate_records.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-historical-numeric-20261130-m6rh_yan\\validate_records.py",
+    "sha256": "f763f0a804af8f52526c3addc86881fc0c7fca598f5ba1a94af80342ef3fa989",
+    "bytes": 18425
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/additional-read-files.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\additional-read-files.json",
+    "sha256": "4c846fc0c6eb4b2201a39bfc4ba7778e0b362c3426fc88e043ad144b75b338f8",
+    "bytes": 292
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/all-files-read.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\all-files-read.json",
+    "sha256": "0447300b41ac6e982aa7fe3ebcd5372ed1085ca2651f8be397589bd7c40d7b3c",
+    "bytes": 43944
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/all-files-read.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\all-files-read.md",
+    "sha256": "b520ff317893fecd3ed283e902919d8b0ff71d421a04028d100bf0e5373a9cc7",
+    "bytes": 19936
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/aux_reader.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\aux_reader.py",
+    "sha256": "de37c5a3ef1ae1d65e3cb050951c3107e43b5d29503b2bde31c1a5fc577ba330",
+    "bytes": 692
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/auxiliary-reads.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\auxiliary-reads.jsonl",
+    "sha256": "7a4ebf1915a91ba9b0c3035c2b76228cbdad4f9c38f2b11e9e3ab83635b47616",
+    "bytes": 4604
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/chunks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\chunks.json",
+    "sha256": "47b2ff309cf96d6ea79ea69e6d30c09ed6c97c9c5a474b06f92851e58f871e90",
+    "bytes": 9374
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/coverage.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\coverage.md",
+    "sha256": "d2c286d82afeed1105df8288c3c3f4739f6a0bdfbe6f6f8d422ff07cde0e944f",
+    "bytes": 10208
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/docx-pytest.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\docx-pytest.log",
+    "sha256": "a657c433465900ed5ad796a6c471bca2edf0255b982d0f8b3d440acd6b85ae8f",
+    "bytes": 27770
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/docx-pytest.xml",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\docx-pytest.xml",
+    "sha256": "27f4e741ec95df289cd669c759655a81e4675fa7bebc114704adffceb5d1d15e",
+    "bytes": 10972
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/focused_probes.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\focused_probes.py",
+    "sha256": "ec2371fe45cda5c9c7172b5c9dfd055905b642f9c10d0839ea29bfbaae9b7406",
+    "bytes": 7898
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/git-status-final.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\git-status-final.txt",
+    "sha256": "7f7e719b8321c3be04e24e514edb9be5e927ebed5008b1959b6ade8c5a18324f",
+    "bytes": 22897
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/chunks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\chunks.json",
+    "sha256": "778acf962617c905ac58a5cb9ebdf28bea01e4515828874de21808a9a189b9f1",
+    "bytes": 20667
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/complete-runs-source-union.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\complete-runs-source-union.json",
+    "sha256": "a65af1e7123de6d4b6b1ff4f62a590a5eb5189ecea624659fce657f2e8a0a2c6",
+    "bytes": 16604
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/custom-files.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\custom-files.txt",
+    "sha256": "b032cda1d49932e3e6447454324c52f9de35a74204538feecf13f1408d68ccfc",
+    "bytes": 916
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/historical-readledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\historical-readledger.json",
+    "sha256": "8ede282d4a03161a3f48e45358f018666b33cca037099feeb58cc046db909e3f",
+    "bytes": 9102
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/historical-readledger.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\historical-readledger.md",
+    "sha256": "621bbf3586766d720b11b7067e5de56358c1f8659fc4ae9ad158d56ffc5d4521",
+    "bytes": 13164
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/integrity-final.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\integrity-final.json",
+    "sha256": "11220ddc2799879403c9ba6d8c2655b8e8fd4aa368cdb0b28f80ade740adecca",
+    "bytes": 15607
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/inventory.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\inventory.json",
+    "sha256": "80664bde168fe4822a7d7fe49ca61f03a9ece74f9831a80271a421e0922d5279",
+    "bytes": 13741
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/literal-evidence-proof.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\literal-evidence-proof.json",
+    "sha256": "a7c62b24ce4b9035d6f6e24598e260e76190f5be86a89b6d3446c0a84f80e79b",
+    "bytes": 831
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/ownership-union.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\ownership-union.json",
+    "sha256": "d7a62c66c53063718d0701ad5d1d261657e523c8a61c0390aacc6a23da96d934",
+    "bytes": 11768
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/read_chunks.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\read_chunks.py",
+    "sha256": "c6bb450922742486a8908c9919bacefb6b92d0912003f859460c7a542f8328f2",
+    "bytes": 621
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reads.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reads.jsonl",
+    "sha256": "6056efd86272662850b077cb5fd138157ce18b0f1d17afe3abd200130dfe0a67",
+    "bytes": 7849
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\report.md",
+    "sha256": "01fececa43d02bcc0b2cfc0e39b04f235443b1a61fe2b35a2805503aa303f053",
+    "bytes": 12067
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-m1-m3-improvement\\validation_experiment.py",
+    "sha256": "71e31a3597159385f8672e72beedf9fbd755b6864ea4c37b633db5581830c2f7",
+    "bytes": 4200
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-single-station/boosted_diagnostic.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-single-station\\boosted_diagnostic.py",
+    "sha256": "aee7f513a4a930c38320983ea9f7aff5106b4bd6da653193672a4666296b1850",
+    "bytes": 4530
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-single-station\\eight_feature_diagnostic.py",
+    "sha256": "5286c171e9ceace750f07e63db86d7870309ab349313f5d8d79e7875d1392df4",
+    "bytes": 2525
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-single-station\\evaluate_frozen_physical.py",
+    "sha256": "dccd4cdeab706730d593a41a9ea8d5ddb62c2154f2dd03996c1346e7bfa8140d",
+    "bytes": 1447
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-single-station/record_evidence.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-single-station\\record_evidence.py",
+    "sha256": "b768d858389cef87df3299d341b0800dd32481bac8a352148b639d6c72e7dbaf",
+    "bytes": 4195
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-single-station\\source_boosted_diagnostic.py",
+    "sha256": "5823ca390581aa4fb80a16beb3498d7af36473c71d5de4b842423a2630ef4a82",
+    "bytes": 3468
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-source-remediation\\expanded_fit_diagnostic.py",
+    "sha256": "ec3234b452594093a155115f374f7ee6d7a044189abfabd7645bad2b83733646",
+    "bytes": 5405
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-source-remediation/source_diagnostic.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-source-remediation\\source_diagnostic.py",
+    "sha256": "9c46b3b197f92efc93e12acb4b4f2e7b39febdf9a8dfb394f18576723e7da182",
+    "bytes": 3070
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-threshold-push\\evaluate_joint_temporal.py",
+    "sha256": "6b890a6799a63e7aee073b4fa61ad61a84ec78bed77766770552ad7fef0016c3",
+    "bytes": 6923
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-threshold-push/joint_study.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-threshold-push\\joint_study.py",
+    "sha256": "0642d26c2f2e4aa489916de06b4cf73044472090ef5a30c3f6a7437315dffbc8",
+    "bytes": 3583
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-threshold-push\\joint_temporal_study.py",
+    "sha256": "d0690a72ccfc3b8c8f5ca49a2905f4595e0b21db17c60140e57a0acf3733d7bb",
+    "bytes": 7419
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-threshold-push/local_study.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-threshold-push\\local_study.py",
+    "sha256": "ddb79a96b2c9d375a7e607d3e625c5bbaaa1f63db2c11df6e0a44aadbfa5147c",
+    "bytes": 3471
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-threshold-push\\record_evidence.py",
+    "sha256": "4303dace63bde596e70a894df17e74de06e28b79f7938a139132d008f9f1b8c8",
+    "bytes": 6786
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-threshold-push/residual_study.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-threshold-push\\residual_study.py",
+    "sha256": "450130ac3b7da06dbecb2e2ee518ddea15aa9480e721f8906e0762e64519ee1f",
+    "bytes": 3703
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/reviewed-source/mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\reviewed-source\\mlops\\runs\\2026-11-30-threshold-push\\temporal_study.py",
+    "sha256": "9e43051e729d42a7bfaf4dab232e459d1c0f06b4feb12a5b3ca712138e45df2c",
+    "bytes": 4275
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/historical-experiments/semantic-readledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\historical-experiments\\semantic-readledger.json",
+    "sha256": "b79a17cb92a346afb1ceabd56fd91fe9f26cec86957f616d3ab3f9a4cc9d1035",
+    "bytes": 20793
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/integrity-after-probes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\integrity-after-probes.json",
+    "sha256": "0db3bf0317484e885fbab8615cb3bc0963fc3d77a2c16f46a41e22c6f42b9d20",
+    "bytes": 126
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/integrity-final.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\integrity-final.json",
+    "sha256": "2a11cba53c6646dbab32a5456b1a6339918bf680eee9b25534e59e083f04bda6",
+    "bytes": 267
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/inventory-initial.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\inventory-initial.json",
+    "sha256": "a1604384c7a3534ae6e729883dcf0378c7284a2eed723d0c334422bbbe613e04",
+    "bytes": 10066
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/main-suite-observed.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\main-suite-observed.json",
+    "sha256": "2563faa50a6cedfb1f11214099a5baa34d59bc4fd76b3265ace4a4c54852f55a",
+    "bytes": 6426
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/manifest.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\manifest.json",
+    "sha256": "84205c41244259e5fca9d79d9cad731e2db584b7832f149f9b29a456509f6138",
+    "bytes": 27548
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-auditfixes-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-auditfixes-stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-auditfixes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-auditfixes.json",
+    "sha256": "cf312fae9b74ec80ca7334136eb81078fc9273c6f874b4f2c9a00614f99fab63",
+    "bytes": 828
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-backfill_fixture-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-backfill_fixture-stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-backfill_fixture.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-backfill_fixture.json",
+    "sha256": "3b243130da382975586e2ac78ca5ff18f0ca490e71e2b662fefd3c4cdc7c5ebc",
+    "bytes": 614
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-e2e-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-e2e-stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-e2e.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-e2e.json",
+    "sha256": "6cde138870062a2efab06edf078518130153731c1cfe459d8342c352e747ce61",
+    "bytes": 425
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-e2e.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-e2e.log",
+    "sha256": "fadc988d0aa4bf0d47885c9edaf8e4406b88bd0d0ab31f21e5bc8b809497529f",
+    "bytes": 34571
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-empty_payload-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-empty_payload-stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-empty_payload.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-empty_payload.json",
+    "sha256": "4109b0d9f18d3925c5e947f5a7c7fc48bbc0e888955e57fe1bdb9027cf300d3c",
+    "bytes": 317
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-epa-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-epa-stdout.log",
+    "sha256": "328d0c81065cf4ca4baa8ffecc1664317feee999cf658f4b4d9754b9257ce5da",
+    "bytes": 1118
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-epa.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-epa.json",
+    "sha256": "9eafae56c6eb3a5edcf689c01f0d8b4a6d042874d2aee936b1c9f91be829551f",
+    "bytes": 1646
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-intervals-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-intervals-stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-intervals.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-intervals.json",
+    "sha256": "c92e797c5038df5a63d286382cfc054ddb135e5519788a313a9743a7f552484e",
+    "bytes": 278
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-parity-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-parity-stdout.log",
+    "sha256": "cf883fc7044c14885b92d4ad707a1f924751428269e4d77b65b65a1642db2764",
+    "bytes": 75
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-parity.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-parity.json",
+    "sha256": "1a432cea6c8c6022c2c5df31a104b33d1319faa941136679058c33194c137a10",
+    "bytes": 195
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-quality-case-0.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-quality-case-0.json",
+    "sha256": "60a73259055d85cace54a34ff7acbd6f88cb6ec61a33392e0d334355d4098e4f",
+    "bytes": 116
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-quality-case-1.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-quality-case-1.json",
+    "sha256": "9ef1e497fd53b985f16055f18336fa9a41bbef4edc0e1888ed667787d3da70d6",
+    "bytes": 147
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-quality-stdout.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-quality-stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/probe-quality.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\probe-quality.json",
+    "sha256": "0f9effc3c56b623adcb3cee4111d80924dfe31d041a1242ee66c93516602480a",
+    "bytes": 747
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/read_chunks.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\read_chunks.py",
+    "sha256": "b18224bc13aa02938348f18aef89b7d77c3c80720899a7e2b9867d089a53695c",
+    "bytes": 679
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/reads.jsonl",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\reads.jsonl",
+    "sha256": "da5b21a3b5fc8d7189933891270d142d3e623bec5b9f6ab3604003887cec8bad",
+    "bytes": 16215
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/report-before-encoding-repair.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\report-before-encoding-repair.md",
+    "sha256": "de0f902472b59e1ac446869fc76a9fc895eab5092d2316d21ab7206fa35cb324",
+    "bytes": 16173
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/report-encoding-after-inspection.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\report-encoding-after-inspection.json",
+    "sha256": "ad7c476c1baed0e840e3987f155e1c9502636fe4328af1c0fb2a9232369b55a1",
+    "bytes": 3178
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/report-encoding-before-inspection.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\report-encoding-before-inspection.json",
+    "sha256": "a1893caa2f477520256a5fa8b258f87ad28cf071753d5889f3c0994396268132",
+    "bytes": 3178
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/report-encoding-cleaned.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\report-encoding-cleaned.md",
+    "sha256": "0c3c64e2d72619b968c3409a2ef921cb11385d3c1cd36172c36e0a11a2a86794",
+    "bytes": 16347
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/report-encoding-repair.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\report-encoding-repair.json",
+    "sha256": "3bc4aed1e58793366877f6800492a58f82797fcf27fcb5e1e32d88a42592b58d",
+    "bytes": 973
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\report.md",
+    "sha256": "0c3c64e2d72619b968c3409a2ef921cb11385d3c1cd36172c36e0a11a2a86794",
+    "bytes": 16347
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/review-context.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\review-context.json",
+    "sha256": "f797e0cc0ca6295e3e03c8862424a43c215e813c4762c94ca77b9ba4eeb33869",
+    "bytes": 4488
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/s8_only_fallback.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\s8_only_fallback.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/sgp41_crc_fault.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\sgp41_crc_fault.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/tests/test-function-index.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-tests\\06c7be09-6109-451f-8354-21954ecfa3d3\\test-function-index.json",
+    "sha256": "8855043ae665b2b50c369393a26aef52758dbf4c29b875e34fea7468eb77efac",
+    "bytes": 79058
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/accessibility-tree.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\accessibility-tree.json",
+    "sha256": "d80ea3acc8376ffb43af8ecafdda84383038e76b8bfa33dca36e8206396da2ed",
+    "bytes": 182561
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/additional-blocked-writes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\additional-blocked-writes.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/additional-probes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\additional-probes.json",
+    "sha256": "82a79c45493e8c5398905a2713d26d2055958f434e470f41f0597ff7cb97e358",
+    "bytes": 3314
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/additional-probes.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\additional-probes.log",
+    "sha256": "169ac8dfd35bb2739281984e6c5c7c26da4d12a3b3d697572120c6e9a801099b",
+    "bytes": 4632
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/api-contract-captures.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\api-contract-captures.json",
+    "sha256": "c7192703d827ab8b1594253ebe6b615a2f70f6e5fffe65a3b7cc7547c576ecbd",
+    "bytes": 458027
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/api-warmup-contract.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\api-warmup-contract.json",
+    "sha256": "7be9fcdd9c3703a849e33cf9ba26fbb63ee4301659c87d9f7e61b858b1281934",
+    "bytes": 1787
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/audit-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\audit-report.md",
+    "sha256": "264d524857fe011e8dc14b85fd9176eeebcafe015b69ceef2afbe3309073245d",
+    "bytes": 18370
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/audit_additional.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\audit_additional.py",
+    "sha256": "50b94bc033f0eee525a9ca1cabf5c3922b58e9f945f5add499e8f335e18bb1e6",
+    "bytes": 10089
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/audit_browser.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\audit_browser.py",
+    "sha256": "fee5a61bdcba37eea610f023935c0aca430d93146fbf8c5c53e33f455fd3e915",
+    "bytes": 13860
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/blocked-writes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\blocked-writes.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "bytes": 2
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/browser-probes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\browser-probes.json",
+    "sha256": "bf5e4f384d62136025bc32e7947f66bab4500a83695079d2d4a1bb121b86d4af",
+    "bytes": 14875
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/browser-probes.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\browser-probes.log",
+    "sha256": "5d3ad21f6a27e40a61c6d180a0c2754252db2e83614c07082a65c0e5d97eb44e",
+    "bytes": 19396
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/cdn-startup-probe.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\cdn-startup-probe.json",
+    "sha256": "9f5b5318d386763e44ac83ce01d82ad6ba5d93a38f87ff844193ca43b7effcec",
+    "bytes": 330
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/cdn-startup-probe.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\cdn-startup-probe.log",
+    "sha256": "ea4c70b73d48aca93f789c31de9c28e3a15fe57a8cb65879a181e1528a2610c3",
+    "bytes": 666
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/dashboard_browser_smoke.snapshot.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\dashboard_browser_smoke.snapshot.py",
+    "sha256": "deb879c125acaac4cee1c8251b68e9997dd4e7dfef9b0aad2c8f75e927dacf05",
+    "bytes": 4622
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/dependency-hashes.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\dependency-hashes.json",
+    "sha256": "00f99f9eb8eccae79f496c25e6fc376213fdd84fdcdb89ce81e90483aba2627b",
+    "bytes": 257
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/audit-report.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\audit-report.md",
+    "sha256": "28e939e4a5c02a65eb371b9fa742a0f9c6cfe5482365dca75b60b6bc91efd7f7",
+    "bytes": 16497
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/coverage-verification.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\coverage-verification.json",
+    "sha256": "6cc5494667aafd1e31209f99009864a88c0b1b7c1f79d2ba89ec2b284ec0e200",
+    "bytes": 15709
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/finalize_report.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\finalize_report.py",
+    "sha256": "9b9e7b92a371a10def03a073aba035d9e1a09b7f5e692db451c668741237fb60",
+    "bytes": 26981
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/findings.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\findings.json",
+    "sha256": "992126da786d1e1eb56089566cfb30158781a81b2314f1b25372f5851bfd8cda",
+    "bytes": 14912
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/full-read-ledger.md",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\full-read-ledger.md",
+    "sha256": "3df0ae80eaf8f63c4552dd3af1c8b6a4ed59f70aa60cef17befd6ccb4dfeb2a9",
+    "bytes": 22374
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/manifest.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\manifest.json",
+    "sha256": "566a931a18b5a12087a5f5185ffa767a00534170e6d7595c9804c9a150b34c41",
+    "bytes": 28765
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/observed-read-ledger.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\observed-read-ledger.json",
+    "sha256": "2869c60c17953b237a77ce4992d8ed7a0103a84e32cc5150e8204ca3263a782d",
+    "bytes": 18626
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/read_documents.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\read_documents.py",
+    "sha256": "ae1c107d3b68c04abd6c54d76dfed471db79dcf44fc36394c421f4142091ccc4",
+    "bytes": 5701
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/documents/supporting-source-checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\documents\\supporting-source-checks.json",
+    "sha256": "1a3e18e1d798d366b024cf2d4c837cc066cf1c7e3a819b573a1b856c8482eafa",
+    "bytes": 31012
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/findings.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\findings.json",
+    "sha256": "07b355f644902f7a2a5a1e200724b5dba129d50678a297409fdf9ebfcb4f69a6",
+    "bytes": 9408
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/frontend-metadata-probe.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\frontend-metadata-probe.json",
+    "sha256": "48a574ec7b658b49a612eaf4a60bf7d417e80bd547126dd6f563e4da0230d0b4",
+    "bytes": 492
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/git-status-end.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\git-status-end.txt",
+    "sha256": "2349a563f27b4d33eef14604a37249cbfa2b15c03f35a5b37dd47239178f4bd1",
+    "bytes": 4269
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/git-status-start.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\git-status-start.txt",
+    "sha256": "2349a563f27b4d33eef14604a37249cbfa2b15c03f35a5b37dd47239178f4bd1",
+    "bytes": 4269
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/head-end.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\head-end.txt",
+    "sha256": "de427999a7dc7e3a909c0ea07f7321e8d5087b138cab675b29d3183a7837ed5b",
+    "bytes": 86
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/light-units.png",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\light-units.png",
+    "sha256": "d18ea6e61ea8a20300f331e1e7fae2934da04e7706d0dc2c4768a68700ca9ffc",
+    "bytes": 134581
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/missing-horizon.png",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\missing-horizon.png",
+    "sha256": "655d5875650ddf472b66926b2f55388859f78be7831bb6078324e035af9d18e7",
+    "bytes": 123014
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/mobile.png",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\mobile.png",
+    "sha256": "dbd6037c1cf57fc9337afd10800bd80a522f9440d9f3a3b32f73ae5431569209",
+    "bytes": 111274
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/node-static-checks.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\node-static-checks.json",
+    "sha256": "dc3c55c862c0c2b53bf97f1db620ea69ca1322b5a4f6463408fa3327bbc92c16",
+    "bytes": 1775
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/probe_cdn_startup.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\probe_cdn_startup.py",
+    "sha256": "fb866129788221c2498ef6c62cb449413d745b2378b8a29eb1d712c3638312fa",
+    "bytes": 2199
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/reference-smoke.log",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\reference-smoke.log",
+    "sha256": "b69f9e94109d00e643cb3c41d6453c325f01b338e0c175386b945b9b30590404",
+    "bytes": 480
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/run_reference_smoke.py",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\run_reference_smoke.py",
+    "sha256": "d6b122ccbab5b7050cffd68bfb86ef5e423f7976758ef48aca2b77e9acb63598",
+    "bytes": 2176
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/source-manifest-end.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\source-manifest-end.json",
+    "sha256": "a85d1d9a0f932b40e6ebc02168e3a002a53caf617ff96ae0bf31d38a4a3c4d5b",
+    "bytes": 842
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/source-manifest-start.json",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\source-manifest-start.json",
+    "sha256": "a85d1d9a0f932b40e6ebc02168e3a002a53caf617ff96ae0bf31d38a4a3c4d5b",
+    "bytes": 842
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/static_checks.cjs",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\static_checks.cjs",
+    "sha256": "81337b543cbbfbc508c0e66eb5d52ea6d0a6bde8b3942a16365f0c852bec8ccb",
+    "bytes": 1361
+  },
+  {
+    "path": "docs/reports/2026-11-30-comprehensive-evidence/web/target-diff-numstat.txt",
+    "origin": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-web\\target-diff-numstat.txt",
+    "sha256": "2c4a9d44dd061e5d07df8bf32aece3e5240c0d1020f8240587910c464704dc8a",
+    "bytes": 54
+  }
+]

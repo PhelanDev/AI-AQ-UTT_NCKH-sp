@@ -1,0 +1,32 @@
+--- mlops/scripts/artifact_release.py
+
++++ mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py
+
+@@ -422,26 +422,24 @@
+
+                         temporary = Path(handle.name)
+                     os.replace(temporary, target)
+             raise
+     return report
+ 
+ 
+ def train_staged_lite(root=ROOT):
+     """Run the unchanged trainer only in a scratch project, then gate publication."""
+     root = Path(root)
+     with tempfile.TemporaryDirectory(prefix="aq-lite-train-") as directory:
+         stage = Path(directory)
+         inputs = (Path("mlops/scripts/train_and_quantize_standard_mlp_lite.py"),
+-                  Path("mlops/scripts/collocation_lineage.py"),
+-                  Path("mlops/data/real_collocation_hourly.csv"),
+                   Path("mlops/data/multisensor_training_set.csv"), TEST_DATA)
+         for relative in inputs:
+             target = stage / relative
+             target.parent.mkdir(parents=True, exist_ok=True)
+             shutil.copyfile(root / relative, target)
+         (stage / "mlops/models").mkdir(parents=True, exist_ok=True)
+         (stage / "esp/include").mkdir(parents=True, exist_ok=True)
+         subprocess.run([sys.executable, "-B", str(stage / inputs[0])], cwd=stage, check=True)
+         return publish_lite_release(stage, root)
+ 
+ 
+ def central_artifact_report(root=ROOT):

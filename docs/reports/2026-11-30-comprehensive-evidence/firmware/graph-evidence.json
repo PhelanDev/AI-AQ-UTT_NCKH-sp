@@ -1,0 +1,37 @@
+{
+  "repo": "AQ-comprehensive-20261130",
+  "path": "D:/AQ",
+  "indexed_at": "2026-11-30T16:10:29.685Z",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "files": 395,
+  "nodes": 22461,
+  "source_available": true,
+  "queries": [
+    {
+      "tool": "context",
+      "file": "esp/src/main_firmware.cpp",
+      "symbol": "hardware_read_sgp41",
+      "uid": "Function:esp/src/main_firmware.cpp:hardware_read_sgp41",
+      "incoming": [
+        "hardware_read_sensor_sample"
+      ],
+      "processes": [
+        "proc_111_hardware_read_sensor",
+        "proc_112_hardware_read_sensor"
+      ]
+    },
+    {
+      "tool": "context",
+      "file": "esp/src/display_mqtt_hal.cpp",
+      "symbol": "offline_ringbuf_push_overwrite",
+      "uid": "Function:esp/src/display_mqtt_hal.cpp:offline_ringbuf_push_overwrite~shape:EdgeTelemetryPacket:const:pointer:1",
+      "incoming": []
+    },
+    {
+      "tool": "explain",
+      "target": "esp/src/telemetry_transport.cpp",
+      "totalFindings": 0
+    }
+  ],
+  "limitations": "Supplemental graph use only. File-path disambiguation excludes indexed snapshots. Empty graph hits are not proof of safety; source and probes establish every finding. The original E:/AQ index was not used."
+}

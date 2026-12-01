@@ -1,0 +1,79 @@
+[
+  {
+    "probe": "full_trainer_before_optimizer",
+    "exception": "UnboundLocalError",
+    "message": "cannot access local variable 'X_test_raw' where it is not associated with a value"
+  },
+  {
+    "probe": "plot_trainer_before_optimizer",
+    "exception": "ValueError",
+    "message": "too many values to unpack (expected 4)",
+    "actual_anchor_return_count": 5
+  },
+  {
+    "probe": "single_window_preprocessing_parity",
+    "window_index": 1,
+    "training_first_diff": 19.781539916992188,
+    "runtime_first_diff": 0.0,
+    "differing_features": 1,
+    "max_forecast_difference_ugm3": 0.020528644323349,
+    "affected_windows": 48
+  },
+  {
+    "probe": "grid_wind_units",
+    "response_unit": "km/h",
+    "response_speed": 36.0,
+    "exported_wind_speed_mps": 36.0,
+    "correct_wind_speed_mps": 10.0
+  },
+  {
+    "probe": "regional_timestamp_join",
+    "rows": [
+      {
+        "timestamp": "2024-01-01T00:00",
+        "pm25": 10.0,
+        "temperature_c": 31.0
+      },
+      {
+        "timestamp": "2024-01-01T01:00",
+        "pm25": 20.0,
+        "temperature_c": 25.0
+      }
+    ],
+    "expected_first_temperature": 25.0
+  },
+  {
+    "probe": "unified_writes_before_quality_gate",
+    "intercepted_writes": [
+      "mlops/models/central_unified_ai.pt"
+    ],
+    "then_exception": "L\u1ed6I: T\u1ed3n t\u1ea1i ch\u00e2n tr\u1eddi d\u1ef1 b\u00e1o c\u00f3 R\u00b2 <= 0!"
+  },
+  {
+    "probe": "m2_parity_usage",
+    "references": [
+      {
+        "line": 331,
+        "context": "Store"
+      },
+      {
+        "line": 346,
+        "context": "Load"
+      },
+      {
+        "line": 332,
+        "context": "Load"
+      }
+    ],
+    "conditional_uses": []
+  },
+  {
+    "probe": "forecast_runner_smoke",
+    "input_shape": [
+      3,
+      24,
+      14
+    ],
+    "finite": true
+  }
+]

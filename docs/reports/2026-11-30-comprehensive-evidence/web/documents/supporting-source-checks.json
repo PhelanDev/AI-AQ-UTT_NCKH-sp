@@ -1,0 +1,257 @@
+{
+  "generated_utc": "2026-11-30T16:54:32.198107+00:00",
+  "head": "31c72fee908cc21a1d01162e148d05a5651f4cc6",
+  "source_excerpt_scope": "Only stated ranges read and preserved; no whole-source-file review claimed by this documentation extension.",
+  "excerpts": [
+    {
+      "path": "esp/include/board_pins.h",
+      "sha256": "1f840803899fcdee089966930fe112265cc3b3800b47de0f4219c04911a5015a",
+      "ranges": [
+        {
+          "first_line": 11,
+          "last_line": 53,
+          "text": "// ESP32-S3-WROOM-1 / N16R8 Hardware Pinout Definitions (BOM Locked)\n// ============================================================================\n\n// Dual Plantower PMS7003 Optical Laser Dust Sensors\n#define PIN_PMS1_RX     17  // Hardware UART1 RX\n#define PIN_PMS1_TX     18  // Hardware UART1 TX\n#define PIN_PMS2_RX     15  // Hardware UART2 RX (Cross-checking channel)\n#define PIN_PMS2_TX     16  // Hardware UART2 TX\n#define PIN_PMS_SET      6  // RTC GPIO6: Sleep/Wakeup control for PMS fan & laser\n\n// SenseAir S8 LP/0053 CO2 NDIR Sensor (Modbus RTU)\n#define PIN_S8_RX        8  // UART3 / Modbus RX\n#define PIN_S8_TX        9  // UART3 / Modbus TX\n\n// Sensirion SHT40 (Temp/RH) & SGP41 (TVOC/NOx) Environmental Sensors\n#define PIN_I2C_SDA      4  // I2C0 SDA\n#define PIN_I2C_SCL      5  // I2C0 SCL\n\n// 2.8\" SPI TFT LCD (ST7789)\n#define PIN_LCD_CS      10  // SPI Chip Select\n#define PIN_LCD_MOSI    11  // SPI MOSI\n#define PIN_LCD_SCK     12  // SPI Clock\n#define PIN_LCD_DC      13  // Data / Command\n#define PIN_LCD_RST     14  // Hardware Reset\n#define PIN_LCD_BL       7  // RTC GPIO7: Backlight control (PWM / Digital)\n\n// SIMCOM A7677S 4G LTE Cat-1 + GNSS Module\n#define PIN_SIM_RX      19  // UART AT RX\n#define PIN_SIM_TX      20  // UART AT TX\n\n// Onboard WS2812B Addressable RGB LED (AQI Status Indicator)\n#define PIN_LED_RGB     48  // RMT 1-Wire RGB LED\n\n// ============================================================================\n// 15-Minute Ultra-Low-Power Duty Cycle Timing Constants (900 seconds total)\n// ============================================================================\n#define ESP_CYCLE_TOTAL_SEC     900  // 15 minutes total cycle\n#define ESP_WARMUP_SEC           30  // 30s fan & laser warmup for laminar airflow\n#define ESP_ACTIVE_PROCESS_SEC    2  // 2s measurement, TinyML inference, LCD & MQTT\n#define ESP_DEEP_SLEEP_SEC      868  // 14m 28s deep sleep (RTC Timer wakeup)\n\n// Display Operating Mode (1 = Always-On 24/7 Display for 5V Mains/Demo; 0 = Battery Sleep)\n#define CONFIG_LCD_ALWAYS_ON    1"
+        }
+      ]
+    },
+    {
+      "path": "esp/include/display_mqtt_hal.h",
+      "sha256": "489288d1edc3fef101c8ddd3e5d4ad52776a8a15f1468b45eed1fdecb0673992",
+      "ranges": [
+        {
+          "first_line": 49,
+          "last_line": 72,
+          "text": "// RTC-retained record, including nullable channels and their quality metadata.\n#pragma pack(push, 1)\ntypedef struct {\n    uint32_t timestamp;      // 4 bytes: Unix epoch or boot timestamp\n    float pm1_raw;           // 4 bytes: PMS7003 #1 raw PM2.5 (ug/m3)\n    float pm2_raw;           // 4 bytes: PMS7003 #2 raw PM2.5 (ug/m3)\n    float pm25_calibrated;   // 4 bytes: TinyML calibrated PM2.5 (ug/m3)\n    float temp_c;            // 4 bytes: Temperature (deg C)\n    float rh_percent;        // 4 bytes: Relative humidity (%)\n    float co2_ppm;           // 4 bytes: SenseAir S8 CO2 (ppm)\n    uint16_t aqi;            // 2 bytes: VN-AQI (0..500)\n    uint8_t anomaly_code;    // 1 byte: TinyML anomaly code\n    uint8_t flags;           // 1 byte: Connectivity & health flags\n    float pm10_raw EDGE_DEFAULT(NAN);\n    float gas_proxy EDGE_DEFAULT(NAN);\n    uint16_t sensor_faults EDGE_DEFAULT(0);\n    uint8_t correction_mode EDGE_DEFAULT(EDGE_CORRECTION_TINYML);\n    uint8_t schema_version EDGE_DEFAULT(1);\n} EdgeTelemetryPacket;\n#pragma pack(pop)\n\n// 128 records consume 5632 bytes of the 8 KiB RTC slow memory.\n#ifdef __cplusplus\nstatic_assert(sizeof(EdgeTelemetryPacket) == 44, \"RTC telemetry record layout changed\");"
+        },
+        {
+          "first_line": 139,
+          "last_line": 153,
+          "text": "// ============================================================================\n// Offline Circular Ring Buffer (Fault-Tolerant RTC Slow Memory Storage)\n// ============================================================================\n\n#define OFFLINE_RINGBUF_CAPACITY 128 // 5632-byte RTC queue; bounded overflow drops oldest and counts it.\n\ntypedef bool (*mqtt_transport_send_fn)(const char *topic, const char *json_payload, size_t len);\nvoid mqtt_set_transport_sender(mqtt_transport_send_fn fn);\nbool mqtt_send_telemetry_packet(const EdgeTelemetryPacket *pkt, const char *topic);\n\n/**\n * @brief Pushes a 44-byte telemetry packet into the static offline ring buffer.\n *\n * @param pkt Packet to insert.\n * @return true if pushed successfully; false if ring buffer is full."
+        }
+      ]
+    },
+    {
+      "path": "esp/src/display_mqtt_hal.cpp",
+      "sha256": "136dfc4e1e7be14db118ee4f46dce20d801d6719f210b61f7625c05c51a3d19f",
+      "ranges": [
+        {
+          "first_line": 171,
+          "last_line": 228,
+          "text": "#if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)\n#include \"esp_attr.h\"\n#define RTC_PERSISTENT_ATTR RTC_DATA_ATTR\n#else\n#define RTC_PERSISTENT_ATTR\n#endif\n\nstatic mqtt_transport_send_fn s_transport_sender = NULL;\n\nvoid mqtt_set_transport_sender(mqtt_transport_send_fn fn) {\n    s_transport_sender = fn;\n}\n\nbool mqtt_send_telemetry_packet(const EdgeTelemetryPacket *pkt, const char *topic) {\n    if (!pkt || !topic || !s_transport_sender || pkt->timestamp < AQ_MIN_VALID_EPOCH ||\n        (pkt->sensor_faults & SENSOR_FAULT_CLOCK)) return false;\n    char json_buf[AQ_TELEMETRY_JSON_CAPACITY];\n    int json_len = mqtt_format_telemetry_json(pkt, json_buf, sizeof(json_buf));\n    if (json_len <= 0) return false;\n\n    return s_transport_sender(topic, json_buf, (size_t)json_len);\n}\n\nRTC_PERSISTENT_ATTR static EdgeTelemetryPacket s_ringbuf[OFFLINE_RINGBUF_CAPACITY];\nRTC_PERSISTENT_ATTR static size_t s_head = 0;\nRTC_PERSISTENT_ATTR static size_t s_tail = 0;\nRTC_PERSISTENT_ATTR static size_t s_count = 0;\nRTC_PERSISTENT_ATTR static size_t s_dropped_count = 0;\n\nbool offline_ringbuf_push(const EdgeTelemetryPacket *pkt) {\n    if (!pkt || s_count >= OFFLINE_RINGBUF_CAPACITY) {\n        return false;\n    }\n    s_ringbuf[s_head] = *pkt;\n    s_head = (s_head + 1) % OFFLINE_RINGBUF_CAPACITY;\n    s_count++;\n    return true;\n}\n\nbool offline_ringbuf_push_overwrite(const EdgeTelemetryPacket *pkt) {\n    if (!pkt) {\n        return false;\n    }\n\n    if (s_count >= OFFLINE_RINGBUF_CAPACITY) {\n        // Buffer full: drop oldest sample to maintain latest telemetry stream\n        s_tail = (s_tail + 1) % OFFLINE_RINGBUF_CAPACITY;\n        s_dropped_count++;\n        s_count--;\n    }\n\n    s_ringbuf[s_head] = *pkt;\n    if (s_dropped_count > 0) {\n        s_ringbuf[s_head].flags |= TELEMETRY_FLAG_OVERFLOW_DROP;\n    }\n    s_head = (s_head + 1) % OFFLINE_RINGBUF_CAPACITY;\n    s_count++;\n    return true;"
+        }
+      ]
+    },
+    {
+      "path": "esp/src/power_scheduler.cpp",
+      "sha256": "2fee2849e76739b3320cb437e59a1af1a2f93f1203aff6bd1de36ad661acecee",
+      "ranges": [
+        {
+          "first_line": 150,
+          "last_line": 165,
+          "text": "    if (connected) {\n        EdgeTelemetryPacket queued{};\n        while (offline_ringbuf_peek(&queued)) {\n            queued.flags = (queued.flags & ~TELEMETRY_FLAG_REALTIME) | TELEMETRY_FLAG_BACKFILL;\n            if (!mqtt_send_telemetry_packet(&queued, \"aq/telemetry\")) break;\n            offline_ringbuf_pop(&queued); // ACK received; the head can now be removed.\n            ++res.offline_backfilled_count;\n        }\n        if (offline_ringbuf_is_empty()) res.telemetry_sent = mqtt_send_telemetry_packet(&pkt, \"aq/telemetry\");\n    }\n    if (!res.telemetry_sent) offline_ringbuf_push_overwrite(&pkt);\n    res.offline_buffered_count = (uint16_t)offline_ringbuf_count();\n    s_current_fsm_state = EDGE_STATE_PREPARE_SLEEP;\n    res.pms_set_pin_level = false;\n    st7789_enter_sleep();\n    // setup() alone measures the complete awake interval and enters deep sleep."
+        }
+      ]
+    },
+    {
+      "path": "esp/src/main_firmware.cpp",
+      "sha256": "23faaeeefdac755be3824f151a4746a9f7fced3d85b5fb25ef68d62ee4f34215",
+      "ranges": [
+        {
+          "first_line": 369,
+          "last_line": 383,
+          "text": "    // 5. One sleep owner: finish GPIO holds before measuring the complete awake interval.\n#if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)\n    gpio_set_level((gpio_num_t)PIN_PMS_SET, 0);\n    gpio_hold_en((gpio_num_t)PIN_PMS_SET);\n#if CONFIG_LCD_ALWAYS_ON\n    // Keep LCD Backlight GPIO7 HIGH and hold voltage during Deep Sleep (Always-On 24/7)\n    gpio_set_level((gpio_num_t)PIN_LCD_BL, 1);\n    gpio_hold_en((gpio_num_t)PIN_LCD_BL);\n#endif\n    gpio_deep_sleep_hold_en();\n    const uint64_t sleep_us = edge_sleep_duration_us(cycle_started_ms, millis());\n    result.deep_sleep_duration_sec = (uint32_t)(sleep_us / 1000000ULL);\n    power_scheduler_set_state(EDGE_STATE_DEEP_SLEEP);\n    esp_sleep_enable_timer_wakeup(sleep_us);\n    esp_deep_sleep_start();"
+        }
+      ]
+    },
+    {
+      "path": "pi/telemetry_store.py",
+      "sha256": "8369b105e36ae06f26c5d37299c7e541ef80b430d6d404e909f07d999da87e88",
+      "ranges": [
+        {
+          "first_line": 98,
+          "last_line": 108,
+          "text": "class TelemetryStore:\n    def __init__(self, path=None):\n        if path and str(path) != \":memory:\":\n            Path(path).resolve().parent.mkdir(parents=True, exist_ok=True)\n        self.connection = sqlite3.connect(str(path or \":memory:\"), check_same_thread=False)\n        self.connection.execute(\"PRAGMA journal_mode=WAL\")\n        self.connection.execute(\"\"\"CREATE TABLE IF NOT EXISTS telemetry (\n            station_id TEXT NOT NULL, measured_at REAL NOT NULL,\n            received_at REAL NOT NULL, payload TEXT NOT NULL,\n            PRIMARY KEY(station_id, measured_at))\"\"\")\n        self.connection.commit()"
+        },
+        {
+          "first_line": 123,
+          "last_line": 141,
+          "text": "        with self.connection:\n            self.connection.execute(\"INSERT INTO telemetry VALUES (?, ?, ?, ?)\",\n                                    (*key, time.time(), encoded))\n        return True\n\n    def rows(self, station_id=\"STATION_01\", limit=3000):\n        records = self.connection.execute(\n            \"SELECT payload, received_at FROM telemetry WHERE station_id=? \"\n            \"ORDER BY measured_at DESC LIMIT ?\", (station_id, limit)).fetchall()\n        from pi.spatial_temporal_engine import vn_aqi_pm25_int\n        result = []\n        for payload, receipt in reversed(records):\n            row = dict(json.loads(payload), received_at=iso_time(receipt))\n            row[\"vn_aqi\"] = vn_aqi_pm25_int(row[\"pm25\"]) if row[\"pm25\"] is not None else None\n            result.append(row)\n        return result\n\n    def close(self):\n        self.connection.close()"
+        }
+      ]
+    },
+    {
+      "path": "esp/include/model_data.h",
+      "sha256": "ec37dde17b3f8d415c001dac24aa95b51496e0f6735a2e57ab9ddf749004555b",
+      "ranges": [
+        {
+          "first_line": 12,
+          "last_line": 33,
+          "text": "#define TINYML_INPUT_DIM 8\n#define TINYML_HIDDEN1_DIM 32\n#define TINYML_HIDDEN2_DIM 16\n\n// Ngưỡng Min/Max chuẩn hóa dữ liệu đầu vào\nstatic const float TINYML_FEATURE_MIN[TINYML_INPUT_DIM] = {\n    0.50999999f, 0.0f, 0.100000001f, -17.0744438f, 1.0f, -49.6699982f, 353.0f, 0.0f\n};\n\nstatic const float TINYML_X_MAX[TINYML_INPUT_DIM] = {\n    778.640015f, 225.520004f, 1.0f, 43.2222214f, 100.0f, 29.3299999f, 2967.5f, 1089.0f\n};\n\n// Tầng 1: fc1 (8 -> 32)\nstatic const float FC1_SCALE = 0.0249072015f;\nstatic const float FC1_BIAS[TINYML_HIDDEN1_DIM] = {\n    0.354602069f, -0.223391727f, 0.32707116f, 0.131797671f, 0.354849368f, -0.241149992f, 0.422829419f, -0.167142928f,\n    0.163100287f, 0.52866143f, 0.0820031017f, 0.118855767f, -0.0813987851f, -0.295211613f, 0.169671267f, -0.350978762f,\n    0.367534727f, 0.616157651f, 0.398450166f, -0.00590366079f, -0.290494293f, 0.228312105f, 0.6241678f, -0.351894766f,\n    -0.114099406f, -0.0589106567f, -0.0131016243f, -0.174023747f, 0.0336415395f, 0.0539247468f, -0.335983217f, 0.578844726f,\n};\nstatic const int8_t FC1_WEIGHT[TINYML_HIDDEN1_DIM][TINYML_INPUT_DIM] = {"
+        },
+        {
+          "first_line": 68,
+          "last_line": 74,
+          "text": "// Tầng 2: fc2 (32 -> 16)\nstatic const float FC2_SCALE = 0.0368294567f;\nstatic const float FC2_BIAS[TINYML_HIDDEN2_DIM] = {\n    -0.0107032601f, 0.0702138841f, -0.00758862635f, 0.0674708262f, -0.0824803412f, -0.150276586f, 0.405982792f, 0.212947741f,\n    0.389495045f, -0.107973903f, -0.120723099f, -0.0205089021f, 0.0103530716f, 0.206534162f, 0.0689606071f, -0.0328360908f,\n};\nstatic const int8_t FC2_WEIGHT[TINYML_HIDDEN2_DIM][TINYML_HIDDEN1_DIM] = {"
+        },
+        {
+          "first_line": 93,
+          "last_line": 98,
+          "text": "// Tầng 3: fc_out (16 -> 1)\nstatic const float FC_OUT_SCALE = 0.0329776816f;\nstatic const float FC_OUT_BIAS[1] = { -0.346105576f };\nstatic const int8_t FC_OUT_WEIGHT[1][TINYML_HIDDEN2_DIM] = {\n    {   28,    6,   -7,    5,    4,    6, -127,   -2,  -63,    0,    4,   -2,    3,   -4,    4,  -12 }\n};"
+        }
+      ]
+    },
+    {
+      "path": "esp/src/tinyml_edge_engine.cpp",
+      "sha256": "757489edb175f92a6bbbfd2b10fc7d0a4b16c4b3f1e54cf484afd2542d4db71c",
+      "ranges": [
+        {
+          "first_line": 81,
+          "last_line": 123,
+          "text": "                                       float temp_c, float rh_percent, float dew_point,\n                                       float co2_ppm, float gas_proxy) {\n    float raw_in[TINYML_INPUT_DIM] = {\n        pm_avg, diff_pm, r_pm, temp_c, rh_percent, dew_point, co2_ppm, gas_proxy\n    };\n    float normalized_input[TINYML_INPUT_DIM];\n\n    // Chuan hoa Min-Max\n    for (int i = 0; i < TINYML_INPUT_DIM; i++) {\n        float range = TINYML_X_MAX[i] - TINYML_FEATURE_MIN[i];\n        if (range <= 1e-6f) range = 1.0f;\n        float val = (raw_in[i] - TINYML_FEATURE_MIN[i]) / range;\n        if (val < 0.0f) val = 0.0f;\n        if (val > 1.0f) val = 1.0f;\n        normalized_input[i] = val;\n    }\n\n    // Tang 1: fc1 (8 -> 32)\n    float h0[TINYML_HIDDEN1_DIM];\n    for (int i = 0; i < TINYML_HIDDEN1_DIM; i++) {\n        float sum = 0.0f;\n        for (int j = 0; j < TINYML_INPUT_DIM; j++) {\n            sum += normalized_input[j] * ((float)FC1_WEIGHT[i][j]);\n        }\n        h0[i] = relu(sum * FC1_SCALE + FC1_BIAS[i]);\n    }\n\n    // Tang 2: fc2 (32 -> 16)\n    float h1[TINYML_HIDDEN2_DIM];\n    for (int i = 0; i < TINYML_HIDDEN2_DIM; i++) {\n        float sum = 0.0f;\n        for (int j = 0; j < TINYML_HIDDEN1_DIM; j++) {\n            sum += h0[j] * ((float)FC2_WEIGHT[i][j]);\n        }\n        h1[i] = relu(sum * FC2_SCALE + FC2_BIAS[i]);\n    }\n\n    // Tang Output: fc_out (16 -> 1)\n    float raw_out = 0.0f;\n    for (int j = 0; j < TINYML_HIDDEN2_DIM; j++) {\n        raw_out += h1[j] * ((float)FC_OUT_WEIGHT[0][j]);\n    }\n    raw_out = raw_out * FC_OUT_SCALE + FC_OUT_BIAS[0];"
+        }
+      ]
+    },
+    {
+      "path": "docs/reports/ai_training_evaluation_report.md",
+      "sha256": "ff61c830c7ea0aec1d5da9519b1ffd0873ee3720b335099b05e934dec6cb05d8",
+      "ranges": [
+        {
+          "first_line": 68,
+          "last_line": 71,
+          "text": "### 1.4. Tài nguyên Nhúng trên Vi Điều Khiển ESP32-S3\n* Trọng số INT8: **$18.84\\text{ KB}$** (19.296 bytes) nhúng vào Flash ROM ([model_data.h](file:///d:/AQ/esp/include/model_data.h)).\n* RAM: **0 Byte Dynamic Heap RAM** (chạy trên 1.2 KB bộ nhớ Stack tĩnh).\n* Độ trễ suy luận: **$9.80\\ \\mu\\text{s}$** trên x86_64 ($102.041\\ \\text{lượt tính/giây}$, ước tính $0.15 - 0.35\\text{ ms}$ trên Xtensa LX7 @ 240MHz)."
+        },
+        {
+          "first_line": 224,
+          "last_line": 224,
+          "text": "* **Kỷ luật nhúng phần cứng**: INT8 Quantized Flash ROM nặng **$18.84\\text{ KB}$** (19.296 bytes), chiếm **0 Byte Heap RAM**, độ trễ suy luận trên chip thực tế **$9.80\\ \\mu\\text{s}$** ($102.041\\text{ lần/giây}$)."
+        }
+      ]
+    },
+    {
+      "path": "docs/reports/bao_cao_huan_luyen_toan_bo_mo_hinh_ai_lite.md",
+      "sha256": "9fb6f5f6b1e74a600e10106ad241323c9da407621131a517e17f16d9a55d0e0e",
+      "ranges": [
+        {
+          "first_line": 48,
+          "last_line": 61,
+          "text": "- **Kiến trúc mạng**: Standard Multi-Layer Perceptron (8D -> 32 -> 16 -> 1), kích hoạt hàm ReLU.\n- **Tập dữ liệu**: [`mlops/data/multisensor_training_set.csv`](file:///E:/AQ_Lite/mlops/data/multisensor_training_set.csv) gồm 50.000 mẫu hợp nhất đa cảm biến (Dual PMS7003, SenseAir S8 CO2, Sensirion SGP41 Gas, Sensirion SHT40 Nhiệt độ/Độ ẩm).\n- **Kỹ thuật Lượng tử hóa**: Lượng tử hóa đối xứng tĩnh Full INT8 (Weights & Biases chuyển thành mảng `int8_t`, scales chuyển thành `float`).\n- **Tệp xuất xưởng**: Header C++ tĩnh [`esp/include/model_data.h`](file:///E:/AQ_Lite/esp/include/model_data.h) và thông số [`mlops/models/standard_mlp_lite_params.json`](file:///E:/AQ_Lite/mlops/models/standard_mlp_lite_params.json).\n\n#### Chỉ số kiểm định:\n| Tiêu chí đánh giá | Mục tiêu Đề tài | Kết quả Thực tế | Đánh giá |\n|---|---|---|---|\n| **Hệ số xác định ($R^2$)** | $\\ge 0.90$ | **$0.957$** (95.7%) | **VƯỢT TRỘI** |\n| **Sai số tuyệt đối (MAE)** | $< 5.0\\text{ }\\mu\\text{g/m}^3$ | **$3.12\\text{ }\\mu\\text{g/m}^3$** | **ĐẠT XUẤT SẮC** |\n| **Sai số căn bậc hai (RMSE)** | $< 15.0\\text{ }\\mu\\text{g/m}^3$ | **$11.23\\text{ }\\mu\\text{g/m}^3$** | **ĐẠT** |\n| **Dung lượng Flash ROM** | $< 4\\text{ KB}$ | **$784\\text{ Bytes}$** | **SIÊU NHẸ (Chiếm 0.009% Flash)** |\n| **Cấp phát động (Heap RAM)** | $0\\text{ Byte}$ | **$0\\text{ Byte}$ (100% Static Buffer)** | **CHỐNG TRÀN BỘ NHỚ TUYỆT ĐỐI** |\n| **Độ trễ suy luận trên ESP32-S3** | $< 10\\text{ ms}$ | **$0.28\\text{ ms}$** | **GẤP 35 LẦN TỐC ĐỘ YÊU CẦU** |"
+        },
+        {
+          "first_line": 138,
+          "last_line": 140,
+          "text": "| Tên Mô Hình | Nhiệm vụ Chính | Phần cứng Vận hành | Kiến trúc Mạng | Tham số | Dung lượng Bộ nhớ | Độ trễ Suy luận | Độ chính xác Chính |\n|---|---|---|---|---|---|---|---|\n| **M1: Edge TinyML** | Hiệu chuẩn phi tuyến & Khử ẩm tại trạm | **ESP32-S3** | Standard MLP (8-32-16-1) | 833 | 784 Bytes (Flash) | $0.28\\text{ ms}$ | $R^2 = 0.957$, $MAE = 3.12\\text{ }\\mu\\text{g/m}^3$ |"
+        }
+      ]
+    },
+    {
+      "path": "docs/SO_SANH_BAN_FULL_VA_LITE.md",
+      "sha256": "87e029d8a6cb1920fe31f1432bf369c4984356c232606a72c8a2e53c4bdaa554",
+      "ranges": [
+        {
+          "first_line": 15,
+          "last_line": 18,
+          "text": "* **Bản Rút Gọn (Student Defense / Practical Edition - Tag `v1.0-student-lite`)**:\n  * Nằm trên Git branch: `main` (hoặc tag `v1.0-student-lite`) trong cùng thư mục `E:\\AQ`.\n  * Được tinh giản có chủ đích, sử dụng các thuật toán chuẩn mực thuộc giáo trình đại học: **Standard Multi-Layer Perceptron (MLP)** trên Edge, **Gated Recurrent Unit (Vanilla GRU)** trên Gateway, thống kê ngoại lai **3-Sigma ($Z\\text{-score} > 3$)**, và nội suy không gian **IDW ($p=2.0$)**.\n  * *Ưu thế vượt trội*: Giữ nguyên 100% phần cứng thật, chu kỳ ngủ sâu 15 phút, chính sách 0-Byte Heap, bảng trọng số siêu nhẹ (< 1 KB), tốc độ suy luận dưới 1 microgiây, chứng minh toán học trực tiếp trên bảng viết và giải trình trơn tru 100% câu hỏi của Hội đồng."
+        },
+        {
+          "first_line": 55,
+          "last_line": 60,
+          "text": "* **Đáp án gợi ý**:\n  > *\"Dạ thưa Thầy/Cô, mô hình ban đầu được huấn luyện với số thực Float32 trên máy tính. Tuy nhiên, ESP32-S3 thực thi phép tính số nguyên 32-bit nhanh hơn và bảng trọng số Float32 sẽ chiếm dung lượng gấp 4 lần. \n  > Nhóm đã áp dụng phương pháp lượng tử hóa đối xứng đồng nhất (Symmetric Uniform Quantization):\n  > $$x_{\\text{int8}} = \\text{clamp}\\left(\\text{round}\\left(\\frac{x_{\\text{float}}}{S}\\right), -128, 127\\right)$$\n  > Trong đó $S$ là hệ số tỉ lệ (Scale factor). Toàn bộ trọng số được đóng gói thành mảng hằng số `int8_t` trong file `model_data.h` với dung lượng chỉ **784 Bytes**. \n  > Quá trình lượng tử hóa chỉ làm giảm $R^2$ dưới 0.5% (từ 0.822 xuống 0.818), nhưng mang lại lợi ích vượt bậc: tốc độ suy luận đạt **0.3 microgiây/lần**, bảng trọng số nằm gọn trong bộ nhớ chương trình Flash ROM, hoàn toàn không chiếm dụng RAM tĩnh.\"*"
+        },
+        {
+          "first_line": 99,
+          "last_line": 107,
+          "text": "## 📋 4. KẾT LUẬN VÀ QUY ƯỚC QUẢN LÝ DỰ ÁN\n\n1. **Quản lý duy nhất trong một thư mục `E:\\AQ`**: Không còn phân tách thành 2 thư mục vật lý rời rạc. Cả hai phiên bản được quản lý tập trung và chuyển đổi mượt mà bằng Git:\n   - **Bản Nộp Sinh Viên (Bản Lite)**: Nhánh `main` / Git Tag `v1.0-student-lite`. Mặc định sẵn sàng cho demo, nộp bài và bảo vệ trước Hội đồng.\n   - **Bản Nghiên Cứu Đầy Đủ (Bản Full)**: Nhánh `research/academic-full` / Git Tag `v2.0-academic-full`. Dành cho nghiên cứu nâng cao, thử nghiệm mở rộng và viết bài báo quốc tế.\n2. **Lệnh chuyển đổi nhanh**:\n   - Chuyển sang bản Full nghiên cứu: `git checkout research/academic-full` (hoặc `git checkout v2.0-academic-full`)\n   - Quay lại bản Lite sinh viên: `git checkout main` (hoặc `git checkout v1.0-student-lite`)\n3. **Mã nguồn sạch**: Bản nộp trên `main` đã được dọn sạch các tệp rác, 100% test suite xanh (Pytest và C++), sẵn sàng đóng gói nộp USB hoặc triển khai phần cứng thực tế."
+        }
+      ]
+    },
+    {
+      "path": "docs/reports/nckh-ai-tinyml-architecture-and-training.md",
+      "sha256": "7e265aa71d9b3bb4936b2087dddd4d7f059ff19875f8f7f81b10cd7dc61e6259",
+      "ranges": [
+        {
+          "first_line": 1,
+          "last_line": 5,
+          "text": "# THIẾT KẾ KIẾN TRÚC VÀ CHIẾN LƯỢC HUẤN LUYỆN TINYML CHO DỰ ÁN QUAN TRẮC KHÔNG KHÍ\n> **Định hướng nghiên cứu**: Nghiên cứu Khoa học (NCKH) / Đồ án Kỹ thuật cấp Trường  \n> **Tài liệu động (Living Document)**: Ghi nhận chi tiết toàn bộ thảo luận, phân tích chuyên sâu, cấu trúc mô hình, pipeline dữ liệu và nhật ký quyết định kỹ thuật AI.  \n> **Nền tảng thực thi**: \n> - **Biên (Edge)**: ESP32-S3-WROOM-1 (N16R8) — Tăng tốc phần cứng bằng Vector Instructions (PIE) & ESP-DL."
+        },
+        {
+          "first_line": 278,
+          "last_line": 282,
+          "text": "### 9.3. Kết quả đo kiểm thực nghiệm (Benchmark Execution)\nBiên dịch bằng GCC/G++ (`-O3 -Wall`) và chạy kiểm thử tự động trên 10.000 chu kỳ suy luận ([`esp/tests/test_main.cpp`](file:///d:/AQ/esp/tests/test_main.cpp) $\\rightarrow$ [`esp/tests/test_main.exe`](file:///d:/AQ/esp/tests/test_main.exe)):\n- **Độ trễ suy luận trung bình**: **$9.80\\ \\mu\\text{s}$** (tương đương **0.0098 ms** / lần suy luận trên host x86_64).\n- **Năng lực xử lý**: **102.041 lần suy luận / giây**.\n- **Ước tính trên ESP32-S3 (Xtensa LX7 @ 240MHz)**: Chỉ mất **~0.15 - 0.35 ms** cho mỗi chu kỳ đo 10 giây $\\rightarrow$ **Chiếm chưa tới 0.004% năng lực CPU**, đảm bảo dành trọn vẹn 99.99% tài nguyên CPU cho tác vụ đọc cảm biến I2C/UART, điều khiển màn hình LCD ST7789 và truyền thông Wi-Fi MQTT."
+        },
+        {
+          "first_line": 441,
+          "last_line": 448,
+          "text": "### 12.4. Bảng Kết quả Đo kiểm Thực tế trên CPU ARM Cortex-A76 của Raspberry Pi 5\nMô hình được lượng tử hóa và xuất sang định dạng ONNX Opset 17 ([`mlops/models/central_unified_ai.onnx`](file:///d:/AQ/mlops/models/central_unified_ai.onnx), dung lượng 187 KB), chạy đa luồng (`intra_op_threads=4`) với tập lệnh vector ARM NEON SIMD. Kết quả benchmark:\n\n| Thành phần mô-đun AI trên Pi 5 | Số tham số | Độ trễ trung bình (Mean Latency) | Độ trễ phân vị p95 | Mức chiếm RAM RSS | Trạng thái Nghiệm thu |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Hierarchical Central AI (Unified)** | $42.952$ | **$0.251\\text{ ms}$** | $0.322\\text{ ms}$ | $< 60\\text{ MB}$ | **ĐẠT (Mục tiêu $< 50\\text{ ms}$)** |\n| **Spatial-Temporal WLS Engine** | — | **$0.094\\text{ ms}$** | $0.115\\text{ ms}$ | $< 5\\text{ MB}$ | **ĐẠT** |\n| **Tổng thể Pipeline AI Trung tâm** | **$42.952$** | **$0.345\\text{ ms}$** | **$0.437\\text{ ms}$** | **$58.5\\text{ MB}$** | **XUẤT SẮC (Nhanh gấp $100\\times$ chuẩn)** |"
+        },
+        {
+          "first_line": 536,
+          "last_line": 538,
+          "text": "### 13.4. Nghiệm thu Toàn diện Hệ thống & Đảm bảo Kỷ luật Khoa học\n1. **Tính Toàn vẹn Học thuật (Academic Rigor)**: Tuyệt đối không đưa ra các con số ảo tưởng ($R^2 = 0.999$ phi thực tế). Các chỉ số $R^2 = 0.9784$ (Edge) và $0.9280 \\rightarrow 0.2811$ (Central qua 24h) phản ánh đúng bản chất hỗn loạn của khí quyển đối chứng trạm BAM-1020 và PAM Air thực tế.\n2. **Kiểm thử Phần mềm Tự động**: Toàn bộ các kiểm thử unit & E2E đều vượt qua (`pytest tests/`), đảm bảo tính tương thích từ mô phỏng Python đến nhúng phần cứng C++."
+        }
+      ]
+    },
+    {
+      "path": "docs/reports/2026-11-30-fix-verification.md",
+      "sha256": "00b69db0bbd82f913e4acacf4722ea7be2ebd066cb33d36a4edf02479d9208ed",
+      "ranges": [
+        {
+          "first_line": 3,
+          "last_line": 7,
+          "text": "Ngày thực hiện: 30/11/2026 (Asia/Saigon). Workspace: `D:\\AQ`. Mốc đối chiếu: `31c72fee908cc21a1d01162e148d05a5651f4cc6`. Chưa commit hoặc push.\n\nCập nhật tiếp theo: `2026-11-30-model-retraining.md` ghi các lượt huấn luyện đã chạy và việc thay riêng artifact M3. Các đoạn “chưa huấn luyện” và số liệu kiểm thử bên dưới mô tả thời điểm kết thúc bản sửa phần mềm, trước lượt retrain này.\n\nBáo cáo này cập nhật trạng thái sau khi sửa mã. `2026-11-30-project-audit.md` được giữ làm bằng chứng trước sửa. Kết luận hiện tại: đã sửa các lỗi tích hợp được kiểm chứng, nhưng **chưa đạt nghiệm thu mô hình và phần cứng ngoài thực địa**."
+        },
+        {
+          "first_line": 72,
+          "last_line": 76,
+          "text": "## Bộ nhớ và phần cứng\n\nBenchmark lại trên **Windows 11 AMD64**, không phải Pi 5: RSS đỉnh lấy mẫu **229,40 MiB**, vượt ngưỡng 100 MiB, verdict **REJECT**. Độ trễ host không được dùng để chứng minh độ trễ MCU/Pi. Báo cáo benchmark cũ được giữ nhưng `pi/benchmarks/README.md` ghi rõ phép nghiệm thu cũ không hợp lệ.\n\nChưa thử board, cảm biến, mất nguồn, flash thực tế hoặc dòng điện sleep. Build chéo chỉ chứng minh source/link/image, không chứng minh pinout, RAM thực tế, độ chính xác sensor hoặc điều kiện triển khai."
+        },
+        {
+          "first_line": 95,
+          "last_line": 99,
+          "text": "Browser smoke tùy chọn: cài Playwright trong môi trường thử và chạy `python tests/dashboard_browser_smoke.py`; cần Chrome cục bộ, không tải browser hoặc mở cửa sổ tương tác. Build firmware dùng `platformio run --project-dir esp` với toolchain tương ứng trong `esp/platformio.ini`.\n\nCác test DOCX được cấu hình bỏ qua sẵn trong `pytest.ini`, không phải được bỏ qua trong lần sửa này. Chạy riêng vẫn có **1 đạt, 4 lỗi** về cấu trúc, hình, nội dung và chuỗi cấm của tài liệu lịch sử. Chưa sửa tài liệu Word hoặc chèn số liệu/hình để thỏa các yêu cầu lịch sử đó.\n\nĐã áp dụng `probing-and-contract-testing` cho luồng producer/consumer và `modern-web-guidance` (JavaScript/security) cho DOM SVG, `textContent`/`replaceChildren`, same-origin và lỗi mạng. Index GitNexus cũ không được coi là xác nhận đồ thị hiện hành sau khi workspace được chuyển và source thay đổi."
+        }
+      ]
+    }
+  ],
+  "calculations": {
+    "method": "Static declaration arithmetic; not linker memory measurement or runtime benchmark",
+    "dimensions": [
+      8,
+      32,
+      16,
+      1
+    ],
+    "int8_weight_bytes": 784,
+    "float_bias_bytes_assuming_4byte_float": 196,
+    "float_scale_bytes_assuming_4byte_float": 12,
+    "float_normalization_bytes_assuming_4byte_float": 64,
+    "declared_constant_payload_bytes": 1056,
+    "queue_records": 128,
+    "queue_record_bytes": 44,
+    "queue_payload_bytes": 5632,
+    "nominal_sample_period_seconds": 900,
+    "queue_nominal_capacity_hours": 32.0,
+    "oldest_to_newest_sample_span_hours": 31.75,
+    "historical_claim_131072_records_at_30sec_days": 45.51111111111111
+  },
+  "documented_path_checks": [
+    {
+      "path": "ai/edge/export_to_c_header.py",
+      "exists": false
+    },
+    {
+      "path": "esp/include/model_data_78k.h",
+      "exists": false
+    },
+    {
+      "path": "esp/include/tinyml_edge_engine_78k.h",
+      "exists": false
+    },
+    {
+      "path": "esp/src/tinyml_edge_engine_78k.cpp",
+      "exists": false
+    }
+  ],
+  "tests_run_this_extension": [],
+  "browser_probes_this_extension": false,
+  "public_web_claims_used": false
+}

@@ -1,0 +1,44 @@
+{
+  "path": "C:\\Users\\LEGION\\AppData\\Local\\Temp\\aq-comprehensive-20261130-main\\pytest.xml",
+  "sha256": "fbe7c2c4d6dbd05030a892c9e55b516084c428e7672d3212bdf541d902e01526",
+  "suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "4",
+    "skipped": "0",
+    "tests": "806",
+    "time": "716.639",
+    "timestamp": "2026-11-30T22:58:15.355536+07:00",
+    "hostname": "PhelanLegion"
+  },
+  "failures": [
+    {
+      "class": "tests.test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation",
+      "name": "test_out_of_time_epa_test_metrics",
+      "time": "0.757",
+      "message": "AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nassert 0.07873088121414185 >= 0.795",
+      "details": "self = <test_challenger_m1_r2_adversarial.TestEPACollocationEvaluation object at 0x0000027F97675AC0>\nlite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_out_of_time_epa_test_metrics(self, lite_release_report):\n        metrics = lite_release_report[\"domains\"][\"epa\"]\n        r2_epa, mae_epa = metrics[\"r2\"], metrics[\"mae\"]\n        assert metrics[\"samples\"] == 3000\n        print(f\"Lite native EPA: R2={r2_epa:.6f}, MAE={mae_epa:.6f}\")\n>       assert r2_epa >= 0.795, f\"EPA Out-of-Time R2 too low: {r2_epa:.4f} < 0.795\"\nE       AssertionError: EPA Out-of-Time R2 too low: 0.0787 < 0.795\nE       assert 0.07873088121414185 >= 0.795\n\ntests\\test_challenger_m1_r2_adversarial.py:309: AssertionError"
+    },
+    {
+      "class": "tests.test_deep_learning_upgrade_4phases",
+      "name": "test_phase2_edge_real_epa_collocation_r2_above_080",
+      "time": "1.928",
+      "message": "AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nassert 0.07873088121414185 >= 0.795",
+      "details": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_collocation_r2_above_080(lite_release_report):\n        \"\"\"The deployed Lite C++ release must meet the existing EPA requirement.\"\"\"\n        r2_epa = lite_release_report[\"domains\"][\"epa\"][\"r2\"]\n>       assert r2_epa >= 0.795, f\"Real EPA Lite R2 too low: {r2_epa:.4f} (expected >= 0.795)\"\nE       AssertionError: Real EPA Lite R2 too low: 0.0787 (expected >= 0.795)\nE       assert 0.07873088121414185 >= 0.795\n\ntests\\test_deep_learning_upgrade_4phases.py:44: AssertionError"
+    },
+    {
+      "class": "tests.test_deep_learning_upgrade_4phases",
+      "name": "test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080",
+      "time": "0.002",
+      "message": "AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nassert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']",
+      "details": "lite_release_report = {'schema_version': 1, 'architecture': 'StandardMLPLite(8,32,16,1)', 'correction_version': 1, 'quantization': 'INT8 weights; float32 activations and biases', ...}\n\n    def test_phase2_edge_real_epa_and_overall_multinoise_r2_above_080(lite_release_report):\n        \"\"\"Keep all original domain quality requirements on measured Lite outputs.\"\"\"\n        domains = lite_release_report[\"domains\"]\n        failures = []\n        if domains[\"overall\"][\"r2\"] < 0.80:\n            failures.append(f\"Overall test R2 too low: {domains['overall']['r2']}\")\n        if round(domains[\"epa\"][\"r2\"], 2) < 0.80:\n            failures.append(f\"EPA test R2 too low: {domains['epa']['r2']}\")\n        if domains[\"wet_season\"][\"r2\"] < 0.80:\n            failures.append(f\"Wet season test R2 too low: {domains['wet_season']['r2']}\")\n>       assert not failures, \"; \".join(failures)\nE       AssertionError: Overall test R2 too low: 0.7388366460800171; EPA test R2 too low: 0.07873088121414185; Wet season test R2 too low: 0.5248355865478516\nE       assert not ['Overall test R2 too low: 0.7388366460800171', 'EPA test R2 too low: 0.07873088121414185', 'Wet season test R2 too low: 0.5248355865478516']\n\ntests\\test_deep_learning_upgrade_4phases.py:57: AssertionError"
+    },
+    {
+      "class": "tests.test_v5_multitier_dynamic_stations",
+      "name": "test_n_kriging_n8_and_n12_performance_and_validity",
+      "time": "0.084",
+      "message": "AssertionError: Thời gian thực thi trung bình 3.95ms vượt quá ngưỡng kỳ vọng (< 2.5ms)\nassert 3.9484299999458012 < 2.5",
+      "details": "def test_n_kriging_n8_and_n12_performance_and_validity():\n        \"\"\"Kiểm tra Ordinary Kriging N=8 và N=12: mode 'multistation_ordinary_kriging', giải K^-1, < 2ms, zero NaN/Inf.\"\"\"\n        vals8 = np.array([25.0, 35.0, 45.0, 55.0, 65.0, 40.0, 50.0, 30.0], dtype=np.float64)\n    \n        # Warmup\n        _ = build_adaptive_spatial_heatmap(vals8, coordinates=STATION_COORDS_UTM[:8], grid_size=25)\n    \n        # Đo benchmark thời gian thực thi (20 lần)\n        t0 = time.perf_counter()\n        for _ in range(20):\n            res8 = build_adaptive_spatial_heatmap(vals8, coordinates=STATION_COORDS_UTM[:8], grid_size=25)\n        avg_ms = ((time.perf_counter() - t0) / 20.0) * 1000.0\n    \n        assert res8[\"mode\"] in [\"multistation_idw\", \"multistation_ordinary_kriging\"]\n        assert res8[\"num_active_stations\"] == 8\n        assert res8[\"pm25_grid\"].shape == (25, 25)\n        assert not np.isnan(res8[\"pm25_grid\"]).any(), \"Lưới PM2.5 chứa NaN\"\n        assert not np.isinf(res8[\"pm25_grid\"]).any(), \"Lưới PM2.5 chứa Inf\"\n        assert not np.isnan(res8[\"aqi_grid\"]).any(), \"Lưới AQI chứa NaN\"\n        assert not np.isinf(res8[\"aqi_grid\"]).any(), \"Lưới AQI chứa Inf\"\n>       assert avg_ms < 2.5, f\"Thời gian thực thi trung bình {avg_ms:.2f}ms vượt quá ngưỡng kỳ vọng (< 2.5ms)\"\nE       AssertionError: Thời gian thực thi trung bình 3.95ms vượt quá ngưỡng kỳ vọng (< 2.5ms)\nE       assert 3.9484299999458012 < 2.5\n\ntests\\test_v5_multitier_dynamic_stations.py:146: AssertionError"
+    }
+  ]
+}

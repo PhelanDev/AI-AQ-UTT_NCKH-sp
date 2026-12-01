@@ -1,0 +1,397 @@
+{
+  "target_extensions": [
+    ".py",
+    ".snapshot"
+  ],
+  "files": [
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/artifact_release.py",
+      "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+      "lines": 581,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/retrain_verified_models.py",
+      "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+      "lines": 426,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+      "lines": 540,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/mlops/scripts/train_central_autoencoder.py",
+      "sha256": "1e3cd92c7a4c2c319f06e79bb213c1482f80850a3c3962187fa3ec64bd6910e9",
+      "lines": 355,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_challenger_m3_phase4_adversarial.py.snapshot",
+      "sha256": "23426148bde6676b3a338d11586222e93123d1f0089fd357b44abdad3f8aa335",
+      "lines": 250,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/baseline/tests/test_deep_learning_upgrade_4phases.py.snapshot",
+      "sha256": "07d727b3c27d60d3888fd6c20c5dbfe6bfba7296d0ee40fd75a7bb0e86a5c90b",
+      "lines": 174,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+      "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+      "lines": 600,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+      "sha256": "c464e31e5d952001fa3e9d55362f37901140dbf0db38b28a6882a273e88291a0",
+      "lines": 440,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+      "sha256": "5a0b06ba13fbcf43e3c4c5e21f9c9e6be91778a2f1c6778ace6aaa49be2d290f",
+      "lines": 456,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+      "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+      "lines": 226,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/validation_experiment.py",
+      "sha256": "71e31a3597159385f8672e72beedf9fbd755b6864ea4c37b633db5581830c2f7",
+      "lines": 91,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+      "lines": 587,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+      "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+      "lines": 581,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+      "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+      "lines": 426,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "sha256": "f25a0891886aff67d4345a4f9694b8522ff8d94f31aaede65aa5315e43c77b6e",
+      "lines": 587,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+      "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+      "lines": 600,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+      "sha256": "c464e31e5d952001fa3e9d55362f37901140dbf0db38b28a6882a273e88291a0",
+      "lines": 440,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+      "sha256": "98b8fa05bc69e2b41f0cc725a944f61440b652b9734fca7aaf00239e5101bea7",
+      "lines": 459,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m3/source-snapshot/pi/anomaly_engine.py",
+      "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+      "lines": 226,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "sha256": "c8f56ea792a5d9f2acc4e4af691bbedcb9abf0a272959d96501aef5c9a6dfe5c",
+      "lines": 540,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/artifact_release.py",
+      "sha256": "be1527520fd74023528ecea9685b6fc8fbb5a1ac622e89434ee64671f01ef6cc",
+      "lines": 581,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/calibrate_prediction_intervals.py",
+      "sha256": "3bd215f9438ad6202a0bdd913028c3dc38dd44db009251dbe3ba0395daacc016",
+      "lines": 210,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/retrain_verified_models.py",
+      "sha256": "e0e792272e654d6914aa19c7c15cbff9ecc97edd2f75f25fd502d8297034bdc4",
+      "lines": 426,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/mlops/scripts/train_unified_central_ai.py",
+      "sha256": "6ad3250f8f3d8f8f189f7ad17a41d9f637c58c5ef518043bf36ee32c8f0ff391",
+      "lines": 668,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/source-snapshot/pi/unified_model.py",
+      "sha256": "008de70596396dde82bb8f2d02b2014f3c91adba5d81bd5fa43781b131ee18cf",
+      "lines": 84,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/boosted_diagnostic.py",
+      "sha256": "aee7f513a4a930c38320983ea9f7aff5106b4bd6da653193672a4666296b1850",
+      "lines": 89,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/eight_feature_diagnostic.py",
+      "sha256": "5286c171e9ceace750f07e63db86d7870309ab349313f5d8d79e7875d1392df4",
+      "lines": 50,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/evaluate_frozen_physical.py",
+      "sha256": "dccd4cdeab706730d593a41a9ea8d5ddb62c2154f2dd03996c1346e7bfa8140d",
+      "lines": 29,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/record_evidence.py",
+      "sha256": "b768d858389cef87df3299d341b0800dd32481bac8a352148b639d6c72e7dbaf",
+      "lines": 67,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-single-station/source_boosted_diagnostic.py",
+      "sha256": "5823ca390581aa4fb80a16beb3498d7af36473c71d5de4b842423a2630ef4a82",
+      "lines": 76,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/expanded_fit_diagnostic.py",
+      "sha256": "ec3234b452594093a155115f374f7ee6d7a044189abfabd7645bad2b83733646",
+      "lines": 59,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/artifact_release.py",
+      "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+      "lines": 600,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+      "sha256": "ba8a7db3742dad9da428c04f870f0a47d7e8320ae805d1cf2175a2ae45fbfcc0",
+      "lines": 452,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/station_sources.py",
+      "sha256": "0e50fd1bc57ebe0128e41b6e5f72fb52b61e185cb35a27cf9d6e294384f98615",
+      "lines": 212,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+      "sha256": "f780f123a5100de8170145bdc49d3e19be6624673657ab354e2f7fa8d9deeb63",
+      "lines": 468,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/final-guard-verification/m3/source-snapshot/pi/anomaly_engine.py",
+      "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+      "lines": 226,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/source_diagnostic.py",
+      "sha256": "9c46b3b197f92efc93e12acb4b4f2e7b39febdf9a8dfb394f18576723e7da182",
+      "lines": 57,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/collocation_lineage.py",
+      "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+      "lines": 115,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+      "lines": 616,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/artifact_release.py",
+      "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+      "lines": 600,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/collocation_lineage.py",
+      "sha256": "40540badcbdde8dd74b1d37f42e9890820c4fdba2f09248e52990ae52eecb811",
+      "lines": 115,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/retrain_verified_models.py",
+      "sha256": "518011d7d20460d6de406015673d792116174374d59064c56507ea5a8c34a6db",
+      "lines": 451,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/source-snapshot/mlops/scripts/train_and_quantize_standard_mlp_lite.py",
+      "sha256": "4a5ecacd6a27b6fbb18563044094148385f2eb137df617cd0e1374b89b324398",
+      "lines": 616,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/artifact_release.py",
+      "sha256": "36e81d61cdde3fa569ebe14670b4fb6e523cce2e4029789be8cef9e701459964",
+      "lines": 600,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/retrain_verified_models.py",
+      "sha256": "518011d7d20460d6de406015673d792116174374d59064c56507ea5a8c34a6db",
+      "lines": 451,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/station_sources.py",
+      "sha256": "2bd2ef42be8732280ca3f80f1e7c1a6a39321156f16ea863005ee12c52690674",
+      "lines": 190,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/mlops/scripts/train_central_autoencoder.py",
+      "sha256": "d7303ca59ce1d30052e664c503b96fcbb137e150d2823f6d7a7b66ba3f4ee7b4",
+      "lines": 464,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m3/source-snapshot/pi/anomaly_engine.py",
+      "sha256": "27d839128e203b13b8f304688eb2b71936183acb3a0b1e3ffc05e30f5d725ff3",
+      "lines": 226,
+      "owner": "MLOps copied snapshots",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/evaluate_joint_temporal.py",
+      "sha256": "6b890a6799a63e7aee073b4fa61ad61a84ec78bed77766770552ad7fef0016c3",
+      "lines": 120,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint_study.py",
+      "sha256": "0642d26c2f2e4aa489916de06b4cf73044472090ef5a30c3f6a7437315dffbc8",
+      "lines": 73,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/joint_temporal_study.py",
+      "sha256": "d0690a72ccfc3b8c8f5ca49a2905f4595e0b21db17c60140e57a0acf3733d7bb",
+      "lines": 138,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/local_study.py",
+      "sha256": "ddb79a96b2c9d375a7e607d3e625c5bbaaa1f63db2c11df6e0a44aadbfa5147c",
+      "lines": 67,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/record_evidence.py",
+      "sha256": "4303dace63bde596e70a894df17e74de06e28b79f7938a139132d008f9f1b8c8",
+      "lines": 109,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/residual_study.py",
+      "sha256": "450130ac3b7da06dbecb2e2ee518ddea15aa9480e721f8906e0762e64519ee1f",
+      "lines": 74,
+      "owner": "tests custom scripts",
+      "covered": true
+    },
+    {
+      "path": "mlops/runs/2026-11-30-threshold-push/temporal_study.py",
+      "sha256": "9e43051e729d42a7bfaf4dab232e459d1c0f06b4feb12a5b3ca712138e45df2c",
+      "lines": 88,
+      "owner": "tests custom scripts",
+      "covered": true
+    }
+  ],
+  "gaps": [],
+  "covered_files": 55,
+  "total_files": 55,
+  "custom_files": 15
+}

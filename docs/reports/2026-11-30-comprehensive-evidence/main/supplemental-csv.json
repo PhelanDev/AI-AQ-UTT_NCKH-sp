@@ -1,0 +1,1714 @@
+[
+  {
+    "path": "mlops/logs/central_ai_training_log.csv",
+    "sha256": "b5f51b7f3f846838bea2d72c38a58041aed4ebb9e974f7bfa5f1713ac8a54464",
+    "rows": 20,
+    "columns": [
+      "epoch",
+      "lr",
+      "train_loss",
+      "val_loss",
+      "train_r2",
+      "val_r2",
+      "val_mae_pm",
+      "r2_1h",
+      "r2_3h",
+      "r2_6h",
+      "r2_12h",
+      "r2_24h",
+      "mae_1h",
+      "mae_3h",
+      "mae_6h",
+      "mae_12h",
+      "mae_24h"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "epoch": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 20.0
+      },
+      "lr": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.000152,
+        "max": 0.0008
+      },
+      "train_loss": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.026167,
+        "max": 0.0499
+      },
+      "val_loss": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.030914,
+        "max": 0.047218
+      },
+      "train_r2": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.1578,
+        "max": 0.5756
+      },
+      "val_r2": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.2318,
+        "max": 0.5135
+      },
+      "val_mae_pm": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 20.29,
+        "max": 25.96
+      },
+      "r2_1h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.8717,
+        "max": 0.9409
+      },
+      "r2_3h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -1.925,
+        "max": 0.7464
+      },
+      "r2_6h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3881,
+        "max": 0.541
+      },
+      "r2_12h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3498,
+        "max": 0.4709
+      },
+      "r2_24h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3534,
+        "max": 0.408
+      },
+      "mae_1h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 7.15,
+        "max": 12.63
+      },
+      "mae_3h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 13.45,
+        "max": 59.18
+      },
+      "mae_6h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 20.6,
+        "max": 23.93
+      },
+      "mae_12h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 22.99,
+        "max": 25.91
+      },
+      "mae_24h": {
+        "blank": 0,
+        "numeric": 20,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 24.39,
+        "max": 25.5
+      }
+    },
+    "first": [
+      "1",
+      "0.000800",
+      "0.049900",
+      "0.047218",
+      "0.1578",
+      "0.2318",
+      "25.96",
+      "0.8717",
+      "-1.9250",
+      "0.4050",
+      "0.3498",
+      "0.3534",
+      "12.63",
+      "59.18",
+      "23.93",
+      "25.91",
+      "25.50"
+    ],
+    "last": [
+      "20",
+      "0.000152",
+      "0.026167",
+      "0.030999",
+      "0.5756",
+      "0.5105",
+      "20.29",
+      "0.9272",
+      "0.7464",
+      "0.5410",
+      "0.4614",
+      "0.3929",
+      "7.48",
+      "13.45",
+      "20.60",
+      "23.01",
+      "24.45"
+    ],
+    "byte_identical_inventory_paths": [],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_test_set.csv",
+    "sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7",
+    "rows": 8688,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.15,
+        "max": 505.23
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 102.78
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.154,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -3.88888888888889,
+        "max": 46.6111111111111
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 10.3,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -12.45,
+        "max": 28.98
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 369.0,
+        "max": 1844.2
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.0,
+        "max": 1048.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.01,
+        "max": 505.23
+      }
+    },
+    "first": [
+      "4.98",
+      "0.35",
+      "1.0",
+      "10.3",
+      "49.0",
+      "0.05",
+      "475.0",
+      "62.0",
+      "4.98"
+    ],
+    "last": [
+      "3.18",
+      "1.69",
+      "0.663",
+      "22.9955555555556",
+      "50.575",
+      "12.18",
+      "421.5",
+      "100.6",
+      "5.3"
+    ],
+    "byte_identical_inventory_paths": [
+      "mlops/data/multisensor_test_set.csv",
+      "mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_test_set.csv",
+      "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_test_set.csv"
+    ],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_training_set.csv",
+    "sha256": "ea25b2cab7641bebcfc084bb8c75af48bc96c82382733d68c9f38dfbd9b4d9b3",
+    "rows": 103541,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 796.34
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 225.52
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.15,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -17.0744444444444,
+        "max": 43.2222222222222
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -49.67,
+        "max": 29.33
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 353.0,
+        "max": 2967.5
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 1089.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 597.56
+      }
+    },
+    "first": [
+      "22.07",
+      "3.98",
+      "0.772",
+      "17.69",
+      "49.82",
+      "7.08",
+      "609.8",
+      "138.4",
+      "18.3"
+    ],
+    "last": [
+      "13.52",
+      "0.36",
+      "0.66",
+      "20.8144444444444",
+      "70.7",
+      "15.29",
+      "408.3",
+      "98.5",
+      "9.7"
+    ],
+    "byte_identical_inventory_paths": [
+      "mlops/data/multisensor_train_set.csv",
+      "mlops/data/multisensor_training_set.csv",
+      "mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_training_set.csv",
+      "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_training_set.csv"
+    ],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-fixed/v5/training_history.csv",
+    "sha256": "be58112d58d9d3b405aed897fde8ca51d613b1a4ebf8e89c9f13447e73332fa3",
+    "rows": 25,
+    "columns": [
+      "epoch",
+      "lr",
+      "train_loss",
+      "val_loss",
+      "train_r2",
+      "val_r2",
+      "val_mae_pm",
+      "r2_1h",
+      "r2_3h",
+      "r2_6h",
+      "r2_12h",
+      "r2_24h",
+      "mae_1h",
+      "mae_3h",
+      "mae_6h",
+      "mae_12h",
+      "mae_24h"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "epoch": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 25.0
+      },
+      "lr": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.4e-05,
+        "max": 0.001
+      },
+      "train_loss": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.023595,
+        "max": 0.038045
+      },
+      "val_loss": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.018181,
+        "max": 0.021313
+      },
+      "train_r2": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3176,
+        "max": 0.5683
+      },
+      "val_r2": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.5132,
+        "max": 0.5617
+      },
+      "val_mae_pm": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 14.87,
+        "max": 15.56
+      },
+      "r2_1h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.8586,
+        "max": 0.9228
+      },
+      "r2_3h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.7367,
+        "max": 0.8012
+      },
+      "r2_6h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.5816,
+        "max": 0.6416
+      },
+      "r2_12h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.4284,
+        "max": 0.5064
+      },
+      "r2_24h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.4287,
+        "max": 0.4577
+      },
+      "mae_1h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.71,
+        "max": 8.6
+      },
+      "mae_3h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 9.34,
+        "max": 11.3
+      },
+      "mae_6h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 14.14,
+        "max": 14.96
+      },
+      "mae_12h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 16.52,
+        "max": 17.21
+      },
+      "mae_24h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 17.55,
+        "max": 18.23
+      }
+    },
+    "first": [
+      "1",
+      "0.001000",
+      "0.038045",
+      "0.021313",
+      "0.3176",
+      "0.5132",
+      "15.56",
+      "0.8586",
+      "0.7367",
+      "0.5816",
+      "0.4284",
+      "0.4388",
+      "8.60",
+      "11.30",
+      "14.92",
+      "17.21",
+      "17.66"
+    ],
+    "last": [
+      "25",
+      "0.000054",
+      "0.023595",
+      "0.018244",
+      "0.5683",
+      "0.5584",
+      "14.98",
+      "0.9022",
+      "0.7698",
+      "0.6245",
+      "0.5010",
+      "0.4532",
+      "6.18",
+      "10.05",
+      "14.52",
+      "16.64",
+      "17.56"
+    ],
+    "byte_identical_inventory_paths": [],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining-v5-runtime-aligned/v5/training_history.csv",
+    "sha256": "a52cb88a32567eaa005dc4925bc19a85816f07ad7cd6640e15d1def6500bea7c",
+    "rows": 25,
+    "columns": [
+      "epoch",
+      "lr",
+      "train_loss",
+      "val_loss",
+      "train_r2",
+      "val_r2",
+      "val_mae_pm",
+      "r2_1h",
+      "r2_3h",
+      "r2_6h",
+      "r2_12h",
+      "r2_24h",
+      "mae_1h",
+      "mae_3h",
+      "mae_6h",
+      "mae_12h",
+      "mae_24h"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "epoch": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 25.0
+      },
+      "lr": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.4e-05,
+        "max": 0.001
+      },
+      "train_loss": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.023596,
+        "max": 0.038045
+      },
+      "val_loss": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.018181,
+        "max": 0.021313
+      },
+      "train_r2": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3176,
+        "max": 0.5683
+      },
+      "val_r2": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.5132,
+        "max": 0.5617
+      },
+      "val_mae_pm": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 14.86,
+        "max": 15.56
+      },
+      "r2_1h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.8586,
+        "max": 0.9228
+      },
+      "r2_3h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.7367,
+        "max": 0.8012
+      },
+      "r2_6h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.5816,
+        "max": 0.6416
+      },
+      "r2_12h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.4284,
+        "max": 0.5064
+      },
+      "r2_24h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.4287,
+        "max": 0.4576
+      },
+      "mae_1h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.7,
+        "max": 8.6
+      },
+      "mae_3h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 9.34,
+        "max": 11.3
+      },
+      "mae_6h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 14.14,
+        "max": 14.96
+      },
+      "mae_12h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 16.52,
+        "max": 17.21
+      },
+      "mae_24h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 17.55,
+        "max": 18.23
+      }
+    },
+    "first": [
+      "1",
+      "0.001000",
+      "0.038045",
+      "0.021313",
+      "0.3176",
+      "0.5132",
+      "15.56",
+      "0.8586",
+      "0.7367",
+      "0.5816",
+      "0.4284",
+      "0.4388",
+      "8.60",
+      "11.30",
+      "14.92",
+      "17.21",
+      "17.66"
+    ],
+    "last": [
+      "25",
+      "0.000054",
+      "0.023596",
+      "0.018244",
+      "0.5683",
+      "0.5584",
+      "14.98",
+      "0.9022",
+      "0.7699",
+      "0.6245",
+      "0.5011",
+      "0.4531",
+      "6.18",
+      "10.05",
+      "14.52",
+      "16.64",
+      "17.57"
+    ],
+    "byte_identical_inventory_paths": [],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_test_set.csv",
+    "sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7",
+    "rows": 8688,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.15,
+        "max": 505.23
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 102.78
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.154,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -3.88888888888889,
+        "max": 46.6111111111111
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 10.3,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -12.45,
+        "max": 28.98
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 369.0,
+        "max": 1844.2
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.0,
+        "max": 1048.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.01,
+        "max": 505.23
+      }
+    },
+    "first": [
+      "4.98",
+      "0.35",
+      "1.0",
+      "10.3",
+      "49.0",
+      "0.05",
+      "475.0",
+      "62.0",
+      "4.98"
+    ],
+    "last": [
+      "3.18",
+      "1.69",
+      "0.663",
+      "22.9955555555556",
+      "50.575",
+      "12.18",
+      "421.5",
+      "100.6",
+      "5.3"
+    ],
+    "byte_identical_inventory_paths": [
+      "mlops/data/multisensor_test_set.csv",
+      "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_test_set.csv",
+      "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_test_set.csv"
+    ],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_training_set.csv",
+    "sha256": "ea25b2cab7641bebcfc084bb8c75af48bc96c82382733d68c9f38dfbd9b4d9b3",
+    "rows": 103541,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 796.34
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 225.52
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.15,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -17.0744444444444,
+        "max": 43.2222222222222
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -49.67,
+        "max": 29.33
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 353.0,
+        "max": 2967.5
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 1089.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 597.56
+      }
+    },
+    "first": [
+      "22.07",
+      "3.98",
+      "0.772",
+      "17.69",
+      "49.82",
+      "7.08",
+      "609.8",
+      "138.4",
+      "18.3"
+    ],
+    "last": [
+      "13.52",
+      "0.36",
+      "0.66",
+      "20.8144444444444",
+      "70.7",
+      "15.29",
+      "408.3",
+      "98.5",
+      "9.7"
+    ],
+    "byte_identical_inventory_paths": [
+      "mlops/data/multisensor_train_set.csv",
+      "mlops/data/multisensor_training_set.csv",
+      "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_training_set.csv",
+      "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_training_set.csv"
+    ],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-retraining/v5/training_history.csv",
+    "sha256": "e3792d0d754e8cdecbe7396737608ed6eee646b84fe90fca49505465ba758d6c",
+    "rows": 25,
+    "columns": [
+      "epoch",
+      "lr",
+      "train_loss",
+      "val_loss",
+      "train_r2",
+      "val_r2",
+      "val_mae_pm",
+      "r2_1h",
+      "r2_3h",
+      "r2_6h",
+      "r2_12h",
+      "r2_24h",
+      "mae_1h",
+      "mae_3h",
+      "mae_6h",
+      "mae_12h",
+      "mae_24h"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "epoch": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 25.0
+      },
+      "lr": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.4e-05,
+        "max": 0.001
+      },
+      "train_loss": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.029105,
+        "max": 0.063418
+      },
+      "val_loss": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.022903,
+        "max": 0.04025
+      },
+      "train_r2": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 0.4522
+      },
+      "val_r2": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.2023,
+        "max": 0.4227
+      },
+      "val_mae_pm": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 16.57,
+        "max": 19.5
+      },
+      "r2_1h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.8141,
+        "max": 0.9327
+      },
+      "r2_3h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -2.7232,
+        "max": -2.7232
+      },
+      "r2_6h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.5356,
+        "max": 0.659
+      },
+      "r2_12h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3505,
+        "max": 0.5146
+      },
+      "r2_24h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.3685,
+        "max": 0.4569
+      },
+      "mae_1h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 5.4,
+        "max": 9.64
+      },
+      "mae_3h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 50.97,
+        "max": 50.97
+      },
+      "mae_6h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 13.87,
+        "max": 15.79
+      },
+      "mae_12h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 16.55,
+        "max": 18.59
+      },
+      "mae_24h": {
+        "blank": 0,
+        "numeric": 25,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 17.57,
+        "max": 18.58
+      }
+    },
+    "first": [
+      "1",
+      "0.001000",
+      "0.063418",
+      "0.040250",
+      "0.0000",
+      "0.2023",
+      "19.50",
+      "0.8141",
+      "-2.7232",
+      "0.5356",
+      "0.3505",
+      "0.3685",
+      "9.64",
+      "50.97",
+      "15.79",
+      "18.59",
+      "18.58"
+    ],
+    "last": [
+      "25",
+      "0.000054",
+      "0.029105",
+      "0.022926",
+      "0.4522",
+      "0.4225",
+      "16.60",
+      "0.9061",
+      "-2.7232",
+      "0.6582",
+      "0.5136",
+      "0.4550",
+      "6.10",
+      "50.97",
+      "13.96",
+      "16.61",
+      "17.66"
+    ],
+    "byte_identical_inventory_paths": [],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_test_set.csv",
+    "sha256": "0bdd41bbb28f86f82d74bfdbcf6bd24779b0e1b5b1e2f037b0cae886e9ffaaf7",
+    "rows": 8688,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.15,
+        "max": 505.23
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 102.78
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.154,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -3.88888888888889,
+        "max": 46.6111111111111
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 10.3,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -12.45,
+        "max": 28.98
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 369.0,
+        "max": 1844.2
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 21.0,
+        "max": 1048.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 8688,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.01,
+        "max": 505.23
+      }
+    },
+    "first": [
+      "4.98",
+      "0.35",
+      "1.0",
+      "10.3",
+      "49.0",
+      "0.05",
+      "475.0",
+      "62.0",
+      "4.98"
+    ],
+    "last": [
+      "3.18",
+      "1.69",
+      "0.663",
+      "22.9955555555556",
+      "50.575",
+      "12.18",
+      "421.5",
+      "100.6",
+      "5.3"
+    ],
+    "byte_identical_inventory_paths": [
+      "mlops/data/multisensor_test_set.csv",
+      "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_test_set.csv",
+      "mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_test_set.csv"
+    ],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/multisensor_training_set.csv",
+    "sha256": "ea25b2cab7641bebcfc084bb8c75af48bc96c82382733d68c9f38dfbd9b4d9b3",
+    "rows": 103541,
+    "columns": [
+      "pm_avg",
+      "diff_pm",
+      "r_pm",
+      "temp",
+      "rh",
+      "dew_point",
+      "co2",
+      "gas_proxy",
+      "ref_pm25"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "pm_avg": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 796.34
+      },
+      "diff_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 225.52
+      },
+      "r_pm": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.15,
+        "max": 1.0
+      },
+      "temp": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -17.0744444444444,
+        "max": 43.2222222222222
+      },
+      "rh": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 100.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -49.67,
+        "max": 29.33
+      },
+      "co2": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 353.0,
+        "max": 2967.5
+      },
+      "gas_proxy": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 1089.0
+      },
+      "ref_pm25": {
+        "blank": 0,
+        "numeric": 103541,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -0.11,
+        "max": 597.56
+      }
+    },
+    "first": [
+      "22.07",
+      "3.98",
+      "0.772",
+      "17.69",
+      "49.82",
+      "7.08",
+      "609.8",
+      "138.4",
+      "18.3"
+    ],
+    "last": [
+      "13.52",
+      "0.36",
+      "0.66",
+      "20.8144444444444",
+      "70.7",
+      "15.29",
+      "408.3",
+      "98.5",
+      "9.7"
+    ],
+    "byte_identical_inventory_paths": [
+      "mlops/data/multisensor_train_set.csv",
+      "mlops/data/multisensor_training_set.csv",
+      "mlops/runs/2026-11-30-m1-m3-improvement/verified-run/m1/mlops/data/multisensor_training_set.csv",
+      "mlops/runs/2026-11-30-retraining/m1/mlops/data/multisensor_training_set.csv"
+    ],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  },
+  {
+    "path": "mlops/runs/2026-11-30-source-remediation/verified-run/m1/mlops/data/real_collocation_hourly.csv",
+    "sha256": "2558e212594177ea85b81d2aa5329889275310ddbd2e1ade6137dab8b670917a",
+    "rows": 159648,
+    "columns": [
+      "",
+      "date2",
+      "AQSID",
+      "conc",
+      "sensor_index",
+      "pm2.5_cf_1_a",
+      "pm2.5_cf_1_b",
+      "A_B_Avg",
+      "humidity_a",
+      "temp_Celsius",
+      "dewPoint",
+      "code",
+      "RH",
+      "air_temp",
+      "dew_point"
+    ],
+    "malformed_rows": 0,
+    "stats": {
+      "": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.0,
+        "max": 179879.0
+      },
+      "date2": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 159648,
+        "min": null,
+        "max": null
+      },
+      "AQSID": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 120570113.0,
+        "max": 840518100008.0
+      },
+      "conc": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 0.0,
+        "max": 98.8
+      },
+      "sensor_index": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 6008.0,
+        "max": 178279.0
+      },
+      "pm2.5_cf_1_a": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.502,
+        "max": 352.3
+      },
+      "pm2.5_cf_1_b": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.501,
+        "max": 336.332
+      },
+      "A_B_Avg": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 1.507,
+        "max": 344.316
+      },
+      "humidity_a": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": 8.633,
+        "max": 100.0
+      },
+      "temp_Celsius": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -17.1294444444444,
+        "max": 50.1805555555556
+      },
+      "dewPoint": {
+        "blank": 0,
+        "numeric": 159648,
+        "nonfinite": 0,
+        "text": 0,
+        "min": -26.0544444444444,
+        "max": 33.3889555555556
+      },
+      "code": {
+        "blank": 0,
+        "numeric": 0,
+        "nonfinite": 0,
+        "text": 159648,
+        "min": null,
+        "max": null
+      },
+      "RH": {
+        "blank": 0,
+        "numeric": 158338,
+        "nonfinite": 0,
+        "text": 1310,
+        "min": 8.29535742684975,
+        "max": 100.0
+      },
+      "air_temp": {
+        "blank": 0,
+        "numeric": 158923,
+        "nonfinite": 0,
+        "text": 725,
+        "min": -16.3333333333333,
+        "max": 41.0
+      },
+      "dew_point": {
+        "blank": 0,
+        "numeric": 158340,
+        "nonfinite": 0,
+        "text": 1308,
+        "min": -22.2,
+        "max": 29.4
+      }
+    },
+    "first": [
+      "1",
+      "2021-01-01",
+      "121150013",
+      "19.1",
+      "16317",
+      "42.829",
+      "42.688",
+      "42.7585",
+      "59.466",
+      "26.8333333333333",
+      "18.7265333333333",
+      "722115-12871",
+      "71.3238103301944",
+      "23.3",
+      "17.8"
+    ],
+    "last": [
+      "179879",
+      "2023-08-27 23:00:00",
+      "482010046",
+      "13.7",
+      "166421",
+      "17.438",
+      "18.874",
+      "18.156",
+      "17.033",
+      "44.4255555555556",
+      "27.8321555555556",
+      "720594-00188",
+      "21.3198881650304",
+      "40",
+      "14"
+    ],
+    "byte_identical_inventory_paths": [
+      "mlops/data/real_collocation_hourly.csv"
+    ],
+    "method": "all_cells_parsed_and_summarized_not_manual_row_read"
+  }
+]

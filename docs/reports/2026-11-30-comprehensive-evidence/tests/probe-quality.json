@@ -1,0 +1,36 @@
+{
+  "probe": "quality",
+  "status": "completed",
+  "result": [
+    {
+      "case": 0,
+      "metrics": {
+        "val_r2": 0.41,
+        "horizon_r2": {
+          "+1h": 0.75,
+          "+3h": 0.7,
+          "+6h": 0.46,
+          "+12h": 0.4,
+          "+24h": 0.25
+        },
+        "recon_err": 0.01
+      },
+      "original_test_returned_successfully": true
+    },
+    {
+      "case": 1,
+      "metrics": {
+        "val_r2": Infinity,
+        "horizon_r2": {
+          "+1h": Infinity,
+          "+3h": Infinity,
+          "+6h": Infinity,
+          "+12h": Infinity,
+          "+24h": Infinity
+        },
+        "recon_err": -Infinity
+      },
+      "original_test_returned_successfully": true
+    }
+  ]
+}

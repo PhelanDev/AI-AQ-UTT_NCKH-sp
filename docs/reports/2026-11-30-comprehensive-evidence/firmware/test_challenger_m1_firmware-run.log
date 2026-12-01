@@ -1,0 +1,50 @@
+================================================================================
+CHALLENGER 1: EMPIRICAL ADVERSARIAL STRESS TEST FOR M1 C++ FIRMWARE
+================================================================================
+
+[CHALLENGE 1: Fine Sweep of RH around 60% (55.0% to 65.0%, step 0.05%)]
+ -> Case 1 [PM=150, CO2=600 (Spec Benchmark)]:
+    Steps: 201, Start: 139.41, End: 119.07 ug/m3
+    Max step delta: 0.1337 ug/m3 at RH=64.95% -> 65.00%
+    PASS (Max delta < 2.0 ug/m3)
+ -> Case 2 [PM=50, CO2=400 (Clean Ambient)]:
+    Steps: 201, Start: 45.74, End: 37.56 ug/m3
+    Max step delta: 0.0538 ug/m3 at RH=64.95% -> 65.00%
+    PASS (Max delta < 2.0 ug/m3)
+ -> Case 3 [PM=25, CO2=500 (Low PM / Cool)]:
+    Steps: 201, Start: 23.32, End: 19.75 ug/m3
+    Max step delta: 0.0239 ug/m3 at RH=64.95% -> 65.00%
+    PASS (Max delta < 2.0 ug/m3)
+ -> Case 4 [PM=300, CO2=700 (High Pollution)]:
+    Steps: 201, Start: 281.69, End: 246.51 ug/m3
+    Max step delta: 0.2312 ug/m3 at RH=64.95% -> 65.00%
+    PASS (Max delta < 2.0 ug/m3)
+ -> Case 5 [PM=500, CO2=650 (Extreme Ambient)]:
+    Steps: 201, Start: 467.02, End: 403.65 ug/m3
+    Max step delta: 0.4164 ug/m3 at RH=64.95% -> 65.00%
+    PASS (Max delta < 2.0 ug/m3)
+
+[CHALLENGE 2: Extended Sweep RH 50.0% to 75.0% (step 0.05%)]
+ -> Extended PM=150, CO2=600: Max step delta = 0.1401 ug/m3 at RH=67.90% -> 67.95%
+    PASS (Extended max delta < 2.0 ug/m3)
+
+[CHALLENGE 3: Smoke Discrimination & Gate Activation (CO2 >= 800)]
+ -> Fog C-factor:   0.2500 (Target <= 0.65)
+ -> Smoke C-factor: 0.9961 (Target >= 0.85)
+    PASS: Fog discrimination verified
+    PASS: Smoke discrimination verified
+ -> Gate check at CO2=800, RH=40%: pred=99.3264, expected=25.0975 (delta=74.228905)
+    FAIL: Gate did not open fully (w_del != 1.0)!
+
+[CHALLENGE 4: Extreme Temperature, Gas, PM, and Humidity Invariants]
+ -> Tested 1764 combinatorial extreme points:
+    NaNs: 0, Infs: 0, C out of [0.25, 1.05]: 0
+    PASS: Strict numerical stability under all extreme inputs
+
+[CHALLENGE 5: Zero-Heap Allocation Check]
+ -> 10,000 inferences executed. Dynamic heap bytes: 0, allocations: 0
+    PASS: 0B Dynamic Heap Allocation strictly verified
+
+================================================================================
+OVERALL FIRMWARE VERDICT: REJECT (1 challenge suites FAILED!)
+================================================================================

@@ -4,8 +4,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include <math.h>
 
 #ifdef __cplusplus
+#include <type_traits>
 extern "C" {
 #endif
 
@@ -25,7 +27,22 @@ typedef struct {
     const char *status_msg;// Diagnostics message ("HEALTHY", "ANOMALY", etc.)
 } EdgeDisplayPayload;
 
-// 32-byte packed telemetry packet optimized for PSRAM offline ring buffer
+typedef enum {
+    EDGE_CORRECTION_TINYML = 0,
+    EDGE_CORRECTION_RAW_DEGRADED = 1,
+    EDGE_CORRECTION_UNAVAILABLE = 2
+} EdgeCorrectionMode;
+
+#define SENSOR_FAULT_PMS1             1U
+#define SENSOR_FAULT_PMS2             2U
+#define SENSOR_FAULT_SHT40            4U
+#define SENSOR_FAULT_CO2              8U
+#define SENSOR_FAULT_GAS             16U
+#define SENSOR_FAULT_BURST           32U
+#define SENSOR_FAULT_NUMBER          64U
+#define SENSOR_FAULT_CLOCK          128U
+
+// RTC-retained record, including nullable channels and their quality metadata.
 #pragma pack(push, 1)
 typedef struct {
     uint32_t timestamp;      // 4 bytes: Unix epoch or boot timestamp
@@ -38,13 +55,23 @@ typedef struct {
     uint16_t aqi;            // 2 bytes: VN-AQI (0..500)
     uint8_t anomaly_code;    // 1 byte: TinyML anomaly code
     uint8_t flags;           // 1 byte: Connectivity & health flags
+    float pm10_raw;
+    float gas_proxy;
+    uint16_t sensor_faults;
+    uint8_t correction_mode;
+    uint8_t schema_version;
 } EdgeTelemetryPacket;
 #pragma pack(pop)
 
-// Compile-time assertion for 32-byte packet
+// 128 records consume 5632 bytes of the 8 KiB RTC slow memory.
 #ifdef __cplusplus
-static_assert(sizeof(EdgeTelemetryPacket) == 32, "EdgeTelemetryPacket must be exactly 32 bytes for PSRAM storage");
+static_assert(sizeof(EdgeTelemetryPacket) == 44, "RTC telemetry record layout changed");
+static_assert(std::is_trivially_default_constructible<EdgeTelemetryPacket>::value,
+              "RTC telemetry record must not run a startup constructor");
 #endif
+
+// Initialize a new packet explicitly; never apply this to retained ring-buffer data.
+void edge_telemetry_packet_init(EdgeTelemetryPacket *pkt);
 
 // ============================================================================
 // Telemetry Packet Bitwise Flags (Connectivity & Store-and-Forward Status)
@@ -113,14 +140,14 @@ int mqtt_format_telemetry_json(const EdgeTelemetryPacket *pkt, char *out_json, s
 // Offline Circular Ring Buffer (Fault-Tolerant RTC Slow Memory Storage)
 // ============================================================================
 
-#define OFFLINE_RINGBUF_CAPACITY 128 // 128 * 32B = 4KB an toàn trong RTC Slow Memory (8KB)
+#define OFFLINE_RINGBUF_CAPACITY 128 // 5632-byte RTC queue; bounded overflow drops oldest and counts it.
 
 typedef bool (*mqtt_transport_send_fn)(const char *topic, const char *json_payload, size_t len);
 void mqtt_set_transport_sender(mqtt_transport_send_fn fn);
 bool mqtt_send_telemetry_packet(const EdgeTelemetryPacket *pkt, const char *topic);
 
 /**
- * @brief Pushes a 32-byte telemetry packet into the static offline ring buffer.
+ * @brief Pushes a 44-byte telemetry packet into the static offline ring buffer.
  *
  * @param pkt Packet to insert.
  * @return true if pushed successfully; false if ring buffer is full.
@@ -128,7 +155,7 @@ bool mqtt_send_telemetry_packet(const EdgeTelemetryPacket *pkt, const char *topi
 bool offline_ringbuf_push(const EdgeTelemetryPacket *pkt);
 
 /**
- * @brief Pushes a 32-byte telemetry packet into the static offline ring buffer.
+ * @brief Pushes a 44-byte telemetry packet into the static offline ring buffer.
  * If buffer is full, automatically drops the oldest sample (FIFO circular overwrite)
  * and increments dropped counter to maintain newest time series history.
  *
@@ -138,12 +165,16 @@ bool offline_ringbuf_push(const EdgeTelemetryPacket *pkt);
 bool offline_ringbuf_push_overwrite(const EdgeTelemetryPacket *pkt);
 
 /**
- * @brief Pops the oldest 32-byte telemetry packet from the static offline ring buffer (FIFO).
+ * @brief Pops the oldest 44-byte telemetry packet from the static offline ring buffer (FIFO).
  *
  * @param out_pkt Destination packet buffer.
  * @return true if an item was popped; false if buffer is empty.
  */
 bool offline_ringbuf_pop(EdgeTelemetryPacket *out_pkt);
+// Read without removing. Call pop only after an acknowledged send.
+bool offline_ringbuf_peek(EdgeTelemetryPacket *out_pkt);
+// Rebase only unsynchronized records after the first successful UTC sync.
+void offline_ringbuf_sync_clock(uint32_t before_sync, uint32_t after_sync);
 
 /**
  * @brief Returns the number of packets currently stored in the ring buffer.
