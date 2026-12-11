@@ -61,6 +61,7 @@ external_refs/
 pi/data/*.sqlite3
 pi/data/*.sqlite3-wal
 pi/data/*.sqlite3-shm
+pi/data/txt/*.txt
 
 # Pytest temp scratch folders if ever created inside checkout
 pytest-of-*/

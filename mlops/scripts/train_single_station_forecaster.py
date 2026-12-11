@@ -209,6 +209,48 @@ def split_pooled_stations_chronological(stations, gap_hours: int = 48):
     return splits
 
 
+def _split_range_metadata(times):
+    times = np.asarray(times, dtype=np.float64)
+    if len(times) == 0:
+        return [None, None, 0]
+    return [
+        datetime.fromtimestamp(float(times[0]), HANOI_TZ).isoformat(),
+        datetime.fromtimestamp(float(times[-1]), HANOI_TZ).isoformat(),
+        int(len(times)),
+    ]
+
+
+def _concatenate_window_folds(parts, fold_name):
+    nonempty = []
+    for X_part, Y_part in parts:
+        if len(X_part) == 0:
+            continue
+        if len(X_part) != len(Y_part):
+            raise ValueError(f"Fold {fold_name} has mismatched input and target windows")
+        nonempty.append((X_part, Y_part))
+    if not nonempty:
+        raise ValueError(f"Required global fold {fold_name} has 0 windows")
+    return (np.concatenate([part[0] for part in nonempty], axis=0),
+            np.concatenate([part[1] for part in nonempty], axis=0))
+
+
+def compute_normalizer_bounds(X_tr):
+    X_tr = np.asarray(X_tr, dtype=np.float32)
+    if X_tr.ndim != 3 or X_tr.shape[-1] != 9 or X_tr.shape[0] == 0:
+        raise ValueError(f"Expected nonempty training features with shape (N, 24, 9), got {X_tr.shape}")
+    feat_min = X_tr.min(axis=(0, 1)).astype(np.float32)
+    feat_max = X_tr.max(axis=(0, 1)).astype(np.float32)
+    feat_min[0] = 0.0
+    feat_min[5:9] = -1.0
+    feat_max[5:9] = 1.0
+    constant = feat_max <= feat_min
+    feat_max[constant] = feat_min[constant] + 1.0
+    if (not np.all(np.isfinite(feat_min)) or not np.all(np.isfinite(feat_max))
+            or not np.all(feat_max > feat_min)):
+        raise ValueError("Invalid single-station normalizer bounds")
+    return feat_min, feat_max
+
+
 def _train_and_export_staged(epochs: int, hidden_size: int, seed: int, artifact_paths):
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -222,8 +264,7 @@ def _train_and_export_staged(epochs: int, hidden_size: int, seed: int, artifact_
     for sid, (times, vals) in stations.items():
         sp = pooled_splits[sid]
         split_ranges[sid] = {
-            k: [datetime.fromtimestamp(float(t[0]), HANOI_TZ).isoformat(),
-                datetime.fromtimestamp(float(t[-1]), HANOI_TZ).isoformat(), int(len(t))]
+            k: _split_range_metadata(t)
             for k, (t, _) in sp.items()
         }
         for k in folds:
@@ -235,18 +276,14 @@ def _train_and_export_staged(epochs: int, hidden_size: int, seed: int, artifact_
                 hanoi_test[0].append(xk)
                 hanoi_test[1].append(yk)
 
-    X_tr, Y_tr = np.concatenate(folds["train"][0]), np.concatenate(folds["train"][1])
-    X_va, Y_va = np.concatenate(folds["val"][0]), np.concatenate(folds["val"][1])
-    X_ca, Y_ca = np.concatenate(folds["calib"][0]), np.concatenate(folds["calib"][1])
-    X_te, Y_te = np.concatenate(folds["test"][0]), np.concatenate(folds["test"][1])
-    X_hn, Y_hn = np.concatenate(hanoi_test[0]), np.concatenate(hanoi_test[1])
+    X_tr, Y_tr = _concatenate_window_folds(zip(folds["train"][0], folds["train"][1]), "train")
+    X_va, Y_va = _concatenate_window_folds(zip(folds["val"][0], folds["val"][1]), "val")
+    X_ca, Y_ca = _concatenate_window_folds(zip(folds["calib"][0], folds["calib"][1]), "calib")
+    X_te, Y_te = _concatenate_window_folds(zip(folds["test"][0], folds["test"][1]), "test")
+    X_hn, Y_hn = _concatenate_window_folds(zip(hanoi_test[0], hanoi_test[1]), "hanoi_test")
 
     # Fit scaler strictly on Train; anchor PM2.5 min at 0.0 so ReLU enforces physical >= 0
-    feat_min = X_tr.min(axis=(0, 1)).astype(np.float32)
-    feat_max = X_tr.max(axis=(0, 1)).astype(np.float32)
-    feat_min[0] = 0.0
-    feat_min[5:9] = -1.0
-    feat_max[5:9] = 1.0
+    feat_min, feat_max = compute_normalizer_bounds(X_tr)
     pm_scale = float(max(feat_max[0] - feat_min[0], 1e-6))
 
     X_tr_n = normalize_single_station_features(X_tr, feat_min, feat_max)

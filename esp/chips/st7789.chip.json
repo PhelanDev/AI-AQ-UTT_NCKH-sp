@@ -1,0 +1,26 @@
+{
+  "name": "ST7789 TFT LCD 320x240",
+  "author": "AQ_Lite",
+  "pins": [
+    "VCC",
+    "GND",
+    "BL",
+    "CS",
+    "MOSI",
+    "SCK",
+    "DC",
+    "RST",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "display": {
+    "width": 320,
+    "height": 240
+  }
+}

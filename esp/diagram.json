@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "author": "AQ_Lite",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "flashSize": "16"
+      }
+    },
+    {
+      "type": "chip-st7789",
+      "id": "lcd",
+      "top": -60,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "chip-sht40",
+      "id": "sht40",
+      "top": -170,
+      "left": -370,
+      "attrs": {
+        "temperature": "28.5",
+        "humidity": "84"
+      }
+    },
+    {
+      "type": "chip-sgp41",
+      "id": "sgp41",
+      "top": -70,
+      "left": -370,
+      "attrs": {
+        "sraw_voc": "110",
+        "sraw_nox": "50"
+      }
+    },
+    {
+      "type": "chip-pms7003",
+      "id": "pms1",
+      "top": 30,
+      "left": -370,
+      "attrs": {
+        "pm1_0": "26",
+        "pm2_5": "38",
+        "pm10": "52"
+      }
+    },
+    {
+      "type": "chip-pms7003",
+      "id": "pms2",
+      "top": 150,
+      "left": -370,
+      "attrs": {
+        "pm1_0": "27",
+        "pm2_5": "39",
+        "pm10": "53"
+      }
+    },
+    {
+      "type": "chip-senseair-s8",
+      "id": "s8",
+      "top": 270,
+      "left": -370,
+      "attrs": {
+        "co2": "520"
+      }
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "rgb",
+      "top": 120,
+      "left": 138,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "sht40:VCC", "esp:3V3.1", "red", [ "h185", "v0" ] ],
+    [ "sgp41:VCC", "esp:3V3.1", "red", [ "h185", "v0" ] ],
+    [ "sht40:GND", "esp:GND.1", "black", [ "h20", "v0" ] ],
+    [ "sgp41:GND", "esp:GND.1", "black", [ "h20", "v0" ] ],
+    [ "sht40:SDA", "esp:4", "gold", [ "h165", "v0" ] ],
+    [ "sgp41:SDA", "esp:4", "gold", [ "h165", "v0" ] ],
+    [ "sht40:SCL", "esp:5", "white", [ "h150", "v0" ] ],
+    [ "sgp41:SCL", "esp:5", "white", [ "h150", "v0" ] ],
+
+    [ "pms1:VCC", "esp:5V", "red", [ "h35", "v0" ] ],
+    [ "pms2:VCC", "esp:5V", "red", [ "h35", "v0" ] ],
+    [ "s8:VCC", "esp:5V", "red", [ "h35", "v0" ] ],
+    [ "pms1:GND", "esp:GND.1", "black", [ "h20", "v0" ] ],
+    [ "pms2:GND", "esp:GND.1", "black", [ "h20", "v0" ] ],
+    [ "s8:GND", "esp:GND.1", "black", [ "h20", "v0" ] ],
+
+    [ "pms1:SET", "esp:6", "orange", [ "h135", "v0" ] ],
+    [ "pms2:SET", "esp:6", "orange", [ "h135", "v0" ] ],
+    [ "pms1:TX", "esp:17", "green", [ "h120", "v0" ] ],
+    [ "pms1:RX", "esp:18", "blue", [ "h110", "v0" ] ],
+    [ "pms2:TX", "esp:15", "limegreen", [ "h100", "v0" ] ],
+    [ "pms2:RX", "esp:16", "deepskyblue", [ "h90", "v0" ] ],
+    [ "s8:TX", "esp:8", "cyan", [ "h80", "v0" ] ],
+    [ "s8:RX", "esp:9", "purple", [ "h70", "v0" ] ],
+
+    [ "esp:3V3.2", "lcd:VCC", "red", [ "h-12", "v-52", "h220", "v0" ] ],
+    [ "esp:GND.2", "lcd:GND", "black", [ "h70", "v0" ] ],
+    [ "esp:7", "lcd:BL", "orange", [ "h-10", "v205", "h190", "v0" ] ],
+    [ "esp:10", "lcd:CS", "gold", [ "h-18", "v135", "h204", "v0" ] ],
+    [ "esp:11", "lcd:MOSI", "green", [ "h-26", "v131", "h218", "v0" ] ],
+    [ "esp:12", "lcd:SCK", "blue", [ "h-34", "v127", "h232", "v0" ] ],
+    [ "esp:13", "lcd:DC", "violet", [ "h-42", "v123", "h246", "v0" ] ],
+    [ "esp:14", "lcd:RST", "gray", [ "h-50", "v119", "h260", "v0" ] ],
+
+    [ "esp:48", "rgb:DIN", "magenta", [ "h20", "v0" ] ],
+    [ "esp:GND.3", "rgb:VSS", "black", [ "h22", "v0" ] ],
+    [ "esp:5V", "rgb:VDD", "red", [ "h-6", "v62", "h148", "v0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -125,6 +125,53 @@ def test_pooled_station_splits_have_global_chronological_test_gap():
     assert train_times.max() + 48 * 3600 <= test_times.min()
 
 
+def test_empty_station_folds_keep_metadata_and_skip_empty_windows():
+    from mlops.scripts.train_single_station_forecaster import (
+        _concatenate_window_folds,
+        _split_range_metadata,
+        build_contiguous_windows,
+        split_pooled_stations_chronological,
+    )
+
+    origin = 1700000000.0
+    long_times = origin + np.arange(1800, dtype=np.float64) * 3600.0
+    long_values = np.column_stack([np.arange(1800, dtype=np.float32)] * 4)
+    short_times = origin + np.arange(24, dtype=np.float64) * 3600.0
+    short_values = np.column_stack([np.arange(24, dtype=np.float32)] * 4)
+    splits = split_pooled_stations_chronological({
+        "LONG": (long_times, long_values),
+        "HANOI_GROUND": (short_times, short_values),
+    }, gap_hours=48)
+
+    assert _split_range_metadata(splits["HANOI_GROUND"]["calib"][0]) == [None, None, 0]
+    assert _split_range_metadata(splits["HANOI_GROUND"]["test"][0]) == [None, None, 0]
+
+    empty_x, empty_y = build_contiguous_windows(*splits["HANOI_GROUND"]["calib"])
+    valid_x, valid_y = build_contiguous_windows(*splits["LONG"]["train"])
+    X, Y = _concatenate_window_folds(
+        [(empty_x, empty_y), (valid_x, valid_y)], "train")
+    assert X.shape[0] == Y.shape[0] == valid_x.shape[0]
+
+    with pytest.raises(ValueError, match="calib.*0 windows"):
+        _concatenate_window_folds([(empty_x, empty_y)], "calib")
+
+
+def test_normalizer_bounds_expand_constant_channels_to_finite_valid_ranges():
+    from mlops.scripts.train_single_station_forecaster import compute_normalizer_bounds
+
+    X_tr = np.ones((3, 24, 9), dtype=np.float32)
+    X_tr[:, :, 0] = 42.0
+    X_tr[:, :, 1] = 12.5
+    feat_min, feat_max = compute_normalizer_bounds(X_tr)
+
+    assert np.all(np.isfinite(feat_min))
+    assert np.all(np.isfinite(feat_max))
+    assert np.all(feat_max > feat_min)
+    assert feat_min[0] == pytest.approx(0.0)
+    np.testing.assert_allclose(feat_min[5:9], -1.0)
+    np.testing.assert_allclose(feat_max[5:9], 1.0)
+
+
 def test_trained_single_station_artifacts_parity_and_holdout_beats_baselines():
     from pi.single_station_model import SingleStationForecasterNet
 

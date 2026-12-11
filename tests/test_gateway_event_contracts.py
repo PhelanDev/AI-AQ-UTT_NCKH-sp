@@ -1,5 +1,6 @@
 """Event-time contracts for the real gateway (no model or sensor substitutes)."""
 import json
+import threading
 import time
 
 import numpy as np
@@ -188,6 +189,88 @@ def test_http_delivery_ack_and_strict_json(http_gateway):
         with urllib.request.urlopen(base + "/api/" + endpoint) as response:
             json.loads(response.read(), parse_constant=lambda _: pytest.fail("Nonstandard JSON"))
     assert len(server.app_state.store.rows()) == 1
+
+
+def test_http_status_uses_one_consistent_telemetry_snapshot(http_gateway, monkeypatch):
+    import urllib.request
+
+    server, base = http_gateway
+    state = server.app_state
+    original = state.telemetry_snapshot
+    calls = []
+    expected = original()
+    expected.update(data_status="LIVE", timestamp="snapshot-timestamp")
+    calls.clear()
+
+    def snapshot_once():
+        calls.append(1)
+        return dict(expected)
+
+    monkeypatch.setattr(state, "telemetry_snapshot", snapshot_once)
+    with urllib.request.urlopen(base + "/api/status") as response:
+        result = json.loads(response.read())
+
+    assert len(calls) == 1
+    assert result["data_status"] == "LIVE"
+    assert result["active_stations"] == 1
+    assert result["timestamp"] == "snapshot-timestamp"
+
+
+def test_concurrent_http_post_and_status_reads_are_lock_stable(http_gateway):
+    import urllib.request
+
+    class LockCheckedTelemetry(dict):
+        def __init__(self, lock, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self._lock = lock
+
+        def _require_lock(self):
+            assert self._lock._is_owned(), "current_telemetry read without state.lock"
+
+        def __getitem__(self, key):
+            self._require_lock()
+            return super().__getitem__(key)
+
+        def items(self):
+            self._require_lock()
+            return super().items()
+
+    server, base = http_gateway
+    state = server.app_state
+    state.current_telemetry = LockCheckedTelemetry(state.lock, state.current_telemetry)
+    errors = []
+    start = threading.Barrier(8)
+
+    def post_one(index):
+        try:
+            start.wait()
+            body = json.dumps(packet(int(time.time()) - index)).encode()
+            request = urllib.request.Request(
+                base + "/api/telemetry", data=body,
+                headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(request, timeout=3.0) as response:
+                assert json.loads(response.read())["success"] is True
+        except Exception as exc:  # pragma: no cover - assertion is reported below
+            errors.append(exc)
+
+    def get_status():
+        try:
+            start.wait()
+            for _ in range(4):
+                with urllib.request.urlopen(base + "/api/status", timeout=3.0) as response:
+                    result = json.loads(response.read())
+                assert result["data_status"] in {"NO_DATA", "LIVE", "STALE", "SENSOR_FAULT"}
+        except Exception as exc:  # pragma: no cover - assertion is reported below
+            errors.append(exc)
+
+    threads = [threading.Thread(target=post_one, args=(i,)) for i in range(4)]
+    threads += [threading.Thread(target=get_status) for _ in range(4)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=10)
+    assert not any(thread.is_alive() for thread in threads)
+    assert not errors
 
 
 def test_http_cross_origin_write_rejected(http_gateway):

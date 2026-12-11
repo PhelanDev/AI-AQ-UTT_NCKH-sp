@@ -19,12 +19,12 @@
         })();
     </script>
     
-    <!-- Leaflet CSS & JS -->
-    <link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onload="this.onload=null; this.rel='stylesheet'"/>
-    <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onload="window.aqLeafletLoaded=true; window.dispatchEvent(new Event('aq:leaflet-ready'))" onerror="window.aqLeafletFailed=true; window.dispatchEvent(new Event('aq:leaflet-error'))"></script>
-    
-    <!-- Chart.js -->
-    <script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="window.aqChartLoaded=true; window.dispatchEvent(new Event('aq:chart-ready'))" onerror="window.aqChartFailed=true; window.dispatchEvent(new Event('aq:chart-error'))"></script>
+    <!-- Leaflet CSS & JS (bundled locally for offline Pi hotspot) -->
+    <link rel="stylesheet" href="/vendor/leaflet.css"/>
+    <script defer src="/vendor/leaflet.js" onload="window.aqLeafletLoaded=true; window.dispatchEvent(new Event('aq:leaflet-ready'))" onerror="window.aqLeafletFailed=true; window.dispatchEvent(new Event('aq:leaflet-error'))"></script>
+
+    <!-- Chart.js (bundled locally for offline Pi hotspot) -->
+    <script defer src="/vendor/chart.umd.min.js" onload="window.aqChartLoaded=true; window.dispatchEvent(new Event('aq:chart-ready'))" onerror="window.aqChartFailed=true; window.dispatchEvent(new Event('aq:chart-error'))"></script>
 
     <style>
         /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · mobile-ergonomics: passed · web-guidelines: verified */
@@ -54,6 +54,16 @@
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
+            /* Màu vùng nội bộ & huy hiệu cảnh báo y tế */
+            --bg-inset: #161924;
+            --bg-inset-soft: #1B2030;
+            --advisory-accent: var(--text-muted);
+            --advisory-text: var(--text-muted);
+            --advisory-soft: rgba(148, 163, 184, 0.14);
+            --advisory-border: rgba(148, 163, 184, 0.30);
+            --advisory-alert-bg: rgba(249, 115, 22, 0.12);
+            --advisory-alert-border: rgba(249, 115, 22, 0.32);
+
             /* Bảng màu VN-AQI ngữ nghĩa theo QCVN 05:2023/BTNMT */
             --aqi-good: #10B981;
             --aqi-moderate: #F59E0B;
@@ -69,6 +79,12 @@
             --bg-surface: #F8FAFC;
             --bg-card: #FFFFFF;
             --bg-card-hover: #F1F5F9;
+            --bg-inset: #F1F5F9;
+            --bg-inset-soft: #F8FAFC;
+            --advisory-soft: rgba(100, 116, 139, 0.12);
+            --advisory-border: rgba(100, 116, 139, 0.25);
+            --advisory-alert-bg: rgba(249, 115, 22, 0.08);
+            --advisory-alert-border: rgba(249, 115, 22, 0.28);
             --border-hairline: rgba(15, 23, 42, 0.08);
             --border-subtle: rgba(15, 23, 42, 0.14);
             --border-focus: rgba(15, 23, 42, 0.25);
@@ -88,6 +104,12 @@
                 --bg-surface: #F8FAFC;
                 --bg-card: #FFFFFF;
                 --bg-card-hover: #F1F5F9;
+                --bg-inset: #F1F5F9;
+                --bg-inset-soft: #F8FAFC;
+                --advisory-soft: rgba(100, 116, 139, 0.12);
+                --advisory-border: rgba(100, 116, 139, 0.25);
+                --advisory-alert-bg: rgba(249, 115, 22, 0.08);
+                --advisory-alert-border: rgba(249, 115, 22, 0.28);
                 --border-hairline: rgba(15, 23, 42, 0.08);
                 --border-subtle: rgba(15, 23, 42, 0.14);
                 --border-focus: rgba(15, 23, 42, 0.25);
@@ -109,7 +131,7 @@
         }
 
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
             width: 100%;
             max-width: 100vw;
         }
@@ -1075,6 +1097,346 @@
                 font-size: 0.7rem;
             }
         }
+
+        /* Hallmark · component: health-advisory-card · genre: modern-minimal · theme: monochrome-lab · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+        .health-advisory-card {
+            --advisory-gap: 16px;
+            --advisory-panel-gap: 12px;
+            --advisory-inset: 14px;
+            margin: 0;
+            padding: 18px 20px;
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            background: var(--bg-card);
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+        .health-advisory-card[data-ready="true"] {
+            background: radial-gradient(circle at 96% 8%, var(--advisory-soft, rgba(16, 185, 129, 0.10)) 0%, transparent 52%), var(--bg-card);
+            border-color: var(--advisory-border, var(--border-hairline));
+        }
+        .health-advisory-card[data-level="none"][data-ready="true"] {
+            --advisory-accent: var(--aqi-good);
+            --advisory-text: var(--aqi-good);
+            --advisory-soft: rgba(16, 185, 129, 0.12);
+            --advisory-border: rgba(16, 185, 129, 0.28);
+        }
+        .health-advisory-card[data-level="info"] {
+            --advisory-accent: var(--aqi-moderate);
+            --advisory-text: #B45309;
+            --advisory-soft: rgba(245, 158, 11, 0.12);
+            --advisory-border: rgba(245, 158, 11, 0.30);
+        }
+        :root:not([data-theme="light"]) .health-advisory-card[data-level="info"] {
+            --advisory-text: var(--aqi-moderate);
+        }
+        .health-advisory-card[data-level="advisory"] {
+            --advisory-accent: var(--aqi-unhealthy-sensitive);
+            --advisory-text: var(--aqi-unhealthy-sensitive);
+            --advisory-soft: rgba(249, 115, 22, 0.12);
+            --advisory-border: rgba(249, 115, 22, 0.32);
+        }
+        .health-advisory-card[data-level="warning"] {
+            --advisory-accent: var(--aqi-unhealthy);
+            --advisory-text: var(--aqi-unhealthy);
+            --advisory-soft: rgba(239, 68, 68, 0.12);
+            --advisory-border: rgba(239, 68, 68, 0.34);
+        }
+        .health-advisory-card[data-level="high"] {
+            --advisory-accent: var(--aqi-very-unhealthy);
+            --advisory-text: var(--aqi-very-unhealthy);
+            --advisory-soft: rgba(168, 85, 247, 0.12);
+            --advisory-border: rgba(168, 85, 247, 0.34);
+        }
+        .health-advisory-card[data-level="critical"] {
+            --advisory-accent: var(--aqi-hazardous);
+            --advisory-text: var(--aqi-unhealthy);
+            --advisory-soft: rgba(127, 29, 29, 0.16);
+            --advisory-border: rgba(239, 68, 68, 0.38);
+        }
+        .advisory-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--advisory-panel-gap) var(--advisory-gap);
+            margin-bottom: var(--advisory-gap);
+            padding-bottom: var(--advisory-gap);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .advisory-header > div {
+            flex: 1 1 28rem;
+            min-width: 0;
+        }
+        .advisory-title {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            line-height: 1.3;
+            margin: 0;
+        }
+        .advisory-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        .advisory-tier-badge,
+        .advisory-respiratory-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            min-height: 32px;
+            max-width: 100%;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.72rem;
+            line-height: 1.4;
+            letter-spacing: 0.02em;
+            text-align: center;
+            background: var(--advisory-soft, rgba(148, 163, 184, 0.14));
+            color: var(--advisory-text, var(--text-muted));
+            border: 1px solid var(--advisory-border, var(--border-hairline));
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .advisory-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: var(--advisory-gap);
+            align-items: stretch;
+        }
+        .advisory-panel {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--advisory-panel-gap);
+        }
+        .advisory-summary {
+            font-size: 0.90rem;
+            line-height: 1.5;
+            color: var(--text-heading);
+            font-weight: 500;
+        }
+        .advisory-kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--advisory-panel-gap);
+        }
+        .advisory-kpi-box {
+            padding: 12px var(--advisory-inset);
+            border-radius: 8px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border-hairline);
+            min-width: 0;
+        }
+        .advisory-kpi-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            display: block;
+        }
+        .advisory-kpi-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            font-variant-numeric: tabular-nums;
+            margin-top: 2px;
+        }
+        .advisory-kpi-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+        .advisory-scale-track {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            grid-auto-rows: 1fr;
+            gap: 6px;
+        }
+        .advisory-scale-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            min-height: 32px;
+            text-align: center;
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 0.70rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--text-muted);
+            background: var(--bg-inset);
+            border: 1px solid var(--border-hairline);
+            opacity: 0.58;
+            transition: opacity 0.2s ease, border-color 0.2s ease;
+            white-space: normal;
+        }
+        .advisory-scale-seg.is-active {
+            opacity: 1;
+            color: var(--text-heading);
+            border-color: var(--seg-color, var(--advisory-accent));
+            box-shadow: inset 0 -2px 0 var(--seg-color, var(--advisory-accent));
+        }
+        .advisory-alerts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .advisory-alerts-list[hidden] {
+            display: none;
+        }
+        .advisory-alert-item {
+            font-size: 0.80rem;
+            line-height: 1.45;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--advisory-alert-bg);
+            border: 1px solid var(--advisory-alert-border);
+            color: var(--text-body);
+        }
+        .advisory-audience-card {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            min-width: 0;
+            background: var(--bg-inset);
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            padding: var(--advisory-inset);
+        }
+        .advisory-audience-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .advisory-audience-text {
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: var(--text-body);
+        }
+        /* Hallmark · component: respiratory-advisory · genre: modern-minimal · theme: monochrome-lab
+         * pre-emit critique: P4 H4 E4 S5 R5 V4 · informational card; inherits dashboard tokens */
+        .advisory-respiratory-card {
+            grid-column: 1 / -1;
+            min-width: 0;
+            padding: var(--advisory-inset);
+            padding-inline-start: calc(var(--advisory-inset) - 2px);
+            border: 1px solid var(--advisory-border);
+            border-inline-start: 3px solid var(--advisory-accent);
+            border-radius: 8px;
+            background: var(--bg-inset);
+        }
+        .advisory-respiratory-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--advisory-panel-gap) var(--advisory-gap);
+            margin-bottom: var(--advisory-panel-gap);
+        }
+        .advisory-respiratory-heading {
+            display: flex;
+            flex: 1 1 24rem;
+            align-items: flex-start;
+            gap: 10px;
+            min-width: 0;
+        }
+        .advisory-respiratory-heading .advisory-subtitle {
+            color: var(--text-body);
+        }
+        .advisory-respiratory-icon {
+            flex: 0 0 20px;
+            margin-top: 2px;
+            color: var(--text-body);
+        }
+        .advisory-respiratory-title {
+            margin: 0;
+            min-width: 0;
+            color: var(--text-heading);
+            font-size: 0.86rem;
+            font-weight: 700;
+            font-style: normal;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+        .advisory-respiratory-status {
+            color: var(--text-body);
+        }
+        .advisory-respiratory-body {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--advisory-panel-gap) var(--advisory-gap);
+        }
+        .advisory-respiratory-body > div {
+            min-width: 0;
+        }
+        .advisory-respiratory-body p + p {
+            margin-top: 8px;
+        }
+        .advisory-respiratory-forecast {
+            padding-inline-start: 10px;
+            border-inline-start: 2px solid var(--advisory-accent);
+        }
+        .advisory-respiratory-urgent {
+            color: var(--text-heading);
+            font-weight: 600;
+        }
+        .advisory-footnote {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-top: var(--advisory-gap);
+        }
+        .advisory-footnote p + p {
+            margin-top: 6px;
+        }
+        .advisory-footnote a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--text-body);
+            text-underline-offset: 3px;
+            white-space: nowrap;
+        }
+        .advisory-footnote a:hover {
+            color: var(--text-heading);
+        }
+        .advisory-footnote a:focus-visible {
+            outline: 2px solid var(--text-heading);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+        .advisory-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 16px;
+        }
+        @media (min-width: 861px) {
+            .advisory-respiratory-body {
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            }
+        }
+        @media (max-width: 48rem) {
+            .advisory-respiratory-body { font-size: 1rem; }
+        }
+        @media (max-width: 860px) {
+            .advisory-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .health-advisory-card {
+                --advisory-inset: 12px;
+                padding: 14px 12px;
+            }
+            .advisory-kpi-strip { grid-template-columns: 1fr; }
+            .advisory-scale-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
     </style>
 </head>
 <body>
@@ -1098,10 +1460,6 @@
             </div>
             
             <div class="header-controls">
-                <div class="telemetry-indicator">
-                    <div class="indicator-dot"></div>
-                    <span>TRỰC TUYẾN • 15 PHÚT/LẦN</span>
-                </div>
                 <button class="btn-theme-toggle" id="btnThemeToggle" onclick="cycleThemeMode()" title="Chuyển chế độ hiển thị (Sáng / Tối / Tự động)" aria-label="Chuyển chế độ hiển thị">
                     <svg id="iconThemeSystem" class="theme-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>
@@ -1142,7 +1500,7 @@
                 </div>
                 <div class="card-big-value">
                     <span id="valVnAqi">--</span>
-                    <span class="card-unit" title="Thang đo chất lượng không khí VN-AQI theo QCVN 05:2023/BTNMT">Điểm AQI (Chuẩn VN-AQI)</span>
+                    <span class="card-unit" title="Thang đo chất lượng không khí US-EPA AQI (IQAir 2024)">Điểm AQI (Chuẩn US-EPA / IQAir)</span>
                 </div>
                 <div class="card-sparkline-box">
                     <svg class="sparkline-svg" id="sparklineAqi" viewBox="0 0 120 24" preserveAspectRatio="none"></svg>
@@ -1193,7 +1551,7 @@
             <div class="card">
                 <div class="card-header-row">
                     <span class="card-title">Khí CO₂ & Hợp Chất Khí (VOC)</span>
-                    <span class="sensor-tag">Chưa lắp cảm biến khí</span>
+                    <span class="sensor-tag">SenseAir S8 • SGP41</span>
                 </div>
                 <div class="card-big-value">
                     <span id="valCo2">--</span>
@@ -1204,6 +1562,101 @@
                 </div>
                 <div class="card-footer-row">
                     <span>Chỉ số VOC: <strong id="valGasProxy" style="color: var(--text-heading);">--</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Health Advisory Card: WHO AQG 2021 references + US-EPA AQI guidance -->
+        <section class="card health-advisory-card" id="cardHealthAdvisory" data-level="none" data-ready="false" aria-live="polite">
+            <div class="advisory-header">
+                <div>
+                    <h2 class="advisory-title">Cảnh Báo Y Tế &amp; Khuyến Nghị Cộng Đồng</h2>
+                    <div class="advisory-subtitle">US-AQI tham khảo từ PM2.5 tại trạm và dự báo AI; đối chiếu khuyến nghị WHO AQG 2021.</div>
+                </div>
+                <span class="advisory-tier-badge" id="advisoryTierBadge">Chưa đủ dữ liệu</span>
+            </div>
+
+            <div class="advisory-grid">
+                <div class="advisory-panel">
+                    <div class="advisory-summary" id="advisorySummaryText">
+                        Tổng hợp nồng độ PM2.5 tại trạm và xu hướng dự báo 24 giờ cho khu vực Triều Khúc.
+                    </div>
+
+                    <div class="advisory-kpi-strip">
+                        <div class="advisory-kpi-box">
+                            <span class="advisory-kpi-label">PM2.5 hiện tại</span>
+                            <div class="advisory-kpi-value" id="advPm25Val">-- µg/m³</div>
+                            <div class="advisory-kpi-sub" id="advWhoRatio">Chưa có số đo để tham khảo.</div>
+                        </div>
+                        <div class="advisory-kpi-box">
+                            <span class="advisory-kpi-label">WHO AQG 2021 · trung bình 24h</span>
+                            <div class="advisory-kpi-value">PM2.5: 15 µg/m³</div>
+                            <div class="advisory-kpi-sub">PM10: 45 µg/m³</div>
+                        </div>
+                        <div class="advisory-kpi-box">
+                            <span class="advisory-kpi-label">Đỉnh dự báo 24h</span>
+                            <div class="advisory-kpi-value" id="advPeakVal">--</div>
+                            <div class="advisory-kpi-sub" id="advPeakSub">Chờ đủ dữ liệu giờ</div>
+                        </div>
+                    </div>
+
+                    <div class="advisory-scale-track" id="advisoryScaleTrack" aria-label="Thang 6 mức chất lượng không khí US-EPA AQI">
+                        <div class="advisory-scale-seg" data-tier-idx="0" style="--seg-color: var(--aqi-good);">Tốt</div>
+                        <div class="advisory-scale-seg" data-tier-idx="1" style="--seg-color: var(--aqi-moderate);">Trung bình</div>
+                        <div class="advisory-scale-seg" data-tier-idx="2" style="--seg-color: var(--aqi-unhealthy-sensitive);">Kém</div>
+                        <div class="advisory-scale-seg" data-tier-idx="3" style="--seg-color: var(--aqi-unhealthy);">Xấu</div>
+                        <div class="advisory-scale-seg" data-tier-idx="4" style="--seg-color: var(--aqi-very-unhealthy);">Rất xấu</div>
+                        <div class="advisory-scale-seg" data-tier-idx="5" style="--seg-color: var(--aqi-hazardous);">Nguy hại</div>
+                    </div>
+
+                    <div class="advisory-alerts-list" id="advisoryAlertsBox" hidden></div>
+                </div>
+
+                <div class="advisory-panel">
+                    <div class="advisory-audience-card">
+                        <div class="advisory-audience-label">Với mọi người</div>
+                        <div class="advisory-audience-text" id="advGeneralText">Đang chờ số đo hợp lệ từ trạm 54 Triều Khúc.</div>
+                    </div>
+                    <div class="advisory-audience-card">
+                        <div class="advisory-audience-label">Với trẻ nhỏ và người cao tuổi</div>
+                        <div class="advisory-audience-text" id="advSensitiveText">Nên theo dõi mức bụi mịn trước khi ra ngoài lâu hoặc vận động mạnh.</div>
+                    </div>
+                </div>
+
+                <article class="advisory-respiratory-card" aria-labelledby="advRespiratoryTitle">
+                    <div class="advisory-respiratory-header">
+                        <div class="advisory-respiratory-heading">
+                            <svg class="advisory-respiratory-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v9m0-4L9 11m3-3 3 3"/>
+                                <path d="M8 6C5 8 3 12 3 16c0 3 2 4 5 3l1-1V8m7-2c3 2 5 6 5 10 0 3-2 4-5 3l-1-1V8"/>
+                            </svg>
+                            <div>
+                                <h3 class="advisory-respiratory-title" id="advRespiratoryTitle">NGƯỜI CÓ BỆNH LÝ HÔ HẤP</h3>
+                                <p class="advisory-subtitle">Hen suyễn, bệnh phổi tắc nghẽn mạn tính (COPD), viêm đường hô hấp mạn tính.</p>
+                            </div>
+                        </div>
+                        <span class="advisory-respiratory-status" id="advRespiratoryStatus">Chưa đủ dữ liệu</span>
+                    </div>
+                    <div class="advisory-respiratory-body advisory-audience-text">
+                        <div>
+                            <p id="advRespiratoryText">Chưa đủ dữ liệu để đánh giá không khí tại trạm. Kiểm tra thông tin chất lượng không khí địa phương trước khi ra ngoài; tránh khói thuốc và nơi nhiều bụi.</p>
+                            <p class="advisory-respiratory-forecast" id="advRespiratoryForecast" hidden></p>
+                        </div>
+                        <div>
+                            <p>Dùng thuốc theo đơn và kế hoạch bác sĩ đã hướng dẫn. Người hen suyễn nên mang theo thuốc cắt cơn đã được kê; không tự tăng liều theo AQI.</p>
+                            <p class="advisory-respiratory-urgent">Khó thở nặng hoặc dùng thuốc cắt cơn theo hướng dẫn mà không đỡ: cần cấp cứu ngay.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="advisory-footnote">
+                <p>Mốc WHO áp dụng cho trung bình 24 giờ. Số đo tức thời và đỉnh dự báo không đủ để kết luận đạt khuyến nghị WHO. Sáu mức cảnh báo dùng thang US-EPA AQI; khuyến nghị theo mức tham khảo EPA/AirNow và hướng dẫn giảm phơi nhiễm của WHO.</p>
+                <p>Dự báo có thể dùng dữ liệu nền cùng kỳ của Hà Nội để bù giờ thiếu số đo. Các khuyến nghị hỗ trợ giảm phơi nhiễm, không thay thế kế hoạch điều trị của bác sĩ.</p>
+                <div class="advisory-sources" aria-label="Tài liệu tham khảo">
+                    <a href="https://www.who.int/news-room/questions-and-answers/item/who-global-air-quality-guidelines">WHO AQG 2021</a>
+                    <a href="https://www.who.int/news-room/questions-and-answers/item/air-pollution-personal-interventions-and-risk-communication">WHO: giảm phơi nhiễm</a>
+                    <a href="https://document.airnow.gov/air-quality-guide-for-particle-pollution.pdf">EPA/AirNow: bụi mịn</a>
+                    <a href="https://www.who.int/news-room/fact-sheets/detail/asthma">WHO: hen suyễn</a>
                 </div>
             </div>
         </section>
@@ -1237,17 +1690,17 @@
                         <div class="legend-gradient-bar"></div>
                         <div class="legend-ticks">
                             <span>0</span>
-                            <span>25</span>
-                            <span>50</span>
-                            <span>80</span>
-                            <span>150+</span>
+                            <span>9</span>
+                            <span>35.4</span>
+                            <span>55.4</span>
+                            <span>125+</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Leaflet Container -->
                 <div id="mapContainer">
-                    <div class="map-data-status" id="mapDataStatus" role="status" aria-live="polite">Waiting for map data...</div>
+                    <div class="map-data-status" id="mapDataStatus" role="status" aria-live="polite">Đang chờ dữ liệu bản đồ...</div>
                     <button class="btn-map-fab" id="btnCenterStation" onclick="centerMapOnStation()" title="Căn giữa trạm đo UTT 54 Triều Khúc" aria-label="Căn giữa trạm đo">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="3"/>
@@ -1279,7 +1732,7 @@
                     </span>
                     <span class="chart-legend-item">
                         <span class="legend-color-dash" style="background-color: rgba(239, 68, 68, 0.85);"></span>
-                        <span>QCVN (50 µg/m³)</span>
+                        <span>US-EPA 24h (35.4 µg/m³)</span>
                     </span>
                 </div>
 
@@ -1293,7 +1746,7 @@
                 <div class="chart-box">
                     <canvas id="forecastChart" aria-describedby="forecastMethodStatus"></canvas>
                 </div>
-                <p class="forecast-text-summary" id="forecastTextSummary" role="status" aria-live="polite" tabindex="0">Forecast chart text summary will appear here.</p>
+                <p class="forecast-text-summary" id="forecastTextSummary" role="status" aria-live="polite" tabindex="0">Tóm tắt dự báo 24 giờ sẽ hiện ở đây khi có dữ liệu.</p>
             </div>
         </section>
     </main>
@@ -1494,13 +1947,12 @@
         }
 
         function pm25ToRgb(val) {
-            if (val <= 12) return [16, 185, 129];    // Xanh tốt
-            if (val <= 25) return [245, 158, 11];    // Vàng trung bình
-            if (val <= 37.5) return [249, 115, 22];  // Cam
-            if (val <= 50) return [234, 88, 12];     // Cam đậm
-            if (val <= 80) return [239, 68, 68];     // Đỏ cảnh báo
-            if (val <= 150) return [168, 85, 247];   // Tím
-            return [127, 29, 29];                    // Nguy hại
+            if (val <= 9.0) return [16, 185, 129];    // Tốt (US-EPA 2024)
+            if (val <= 35.4) return [245, 158, 11];   // Trung bình
+            if (val <= 55.4) return [249, 115, 22];   // Kém
+            if (val <= 125.4) return [239, 68, 68];   // Xấu
+            if (val <= 225.4) return [168, 85, 247];  // Rất xấu
+            return [127, 29, 29];                     // Nguy hại
         }
 
         // Khởi tạo bản đồ đa lớp chuẩn Esri ArcGIS (100% Free, Siêu Tốc, NO API KEY)
@@ -1531,6 +1983,14 @@
                 }
             }, 250);
 
+            // 0. Bản Đồ Offline khu vực trình diễn 54 Triều Khúc (phát trực tiếp từ Pi)
+            const offlineMap = L.tileLayer('/tiles/{z}/{x}/{y}.png?v=2', {
+                minZoom: 14,
+                maxNativeZoom: 17,
+                maxZoom: 19,
+                attribution: '&copy; Google Maps (Offline 54 Triều Khúc)'
+            });
+
             // 1. Đường Phố Google Maps (Cập nhật địa giới sau sáp nhập mới nhất tại Việt Nam)
             const googleStreet = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
                 maxZoom: 20,
@@ -1555,11 +2015,12 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             });
 
-            // Lớp mặc định: Đường phố Google
-            googleStreet.addTo(leafletMap);
+            // Lớp mặc định: Bản đồ Offline nội bộ cho Pi hotspot
+            offlineMap.addTo(leafletMap);
 
             // Thêm bộ chuyển lớp (Layer Switcher) ở góc trên bên phải
             const baseMaps = {
+                "Bản đồ Offline (Triều Khúc)": offlineMap,
                 "Đường phố Google": googleStreet,
                 "Vệ tinh Google": googleHybrid,
                 "Vệ tinh Esri": esriSatellite,
@@ -1584,7 +2045,7 @@
                         • Tọa độ: <strong>20.9837°B, 105.7975°Đ</strong><br/>
                         • Vị trí đặt trạm: <strong>ĐH Công nghệ Giao thông vận tải (UTT)</strong><br/>
                         • Vùng minh họa: <strong>khoảng 500m, không phải vùng đã đo</strong><br/>
-                        • Cảm biến đang lắp: <strong>2 PMS7003, SHT40</strong><br/>
+                        • Cảm biến đang lắp: <strong>2 PMS7003, SHT40, SenseAir S8, SGP41</strong><br/>
                         • Tần suất gửi tin: <strong>15 phút/lần</strong>
                     </div>
                 </div>
@@ -1667,9 +2128,9 @@
             renderHeatmapOverlay();
         }
 
-        // Phân loại PM2.5 theo chuẩn QCVN 05:2023/BTNMT cho Scrubber HUD Bar
+        // Phân loại PM2.5 theo chuẩn US-EPA AQI (IQAir 2024) cho Scrubber HUD Bar
         function getPm25Classification(pm25) {
-            const aqi = vnAqiFromPm25(pm25);
+            const aqi = usAqiFromPm25(pm25);
             const category = getAqiCategory(aqi);
             const color = getAqiColor(aqi);
             return { label: category.title, color, bg: `${color}22` };
@@ -1682,7 +2143,7 @@
             const hudRange = document.getElementById('hudRangeVal');
             if (!hourChip || !pm25Val || !aqiPill) return;
 
-            hourChip.textContent = index === 0 ? 'Current' : horizonLabel(index - 1);
+            hourChip.textContent = index === 0 ? 'Hiện tại' : horizonLabel(index - 1);
             if (val !== undefined && val !== null && !isNaN(val)) {
                 pm25Val.textContent = Number(val).toFixed(1);
 
@@ -1749,8 +2210,8 @@
                             order: 1
                         },
                         {
-                            label: 'Giới Hạn QCVN (50 µg/m³)',
-                            data: Array(25).fill(50),
+                            label: 'Ngưỡng US-EPA 24h (35.4 µg/m³)',
+                            data: Array(25).fill(35.4),
                             borderColor: 'rgba(239, 68, 68, 0.65)',
                             borderDash: [5, 5],
                             borderWidth: 1.25,
@@ -1804,7 +2265,7 @@
                                     const item = items && items[0];
                                     if (!item) return '';
                                     return item.dataIndex === 0
-                                        ? 'Current'
+                                        ? 'Hiện tại'
                                         : horizonLabel(item.dataIndex - 1);
                                 },
                                 label: function(context) {
@@ -1816,7 +2277,7 @@
                                         }
                                         return ` Dự Báo: ${val.toFixed(1)} µg/m³ (${level})`;
                                     }
-                                    return ` Ngưỡng QCVN 05:2023: 50 µg/m³`;
+                                    return ` Ngưỡng US-EPA 24h: 35.4 µg/m³`;
                                 }
                             }
                         }
@@ -1923,6 +2384,8 @@
         }
 
         let latestTelemetry = null;
+        let telemetryServerAgeS = null;
+        let telemetryFetchedPerfMs = 0;
         let latestForecastData = null;
         let latestHorizonTimestamps = [];
         let telemetryReqSeq = 0;
@@ -1959,6 +2422,68 @@
             }
         }
 
+        const US_EPA_2024_PM25_BREAKPOINTS = [
+            [0.0, 9.0, 0.0, 50.0],
+            [9.1, 35.4, 51.0, 100.0],
+            [35.5, 55.4, 101.0, 150.0],
+            [55.5, 125.4, 151.0, 200.0],
+            [125.5, 225.4, 201.0, 300.0],
+            [225.5, 325.4, 301.0, 400.0],
+            [325.5, 500.4, 401.0, 500.0]
+        ];
+
+        function usAqiFromPm25(pm25) {
+            if (!Number.isFinite(pm25)) return NaN;
+            const c = Math.floor(Math.max(0.0, Number(pm25)) * 10.0 + 1e-9) / 10.0;
+            if (c >= 500.4) return 500;
+            for (const [cLo, cHi, iLo, iHi] of US_EPA_2024_PM25_BREAKPOINTS) {
+                if (c <= cHi) {
+                    const value = ((iHi - iLo) / (cHi - cLo)) * (c - cLo) + iLo;
+                    return Math.max(0, Math.min(500, Math.floor(value + 0.5)));
+                }
+            }
+            return 500;
+        }
+
+        function getUsAqiTier(aqi) {
+            if (aqi <= 50) return {
+                index: 0, label: 'Tốt', color: '#10b981', level: 'none',
+                general: 'Chất lượng không khí tốt, phù hợp với mọi hoạt động ngoài trời.',
+                sensitive: 'Trẻ nhỏ và người cao tuổi có thể sinh hoạt ngoài trời bình thường.',
+                respiratory: 'Có thể duy trì hoạt động ngoài trời nếu không có triệu chứng. Tránh khói thuốc, đường đông xe và các tác nhân từng làm bệnh nặng lên.'
+            };
+            if (aqi <= 100) return {
+                index: 1, label: 'Trung bình', color: '#f59e0b', level: 'info',
+                general: 'Không khí ở mức chấp nhận được; có thể duy trì sinh hoạt ngoài trời.',
+                sensitive: 'Nếu thấy ho hoặc khó chịu, nên giảm thời gian và cường độ vận động ngoài trời.',
+                respiratory: 'Nếu nhạy cảm với bụi, giảm thời gian và cường độ vận động ngoài trời. Khi ho, khò khè hoặc tức ngực, dừng gắng sức và chuyển đến nơi có không khí sạch hơn.'
+            };
+            if (aqi <= 150) return {
+                index: 2, label: 'Kém', color: '#f97316', level: 'advisory',
+                general: 'Giảm thời gian và cường độ vận động mạnh ngoài trời, tránh khu vực nhiều bụi.',
+                sensitive: 'Trẻ nhỏ và người cao tuổi nên giảm hoạt động kéo dài hoặc gắng sức ngoài trời.',
+                respiratory: 'Giảm thời gian và cường độ vận động ngoài trời, nghỉ thường xuyên hơn. Ưu tiên nơi ít bụi; nếu ho, khò khè hoặc khó thở, chuyển vào nơi có không khí sạch hơn.'
+            };
+            if (aqi <= 200) return {
+                index: 3, label: 'Xấu', color: '#ef4444', level: 'warning',
+                general: 'Giảm hoạt động kéo dài hoặc gắng sức ngoài trời, nghỉ thường xuyên hơn.',
+                sensitive: 'Trẻ nhỏ và người cao tuổi nên tránh gắng sức ngoài trời, chuyển hoạt động vào nơi có không khí sạch hơn.',
+                respiratory: 'Tránh vận động kéo dài hoặc gắng sức ngoài trời. Chuyển hoạt động vào nơi có không khí sạch hơn; liên hệ bác sĩ nếu ho, khò khè hoặc khó thở tăng.'
+            };
+            if (aqi <= 300) return {
+                index: 4, label: 'Rất xấu', color: '#a855f7', level: 'high',
+                general: 'Tránh vận động kéo dài hoặc gắng sức ngoài trời; chọn giờ khác hoặc nơi có không khí sạch hơn.',
+                sensitive: 'Trẻ nhỏ và người cao tuổi nên ở nơi có không khí sạch hơn, dùng máy lọc bụi nếu có.',
+                respiratory: 'Tránh hoạt động thể chất ngoài trời. Ở nơi có không khí sạch hơn, dùng máy lọc bụi nếu có và tránh khói thuốc, khói bếp, nhang; theo dõi sát triệu chứng.'
+            };
+            return {
+                index: 5, label: 'Nguy hại', color: '#7f1d1d', level: 'critical',
+                general: 'Ở trong nhà có không khí sạch, tránh ra ngoài trừ trường hợp thật cần thiết.',
+                sensitive: 'Trẻ nhỏ và người cao tuổi nên ở nơi có không khí được lọc; cần trợ giúp y tế nếu khó thở.',
+                respiratory: 'Ở nơi có không khí được lọc và tránh hoạt động ngoài trời. Nếu trong nhà vẫn nhiều bụi, cân nhắc đến nơi sạch hơn khi có thể di chuyển an toàn; liên hệ cơ sở y tế nếu triệu chứng tăng.'
+            };
+        }
+
         function vnAqiFromPm25(pm25) {
             if (!Number.isFinite(pm25)) return NaN;
             const pm = Math.max(0, pm25);
@@ -1993,7 +2518,7 @@
             renderHeatmapOverlay();
             if (leafletMap) leafletMap.invalidateSize();
             if (data.status === 'COMPLETED') setMapDataStatus('', false);
-            else setMapDataStatus(`Map status: ${data.status || 'unavailable'}`, true);
+            else setMapDataStatus(`Bản đồ chưa sẵn sàng: ${telemetryStatusLabels[data.status] || data.status || 'đang chờ dữ liệu'}`, true);
         }
 
         function formatHorizonClock(value) {
@@ -2015,20 +2540,20 @@
             const methodStatus = document.getElementById('forecastMethodStatus');
             if (methodStatus) methodStatus.textContent = message;
             const hudPill = document.getElementById('hudAqiPill');
-            if (hudPill) hudPill.textContent = 'Forecast unavailable';
+            if (hudPill) hudPill.textContent = 'Chưa có dự báo';
             const summary = document.getElementById('forecastTextSummary');
             if (summary) summary.textContent = latestForecastData
-                ? 'The latest forecast could not be refreshed; the displayed forecast may be stale.'
-                : 'Could not load forecast data.';
+                ? 'Không cập nhật được bản dự báo mới nhất, số liệu hiển thị có thể đã cũ.'
+                : 'Chưa tải được dữ liệu dự báo.';
         }
 
         function renderForecastData(data) {
             const methodStatus = document.getElementById('forecastMethodStatus');
             const methodText = data.method === 'single_station_gru_4ch'
-                ? 'GRU 4 kênh; PM2.5, PM10, temperature and humidity (chưa đo gió)'
+                ? 'Mô hình GRU 4 kênh từ PM2.5, PM10, nhiệt độ và độ ẩm (chưa đo gió)'
                 : (data.method === 'damped_holt_single_station'
-                    ? 'Single-station damped Holt statistical forecast'
-                    : `Single-station forecast status: ${data.status || 'waiting for measurements'}`);
+                    ? 'Dự báo thống kê Holt tại trạm'
+                    : `Trạng thái dự báo: ${telemetryStatusLabels[data.status] || data.status || 'đang chờ dữ liệu đo'}`);
             methodStatus.textContent = methodText;
             const predictions = Array.isArray(data.pm25_pred) ? data.pm25_pred : [];
             if (!predictions.length) {
@@ -2037,17 +2562,17 @@
                 latestHorizonTimestamps = [];
                 if (forecastChart) {
                     for (const series of forecastChart.data.datasets) series.data = [];
-                    forecastChart.data.labels = ['Current', ...Array.from({length: 24}, (_, i) => `+${i + 1}h`)];
+                    forecastChart.data.labels = ['Hiện tại', ...Array.from({length: 24}, (_, i) => `+${i + 1}h`)];
                     forecastChart.update();
                 }
                 updateForecastHud(1, null);
-                const status = telemetryStatusLabels[data.status] || data.status || 'Forecast unavailable';
+                const status = telemetryStatusLabels[data.status] || data.status || 'Chưa có dự báo';
                 document.getElementById('hudAqiPill').textContent = status;
                 document.getElementById('forecastTextSummary').textContent = status;
                 return;
             }
             if (predictions.length !== 24 || !predictions.every(Number.isFinite)) {
-                setForecastFailure('Forecast response was invalid; the latest forecast may be stale.');
+                setForecastFailure('Dữ liệu dự báo trả về chưa hợp lệ, biểu đồ có thể đã cũ.');
                 return;
             }
 
@@ -2056,11 +2581,11 @@
             latestHorizonTimestamps = Array.isArray(data.horizon_timestamps)
                 ? data.horizon_timestamps : [];
             const currentPm = Number.isFinite(data.current_pm25) ? data.current_pm25 : predictions[0];
-            const labels = ['Current', ...predictions.map((_, i) => horizonLabel(i))];
+            const labels = ['Hiện tại', ...predictions.map((_, i) => horizonLabel(i))];
             updateForecastHud(1, predictions[0], latestP10Arr[0], latestP90Arr[0]);
             const firstTime = formatHorizonClock(latestHorizonTimestamps[0]);
             const lastTime = formatHorizonClock(latestHorizonTimestamps[23]);
-            const summary = `24-hour PM2.5 forecast. +1h${firstTime ? ` (${firstTime})` : ''}: ${predictions[0].toFixed(1)} micrograms per cubic meter; +24h${lastTime ? ` (${lastTime})` : ''}: ${predictions[23].toFixed(1)} micrograms per cubic meter.`;
+            const summary = `Dự báo PM2.5 24 giờ tới. Mốc +1h${firstTime ? ` (${firstTime})` : ''}: ${predictions[0].toFixed(1)} µg/m³; mốc +24h${lastTime ? ` (${lastTime})` : ''}: ${predictions[23].toFixed(1)} µg/m³.`;
             document.getElementById('forecastTextSummary').textContent = summary;
             document.getElementById('hudAqiPill').textContent = getPm25Classification(predictions[0]).label;
 
@@ -2068,9 +2593,9 @@
                 forecastChart.data.labels = labels;
                 forecastChart.data.datasets[0].data = [currentPm, ...predictions];
                 if (forecastChart.data.datasets[1]) {
-                    forecastChart.data.datasets[1].data = Array(predictions.length + 1).fill(50);
+                    forecastChart.data.datasets[1].data = Array(predictions.length + 1).fill(35.4);
                 }
-                const allValues = [currentPm, ...predictions, 50];
+                const allValues = [currentPm, ...predictions, 35.4];
                 forecastChart.options.scales.y.min = Math.max(0, Math.floor((Math.min(...allValues) - 5) / 5) * 5);
                 forecastChart.options.scales.y.max = Math.ceil((Math.max(...allValues) + 5) / 5) * 5;
                 forecastChart.update();
@@ -2086,6 +2611,8 @@
                 const data = await response.json();
                 if (request !== telemetryReqSeq) return;
                 latestTelemetry = data;
+                telemetryServerAgeS = Number.isFinite(data.age_seconds) ? data.age_seconds : null;
+                telemetryFetchedPerfMs = performance.now();
                 setReading('valPm25', data.pm25);
                 setReading('valPm10', data.pm10);
                 setReading('valTemp', data.temp_c);
@@ -2093,13 +2620,16 @@
                 setReading('valCo2', data.co2_ppm, 0);
                 setReading('valGasProxy', data.gas_proxy, 0);
                 const history = Array.isArray(data.history) ? data.history : [];
-                const label = telemetryStatusLabels[data.data_status] || data.data_status || 'Unknown status';
+                const label = telemetryStatusLabels[data.data_status] || data.data_status || 'Không rõ trạng thái';
                 document.getElementById('stationDataStatus').textContent =
-                    `Station: ${label}${data.measurement_quality === 'DEGRADED' ? ' | Degraded measurement' : ''}${data.demo_mode ? ' | DEMO' : ''}`;
-                if (data.data_status !== 'LIVE' || !Number.isFinite(data.vn_aqi)) {
+                    `Trạm đo: ${label}${data.measurement_quality === 'DEGRADED' ? ' · Thiếu kênh phụ' : ''}${data.demo_mode ? ' · Dữ liệu mẫu' : ''}`;
+                const usAqi = Number.isFinite(data.us_aqi)
+                    ? data.us_aqi
+                    : (Number.isFinite(data.pm25) ? usAqiFromPm25(data.pm25) : NaN);
+                if (data.data_status !== 'LIVE' || !Number.isFinite(usAqi)) {
                     setReading('valVnAqi', null, 0);
                     setAqiUnavailableState(label,
-                        'Air-quality category and outdoor advice are unavailable until a fresh measurement arrives.',
+                        'Chưa thể phân loại AQI và đưa ra khuyến nghị cho đến khi nhận được phép đo mới.',
                         data.data_status === 'STALE' ? 'warning' : 'neutral');
                     for (const id of ['sparklineAqi', 'sparklinePm25', 'sparklineTemp', 'sparklineCo2']) {
                         renderSparkline(id, [], '#94A3B8');
@@ -2107,9 +2637,9 @@
                     updateLiveClock();
                     return;
                 }
-                document.getElementById('valVnAqi').textContent = data.vn_aqi;
-                const category = getAqiCategory(data.vn_aqi);
-                const color = getAqiColor(data.vn_aqi);
+                document.getElementById('valVnAqi').textContent = usAqi;
+                const category = getAqiCategory(usAqi);
+                const color = getAqiColor(usAqi);
                 const badge = document.getElementById('badgeAqiCategory');
                 badge.textContent = category.title;
                 badge.style.background = `${color}22`;
@@ -2120,7 +2650,7 @@
                     card.style.setProperty('--aqi-glow', `${color}1f`);
                     card.style.setProperty('--aqi-glow-border', `${color}40`);
                 }
-                renderSparkline('sparklineAqi', history.map(row => row.vn_aqi), color);
+                renderSparkline('sparklineAqi', history.map(row => Number.isFinite(row.us_aqi) ? row.us_aqi : usAqiFromPm25(row.pm25)), color);
                 renderSparkline('sparklinePm25', history.map(row => row.pm25), color);
                 renderSparkline('sparklineTemp', history.map(row => row.temp_c), '#38BDF8');
                 renderSparkline('sparklineCo2', history.map(row => row.co2_ppm), '#94A3B8');
@@ -2130,7 +2660,7 @@
                 if (latestTelemetry) latestTelemetry.data_status = 'NETWORK_ERROR';
                 document.getElementById('stationDataStatus').textContent = telemetryStatusLabels.NETWORK_ERROR;
                 setAqiUnavailableState('Mất kết nối',
-                    'Connection lost. The displayed reading may be stale; do not use it for outdoor advice.');
+                    'Không kết nối được tới máy chủ Pi. Số liệu hiển thị có thể đã cũ.');
                 updateLiveClock();
                 console.error('Telemetry request failed:', error);
             }
@@ -2144,11 +2674,11 @@
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
                 if (request !== mapReqSeq) return;
-                if (!data.web_map) throw new Error('Missing web_map');
+                if (!data.web_map) throw new Error('Thiếu dữ liệu web_map');
                 renderMapData(data.web_map);
             } catch (error) {
                 if (request !== mapReqSeq) return;
-                setMapDataStatus(`Map refresh failed (${error.message}); last map may be stale.`, true);
+                setMapDataStatus(`Không làm mới được bản đồ (${error.message}), vùng phủ có thể đã cũ.`, true);
                 console.error('Map request failed:', error);
             }
         }
@@ -2165,7 +2695,7 @@
                 renderForecastData(data);
             } catch (error) {
                 if (request !== forecastReqSeq) return;
-                setForecastFailure(`Forecast refresh failed (${error.message}); last forecast may be stale.`);
+                setForecastFailure(`Không làm mới được dự báo (${error.message}), biểu đồ có thể đã cũ.`);
                 console.error('Forecast request failed:', error);
             }
         }
@@ -2174,7 +2704,7 @@
             const btn = document.getElementById('btnSyncCycle');
             const btnText = document.getElementById('syncText');
             btn.classList.add('loading');
-            btnText.textContent = 'Updating...';
+            btnText.textContent = 'Đang cập nhật...';
             try {
                 const response = await fetch('/api/trigger_cycle', {
                     method: 'POST',
@@ -2182,20 +2712,20 @@
                     body: JSON.stringify({ reason: 'manual_sync_trigger' })
                 });
                 if (response.ok) {
-                    await Promise.all([fetchTelemetry(), fetchMapData(), fetchForecastData()]);
+                    await Promise.all([fetchTelemetry(), fetchMapData(), fetchForecastData(), window.fetchAdvisory && window.fetchAdvisory()]);
                 } else {
                     document.getElementById('stationDataStatus').textContent = response.status === 401
-                        ? 'Gateway requires an API token to trigger inference; measurements continue updating.'
-                        : `Could not trigger inference (HTTP ${response.status}).`;
+                        ? 'Cần API key để kích hoạt chu kỳ thủ công; dữ liệu đo vẫn tự cập nhật.'
+                        : `Không kích hoạt được chu kỳ mới (HTTP ${response.status}).`;
                 }
             } catch (error) {
                 document.getElementById('stationDataStatus').textContent = telemetryStatusLabels.NETWORK_ERROR;
                 setAqiUnavailableState('Mất kết nối',
-                    'Connection lost. The displayed reading may be stale; do not use it for outdoor advice.');
+                    'Không kết nối được tới máy chủ Pi. Số liệu hiển thị có thể đã cũ.');
                 console.error('Manual cycle request failed:', error);
             } finally {
                 btn.classList.remove('loading');
-                btnText.textContent = 'Update data';
+                btnText.textContent = 'Cập Nhật Dữ Liệu';
             }
         }
 
@@ -2204,16 +2734,20 @@
             if (element) {
                 const timestamp = latestTelemetry && latestTelemetry.timestamp;
                 element.textContent = timestamp ? new Date(timestamp).toLocaleString('vi-VN',
-                    { timeZone: 'Asia/Ho_Chi_Minh' }) : 'No measurement received';
+                    { timeZone: 'Asia/Ho_Chi_Minh' }) : 'Chưa nhận phép đo';
             }
-            if (latestTelemetry && latestTelemetry.timestamp_epoch &&
-                Date.now() / 1000 - latestTelemetry.timestamp_epoch > 1800 &&
+            const effectiveAgeS = telemetryServerAgeS !== null
+                ? telemetryServerAgeS + (performance.now() - telemetryFetchedPerfMs) / 1000
+                : (latestTelemetry && latestTelemetry.timestamp_epoch
+                    ? Date.now() / 1000 - latestTelemetry.timestamp_epoch
+                    : 0);
+            if (latestTelemetry && effectiveAgeS > 1800 &&
                 latestTelemetry.data_status === 'LIVE') {
                 latestTelemetry.data_status = 'STALE';
                 const label = telemetryStatusLabels.STALE;
                 document.getElementById('stationDataStatus').textContent = label;
                 setAqiUnavailableState(label,
-                    'The last measurement is stale. Wait for a fresh reading before using outdoor advice.',
+                    'Phép đo gần nhất đã quá 30 phút. Cần chờ dữ liệu mới từ trạm trước khi tham khảo.',
                     'warning');
             }
         }
@@ -2224,7 +2758,7 @@
         });
         window.addEventListener('aq:leaflet-error', () => {
             window.aqLeafletFailed = true;
-            setMapDataStatus('Map library unavailable; telemetry and forecast requests continue.', true);
+            setMapDataStatus('Không tải được thư viện bản đồ; số liệu đo và dự báo vẫn chạy bình thường.', true);
         });
         window.addEventListener('aq:chart-ready', () => {
             if (dashboardDomReady) initForecastChart();
@@ -2232,7 +2766,7 @@
         });
         window.addEventListener('aq:chart-error', () => {
             window.aqChartFailed = true;
-            setForecastFailure('Chart library unavailable; use the text forecast summary below.');
+            setForecastFailure('Không tải được thư viện biểu đồ; xem phần tóm tắt dự báo ngay bên dưới.');
         });
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -2242,10 +2776,10 @@
             if (typeof L !== 'undefined' || window.aqLeafletLoaded) initMap();
             if (typeof Chart !== 'undefined' || window.aqChartLoaded) initForecastChart();
             if (window.aqLeafletFailed) {
-                setMapDataStatus('Map library unavailable; telemetry and forecast requests continue.', true);
+                setMapDataStatus('Không tải được thư viện bản đồ; số liệu đo và dự báo vẫn chạy bình thường.', true);
             }
             if (window.aqChartFailed) {
-                setForecastFailure('Chart library unavailable; use the text forecast summary below.');
+                setForecastFailure('Không tải được thư viện biểu đồ; xem phần tóm tắt dự báo ngay bên dưới.');
             }
 
             window.addEventListener('resize', () => {
@@ -2271,17 +2805,158 @@
                 }
             });
             
+            let advisoryReqSeq = 0;
+
+            function renderAdvisoryCard(data) {
+                const card = document.getElementById('cardHealthAdvisory');
+                if (!card) return;
+                const currentPm25 = data?.current?.pm25_ugm3;
+                const ready = data?.status === 'READY' && Number.isFinite(currentPm25) && currentPm25 >= 0;
+                card.setAttribute('data-ready', ready ? 'true' : 'false');
+                card.setAttribute('data-level', 'none');
+
+                const badge = document.getElementById('advisoryTierBadge');
+                const summary = document.getElementById('advisorySummaryText');
+                const pmEl = document.getElementById('advPm25Val');
+                const ratioEl = document.getElementById('advWhoRatio');
+                const peakEl = document.getElementById('advPeakVal');
+                const peakSubEl = document.getElementById('advPeakSub');
+                const genEl = document.getElementById('advGeneralText');
+                const sensEl = document.getElementById('advSensitiveText');
+                const respiratoryEl = document.getElementById('advRespiratoryText');
+                const respiratoryStatusEl = document.getElementById('advRespiratoryStatus');
+                const respiratoryForecastEl = document.getElementById('advRespiratoryForecast');
+                const alertsBox = document.getElementById('advisoryAlertsBox');
+                const segs = document.querySelectorAll('#advisoryScaleTrack .advisory-scale-seg');
+
+                respiratoryForecastEl.hidden = true;
+                respiratoryForecastEl.textContent = '';
+                if (!ready) {
+                    badge.textContent = 'Chưa đủ dữ liệu';
+                    summary.textContent = data?.summary_vi || 'Chưa có dữ liệu đo hợp lệ để đưa ra khuyến nghị.';
+                    pmEl.textContent = '-- µg/m³';
+                    ratioEl.textContent = 'Chưa có số đo để tham khảo.';
+                    peakEl.textContent = '--';
+                    peakSubEl.textContent = 'Chờ đủ dữ liệu giờ';
+                    genEl.textContent = 'Đang chờ số đo hợp lệ từ trạm 54 Triều Khúc.';
+                    sensEl.textContent = 'Nên theo dõi mức bụi mịn trước khi ra ngoài lâu hoặc vận động mạnh.';
+                    respiratoryStatusEl.textContent = 'Chưa đủ dữ liệu';
+                    respiratoryEl.textContent = 'Chưa đủ dữ liệu để đánh giá không khí tại trạm. Kiểm tra thông tin chất lượng không khí địa phương trước khi ra ngoài; tránh khói thuốc và nơi nhiều bụi.';
+                    segs.forEach((seg) => seg.classList.remove('is-active'));
+                    alertsBox.hidden = true;
+                    alertsBox.replaceChildren();
+                    return;
+                }
+
+                const usAqi = usAqiFromPm25(currentPm25);
+                const tier = getUsAqiTier(usAqi);
+                badge.textContent = `${tier.label} · AQI ${usAqi}`;
+
+                pmEl.textContent = `${currentPm25.toFixed(1)} µg/m³`;
+                ratioEl.textContent = 'Số đo tức thời, không phải trung bình 24h.';
+                respiratoryStatusEl.textContent = `${tier.label} · AQI ${usAqi}`;
+                respiratoryEl.textContent = tier.respiratory;
+
+                let trendText = '';
+                let worseningAlert = null;
+                if (data.forecast_summary && Number.isFinite(data.forecast_summary.peak_pm25)
+                    && data.forecast_summary.peak_pm25 >= 0
+                    && Number.isInteger(data.forecast_summary.peak_horizon_hour)
+                    && data.forecast_summary.peak_horizon_hour >= 1
+                    && data.forecast_summary.peak_horizon_hour <= 24) {
+                    const fs = data.forecast_summary;
+                    const peakUsAqi = usAqiFromPm25(fs.peak_pm25);
+                    const peakTier = getUsAqiTier(peakUsAqi);
+                    peakEl.textContent = `AQI ${peakUsAqi} (+${fs.peak_horizon_hour}h)`;
+                    peakSubEl.textContent = `${Number(fs.peak_pm25).toFixed(1)} µg/m³ (${peakTier.label})`;
+                    trendText = `; đỉnh dự báo 24h là AQI ${peakUsAqi} sau ${fs.peak_horizon_hour} giờ`;
+                    if (peakUsAqi > 100 && (peakTier.index > tier.index || peakUsAqi >= usAqi + 25)) {
+                        worseningAlert = {
+                            code: 'FORECAST_WORSENING',
+                            severity: peakTier.level,
+                            message_vi: `Dự báo PM2.5 tăng lên mức ${peakTier.label} (AQI ${peakUsAqi}) sau ${fs.peak_horizon_hour} giờ.`
+                        };
+                    }
+                    if (peakTier.index > tier.index) {
+                        respiratoryForecastEl.textContent = `Dự báo AI: sau ${fs.peak_horizon_hour} giờ, PM2.5 có thể lên ${fs.peak_pm25.toFixed(1)} µg/m³ (mức ${peakTier.label}). Cân nhắc đổi giờ hoặc địa điểm hoạt động; kiểm tra số đo mới trước khi ra ngoài.`;
+                        respiratoryForecastEl.hidden = false;
+                    }
+                } else {
+                    peakEl.textContent = '--';
+                    peakSubEl.textContent = 'Chưa có dự báo 24h';
+                }
+
+                const baseAlerts = (Array.isArray(data.alerts) ? data.alerts : [])
+                    .filter((item) => item && item.code !== 'FORECAST_WORSENING');
+                const mergedAlerts = worseningAlert ? [worseningAlert, ...baseAlerts] : baseAlerts;
+                const severityOrder = ['none', 'info', 'advisory', 'warning', 'high', 'critical'];
+                let maxLevel = tier.level;
+                for (const item of mergedAlerts) {
+                    if (severityOrder.indexOf(item.severity) > severityOrder.indexOf(maxLevel)) {
+                        maxLevel = item.severity;
+                    }
+                }
+                card.setAttribute('data-level', maxLevel);
+
+                const extraHint = baseAlerts.length > 0 && baseAlerts[0].message_vi
+                    ? ` ${baseAlerts[0].message_vi}`
+                    : ` ${tier.general}`;
+                summary.textContent = `US-AQI tham khảo hiện tại ${usAqi} (${tier.label})${trendText}.${extraHint}`;
+
+                segs.forEach((seg) => {
+                    seg.classList.toggle('is-active', Number(seg.dataset.tierIdx) === Number(tier.index));
+                });
+
+                genEl.textContent = tier.general;
+                sensEl.textContent = tier.sensitive;
+
+                alertsBox.replaceChildren();
+                if (mergedAlerts.length > 0) {
+                    mergedAlerts.forEach((item) => {
+                        const div = document.createElement('div');
+                        div.className = 'advisory-alert-item';
+                        div.textContent = item.message_vi || '';
+                        alertsBox.appendChild(div);
+                    });
+                    alertsBox.hidden = false;
+                } else {
+                    alertsBox.hidden = true;
+                }
+            }
+
+            async function fetchAdvisory() {
+                const seq = ++advisoryReqSeq;
+                try {
+                    const resp = await fetch('/api/advisory', { cache: 'no-store' });
+                    if (seq !== advisoryReqSeq) return;
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    const data = await resp.json();
+                    if (seq !== advisoryReqSeq) return;
+                    renderAdvisoryCard(data);
+                } catch (_) {
+                    if (seq !== advisoryReqSeq) return;
+                    renderAdvisoryCard({
+                        status: 'UNAVAILABLE',
+                        summary_vi: 'Không cập nhật được cảnh báo từ trạm. Hãy kiểm tra kết nối và thông tin chất lượng không khí địa phương.'
+                    });
+                }
+            }
+
+            window.fetchAdvisory = fetchAdvisory;
+
             updateLiveClock();
             setInterval(updateLiveClock, 1000);
 
             fetchTelemetry();
             fetchMapData();
             fetchForecastData();
+            fetchAdvisory();
 
             setInterval(() => {
                 fetchTelemetry();
                 fetchMapData();
                 fetchForecastData();
+                fetchAdvisory();
             }, 15000);
         });
     </script>

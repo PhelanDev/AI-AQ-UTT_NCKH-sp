@@ -92,11 +92,13 @@ size_t sht40_build_measure_cmd(uint8_t *out_cmd, size_t max_len);
 
 #define SGP41_I2C_ADDR                  0x59
 #define SGP41_CMD_SIZE                  8
+#define SGP41_CMD_TURN_HEATER_OFF_SIZE  2
 #define SGP41_CONDITIONING_RESPONSE_LEN 3
 #define SGP41_RESPONSE_SIZE             6
 
 size_t sgp41_build_conditioning_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent);
 size_t sgp41_build_measure_raw_cmd(uint8_t *out_cmd, size_t max_len, float temp_c, float rh_percent);
+size_t sgp41_build_turn_heater_off_cmd(uint8_t *out_cmd, size_t max_len);
 bool sgp41_parse_raw_response(const uint8_t *buf, size_t len, uint16_t *out_sraw_voc, uint16_t *out_sraw_nox);
 
 #ifdef __cplusplus

@@ -1,0 +1,179 @@
+{
+  "source": "hanoi_regional_5yr_continuous.csv (Dec 8-10, 2022-2024 multi-year hourly mean)",
+  "who_guidelines": {
+    "pm25_24h_ugm3": 15.0,
+    "pm10_24h_ugm3": 45.0,
+    "qcvn_pm25_24h_ugm3": 50.0,
+    "qcvn_pm10_24h_ugm3": 100.0
+  },
+  "hourly": [
+    {
+      "hour": 0,
+      "pm25": 36.9,
+      "pm10": 47.2,
+      "temp_c": 17.6,
+      "rh_percent": 80.3
+    },
+    {
+      "hour": 1,
+      "pm25": 36.8,
+      "pm10": 47.3,
+      "temp_c": 17.5,
+      "rh_percent": 80.8
+    },
+    {
+      "hour": 2,
+      "pm25": 36.9,
+      "pm10": 47.2,
+      "temp_c": 17.4,
+      "rh_percent": 81.6
+    },
+    {
+      "hour": 3,
+      "pm25": 37.1,
+      "pm10": 47.5,
+      "temp_c": 17.3,
+      "rh_percent": 82.4
+    },
+    {
+      "hour": 4,
+      "pm25": 37.3,
+      "pm10": 47.7,
+      "temp_c": 17.2,
+      "rh_percent": 82.8
+    },
+    {
+      "hour": 5,
+      "pm25": 37.6,
+      "pm10": 48.3,
+      "temp_c": 17.1,
+      "rh_percent": 83.0
+    },
+    {
+      "hour": 6,
+      "pm25": 40.0,
+      "pm10": 51.3,
+      "temp_c": 17.1,
+      "rh_percent": 82.9
+    },
+    {
+      "hour": 7,
+      "pm25": 41.7,
+      "pm10": 53.5,
+      "temp_c": 17.4,
+      "rh_percent": 82.8
+    },
+    {
+      "hour": 8,
+      "pm25": 39.4,
+      "pm10": 50.9,
+      "temp_c": 18.3,
+      "rh_percent": 79.7
+    },
+    {
+      "hour": 9,
+      "pm25": 36.2,
+      "pm10": 46.9,
+      "temp_c": 19.3,
+      "rh_percent": 76.0
+    },
+    {
+      "hour": 10,
+      "pm25": 35.1,
+      "pm10": 45.6,
+      "temp_c": 20.4,
+      "rh_percent": 72.4
+    },
+    {
+      "hour": 11,
+      "pm25": 34.4,
+      "pm10": 44.6,
+      "temp_c": 21.2,
+      "rh_percent": 69.6
+    },
+    {
+      "hour": 12,
+      "pm25": 33.4,
+      "pm10": 43.9,
+      "temp_c": 22.0,
+      "rh_percent": 67.0
+    },
+    {
+      "hour": 13,
+      "pm25": 33.6,
+      "pm10": 44.3,
+      "temp_c": 22.5,
+      "rh_percent": 65.6
+    },
+    {
+      "hour": 14,
+      "pm25": 33.8,
+      "pm10": 44.4,
+      "temp_c": 22.8,
+      "rh_percent": 64.4
+    },
+    {
+      "hour": 15,
+      "pm25": 33.7,
+      "pm10": 44.1,
+      "temp_c": 22.9,
+      "rh_percent": 64.6
+    },
+    {
+      "hour": 16,
+      "pm25": 33.9,
+      "pm10": 44.3,
+      "temp_c": 22.6,
+      "rh_percent": 65.8
+    },
+    {
+      "hour": 17,
+      "pm25": 37.3,
+      "pm10": 48.2,
+      "temp_c": 21.8,
+      "rh_percent": 70.3
+    },
+    {
+      "hour": 18,
+      "pm25": 42.5,
+      "pm10": 54.0,
+      "temp_c": 20.9,
+      "rh_percent": 74.8
+    },
+    {
+      "hour": 19,
+      "pm25": 39.7,
+      "pm10": 50.2,
+      "temp_c": 20.2,
+      "rh_percent": 78.0
+    },
+    {
+      "hour": 20,
+      "pm25": 39.3,
+      "pm10": 49.9,
+      "temp_c": 19.7,
+      "rh_percent": 79.9
+    },
+    {
+      "hour": 21,
+      "pm25": 38.9,
+      "pm10": 49.1,
+      "temp_c": 19.4,
+      "rh_percent": 81.9
+    },
+    {
+      "hour": 22,
+      "pm25": 38.9,
+      "pm10": 48.7,
+      "temp_c": 19.1,
+      "rh_percent": 83.8
+    },
+    {
+      "hour": 23,
+      "pm25": 38.5,
+      "pm10": 47.8,
+      "temp_c": 18.8,
+      "rh_percent": 84.6
+    }
+  ]
+}

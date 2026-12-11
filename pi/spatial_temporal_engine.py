@@ -52,6 +52,29 @@ def vn_aqi_pm25_int(pm25: float) -> int:
     return int(math.floor(val + 0.5))
 
 
+_US_EPA_2024_PM25_BREAKPOINTS = (
+    (0.0, 9.0, 0.0, 50.0),
+    (9.1, 35.4, 51.0, 100.0),
+    (35.5, 55.4, 101.0, 150.0),
+    (55.5, 125.4, 151.0, 200.0),
+    (125.5, 225.4, 201.0, 300.0),
+    (225.5, 325.4, 301.0, 400.0),
+    (325.5, 500.4, 401.0, 500.0),
+)
+
+
+def us_aqi_pm25_int(pm25: float) -> int:
+    """Scalar integer US-EPA 2024 (IQAir) AQI from PM2.5 (µg/m³) truncated to 0.1."""
+    c = math.floor(max(0.0, float(pm25)) * 10.0 + 1e-9) / 10.0
+    if c >= 500.4:
+        return 500
+    for c_lo, c_hi, i_lo, i_hi in _US_EPA_2024_PM25_BREAKPOINTS:
+        if c <= c_hi:
+            val = ((i_hi - i_lo) / (c_hi - c_lo)) * (c - c_lo) + i_lo
+            return max(0, min(500, int(math.floor(val + 0.5))))
+    return 500
+
+
 def compute_cross_correlation_matrix(
     data_matrix: np.ndarray,
     max_lag: int = 60,

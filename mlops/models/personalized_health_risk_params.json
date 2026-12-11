@@ -1,0 +1,83 @@
+{
+  "model_name": "PersonalizedHealthRiskNet",
+  "clinical_scope": "EPIDEMIOLOGICAL_GUIDELINE_PRIOR_NOT_CLINICAL_DIAGNOSIS",
+  "features": [
+    "pm25",
+    "pm10",
+    "temp_c",
+    "rh_percent",
+    "co2_ppm",
+    "gas_proxy",
+    "age_norm",
+    "has_pm25_allergy",
+    "has_asthma_copd",
+    "has_cardiovascular",
+    "is_pregnant",
+    "outdoor_hours_norm",
+    "activity_factor",
+    "personal_sensitivity_offset"
+  ],
+  "risk_tiers": [
+    "LOW",
+    "MODERATE",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "mean": [
+    35.737562,
+    45.011923,
+    28.201462,
+    78.978077,
+    598.687808,
+    152.180099,
+    0.302857,
+    0.428571,
+    0.142857,
+    0.142857,
+    0.142857,
+    0.228663,
+    1.771429,
+    0.207367
+  ],
+  "scale": [
+    18.983673,
+    23.790225,
+    3.948006,
+    14.1926,
+    94.918363,
+    30.373876,
+    0.168414,
+    0.494872,
+    0.349927,
+    0.349927,
+    0.349927,
+    0.173162,
+    0.679736,
+    0.184063
+  ],
+  "split": {
+    "train_samples": 18200,
+    "val_samples": 4200,
+    "test_samples": 4928,
+    "chronological_gap_rows": 48
+  },
+  "benchmarks": {
+    "logistic_regression": {
+      "accuracy": 0.8604,
+      "macro_f1": 0.8248,
+      "high_critical_recall": 0.8443
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.9602,
+      "macro_f1": 0.9501,
+      "high_critical_recall": 0.9522
+    },
+    "personalized_health_mlp": {
+      "accuracy": 0.8827,
+      "macro_f1": 0.8371,
+      "high_critical_recall": 0.8862
+    }
+  },
+  "onnx_parity_max_diff": 3.81e-06,
+  "trained_at": "2026-12-05T11:54:46.819527+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Sensirion SGP41",
+  "author": "AQ_Lite",
+  "pins": [
+    "",
+    "",
+    "",
+    "",
+    "SCL",
+    "SDA",
+    "GND",
+    "VCC"
+  ],
+  "controls": [
+    {
+      "id": "sraw_voc",
+      "label": "SGP41 Raw VOC",
+      "type": "range",
+      "min": 0,
+      "max": 2000,
+      "step": 10
+    },
+    {
+      "id": "sraw_nox",
+      "label": "SGP41 Raw NOx",
+      "type": "range",
+      "min": 0,
+      "max": 2000,
+      "step": 10
+    }
+  ]
+}

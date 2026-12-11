@@ -238,9 +238,9 @@ class TestWebServerEndpoints:
 
     def test_single_station_dashboard_failure_and_ordering_contracts(self):
         html = (Path(__file__).resolve().parents[1] / "pi/web/index.html").read_text(encoding="utf-8")
-        assert 'rel="preload" as="style"' in html
-        assert 'script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"' in html
-        assert 'script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"' in html
+        assert '/vendor/leaflet.css' in html
+        assert '/vendor/leaflet.js' in html
+        assert '/vendor/chart.umd.min.js' in html
         assert "window.aqLeafletLoaded=true" in html
         assert "window.aqChartLoaded=true" in html
         for sequence in ("telemetryReqSeq", "mapReqSeq", "forecastReqSeq"):

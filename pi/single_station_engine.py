@@ -14,6 +14,7 @@ import numpy as np
 import torch
 
 from pi.config import STATION_MAP, PROTOTYPE_STATION_ID
+from pi.air_quality_advisory import build_health_advisory
 from pi.single_station_model import (
     SINGLE_STATION_CHANNELS,
     SingleStationForecasterNet,
@@ -149,7 +150,7 @@ class SingleStationEngine:
     def _predict_neural(self, history_4ch: np.ndarray, current_4ch: np.ndarray,
                         times: np.ndarray) -> np.ndarray:
         window = np.asarray(history_4ch, dtype=np.float32).copy()
-        window[-1, 0] = float(current_4ch[0])
+        window[-1, :4] = np.asarray(current_4ch[:4], dtype=np.float32)
         feats = build_single_station_features(window, times)
         x_norm = normalize_single_station_features(feats, self.feat_min, self.feat_max)[None, :, :]
         if self.onnx_session is not None:
@@ -186,6 +187,8 @@ class SingleStationEngine:
         current = self._validate(current[:4])
         prediction = self._predict_neural(history[:, 0, :4], current[:4], times)
         anomaly = self.temporal_anomaly(history[:, 0, 0], current[0])
+        advisory = build_health_advisory(float(current[0]),
+            forecast_pm25_24h=prediction.tolist(), anomaly=anomaly)
 
         if self.calibration is not None:
             pm25_p10 = np.maximum(0.0, prediction + self.calibration["q10"]).tolist()
@@ -226,4 +229,5 @@ class SingleStationEngine:
             'channels_used': list(SINGLE_STATION_CHANNELS),
             'quality_scope': 'offline_chronological_holdout_vn_not_live_field_calibrated'}
         return {'num_active_stations': 1, 'web_map': station_map,
-                'forecast': forecast, 'forecast_24h': forecast, 'anomaly': anomaly}
+                'forecast': forecast, 'forecast_24h': forecast, 'anomaly': anomaly,
+                'advisory': advisory}

@@ -6,8 +6,10 @@
 #include <stdbool.h>
 #include <math.h>
 #include <time.h>
+#include <string.h>
 
 #include "board_pins.h"
+#include "firmware_config.h"
 #include "sensor_drivers.h"
 #include "display_mqtt_hal.h"
 #include "tinyml_edge_engine.h"
@@ -93,7 +95,6 @@ static void init_hardware_gpio_safely(void) {
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
 #if defined(ARDUINO)
 
-static HardwareSerial SerialS8(0);
 static HardwareSerial SerialPMS1(1);
 static HardwareSerial SerialPMS2(2);
 static bool s_s8_available = true;
@@ -106,10 +107,9 @@ static void init_sensors_hardware_bus(void) {
     // 1. I2C0 Bus on GPIO4 (SDA) / GPIO5 (SCL) at Fast Mode 400 kHz (SHT40 + SGP41)
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, 400000);
 
-    // 2. Dual PMS7003 + SenseAir S8 Hardware UARTs
+    // 2. Dual PMS7003 on UART1/UART2 (SenseAir S8 shares UART2 on demand so UART0 stays clean)
     SerialPMS1.begin(9600, SERIAL_8N1, PIN_PMS1_RX, PIN_PMS1_TX);
     SerialPMS2.begin(9600, SERIAL_8N1, PIN_PMS2_RX, PIN_PMS2_TX);
-    SerialS8.begin(9600, SERIAL_8N1, PIN_S8_RX, PIN_S8_TX);
 }
 
 static bool hardware_read_sht40(float *out_temp, float *out_rh) {
@@ -163,32 +163,63 @@ static bool hardware_read_pms7003(HardwareSerial &serial, float *out_pm1, float 
 
 static bool hardware_read_s8(float *out_co2_ppm) {
     if (!s_s8_available || !out_co2_ppm) return false;
-    while (SerialS8.available() > 0) SerialS8.read();
     uint8_t cmd[8];
     const size_t cmd_len = senseair_s8_build_read_co2_cmd(cmd, sizeof(cmd));
     if (cmd_len != sizeof(cmd)) return false;
-    SerialS8.write(cmd, cmd_len);
+
+    // Mux UART2 onto SenseAir S8 pins for this Modbus transaction, keeping UART0 free for console.
+    SerialPMS2.end();
+    SerialPMS2.begin(9600, SERIAL_8N1, PIN_S8_RX, PIN_S8_TX);
+    while (SerialPMS2.available() > 0) SerialPMS2.read();
+    SerialPMS2.write(cmd, cmd_len);
 
     const uint32_t started = millis();
     uint8_t resp[16];
     size_t got = 0;
-    while ((uint32_t)(millis() - started) < 120U) {
-        while (SerialS8.available() > 0 && got < sizeof(resp)) {
-            int b = SerialS8.read();
-            if (b >= 0) resp[got++] = (uint8_t)b;
-        }
-        if (got >= 7) {
-            float co2 = NAN;
-            if (senseair_s8_parse_response(resp, got, &co2) && isfinite(co2) && co2 >= 1.0f && co2 <= 65535.0f) {
-                *out_co2_ppm = co2;
-                return true;
+    bool ok = false;
+    while (!ok && (uint32_t)(millis() - started) < 120U) {
+        while (SerialPMS2.available() > 0) {
+            if (got == sizeof(resp)) {
+                size_t header_pos = sizeof(resp);
+                for (size_t i = 0; i + 1 < got; ++i) {
+                    if (resp[i] == 0xFE && (resp[i + 1] == 0x04 || resp[i + 1] == 0x03)) {
+                        header_pos = i;
+                    }
+                }
+                if (header_pos < sizeof(resp)) {
+                    memmove(resp, &resp[header_pos], got - header_pos);
+                    got -= header_pos;
+                } else if (resp[got - 1] == 0xFE) {
+                    resp[0] = 0xFE;
+                    got = 1;
+                } else {
+                    got = 0;
+                }
             }
-            return false;
+            int b = SerialPMS2.read();
+            if (b >= 0) resp[got++] = (uint8_t)b;
+            for (size_t pos = 0; pos + 1 < got; ++pos) {
+                if (resp[pos] != 0xFE || (resp[pos + 1] != 0x04 && resp[pos + 1] != 0x03)
+                    || got - pos < 7) {
+                    continue;
+                }
+                float co2 = NAN;
+                if (senseair_s8_parse_response(&resp[pos], got - pos, &co2)
+                    && isfinite(co2) && co2 >= 1.0f && co2 <= 65535.0f) {
+                    *out_co2_ppm = co2;
+                    ok = true;
+                    break;
+                }
+            }
+            if (ok) break;
         }
-        delay(5);
+        if (!ok) delay(5);
     }
-    if (got == 0) s_s8_available = false; // No S8 attached on this board; skip repeated timeouts.
-    return false;
+    if (!ok && got == 0) s_s8_available = false; // No S8 attached on this board; skip repeated timeouts.
+
+    SerialPMS2.end();
+    SerialPMS2.begin(9600, SERIAL_8N1, PIN_PMS2_RX, PIN_PMS2_TX);
+    return ok;
 }
 
 static bool hardware_condition_sgp41(float temp_c, float rh_percent) {
@@ -232,6 +263,15 @@ static bool hardware_read_sgp41(float temp_c, float rh_percent, float *out_gas_p
     }
     *out_gas_proxy = (float)sraw_voc;
     return true;
+}
+
+static void hardware_shutdown_sgp41(void) {
+    if (!s_sgp41_available) return;
+    uint8_t cmd[SGP41_CMD_TURN_HEATER_OFF_SIZE];
+    if (sgp41_build_turn_heater_off_cmd(cmd, sizeof(cmd)) != sizeof(cmd)) return;
+    Wire.beginTransmission(SGP41_I2C_ADDR);
+    Wire.write(cmd, sizeof(cmd));
+    if (Wire.endTransmission() != 0) s_sgp41_available = false;
 }
 
 static bool hardware_read_sensor_sample(int sample_idx, RawSensorSample *out_sample) {
@@ -314,10 +354,14 @@ void setup(void) {
     const uint32_t fan_started_ms = millis();
 #endif
     st7789_init();
+    st7789_render_warmup(ESP_WARMUP_SEC);
 
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
 #if defined(ARDUINO)
     init_sensors_hardware_bus();
+    printf("[INIT] Buses ready (I2C0 + UART1/UART2 mux). Starting %us warmup...\n",
+           (unsigned)ESP_WARMUP_SEC);
+    fflush(stdout);
 #endif
 #endif
 
@@ -325,6 +369,7 @@ void setup(void) {
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_ESP32)
     const bool mqtt_online = telemetry_transport_begin();
     uint32_t sgp41_cond_steps = 0;
+    uint32_t last_warmup_log_s = 0;
     while ((uint32_t)(millis() - fan_started_ms) < ESP_WARMUP_SEC * 1000U) {
         hardware_drain_pms();
 #if defined(ARDUINO)
@@ -336,11 +381,21 @@ void setup(void) {
             hardware_condition_sgp41(wt, wrh);
             ++sgp41_cond_steps;
         }
+        uint32_t elapsed_s = (uint32_t)(millis() - fan_started_ms) / 1000U;
+        if (elapsed_s >= last_warmup_log_s + 5U) {
+            last_warmup_log_s = elapsed_s;
+            printf("[WARMUP] %us / %us (SGP41 cond=%u/10)\n",
+                   (unsigned)elapsed_s, (unsigned)ESP_WARMUP_SEC, (unsigned)sgp41_cond_steps);
+            fflush(stdout);
+        }
 #endif
         delay(25);
     }
     hardware_drain_pms(); // Never label warmup FIFO frames as new measurements.
     float warmup_elapsed = (float)(uint32_t)(millis() - fan_started_ms) / 1000.0f;
+    printf("[SAMPLE] Warmup done (%.1fs). Reading %d burst samples...\n",
+           warmup_elapsed, SENSOR_BURST_SAMPLE_COUNT);
+    fflush(stdout);
 #else
     const bool mqtt_online = false;
     const float warmup_elapsed = 30.2f; // Warmup complete (>30s) trên host test
@@ -379,11 +434,21 @@ void setup(void) {
     gpio_hold_en((gpio_num_t)PIN_LCD_BL);
 #endif
     gpio_deep_sleep_hold_en();
+#if defined(ARDUINO)
+    hardware_shutdown_sgp41();
+#endif
     const uint64_t sleep_us = edge_sleep_duration_us(cycle_started_ms, millis());
     result.deep_sleep_duration_sec = (uint32_t)(sleep_us / 1000000ULL);
     power_scheduler_set_state(EDGE_STATE_DEEP_SLEEP);
+    fflush(stdout);
     esp_sleep_enable_timer_wakeup(sleep_us);
+#if defined(AQ_SIM_NO_DEEP_SLEEP)
+    printf("[SIM] Deep sleep (%us) bypassed on Wokwi emulator; staying in loop().\n",
+           (unsigned)result.deep_sleep_duration_sec);
+    fflush(stdout);
+#else
     esp_deep_sleep_start();
+#endif
 #endif
 }
 

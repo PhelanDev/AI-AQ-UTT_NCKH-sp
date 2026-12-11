@@ -11,10 +11,11 @@ extern "C" {
 #endif
 
 // ============================================================================
-// ST7789 SPI Display Dimensions & Configuration
+// ST7789 SPI Display Dimensions & Configuration (2.8" Landscape 320x240)
 // ============================================================================
-#define ST7789_LCD_WIDTH         240
-#define ST7789_LCD_HEIGHT        280  // Standard 2.8" or 240x280/240x320 panel
+#define ST7789_LCD_WIDTH         320
+#define ST7789_LCD_HEIGHT        240
+#define ST7789_MADCTL_LANDSCAPE  0x60  // MV=1, MX=1: 90-degree landscape RGB
 
 // ============================================================================
 // ST7789 Command Set (Standard Sitronix Controller)
@@ -110,6 +111,11 @@ void st7789_draw_char(uint16_t x, uint16_t y, char c, uint16_t color, uint16_t b
  * @brief Draws an ASCII string using embedded 5x7 bitmap font.
  */
 void st7789_draw_string(uint16_t x, uint16_t y, const char *str, uint16_t color, uint16_t bg, uint8_t size);
+
+/**
+ * @brief Renders an immediate 320x240 warmup progress screen right after boot.
+ */
+void st7789_render_warmup(uint32_t total_sec);
 
 /**
  * @brief Renders the complete real-time air quality dashboard onto ST7789 display.

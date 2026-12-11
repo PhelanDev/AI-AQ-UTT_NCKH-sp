@@ -129,7 +129,7 @@ class TelemetryStore:
         records = self.connection.execute(
             "SELECT payload, received_at FROM telemetry WHERE station_id=? "
             "ORDER BY measured_at DESC", (station_id,)).fetchall()
-        from pi.spatial_temporal_engine import vn_aqi_pm25_int
+        from pi.spatial_temporal_engine import us_aqi_pm25_int, vn_aqi_pm25_int
         result = []
         for payload, receipt in reversed(records):
             row = dict(json.loads(payload), received_at=iso_time(receipt))
@@ -137,6 +137,7 @@ class TelemetryStore:
             if row["is_demo"] and not include_demo:
                 continue
             row["vn_aqi"] = vn_aqi_pm25_int(row["pm25"]) if row["pm25"] is not None else None
+            row["us_aqi"] = us_aqi_pm25_int(row["pm25"]) if row["pm25"] is not None else None
             result.append(row)
         return result[-limit:] if limit is not None else result
 

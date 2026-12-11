@@ -22,9 +22,9 @@ Thư mục này chứa toàn bộ mã nguồn C/C++ triển khai firmware hoàn 
 | **Cảm biến Bụi chính: PMS7003 (#1)** | `GPIO17` (RX1), `GPIO18` (TX1) | Hardware UART1 (9600 bps) | Đọc khung 32-byte nồng độ PM1.0, PM2.5, PM10 |
 | **Cảm biến Bụi đối chứng: PMS7003 (#2)** | `GPIO15` (RX2), `GPIO16` (TX2) | Hardware UART2 (9600 bps) | Đối chiếu sai số chéo $\Delta PM = \|PM_1 - PM_2\|$ |
 | **Điều khiển Bật/Tắt Quạt & Laser PMS** | `GPIO6` (`RTC_GPIO6`) | Digital Output (`RTC Hold`) | Mức `HIGH`: Bật quạt/laser (30s làm ấm); Mức `LOW`: Ngắt quạt suốt 868s ngủ |
-| **Cảm biến CO2: SenseAir S8 (LP/0053)** | `GPIO8` (RX), `GPIO9` (TX) | UART / Modbus RTU (9600 bps) | Đọc nồng độ CO2 hồng ngoại NDIR thực tế (ppm) |
+| **Cảm biến CO2: SenseAir S8 (LP/0053)** | `GPIO8` (RX), `GPIO9` (TX) | UART2 muxed / Modbus RTU (9600 bps) | Đọc nồng độ CO2 hồng ngoại NDIR thực tế (ppm), dùng chung UART2 theo phiên với PMS2 để giữ UART0 sạch |
 | **Cảm biến Khí & Nhiệt ẩm: SHT40 + SGP41**| `GPIO4` (SDA), `GPIO5` (SCL) | I2C0 (Fast Mode 400 kHz) | SHT40 ($\pm 0.2^\circ\text{C}, \pm 1.8\% RH$) & SGP41 (TVOC/NOx index) |
-| **Màn hình màu LCD 2.8" SPI (ST7789)** | `GPIO11` (MOSI), `GPIO12` (SCK)<br>`GPIO10` (CS), `GPIO13` (DC), `GPIO14` (RST) | SPI2 (40 MHz) | Hiển thị thông số thời gian thực, mức cảnh báo AQI |
+| **Màn hình màu LCD 2.8" SPI (ST7789)** | `GPIO11` (MOSI), `GPIO12` (SCK)<br>`GPIO10` (CS), `GPIO13` (DC), `GPIO14` (RST) | SPI2 (40 MHz), 320x240 Landscape | Hiển thị thông số thời gian thực, mức cảnh báo AQI |
 | **Đèn nền màn hình LCD (`LCD_BL`)** | `GPIO7` (`RTC_GPIO7`) | PWM / Digital Output | Bật sáng màn hình khi cập nhật; điều khiển tắt để tiết kiệm pin |
 | **Module 4G LTE + GNSS: SIMCOM A7677S** | `GPIO19` (RX), `GPIO20` (TX) | UART AT Command (115200 bps) | Đẩy gói tin MQTT qua mạng di động, đồng bộ tọa độ & thời gian GPS |
 | **LED RGB Onboard (Chỉ thị VN-AQI)** | `GPIO48` (WS2812B) | RMT Digital 1-Wire | Báo dải màu VN-AQI (Xanh - Vàng - Cam - Đỏ - Tím - Nâu) |

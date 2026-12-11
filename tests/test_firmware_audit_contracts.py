@@ -34,6 +34,7 @@ PAYLOAD_CASES = {
     "sensor_sht40", "sensor_both_pm", "sleep_overrun", "transport_ack",
     "transport_reject", "gas_sensors_present", "gas_sensors_in_domain",
     "s8_only_fallback", "sgp41_crc_fault",
+    "s8_leading_noise_resync",
 }
 
 
@@ -58,7 +59,7 @@ def _check_payload_contract(output, case):
             assert packet["co2_ppm"] == 520.0 and packet["gas_proxy"] == expected_gas
             assert packet["sensor_faults"] == 0
             assert packet["correction_mode"] == ("tinyml" if case == "gas_sensors_in_domain" else "raw_degraded")
-        elif case in ("s8_only_fallback", "sgp41_crc_fault"):
+        elif case in ("s8_only_fallback", "s8_leading_noise_resync", "sgp41_crc_fault"):
             assert packet["co2_ppm"] == 520.0 and packet["gas_proxy"] is None
             assert (packet["sensor_faults"] & 8) == 0
             assert (packet["sensor_faults"] & 16) == 16
@@ -132,7 +133,7 @@ def firmware_contract_binary(tmp_path_factory):
     "sleep_bounds", "burst_bounds", "scalar_burst_parity", "sensor_pms2", "sensor_sht40",
     "sensor_both_pm", "wifi_failure", "sleep_overrun",
     "sgp41_driver_protocol", "rtc_retention", "gas_sensors_present", "gas_sensors_in_domain",
-    "s8_only_fallback", "sgp41_crc_fault",
+    "s8_only_fallback", "sgp41_crc_fault", "s8_leading_noise_resync",
 ])
 def test_firmware_audit_contract(firmware_contract_binary, case):
     executable, build = firmware_contract_binary

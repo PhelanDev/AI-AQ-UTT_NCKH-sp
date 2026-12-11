@@ -255,6 +255,15 @@ size_t sgp41_build_measure_raw_cmd(uint8_t *out_cmd, size_t max_len, float temp_
     return sgp41_build_compensated_cmd(0x26, 0x19, out_cmd, max_len, temp_c, rh_percent);
 }
 
+size_t sgp41_build_turn_heater_off_cmd(uint8_t *out_cmd, size_t max_len) {
+    if (!out_cmd || max_len < SGP41_CMD_TURN_HEATER_OFF_SIZE) {
+        return 0;
+    }
+    out_cmd[0] = 0x36;
+    out_cmd[1] = 0x15;
+    return SGP41_CMD_TURN_HEATER_OFF_SIZE;
+}
+
 bool sgp41_parse_raw_response(const uint8_t *buf, size_t len,
                               uint16_t *out_sraw_voc, uint16_t *out_sraw_nox) {
     if (!buf || len < SGP41_RESPONSE_SIZE) {

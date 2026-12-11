@@ -130,7 +130,7 @@ void st7789_init(void) {
     st7789_write_data(0x55); // 16-bit/pixel (RGB565)
 
     st7789_write_cmd(ST7789_CMD_MADCTL);
-    st7789_write_data(0x00); // Standard portrait RGB
+    st7789_write_data(ST7789_MADCTL_LANDSCAPE); // Landscape 320x240 RGB
 
     st7789_write_cmd(ST7789_CMD_INVON); // Display Inversion On for crisp colors
     delay(10);
@@ -278,60 +278,83 @@ void st7789_draw_string(uint16_t x, uint16_t y, const char *str, uint16_t color,
     }
 }
 
+void st7789_render_warmup(uint32_t total_sec) {
+    st7789_fill_rect(0, 0, ST7789_LCD_WIDTH, ST7789_LCD_HEIGHT, RGB565_BLACK);
+    st7789_fill_rect(0, 0, ST7789_LCD_WIDTH, 32, RGB565_NAVY);
+    st7789_draw_string(64, 9, "AQ-LITE UTT-54TK", RGB565_WHITE, RGB565_NAVY, 2);
+
+    st7789_fill_rect(10, 56, ST7789_LCD_WIDTH - 20, 56, RGB565_AQI_MODERATE);
+    char msg[32];
+    snprintf(msg, sizeof(msg), "WARMING UP %uS", (unsigned)total_sec);
+    uint16_t w = (uint16_t)(strlen(msg) * 18U);
+    uint16_t x = (w < ST7789_LCD_WIDTH) ? (uint16_t)((ST7789_LCD_WIDTH - w) / 2U) : 10U;
+    st7789_draw_string(x, 74, msg, RGB565_BLACK, RGB565_AQI_MODERATE, 3);
+
+    st7789_fill_rect(10, 128, ST7789_LCD_WIDTH - 20, 56, RGB565_DARKGREY);
+    st7789_draw_string(70, 138, "PMS7003 + SGP41", RGB565_WHITE, RGB565_DARKGREY, 2);
+    st7789_draw_string(76, 160, "STABILIZING...", RGB565_CYAN, RGB565_DARKGREY, 2);
+
+    st7789_fill_rect(0, ST7789_LCD_HEIGHT - 28, ST7789_LCD_WIDTH, 28, RGB565_NAVY);
+    st7789_draw_string(14, ST7789_LCD_HEIGHT - 21, "STATUS: WARMUP", RGB565_WHITE, RGB565_NAVY, 2);
+}
+
 void st7789_render_dashboard(const EdgeDisplayPayload *display_data) {
     if (!display_data) return;
 
     s_mock_state.rendered_aqi = display_data->aqi;
     s_mock_state.rendered_pm25 = display_data->pm25_calibrated;
 
-    // 1. Clear background to Dark Grey / Black
+    // 1. Clear background to Black
     st7789_fill_rect(0, 0, ST7789_LCD_WIDTH, ST7789_LCD_HEIGHT, RGB565_BLACK);
 
-    // 2. Top Header Bar (Height = 35px)
-    st7789_fill_rect(0, 0, ST7789_LCD_WIDTH, 35, RGB565_NAVY);
-    st7789_draw_string(15, 10, "AQ-LITE UTT-54TK", RGB565_WHITE, RGB565_NAVY, 2);
+    // 2. Top Header Bar (320 x 32)
+    st7789_fill_rect(0, 0, ST7789_LCD_WIDTH, 32, RGB565_NAVY);
+    st7789_draw_string(64, 9, "AQ-LITE UTT-54TK", RGB565_WHITE, RGB565_NAVY, 2);
 
-    // 3. Central Dynamic VN-AQI Indicator Banner (Height = 70px)
+    // 3. Central Dynamic VN-AQI Indicator Banner (300 x 56)
     uint16_t aqi_color = st7789_get_aqi_color_rgb565(display_data->aqi);
-    st7789_fill_rect(10, 45, ST7789_LCD_WIDTH - 20, 70, aqi_color);
+    st7789_fill_rect(10, 40, ST7789_LCD_WIDTH - 20, 56, aqi_color);
     char aqi_str[32];
     if (display_data->aqi < 0) snprintf(aqi_str, sizeof(aqi_str), "AQI: N/A");
     else snprintf(aqi_str, sizeof(aqi_str), "VN-AQI: %d", display_data->aqi);
-    st7789_draw_string(25, 68, aqi_str, RGB565_BLACK, aqi_color, 3);
+    uint16_t aqi_w = (uint16_t)(strlen(aqi_str) * 18U);
+    uint16_t aqi_x = (aqi_w < ST7789_LCD_WIDTH) ? (uint16_t)((ST7789_LCD_WIDTH - aqi_w) / 2U) : 10U;
+    st7789_draw_string(aqi_x, 58, aqi_str, RGB565_BLACK, aqi_color, 3);
 
-    // 4. Data Grid Cards (PM2.5, SHT40 T/RH, SenseAir CO2)
-    // Left Column: PM2.5 Calibrated & Raw
-    st7789_fill_rect(10, 125, 105, 50, RGB565_DARKGREY);
+    // 4. 2x2 Data Grid Cards (145 x 46 each)
+    // Top-Left: PM2.5 Calibrated
+    st7789_fill_rect(10, 104, 145, 46, RGB565_DARKGREY);
     char pm_str[32];
     if (!isfinite(display_data->pm25_calibrated)) snprintf(pm_str, sizeof(pm_str), "PM: N/A");
     else snprintf(pm_str, sizeof(pm_str), "PM:%.1f", display_data->pm25_calibrated);
-    st7789_draw_string(15, 140, pm_str, RGB565_WHITE, RGB565_DARKGREY, 2);
+    st7789_draw_string(18, 120, pm_str, RGB565_WHITE, RGB565_DARKGREY, 2);
 
-    // Right Column: SHT40 Temperature & Humidity
-    st7789_fill_rect(125, 125, 105, 50, RGB565_DARKGREY);
+    // Top-Right: SHT40 Temperature & Humidity
+    st7789_fill_rect(165, 104, 145, 46, RGB565_DARKGREY);
     char env_str[32];
     if (!isfinite(display_data->temp_c) || !isfinite(display_data->rh_percent)) snprintf(env_str, sizeof(env_str), "T/RH N/A");
     else snprintf(env_str, sizeof(env_str), "%.0fC/%.0f%%", display_data->temp_c, display_data->rh_percent);
-    st7789_draw_string(130, 140, env_str, RGB565_CYAN, RGB565_DARKGREY, 2);
+    st7789_draw_string(173, 120, env_str, RGB565_CYAN, RGB565_DARKGREY, 2);
 
-    // Bottom Row: CO2 & Gas Index
-    st7789_fill_rect(10, 185, 105, 45, RGB565_DARKGREY);
+    // Bottom-Left: SenseAir S8 CO2
+    st7789_fill_rect(10, 158, 145, 46, RGB565_DARKGREY);
     char co2_str[32];
     if (!isfinite(display_data->co2_ppm)) snprintf(co2_str, sizeof(co2_str), "CO2:N/A");
     else snprintf(co2_str, sizeof(co2_str), "CO2:%.0f", display_data->co2_ppm);
-    st7789_draw_string(15, 198, co2_str, RGB565_WHITE, RGB565_DARKGREY, 2);
+    st7789_draw_string(18, 174, co2_str, RGB565_WHITE, RGB565_DARKGREY, 2);
 
-    st7789_fill_rect(125, 185, 105, 45, RGB565_DARKGREY);
+    // Bottom-Right: SGP41 Gas Proxy
+    st7789_fill_rect(165, 158, 145, 46, RGB565_DARKGREY);
     char gas_str[32];
     if (!isfinite(display_data->gas_proxy)) snprintf(gas_str, sizeof(gas_str), "GAS:N/A");
     else snprintf(gas_str, sizeof(gas_str), "GAS:%.0f", display_data->gas_proxy);
-    st7789_draw_string(135, 198, gas_str, RGB565_WHITE, RGB565_DARKGREY, 2);
+    st7789_draw_string(173, 174, gas_str, RGB565_WHITE, RGB565_DARKGREY, 2);
 
-    // 5. System Health Status Bar (Height = 30px)
-    st7789_fill_rect(0, ST7789_LCD_HEIGHT - 30, ST7789_LCD_WIDTH, 30, RGB565_NAVY);
+    // 5. System Health Status Bar (320 x 28)
+    st7789_fill_rect(0, ST7789_LCD_HEIGHT - 28, ST7789_LCD_WIDTH, 28, RGB565_NAVY);
     char status_str[48];
     snprintf(status_str, sizeof(status_str), "STATUS: %s", display_data->status_msg ? display_data->status_msg : "UNKNOWN");
-    st7789_draw_string(20, ST7789_LCD_HEIGHT - 22, status_str, RGB565_WHITE, RGB565_NAVY, 1);
+    st7789_draw_string(14, ST7789_LCD_HEIGHT - 21, status_str, RGB565_WHITE, RGB565_NAVY, 2);
 }
 
 void st7789_enter_sleep(void) {

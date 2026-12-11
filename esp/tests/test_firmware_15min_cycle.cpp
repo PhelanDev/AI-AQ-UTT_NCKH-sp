@@ -895,6 +895,10 @@ static void test_st7789_lifecycle_and_dashboard_rendering(void) {
     payload.status_msg = "HEALTHY";
 
     st7789_render_dashboard(&payload);
+    assert(ST7789_LCD_WIDTH == 320);
+    assert(ST7789_LCD_HEIGHT == 240);
+    assert(mock->last_window_x1 < ST7789_LCD_WIDTH);
+    assert(mock->last_window_y1 < ST7789_LCD_HEIGHT);
     assert(mock->rendered_aqi == 45);
     assert(fabsf(mock->rendered_pm25 - 21.8f) < 1e-4f);
     assert(mock->total_pixels_written > 0);

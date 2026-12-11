@@ -116,6 +116,27 @@ def test_scalar_and_one_station_matrix_agree():
     assert a['anomaly'] == b['anomaly']
 
 
+def test_neural_window_last_step_reconstructs_all_current_physical_channels():
+    model = engine()
+    hist = history()
+    current = np.array([61., 88., 31., 42.], dtype=np.float32)
+    times = np.arange(1704067200, 1704067200 + 24 * 3600, 3600, dtype=np.float64)
+    captured = {}
+
+    def capture_input(_module, inputs):
+        normalized = inputs[0].detach().cpu().numpy()[0, -1, :4]
+        captured["physical"] = normalized * (
+            model.feat_max[:4] - model.feat_min[:4]) + model.feat_min[:4]
+
+    handle = model.model.register_forward_pre_hook(capture_input)
+    try:
+        model._predict_neural(hist[:, 0, :4], current, times)
+    finally:
+        handle.remove()
+
+    np.testing.assert_allclose(captured["physical"], current, atol=1e-5)
+
+
 def test_single_station_atmospheric_simulator_step():
     from pi.config import STATIONS
     from pi.simulator import AtmosphericSimulator

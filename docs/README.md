@@ -40,3 +40,26 @@ docs/
 python docs/generators/build_clean_accessible_report.py
 ```
 File xuất ra sẽ được cập nhật trực tiếp tại `docs/reports/Bao_Cao_Ban_Dau_NCKH_Edge_AI.docx`.
+
+---
+
+## 3. Bộ tài liệu bàn giao AI — 03/12/2026
+
+Điểm vào là [mục lục bàn giao AI](./ai-handover/README.md); thư mục [ai-handover/](./ai-handover/) tập hợp tài liệu chi tiết.
+
+| Nội dung | Đường dẫn |
+|---|---|
+| Cách chạy code, Gateway, demo và MLOps | [03 — Hướng dẫn chạy code và quy trình MLOps](./ai-handover/03-huong-dan-chay-code-va-quy-trinh-mlops.md) |
+| Kết quả, kiểm thử và giới hạn | [04 — Kết quả thực nghiệm, đánh giá và giới hạn](./ai-handover/04-ket-qua-thuc-nghiem-danh-gia-va-gioi-han.md) |
+| Tài liệu bàn giao Word | [Tai_Lieu_Ban_Giao_Mo_Hinh_AI_AQ_2026-12-03.docx](./reports/Tai_Lieu_Ban_Giao_Mo_Hinh_AI_AQ_2026-12-03.docx) |
+| Script tạo hình bàn giao | [generate_ai_handover_figures.py](./generators/generate_ai_handover_figures.py) |
+| Script dựng tài liệu Word bàn giao | [build_ai_handover_docx.py](./generators/build_ai_handover_docx.py) |
+
+Chạy demo bàn giao từ thư mục gốc `D:\AQ` sau khi cài môi trường Python 3.12:
+
+```powershell
+python mlops/scripts/demo_ai_handover.py --mode full
+```
+
+Các mode riêng là `edge`, `forecast`, `anomaly`, `summary`; dùng `--json-out` để ghi báo cáo JSON.
+Đọc giới hạn và trạng thái kiểm thử trong tệp 04 trước khi dùng số liệu làm căn cứ nghiệm thu.

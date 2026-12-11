@@ -24,9 +24,9 @@ inline unsigned audit_old_reads=0, audit_new_reads=0;
 inline int audit_gpio[64]={};
 inline bool audit_serial_started[3]={};
 inline std::vector<int> audit_i2c_addresses;
-inline bool audit_s8_present=false, audit_sgp41_present=false, audit_sgp41_bad_crc=false;
+inline bool audit_s8_present=false, audit_s8_leading_noise=false, audit_sgp41_present=false, audit_sgp41_bad_crc=false;
 inline uint16_t audit_s8_co2_ppm=520, audit_sgp41_sraw_voc=28500, audit_sgp41_sraw_nox=14200;
-inline unsigned audit_sgp41_cond_calls=0;
+inline unsigned audit_sgp41_cond_calls=0, audit_sgp41_heater_off_calls=0;
 struct AuditSleep {};
 inline uint32_t millis(){return audit_ms;}
 inline void delay(unsigned ms){audit_ms+=ms;}
@@ -37,9 +37,9 @@ inline void pinMode(int,int){}
 inline void digitalWrite(int pin,int value){audit_gpio[pin]=value;}
 inline uint16_t audit_modbus_crc(const uint8_t* d,size_t n){uint16_t c=0xFFFF;for(size_t i=0;i<n;i++){c^=d[i];for(int b=0;b<8;b++)c=(c&1)?(c>>1)^0xA001:c>>1;}return c;}
 class HardwareSerial {
- int id; uint32_t next=0; std::deque<uint8_t> bytes; std::deque<uint32_t> times;
+ int id; int rx_pin = -1; uint32_t next=0; std::deque<uint8_t> bytes; std::deque<uint32_t> times;
  void pump(){
-  if(id==0)return;
+  if(id==0 || rx_pin==8)return;
   if(audit_mode==5||(audit_mode==1 && id==1)||(audit_mode==3 && id==2))return;
   while(next<=audit_ms){
    if(bytes.size()+32<=256){
@@ -54,11 +54,13 @@ class HardwareSerial {
  }
  public:
  explicit HardwareSerial(int port):id(port){}
- void begin(int,int,int,int){audit_serial_started[id]=true;bytes.clear();times.clear();next=audit_ms+1000;}
+ void end(){bytes.clear();times.clear();}
+ void begin(int,int,int rx,int){rx_pin=rx;audit_serial_started[id]=true;bytes.clear();times.clear();next=audit_ms+1000;}
  size_t write(const uint8_t* data,size_t len){
-  if(id==0 && audit_s8_present && data && len>=8 && data[0]==0xFE && data[1]==0x04){
+  if(rx_pin==8 && audit_s8_present && data && len>=8 && data[0]==0xFE && data[1]==0x04){
    uint8_t resp[7]={0xFE,0x04,0x02,(uint8_t)(audit_s8_co2_ppm>>8),(uint8_t)(audit_s8_co2_ppm&0xFF),0,0};
    uint16_t crc=audit_modbus_crc(resp,5); resp[5]=crc&0xFF; resp[6]=crc>>8;
+   if(audit_s8_leading_noise){bytes.push_back(0x00);times.push_back(audit_ms);bytes.push_back(0xFF);times.push_back(audit_ms);}
    for(auto b:resp){bytes.push_back(b); times.push_back(audit_ms);}
   }
   return len;
@@ -83,6 +85,7 @@ class AuditWire {
   if(last_addr==0x59){
    if(!audit_sgp41_present)return 2;
    if(tx_len>=2 && tx[0]==0x26 && tx[1]==0x12)audit_sgp41_cond_calls++;
+   if(tx_len>=2 && tx[0]==0x36 && tx[1]==0x15)audit_sgp41_heater_off_calls++;
    return 0;
   }
   return audit_mode==2?1:0;

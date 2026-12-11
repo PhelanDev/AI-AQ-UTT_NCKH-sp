@@ -93,6 +93,17 @@ int main(int argc, char **argv) {
         init_sensors_hardware_bus(); audit_ms=31000;
         REQUIRE(hardware_read_sensor_sample(0,&s));
         REQUIRE(!std::isfinite(s.co2_ppm)); REQUIRE(!std::isfinite(s.gas_proxy));
+        REQUIRE(audit_sgp41_heater_off_calls == 0);
+    } else if (name == "s8_leading_noise_resync") {
+        audit_s8_present = true;
+        audit_s8_leading_noise = true;
+        try { setup(); } catch (const AuditSleep &) {}
+        REQUIRE(audit_http_calls == 1);
+        REQUIRE(audit_sleep_calls == 1);
+        REQUIRE(audit_sgp41_heater_off_calls == 0);
+        REQUIRE(audit_payloads.back().find("\"co2_ppm\":520.00") != std::string::npos);
+        REQUIRE(audit_payloads.back().find("\"gas_proxy\":null") != std::string::npos);
+        printf("PAYLOAD %s\n", audit_payloads.back().c_str());
     } else if (name == "fresh_frames") {
         audit_mode=4;
         try { setup(); } catch (const AuditSleep &) {}
@@ -264,6 +275,9 @@ int main(int argc, char **argv) {
         REQUIRE(cmd[0]==0x26 && cmd[1]==0x19);
         REQUIRE(cmd[4]==sht40_compute_crc8(&cmd[2], 2));
         REQUIRE(cmd[7]==sht40_compute_crc8(&cmd[5], 2));
+        uint8_t heater_off[2]={};
+        REQUIRE(sgp41_build_turn_heater_off_cmd(heater_off, sizeof(heater_off)) == 2);
+        REQUIRE(heater_off[0]==0x36 && heater_off[1]==0x15);
         uint8_t resp[6]={0x6F, 0x54, 0, 0x37, 0x78, 0};
         resp[2]=sht40_compute_crc8(&resp[0], 2);
         resp[5]=sht40_compute_crc8(&resp[3], 2);
@@ -287,12 +301,14 @@ int main(int argc, char **argv) {
         REQUIRE(body.find("\"co2_ppm\":520.00") != std::string::npos);
         if (name == "gas_sensors_present" || name == "gas_sensors_in_domain") {
             REQUIRE(audit_sgp41_cond_calls >= 1);
+            REQUIRE(audit_sgp41_heater_off_calls == 1);
             REQUIRE(body.find("\"sensor_faults\":0") != std::string::npos);
             REQUIRE(body.find(name == "gas_sensors_in_domain" ?
                 "\"gas_proxy\":110.00" : "\"gas_proxy\":28500.00") != std::string::npos);
             REQUIRE(body.find(name == "gas_sensors_in_domain" ?
                 "\"correction_mode\":\"tinyml\"" : "\"correction_mode\":\"raw_degraded\"") != std::string::npos);
         } else {
+            if (name == "s8_only_fallback") REQUIRE(audit_sgp41_heater_off_calls == 0);
             REQUIRE(body.find("\"gas_proxy\":null") != std::string::npos);
             REQUIRE(body.find("\"correction_mode\":\"raw_degraded\"") != std::string::npos);
         }
